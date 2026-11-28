@@ -2240,3 +2240,29 @@ def test_the_golem_capture_lines_and_the_curators_fossil_island_menu():
     ]
     # The Wiki's own wording stays where the capture words a line differently.
     assert "Damage... severe... Task... incomplete..." in json.dumps(start)
+
+
+def test_zembo_greeting_goes_straight_to_his_menu():
+    sources = json.loads(
+        (config.DATA_PATH / "dialogues" / "capture-sources.json").read_text(encoding="utf-8")
+    )
+    source = sources["Zembo"]
+    page = json.loads((config.DATA_PATH / "dialogues" / "wiki-pages.json").read_text())[
+        "Transcript:Zembo"
+    ]
+    assert source["revision"] == page["revision"]
+    raw = apply_capture_lines("Zembo", page["wikitext"], source, page["revision"])
+    assert "{{tbox|}}" not in raw
+    assert raw == apply_capture_lines("Zembo", page["wikitext"], source, page["revision"])
+    with pytest.raises(ValueError, match="Stale dialogue capture source"):
+        apply_capture_lines("Zembo", "\n" + page["wikitext"], source, page["revision"])
+    # Live goes from the greeting straight to the menu, with no box between
+    # (local recording 1002303, revision 242, ticks 287-293).
+    steps = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())["Zembo"]["steps"]
+    assert steps[0]["npc"].startswith("Hey, are you wanting to try some of my fine wines")
+    assert steps[1]["type"] == "choice"
+    assert [option["text"] for option in steps[1]["options"]][:2] == [
+        "Yes please.",
+        "No, thank you.",
+    ]
+    assert not any(step.get("type") == "message" for step in steps)
