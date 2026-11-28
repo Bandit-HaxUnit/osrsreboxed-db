@@ -2592,3 +2592,53 @@ def test_zembo_greeting_goes_straight_to_his_menu():
         "No, thank you.",
     ]
     assert not any(step.get("type") == "message" for step in steps)
+def test_elnock_follow_up_menus_and_kit_follow_captures_67_and_1104():
+    path = config.DOCS_PATH / "npc-dialogues.json"
+    record = json.loads(path.read_text(encoding="utf-8"))["Elnock Inquisitor"]
+    branches = record["branches"]
+    before = record["variants"][
+        "standard-dialogue-before-learning-how-to-catch-implings-from-elnock"
+    ]
+
+    def texts(menu):
+        return [option["text"] for option in menu["options"]]
+
+    ask = "Do you have some spare equipment I can use?"
+    wheat = "Can you tell me about the wheat?"
+    thanks = "Thanks, I'll get going."
+    jars = "Tell me more about these jars."
+    imps = "Tell me more about these thieving imps."
+    equipment = "So what's this equipment you can give me then?"
+
+    opening = before[6]
+    assert texts(opening)[2:4] == ["Can I catch these implings then?", wheat]
+    follow_up = opening["options"][2]["steps"][-1]
+    assert texts(follow_up) == [jars, imps, equipment, ask]
+    after_equipment = follow_up["options"][2]["steps"][-1]
+    assert texts(after_equipment) == [jars, imps, ask, thanks]
+    asked = branches["elnock:ask-equipment"]
+    assert asked[0] == {"player": ask}
+    assert texts(asked[-1]) == [wheat, thanks]
+
+    kit = branches["elnock:free-equipment"]
+    conditions = [step for step in kit if step.get("type") == "condition"]
+    # The condition that hands the kit over is last: later siblings are re-read after a chosen one.
+    assert [step["id"] for step in conditions] == ["pthpXb", "elnock:no-room", "lGubNC"]
+    assert conditions[1]["steps"][-1] == {"type": "end"}
+    # The kit arrives with the line, so the hand-over step comes first.
+    assert conditions[2]["steps"][0]["id"] == "YbxoJ0"
+    assert conditions[2]["steps"][1] == {
+        "npc": "There you go. You have everything you need now."
+    }
+    assert "Yes! I have some spare equipment for you." not in json.dumps(record)
+
+    after = record["variants"][
+        "standard-dialogue-after-learning-how-to-catch-implings-from-elnock"
+    ][2]
+    remind = after["options"][0]["steps"][-1]
+    for option in (after["options"][3], remind["options"][3]):
+        assert option["text"] == ask
+        assert {"type": "call", "branch": "elnock:free-equipment"} in option["steps"]
+    # Every call names a branch of this record.
+    for node in json.dumps(record).split('"branch": "')[1:]:
+        assert node.split('"')[0] in branches
