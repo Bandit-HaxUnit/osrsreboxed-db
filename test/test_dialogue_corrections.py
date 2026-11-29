@@ -2860,3 +2860,31 @@ def test_rellekka_npcs_follow_the_revision_243_capture():
     lokar = dialogues["Lunar Diplomacy"]["variants"]["getting-started-talking-to-lokar-searunner"]
     assert lokar[0] == {"player": "Hello there."}
     assert lokar[1]["player"].startswith("Hey! Don't call me outerlander!")
+
+
+def test_the_forsaken_tower_follows_the_revision_242_captures():
+    source = json.loads(
+        (config.DATA_PATH / "dialogues" / "capture-sources.json").read_text(encoding="utf-8")
+    )["The Forsaken Tower"]
+    page = json.loads((config.DATA_PATH / "dialogues/quest-pages.json").read_text())[
+        "Transcript:The Forsaken Tower"
+    ]
+    assert source["revision"] == page["revision"]
+    raw = apply_capture_lines("The Forsaken Tower", page["wikitext"], source, page["revision"])
+    assert raw == apply_capture_lines("The Forsaken Tower", page["wikitext"], source, page["revision"])
+    with pytest.raises(ValueError, match="Stale dialogue capture source"):
+        apply_capture_lines("The Forsaken Tower", "\n" + page["wikitext"], source, page["revision"])
+    variants = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())["The Forsaken Tower"]["variants"]
+    briefing = variants["the-quest-for-the-hammer-talking-to-undor-after-talking-to-ignisia"]
+    # Undor's briefing as both revision 242 runs play it (1002135 ticks 26980-27280).
+    assert briefing[0]["text"] == "Hello there, [laddie/lass]."
+    text = json.dumps(briefing)
+    for line in ("Have you now, [laddie/lassie]? I was wondering when they'd send someone.",
+                 "So the Doors aren't failing?",
+                 "You're right with that one, [laddie/lassie]. Someone or something has made a small hole in the Doors.",
+                 "Repair the damage of course, [laddie/lassie]. Now I should be able to fix the issue no problem."):
+        assert line in text
+    assert "So the doors aren't failing?" not in text
+    # His later greetings, which no capture plays, keep the Wiki's wording.
+    again = variants["the-quest-for-the-hammer-talking-to-undor-after-talking-to-ignisia-talking-to-undor-again"]
+    assert again[0]["text"] == "Hello there [laddie/lassie]."
