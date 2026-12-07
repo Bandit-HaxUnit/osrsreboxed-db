@@ -3404,3 +3404,45 @@ def test_underground_pass_follows_the_revision_243_capture():
         "But it feels like part of you has been left behind..."
     )
     assert "You leave the Underground Pass..." not in koftik
+
+
+
+def test_underground_pass_kamens_meal_menu_resumes_his_food_sale():
+    # Transcript:Underground Pass writes Kamen's "Well maybe a good meal? I could part with some food
+    # for a few coins." menu with {{tact|above}} under both labels: it repeats the sale he offers after
+    # his brew. capture-sources spells it out, so "Okay then." there is the sale, never the sip.
+    variants = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())["Underground Pass"]["variants"]
+
+    def words(steps):
+        found = []
+        for step in steps:
+            for key in ("player", "npc", "text"):
+                if isinstance(step.get(key), str):
+                    found.append(step[key])
+            found.extend(words(step.get("steps") or []))
+        return found
+
+    for name in (
+        "the-underground-pass-talking-to-kamen-again-after-receiving-free-food",
+        "the-underground-pass-talking-to-kamen",
+    ):
+        def jumps(steps):
+            for step in steps:
+                if step.get("type") == "jump":
+                    yield step
+                yield from jumps(step.get("steps") or [])
+                for option in step.get("options") or []:
+                    yield from jumps(option.get("steps") or [])
+        assert list(jumps(variants[name])) == [], name
+
+    kamen = variants["the-underground-pass-talking-to-kamen-again-after-receiving-free-food"]
+    brew, refused = kamen[-1]["options"]
+    sale_menu = brew["steps"][-1]
+    meal = refused["steps"][-1]
+    assert meal["type"] == sale_menu["type"] == "choice"
+    okay, no = meal["options"]
+    sale = words(okay["steps"])
+    assert sale == words(sale_menu["options"][0]["steps"])
+    assert "75 coins pleashe." in sale and "The dwarf gives you some food." in sale
+    assert "Here you go... Hic!" not in sale
+    assert words(no["steps"]) == ["No thanks.", "Well come back any time."]

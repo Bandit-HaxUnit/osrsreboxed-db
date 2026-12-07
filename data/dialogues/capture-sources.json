@@ -7239,7 +7239,7 @@
   },
   "Underground Pass": {
     "revision": 15314876,
-    "reason": "Underground Pass as the user's revision 243 capture plays it: Koftik at the bridge answers a second talk with his repeat lines instead of handing out cloth again; Niloof hears the player out, then hands over a meat pizza and a meat pie and says goodbye; Kamen's offer after the free food is worded as live sends it; and Koftik leading the player out ends on his box, with no further 'You leave' box. The Wiki's own wording is kept everywhere else.",
+    "reason": "Underground Pass as the user's revision 243 capture plays it: Koftik at the bridge answers a second talk with his repeat lines instead of handing out cloth again; Niloof hears the player out, then hands over a meat pizza and a meat pie and says goodbye; Kamen's offer after the free food is worded as live sends it; and Koftik leading the player out ends on his box, with no further 'You leave' box. The Wiki's own wording is kept everywhere else. Kamen's \"Well maybe a good meal?\" menu (lines 638 and 640) is written {{tact|above}} under both labels: it repeats his food sale after the brew, so its two options are spelled out as that sale (lines 612-631); a bare \"above\" otherwise resolves \"Okay then.\" to the brew's own option (the sip).",
     "sources": [
       "RSProx capture Underground Pass.bin (revision 243.1, SHA-256 07af8d160f64cc3e31ec6b1553aee9fe02998fe46ef180630cb9209a16e1e509, a whole run of the quest, upass 0 -> 11): Koftik at the bridge again at ticks 543-553, Niloof at ticks 4061-4116, Kamen at ticks 5174-5227, Koftik leading the player out at ticks 5784-5838",
       "Transcript:Underground Pass revision 15314876 as cached; all other lines are parsed unchanged. Niloof's no-room condition has no recorded or Wiki line, so it ends without the food"
@@ -7289,6 +7289,36 @@
         "line": 610,
         "sha256": "e484e5c528aae285f4b631c64da3d08357bbdcfcc9e59fedb4036f1ed0f3532f",
         "text": "** '''Kamen:''' Ha ha! I warned you that it's strong stuff. A good meal may sober you up a bit. I could part with some food for a few coins."
+      },
+      {
+        "line": 638,
+        "sha256": "d3a62d18c5a51f716dfc4f86e1c7651e7127cf4f066e30a7d48609d5a89e97bb",
+        "insert_before": [
+          "*** {{tcond|Without enough inventory space:}}",
+          "**** '''Kamen:''' 75 coins pleashe.",
+          "**** '''Kamen:''' You'll need to make some room in your inventory first.",
+          "**** {{tact|end}}",
+          "*** {{tcond|Without enough coins:}}",
+          "**** '''Kamen:''' 75 coins pleashe.",
+          "**** '''Player:''' Oh dear, I haven't enough money...",
+          "**** '''Kamen:''' Sorry, I can't just give it away to anyone that walks past.",
+          "**** {{tact|end}}",
+          "*** {{tcond|With enough coins and inventory space:}}",
+          "**** '''Player:''' Okay then.",
+          "**** '''Kamen:''' 75 coins pleashe.",
+          "**** {{tbox|pic=Stew detail.png|pic2=Meat pie detail.png|The dwarf gives you some food.}}",
+          "**** '''Kamen:''' Enjoy."
+        ],
+        "text": "**** {{tact|end}}"
+      },
+      {
+        "line": 640,
+        "sha256": "d3a62d18c5a51f716dfc4f86e1c7651e7127cf4f066e30a7d48609d5a89e97bb",
+        "insert_before": [
+          "*** '''Player:''' No thanks.",
+          "*** '''Kamen:''' Well come back any time."
+        ],
+        "text": "*** {{tact|end}}"
       },
       {
         "line": 1022,
