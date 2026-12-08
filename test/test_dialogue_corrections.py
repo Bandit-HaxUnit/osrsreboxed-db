@@ -3542,3 +3542,65 @@ def test_underground_pass_kamens_meal_menu_resumes_his_food_sale():
     # The sale is reached, not copied: the same condition and message ids as the first menu.
     assert ids(okay["steps"]) == ids(sale_okay["steps"])
     assert {"sZpzIc", "Wfkek9", "SoqzZq", "W5Jrt0"} <= set(ids(okay["steps"]))
+
+
+def test_regicide_follows_the_revision_243_capture():
+    def words(steps):
+        found = []
+        for step in steps:
+            if isinstance(step, dict):
+                for key in ("player", "npc", "text"):
+                    if isinstance(step.get(key), str):
+                        found.append(step[key])
+                for nested in [step.get("steps") or [], *[o.get("steps") or [] for o in step.get("options") or []]]:
+                    found.extend(words(nested))
+        return found
+
+    dump = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+    variants = dump["Regicide"]["variants"]
+    assert words(variants["starting-off-talking-to-koftik-in-iban-s-temple"]) == [
+        "Hello Koftik.",
+        "Hello there. I have some food here if you need some.",
+        "Yes please.",
+        "Koftik gives you some food.",
+        "Thanks Koftik.",
+        "No problem.",
+        "No thanks.",
+    ]
+    hining = words(variants["tracking-tyras-camp-talking-to-general-hining"])
+    # The player opens it (tick 1913), as the Wiki's section leaves out.
+    assert hining[:3] == [
+        "Hello.",
+        "Yes, is there anything I can help with? I'm in charge of what's left of this army and I'm rather busy.",
+        "Can you help me meet the king?",
+    ]
+    assert words(variants["tracking-tyras-camp-trying-to-enter-king-tyras-s-tent"])[-1] == (
+        "Absolutely none! Now let me get on with my job."
+    )
+    assert words(variants["tracking-tyras-camp-talking-to-the-guard-outside-king-tyras-s-tent"]) == [
+        "Hello.",
+        "Good day, I'm busy guarding King Tyras. I have no time for idle chat.",
+    ]
+    assert words(variants["making-a-bomb-speaking-with-lord-iorwerth-before-reading-the-book"])[-2:] == [
+        "I haven't read it yet.",
+        "Well you should. Once you have, let me know if you have any questions.",
+    ]
+    assert words(variants["committing-regicide-using-a-cooked-rabbit-on-the-guard"]) == ["Here, I cooked this for you."]
+    assert words(variants["tracking-tyras-camp-fighting-the-tyras-guard"]) == ["I see you making nice with that elf, traitor!"]
+    # Koftik speaks in the captured section, so the NPC index offers the page for him (caveguide7, 3413).
+    index = json.loads((config.DOCS_PATH / "npc-dialogue-index.json").read_text())
+    assert any(entry["page"] == "Transcript:Regicide" for entry in index["3413"])
+    # The ingredients menu is unchanged.
+    assert "I need some quicklime." in words(variants["making-a-bomb-speaking-with-lord-iorwerth-about-ingredients"])
+    # The mid-quest line (ticks 1903-1905) is a Regicide section; the guard's own page keeps the standard line a
+    # finished account was given (rsprox.net 2972).
+    assert words(variants["tracking-tyras-camp-talking-to-a-tyras-guard-in-the-camp-during-the-quest"]) == [
+        "Hello.",
+        "Sorry, can't stop to talk, you should go to General Hining.",
+    ]
+    assert words(dump["Tyras guard"]["variants"]["standard-dialogue-in-tyras-camp"]) == [
+        "Hello.",
+        "Sorry, can't stop to talk. You should go to General Hining if you need something.",
+    ]
+    temple = words(dump["Koftik"]["variants"]["after-underground-pass-after-underground-pass-inside-iban-s-temple"])
+    assert temple[1] == "Hello [player name]. How's things?"
