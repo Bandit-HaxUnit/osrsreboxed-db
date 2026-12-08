@@ -41,6 +41,105 @@ def follow(record, steps, visiting=frozenset()):
     return result
 
 
+def test_jossik_raw_wiki_menu_has_only_three_initial_god_choices():
+    """Revision 15284276 ends this menu with a second, bodyless Guthix topt."""
+    fixture = Path(__file__).parent / "fixtures/dialogues/jossik-15284276.wiki"
+    raw = fixture.read_text()
+    assert "** {{topt|Guthix}}\n* {{tact|If the player does not have" in raw
+    parsed = update.parse_npc("Jossik", raw)
+    menu = parsed["variants"]["initial-dialogue-after-horror-from-the-deep"]["steps"][
+        2
+    ]["steps"][3]
+    assert [option["text"] for option in menu["options"]] == [
+        "Saradomin",
+        "Zamorak",
+        "Guthix",
+    ]
+    # Keep the three real branches and the confirmation menu's distinct fourth choice.
+    for option in menu["options"]:
+        confirmation = option["steps"][2]
+        assert [choice["text"] for choice in confirmation["options"]] == [
+            "Saradomin",
+            "Zamorak",
+            "Guthix",
+            "I wish it were one of the other gods.",
+        ]
+    grants = [
+        choice["steps"][2]["text"]
+        for choice in menu["options"][0]["steps"][2]["options"][:3]
+    ]
+    assert grants == [
+        "Damaged book (Saradomin)",
+        "Damaged book (Zamorak)",
+        "Damaged book (Guthix)",
+    ]
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|Take}}", 1),
+        ("* {{tselect}}\n* {{topt|Take}}\n* {{topt|Take}}", 2),
+        ("* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|Exit}}", 2),
+        (
+            "* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|Take}}\n* {{topt|Exit}}",
+            3,
+        ),
+        (
+            "* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|Take|cond=If the player has coins:}}",
+            2,
+        ),
+        (
+            "* {{tselect}}\n* {{topt|Take|cond=If the player has coins:}}\n** '''Player:''' Take.\n* {{topt|Take}}",
+            2,
+        ),
+        (
+            "* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|Take}}\n** '''Player:''' Another reply.",
+            2,
+        ),
+        (
+            "* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|Take}}\n** {{tact|receives=[[Coins]]}}",
+            2,
+        ),
+        (
+            "* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|Take}}\n** {{tact|end}}",
+            2,
+        ),
+        (
+            "* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|quest=no|Take}}",
+            2,
+        ),
+        (
+            "* {{tselect}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{anchor|last}}{{topt|Take}}",
+            2,
+        ),
+        ("* {{trandom}}\n* {{topt|Take}}\n** '''Player:''' Take.\n* {{topt|Take}}", 2),
+    ],
+)
+def test_trailing_empty_duplicate_stub_keeps_meaningful_choices(raw, expected):
+    parsed = update.parse_npc("A person", "==Standard dialogue==\n" + raw)
+    menu = parsed["variants"]["standard-dialogue"]["steps"][0]
+    assert len(menu["options"]) == expected
+
+
+def test_only_the_original_last_duplicate_stub_is_removed():
+    parsed = update.parse_npc(
+        "A person",
+        """==Standard dialogue==
+* {{tselect}}
+* {{topt|A}}
+** '''Player:''' A.
+* {{topt|B}}
+** '''Player:''' B.
+* {{topt|A}}
+* {{topt|B}}
+""",
+    )
+    options = parsed["variants"]["standard-dialogue"]["steps"][0]["options"]
+    assert [option["text"] for option in options] == ["A", "B", "A"]
+    assert not options[-1]["steps"], "the originally nontrailing A stub remains"
+
+
 def test_long_option_matches_unique_spoken_line_without_articles():
     value = enrich(
         "A quest",
