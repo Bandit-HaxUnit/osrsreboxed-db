@@ -3585,6 +3585,9 @@ def test_regicide_follows_the_revision_243_capture():
     ]
     assert words(variants["committing-regicide-using-a-cooked-rabbit-on-the-guard"]) == ["Here, I cooked this for you."]
     assert words(variants["tracking-tyras-camp-fighting-the-tyras-guard"]) == ["I see you making nice with that elf, traitor!"]
+    # Koftik speaks in the captured section, so the NPC index offers the page for him (caveguide7, 3413).
+    index = json.loads((config.DOCS_PATH / "npc-dialogue-index.json").read_text())
+    assert any(entry["page"] == "Transcript:Regicide" for entry in index["3413"])
     # The ingredients menu is unchanged.
     assert "I need some quicklime." in words(variants["making-a-bomb-speaking-with-lord-iorwerth-about-ingredients"])
     assert words(dump["Tyras guard"]["variants"]["standard-dialogue-in-tyras-camp"]) == [
