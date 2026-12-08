@@ -1053,3 +1053,76 @@ def test_npc_lamp_refresh_preserves_old_branches_defaults_and_node_ids(
         assert current["default"] is None
     if name == "Veronica":
         assert current["default"] == "standard-dialogue-pre-quest"
+
+
+def test_grip_bare_laugh_keeps_its_actor_and_following_duties_menu():
+    raw = json.loads(update.CACHE.read_text())["Transcript:Grip"]["wikitext"]
+    parsed = enrich("Grip", raw)
+    update.compact_record(parsed)
+    duties = parsed["variants"]["standard-dialogue"][0]["options"][1]["steps"]
+    assert duties[3]["type"] == "action"
+    assert duties[3]["text"] == "Grip laughs to himself at the thought."
+    assert duties[3]["action"] == "emote"
+    assert duties[3]["action_source"] == "text"
+    assert [option["text"] for option in duties[4]["options"]] == [
+        "So can I guard the treasure room please?",
+        "Well, I'd better sort my new room out.",
+        "Anything I can do now?",
+    ]
+    receive = [node for node in walk(duties) if node.get("action") == "receive"]
+    assert receive == [
+        {
+            "type": "action",
+            "action": "receive",
+            "text": "a miscellaneous key",
+            "id": "pGJq5N",
+        }
+    ]
+
+
+@pytest.mark.parametrize("actor", ["Nella", "The Butler"])
+@pytest.mark.parametrize("direction", ["waves goodbye.", "performs the Cry emote."])
+def test_bare_emote_uses_the_known_actor_not_a_page_specific_override(actor, direction):
+    # The second actor is known through the source's participant list, not its page name.
+    raw = f"{{{{Transcript|npc}}}}\n{{{{Transcript list|{actor}}}}}\n==Standard dialogue==\n* {actor} {direction}\n* '''Nella:''' Until next time."
+    parsed = enrich("Nella", raw)["variants"]["standard-dialogue"]
+    assert parsed[0]["type"] == "action"
+    assert parsed[0]["text"] == f"{actor} {direction}"
+    assert parsed[0]["action"] == "emote"
+    assert parsed[0]["action_source"] == "text"
+    assert parsed[1]["npc"] == "Until next time."
+    assert "action" not in parsed[1]
+
+
+@pytest.mark.parametrize(
+    "line,expected",
+    [
+        ("Stranger laughs.", "unavailable"),
+        ("Nella watches the waves.", "unavailable"),
+        ("Nella says the player laughs.", "unavailable"),
+        ("Nella performs surgery as the patient laughs.", "unavailable"),
+        ("Nella laughs as she kills the player.", "unavailable"),
+        ("Nella waves until the player receives a coin.", "unavailable"),
+        ("Nella laughs because the player dies.", "unavailable"),
+        ("Nella waves to the player who then teleports away.", "unavailable"),
+        ("Nella laughs at a player whose weapon disappears.", "unavailable"),
+        ("Nella does not laugh.", "unavailable"),
+        ("Nella laughs if the player is wearing a hat.", "unavailable"),
+        ("Nella laughs and gives the player a coin.", "unavailable"),
+        ("Nella laughs, giving the player a coin.", "unavailable"),
+        ("Nella laughs. You receive a coin.", "unavailable"),
+        ('"Nella laughs."', "unavailable"),
+        ("{{unknown|Nella laughs.}}", "unavailable"),
+        ("{{tcond|If the player laughs:}}", "condition"),
+        ("{{tact|other}}", "jump"),
+        ("'''Nella:''' Grip laughs at everything!", "speech"),
+    ],
+)
+def test_bare_emote_does_not_reclassify_other_source_nodes(line, expected):
+    raw = f"{{{{Transcript|npc}}}}\n==Standard dialogue==\n* {line}"
+    node = enrich("Nella", raw)["variants"]["standard-dialogue"][0]
+    if expected == "speech":
+        assert node["npc"] == "Grip laughs at everything!"
+        assert "action" not in node
+    else:
+        assert node["type"] == expected
