@@ -3568,7 +3568,9 @@ def test_regicide_follows_the_revision_243_capture():
         "No thanks.",
     ]
     hining = words(variants["tracking-tyras-camp-talking-to-general-hining"])
-    assert hining[:2] == [
+    # The player opens it (tick 1913), as the Wiki's section leaves out.
+    assert hining[:3] == [
+        "Hello.",
         "Yes, is there anything I can help with? I'm in charge of what's left of this army and I'm rather busy.",
         "Can you help me meet the king?",
     ]
@@ -3590,9 +3592,15 @@ def test_regicide_follows_the_revision_243_capture():
     assert any(entry["page"] == "Transcript:Regicide" for entry in index["3413"])
     # The ingredients menu is unchanged.
     assert "I need some quicklime." in words(variants["making-a-bomb-speaking-with-lord-iorwerth-about-ingredients"])
-    assert words(dump["Tyras guard"]["variants"]["standard-dialogue-in-tyras-camp"]) == [
+    # The mid-quest line (ticks 1903-1905) is a Regicide section; the guard's own page keeps the standard line a
+    # finished account was given (rsprox.net 2972).
+    assert words(variants["tracking-tyras-camp-talking-to-a-tyras-guard-in-the-camp-during-the-quest"]) == [
         "Hello.",
         "Sorry, can't stop to talk, you should go to General Hining.",
+    ]
+    assert words(dump["Tyras guard"]["variants"]["standard-dialogue-in-tyras-camp"]) == [
+        "Hello.",
+        "Sorry, can't stop to talk. You should go to General Hining if you need something.",
     ]
     temple = words(dump["Koftik"]["variants"]["after-underground-pass-after-underground-pass-inside-iban-s-temple"])
     assert temple[1] == "Hello [player name]. How's things?"
