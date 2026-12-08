@@ -77,6 +77,15 @@ not removed by treating a shared branch as a standalone conversation.
 Variants are root/transfer entrypoints, not subroutines with implicit return tails;
 only `call` nodes return to a caller's remaining steps.
 
+A plain, unconditional empty option at the end of a choice menu is dropped only
+when an earlier plain option has the exact same label and a nonempty body. This
+removes dangling transcription duplicates such as the extra Guthix option in
+`Transcript:Jossik` revision 15284276. Unique or all-empty choices, conditions,
+anchors, shared options, repeated nonempty/effect-only branches and random
+alternatives remain intact.
+Only the original last option is considered; removing it cannot turn an earlier
+stub into another candidate.
+
 ## Hooking a quest
 
 For Cook (NPC 4626), look up `npc-dialogue-index.json["4626"]`. One candidate is

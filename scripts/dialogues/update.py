@@ -584,6 +584,20 @@ def group_options(nodes, random_options=False):
                 )
                 option_body = group["options"][-1]
                 option_body["steps"] = group_options(option.get("steps", []))
+            # Drop only a plain trailing duplicate stub; other empty choices can be meaningful.
+            if kind == "choice" and group["options"]:
+                last = group["options"][-1]
+                if (
+                    set(last) == {"text", "steps"}
+                    and not last["steps"]
+                    and any(
+                        set(previous) == {"text", "steps"}
+                        and previous["steps"]
+                        and previous["text"] == last["text"]
+                        for previous in group["options"][:-1]
+                    )
+                ):
+                    group["options"].pop()
             result.append(group)
         else:
             if "steps" in node:
