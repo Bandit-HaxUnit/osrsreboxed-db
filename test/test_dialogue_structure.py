@@ -979,3 +979,77 @@ def test_aris_cached_source_exports_the_two_lamp_claim_without_changing_old_bran
     assert claim[4:] == [{"type": "end"}]
     assert len(exported_claim) == 4
     assert exported_claim[2:] == claim[2:4]
+
+
+NPC_LAMP_REFRESHES = [
+    (
+        "Romeo",
+        "romeo-15028963.wiki",
+        "standard-dialogue",
+        "Antique lamp (Romeo & Juliet)",
+    ),
+    (
+        "Sir Amik Varze",
+        "sir-amik-varze-15094797.wiki",
+        "when-claiming-the-antique-lamps-from-black-knights-fortress",
+        "two antique lamps",
+    ),
+    (
+        "Veronica",
+        "veronica-15263191.wiki",
+        "standard-dialogue-claiming-the-lamp-from-the-quest",
+        "Antique lamp (Ernest the Chicken)",
+    ),
+]
+
+
+@pytest.mark.parametrize("name,fixture,variant,received", NPC_LAMP_REFRESHES)
+def test_refreshed_npc_source_exports_its_real_lamp_receive(
+    name, fixture, variant, received
+):
+    pages = json.loads(update.CACHE.read_text())
+    current = enrich(name, pages["Transcript:" + name]["wikitext"])
+    nodes = list(walk(current["variants"][variant], current.get("branches")))
+    gifts = [node for node in nodes if node.get("action") == "receive"]
+    assert len(gifts) == 1
+    assert gifts[0]["text"] == received
+    assert gifts[0]["id"]
+    if name == "Romeo":
+        assert "before 3 November 2026" in current["variants"][variant][2]["text"]
+    exported = json.loads((update.config.DOCS_PATH / "npc-dialogues.json").read_text())[
+        name
+    ]
+    steps = exported["steps"] if name == "Romeo" else exported["variants"][variant]
+    if name == "Romeo":
+        # The old EOF now precedes a sibling: keep its end to prevent fall-through.
+        assert steps[1]["id"] == "wM5zwM"
+        assert steps[1]["steps"][-1] == {"type": "end"}
+    exported_gifts = [
+        node
+        for node in walk(steps, exported.get("branches"))
+        if node.get("action") == "receive"
+    ]
+    assert len(exported_gifts) == 1
+    assert exported_gifts[0]["text"] == received
+    assert exported_gifts[0]["id"]
+
+
+@pytest.mark.parametrize("name,fixture,variant,received", NPC_LAMP_REFRESHES)
+def test_npc_lamp_refresh_preserves_old_branches_defaults_and_node_ids(
+    name, fixture, variant, received
+):
+    original = (Path(__file__).parent / "fixtures/dialogues" / fixture).read_text()
+    raw = json.loads(update.CACHE.read_text())["Transcript:" + name]["wikitext"]
+    old, current = enrich(name, original), enrich(name, raw)
+    assert current["default"] == old["default"]
+    if name == "Romeo":
+        assert len(old["variants"][variant]) == 2
+        assert current["variants"][variant][:2] == old["variants"][variant]
+    else:
+        for key, steps in old["variants"].items():
+            assert current["variants"][key] == steps
+    assert current.get("branches", {}) == old.get("branches", {})
+    if name == "Sir Amik Varze":
+        assert current["default"] is None
+    if name == "Veronica":
+        assert current["default"] == "standard-dialogue-pre-quest"
