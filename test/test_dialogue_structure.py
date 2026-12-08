@@ -940,3 +940,42 @@ def test_raw_colour_tag_in_a_box_keeps_its_text():
         "<col=800000>Warning: <col=000000>You can proceed into the dream."
     )
     assert "_blank" not in node
+
+
+def test_aris_cached_source_exports_the_two_lamp_claim_without_changing_old_branches():
+    sources = json.loads(update.CACHE.read_text())
+    raw = sources["Transcript:Aris"]["wikitext"]
+    parsed = update.gameplay_npc("Aris", update.parse_npc("Aris", raw))
+    claim = parsed["variants"]["claiming-the-lamps-after-completion-of-demon-slayer"]
+    assert claim[0]["npc"] == (
+        "I have a little something here for you, young one. "
+        "Consider it a gift for slaying that demon."
+    )
+    assert claim[1]["type"] == "action"
+    assert claim[1]["action"] == "receive"
+    assert claim[1]["text"] == "two antique lamps"
+    assert claim[2]["player"] == "How do you know I killed it?"
+    assert claim[3]["npc"] == "You forget. I'm good at knowing things."
+    # The new section must not absorb or replace the existing post-quest choice.
+    old = parsed["variants"]["after-demon-slayer"]
+    assert old[0]["npc"] == "Greetings young one."
+    assert [option["text"] for option in old[2]["options"]] == [
+        "How do you know I killed it?",
+        "Thanks.",
+        "Stop calling me that!",
+    ]
+    exported = json.loads((update.config.DOCS_PATH / "npc-dialogues.json").read_text())
+    exported_claim = exported["Aris"]["variants"][
+        "claiming-the-lamps-after-completion-of-demon-slayer"
+    ]
+    assert exported_claim[1] == {
+        "type": "action",
+        "action": "receive",
+        "text": "two antique lamps",
+        "id": "T1i72z",
+    }
+    assert exported_claim[0] == claim[0]
+    # Compaction removes the terminal end node; the four playable nodes remain.
+    assert claim[4:] == [{"type": "end"}]
+    assert len(exported_claim) == 4
+    assert exported_claim[2:] == claim[2:4]
