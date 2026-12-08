@@ -194,7 +194,41 @@ AFTER_DRAW = re.compile(
 )
 
 
-def parse_step(raw, issues, line):
+BARE_EMOTE = re.compile(
+    r"^(?P<actor>.+?)\s+(?P<verb>bows|dances|cheers|waves|claps|shrugs|nods|laughs|performs)\b"
+    r"(?P<tail>[^?;,:\n.]*[.!]?)$",
+    re.I,
+)
+# Bare prose is accepted only as one action, not a condition, relative clause
+# or a second effect. Ambiguous narration stays unparsed for source review.
+EMOTE_QUALIFIER = re.compile(
+    r"\b(?:if|unless|when|and|then|while|before|after|as|because|until|whilst|"
+    r"although|though|whereas|but|or|so|that|who|which|whose)\b",
+    re.I,
+)
+
+
+def bare_actor_emote(raw, actors):
+    """Retain an explicit actor's bare stage direction as the existing prose action."""
+    if str(raw).startswith(('"', "'", "“", "‘")):
+        return None
+    text = clean(raw)
+    match = BARE_EMOTE.fullmatch(text)
+    if not match or EMOTE_QUALIFIER.search(match["tail"]):
+        return None
+    if match["verb"].casefold() == "performs" and not re.fullmatch(
+        r"\s+the\s+.+?\s+emote[.!]?", match["tail"], re.I
+    ):
+        return None
+    if match["actor"].casefold() not in {actor.casefold() for actor in actors}:
+        return None
+    action = infer_action(text)
+    if action.get("action") == "emote":
+        return dict(type="action", text=text, **action)
+    return None
+
+
+def parse_step(raw, issues, line, actors=()):
     code = mw.parse(str(raw))
     anchors = []
     for template in code.filter_templates(recursive=False):
@@ -206,7 +240,7 @@ def parse_step(raw, issues, line):
                 anchors.append(anchor)
         code.replace(template, "")
     if anchors:
-        node = parse_step(str(code).strip(), issues, line)
+        node = parse_step(str(code).strip(), issues, line, actors)
         node["_anchors"] = anchors
         return node
     speech = re.fullmatch(r"'''(.*?)'''\s*(.*)", raw, re.S)
@@ -232,7 +266,7 @@ def parse_step(raw, issues, line):
             condition = clean(annotation).strip("() ")
             after = re.fullmatch(r"only after (.+)", condition, re.I)
             if after:
-                node = parse_step(option, issues, line)
+                node = parse_step(option, issues, line, actors)
                 node["condition"] = f"If the player has completed {after[1]}:"
                 return node
     cleaned = clean(raw)
@@ -385,6 +419,11 @@ def parse_step(raw, issues, line):
             node = dict(type="action", text=text, parameters=args)
             node.update(infer_action(text))
             return node
+    # No template or speech claims this line. Only an affirmative, named actor
+    # direction may use the same inferred action as {{tact|The Butler bows}}.
+    # Unknown prose still becomes unavailable, rather than silently continuing.
+    if not templates and (emote := bare_actor_emote(raw, actors)):
+        return emote
     issues.append(dict(line=line, reason="Unrecognised markup retained", raw=raw))
     if re.match(r"Before starting this quest,?\s", raw, re.I):
         issues.pop()
@@ -909,6 +948,7 @@ def parse_npc(name, raw, nav_templates=None):
     nav_template_names = {template.casefold() for template in nav_templates}
     variants, issues, headings = {}, [], []
     participants = participant_pages(raw)
+    actors = {name, "Player", *participants}
     stack = []
     current = None
     raw = re.sub(
@@ -997,7 +1037,7 @@ def parse_npc(name, raw, nav_templates=None):
             and footer.casefold() in nav_template_names
         ):
             continue
-        node = node_override or parse_step(body, issues, number)
+        node = node_override or parse_step(body, issues, number, actors)
         while stack and stack[-1][0] >= depth:
             stack.pop()
         if stack:
