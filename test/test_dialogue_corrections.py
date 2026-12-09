@@ -3689,3 +3689,8 @@ def test_one_small_favour_follows_the_revision_243_capture():
     assert "Oh, okay, I'll see if I can find Jimmy." in aggie
     assert "Hey you're a witch aren't you?" not in aggie
     assert "Hmmm, Seth eh!" in " ".join(words(variants["the-various-favours-are-asked-asking-horvik-about-chicken-cages"]))
+    # Gnormadium's gem sale is a box (ticks 4629-4762), not unparsed prose that ends the conversation.
+    gems = json.dumps(variants["the-various-favours-are-asked-helping-gnormadium-with-the-gnome-glider-obtaining-more-uncut-gems"])
+    assert '"type": "unavailable"' not in gems
+    assert "You hand over 500 coins for the [opal/jade/red topaz]." in words(
+        variants["the-various-favours-are-asked-helping-gnormadium-with-the-gnome-glider-obtaining-more-uncut-gems"])
