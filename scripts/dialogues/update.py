@@ -387,7 +387,9 @@ def parse_step(raw, issues, line, actors=()):
             # into the last random alternative.
             if AFTER_DRAW.fullmatch(text):
                 return dict(type="condition", text=text)
-            if re.fullmatch(r"above|below|previous\d*|initial|other|continues?", text):
+            if re.fullmatch(
+                r"above|below|seebelow|previous\d*|initial|other|continues?", text
+            ):
                 anchor = args.get("2", "").strip()
                 if anchor and text in ("above", "below"):
                     return dict(
