@@ -1126,3 +1126,62 @@ def test_bare_emote_does_not_reclassify_other_source_nodes(line, expected):
         assert "action" not in node
     else:
         assert node["type"] == expected
+
+
+def test_seebelow_is_navigation_and_not_words():
+    """Template:Tact shows {{tact|seebelow}} as "(See below)"; it is never spoken or shown."""
+    parsed = update.parse_npc(
+        "Seer",
+        "{{Transcript|npc}}\n==Standard dialogue==\n* '''Seer:''' Well?\n"
+        "* {{tselect|Select an option}}\n* {{topt|Seen enough?}}\n** {{tact|seebelow}}\n"
+        "* {{topt|Goodbye.}}\n** '''Player:''' Goodbye.\n** {{tact|end}}\n",
+    )
+    options = next(
+        node["options"]
+        for variant in parsed["variants"].values()
+        for node in walk(variant["steps"])
+        if node.get("options")
+    )
+    step = options[0]["steps"][0]
+    assert (step["type"], step["reference"]) == ("jump", "seebelow")
+    assert "text" not in step
+
+
+def test_death_to_the_dorgeshuun_has_the_current_page():
+    """Revision 15399471 has the lines the older copy of the page lacked (RSPSApp/tsps#7858)."""
+    docs = Path(__file__).parents[1] / "docs"
+    record = json.loads((docs / "npc-dialogues.json").read_text(encoding="utf-8"))[
+        "Death to the Dorgeshuun"
+    ]
+    variants = record["variants"]
+
+    def lines(name):
+        return [
+            (node.get("speaker", "Player"), node.get("text") or node.get("player"))
+            for node in walk(variants[name])
+            if node.get("type") == "line" or "player" in node
+        ]
+
+    found = lines("ham-infiltrators-talking-to-zanik-after-finding-the-trapdoor")
+    assert [text[:30] for _, text in found] == [
+        "What are we waiting for? We ou",
+        "How do you know they're down t",
+        "It's got to be somewhere. Down",
+    ]
+    assert (
+        "Captain Harlan",
+        "Hello there, Zanik! You look like a strong fighter!",
+    ) in lines("a-tour-of-lumbridge-captain-harlan")
+    assert ("Zanik", "No thank you, I have all I need!") in lines(
+        "a-tour-of-lumbridge-shop-keeper-assistant-talking-to-the-shop-keeper-or-assistant-again"
+    )
+    assert lines("showdown-with-sigmund-arriving-in-the-water-mill-cellar") == [
+        ("Zanik", "It worked! Now we've just got to deal with Sigmund!")
+    ]
+    words = json.dumps(record, ensure_ascii=False)
+    assert "We've got to get them before they get us!" in words
+    assert "All right. But I don't really understand it myself." in words
+    # The old tutors' names and the page's broken words are gone from the tour.
+    assert "a-tour-of-lumbridge-melee-combat-tutor" not in variants
+    assert "Dorgesh- Kaan" not in words and "Curse you, Player" not in words
+    assert '"text": "seebelow"' not in words
