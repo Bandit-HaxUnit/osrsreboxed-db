@@ -3795,3 +3795,42 @@ def test_one_small_favour_follows_the_revision_243_capture():
             "heading-back-to-complete-the-favours-jungle-forester-with-the-sharpened-axe"
         ]
     )
+
+
+def test_jamila_hows_business_follows_the_revision_243_capture():
+    records = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+
+    def texts(node):
+        if isinstance(node, dict):
+            for key in ("text", "player"):
+                if isinstance(node.get(key), str):
+                    yield node[key]
+            for value in node.values():
+                yield from texts(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from texts(value)
+
+    # Jamila's option and the player's line read "How's business?" as live sends them
+    # (menus at ticks 59-171, the option picked at ticks 70 and 85).
+    for name in ("Jamila", "Beneath Cursed Sands"):
+        found = list(texts(records[name]))
+        assert "How is business?" not in found
+        assert "How's business?" in found
+    jamila = records["Jamila"]["steps"][1]["options"][2]
+    assert jamila["text"] == "How's business?"
+    assert jamila["steps"][0] == {"player": "How's business?"}
+    # Every one of Jamila's quest menus now reaches her answer from Transcript:Jamila.
+    variants = records["Beneath Cursed Sands"]["variants"]
+    branches = records["Beneath Cursed Sands"]["branches"]
+    answered = 0
+    for steps in variants.values():
+        for step in steps:
+            for option in step.get("options") or []:
+                if option["text"] == "How's business?":
+                    call = option["steps"][0]
+                    assert call["type"] == "call"
+                    body = branches[call["branch"]]
+                    assert body[0] == {"player": "How's business?"}
+                    answered += 1
+    assert answered == 4
