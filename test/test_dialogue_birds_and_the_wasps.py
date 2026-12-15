@@ -100,3 +100,26 @@ def test_bea_opens_her_hunting_gear_shop():
     assert opens and all(node["action"] == "open_shop" for node in opens)
     shops = load(ROOT / "docs/shops-items-by-shop.json")
     assert [owner["npc_ids"] for owner in shops["Bea's Hunting Gear"]["owners"]] == [[3218]]
+
+
+def test_ids_rev_243_gave_to_the_quest_no_longer_index_the_retired_tutors():
+    """Rev 243 reuses the Lumbridge tutors' ids for Farmer Bea (3216-3218), the bee dealer (3219-3220) and the
+    quest's swarms (5523, 8665); the Wiki marks the tutors' ids hist<id>. A refreshed NPC page must not keep them.
+    """
+    from scripts.shops.shop_owners import npc_ids_from_wikitext
+
+    pages = load(ROOT / "data/dialogues/npc-pages.json")
+    for name, old in (
+        ("Melee combat tutor", 3216), ("Ranged combat tutor", 3217), ("Magic combat tutor", 3218),
+        ("Crafting tutor", 3220), ("Hatius Cosaintus", 5523), ("Arthur the Clue Hunter", 8665),
+    ):
+        assert old not in npc_ids_from_wikitext(pages[name]["wikitext"]), name
+    assert npc_ids_from_wikitext("{{Infobox NPC\n|name = Crafting tutor\n|id = hist3220,16807\n}}") == [16807]
+    index = load(ROOT / "docs/npc-dialogue-index.json")
+    for npc_id in ("3216", "3217", "3218", "3220"):
+        pages_at = {entry["page"] for entry in index.get(npc_id, [])}
+        assert not pages_at & {
+            "Transcript:Melee combat tutor", "Transcript:Ranged combat tutor",
+            "Transcript:Magic combat tutor", "Transcript:Crafting tutor",
+        }, npc_id
+    assert {entry["page"] for entry in index["3218"]} == {"Transcript:Farmer Bea", "Transcript:The Birds and the Wasps"}
