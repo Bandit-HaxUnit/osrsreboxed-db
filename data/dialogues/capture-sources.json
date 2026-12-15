@@ -9499,5 +9499,95 @@
         "text": "* {{topt|quest=No|How's business?}}"
       }
     ]
+  },
+  "The Birds and the Wasps": {
+    "revision": 15400689,
+    "reason": "Two talks the revision 243 capture records and the Wiki lacks: Bea offers the cider again to a player who declined it (tick 154), and asks again to a player who left the bees' cutscene before it began (tick 730). The re-offer's 'No thank you.' answer was not recorded; it is given the first offer's answer.",
+    "sources": [
+      "RSProx capture local 1002658 (revision 243, SHA-256 44f0954899a97dd3448025fa043e7a1bd75c14c49671fd1bbdf697c975a578e2, ticks 147-164, 708-734)",
+      "Transcript:The Birds and the Wasps revision 15400689 as cached; all other lines are parsed unchanged"
+    ],
+    "lines": [
+      {
+        "line": 32,
+        "sha256": "8216782ff9f7de58b820e72b2499cc40207aa20736f469b2d241131628377dc3",
+        "insert_before": [
+          "===Talking to Bea again without having had the cider===",
+          "* '''Farmer Bea:''' Alright, me luvver! Want a glass o' cider before headin' off? Just the thing to give ya a bit o' energy before yer go.",
+          "* {{tselect|Select an option}}",
+          "* {{topt|I'd love one.}}",
+          "** '''Player:''' I'd love one.",
+          "** {{tbox|pic=Cider detail.png|Bea hands you a glass of cider. You drink it right away and find yourself feeling refreshed.}}",
+          "** '''Farmer Bea:''' When yer've got me bees from the bloke in the Grand Exchange, just pop back.",
+          "** '''Player:''' Will do!",
+          "** {{tact|end}}",
+          "* {{topt|No thank you.}}",
+          "** '''Player:''' No thank you.",
+          "** '''Farmer Bea:''' Fair enough. When yer've got me bees from the bloke in the Grand Exchange, just pop back.",
+          "** '''Player:''' Will do!",
+          "** {{tact|end}}",
+          ""
+        ]
+      },
+      {
+        "line": 105,
+        "sha256": "6c508499f4df4e69c901a669f16c77e825b2fb67926f3a5a4077656d98336064",
+        "insert_before": [
+          "===Talking to Farmer Bea before watching the bees move in===",
+          "* '''Farmer Bea:''' You wanna watch me rehome these bees?",
+          "* '''Player:''' I'd be delighted!",
+          ""
+        ]
+      }
+    ]
+  },
+  "Farmer Bea": {
+    "revision": 15400067,
+    "reason": "The dart trade-in the Wiki marks incomplete, as the revision 243 capture records it: with 35 wasp darts Bea offers one supply bag for them (ticks 1728, 1831), with 20 killer wasp darts for those (tick 2154, with 15 wasp darts held), and either answer returns to her other options (1735, 1836, 2161). The Wiki's not-enough-darts line stays for a player with neither.",
+    "sources": [
+      "RSProx capture local 1002658 (revision 243, SHA-256 44f0954899a97dd3448025fa043e7a1bd75c14c49671fd1bbdf697c975a578e2, ticks 1720-1836, 2149-2161)",
+      "Transcript:Farmer Bea revision 15400067 as cached; all other lines are parsed unchanged"
+    ],
+    "lines": [
+      {
+        "line": 19,
+        "sha256": "aadf2a2e41fa80187f6d1fbc82c9fa677de0e3b8d238e7277e7ecee2c1b94572",
+        "insert_before": [
+          "** {{tcond|If the player has fewer than 35 wasp darts and fewer than 20 killer wasp darts:}}"
+        ],
+        "text": "*** '''Farmer Bea:''' Yer can, but I'm 'fraid yer not got enough darts. For one supply bag it'll either be 35 wasp darts or 20 killer wasp darts."
+      },
+      {
+        "line": 20,
+        "sha256": "55e4341560a33dc4130387a7342f5c8ee81d75ed000d313b7af054c4aa6817d2",
+        "text": "*** {{tact|other}}"
+      },
+      {
+        "line": 21,
+        "sha256": "e8d3a76d445111e1f3f5132efa5b468c97bfd10ce8a5e6429cbc828239a19f6c",
+        "insert_before": [
+          "** {{tcond|If the player has at least 35 wasp darts:}}",
+          "*** '''Farmer Bea:''' Yeah I can give yer 1 supply bag. It'll cost yer 35 wasp darts. Is tha' okay?",
+          "*** {{tselect|Trade in 35 wasp darts for 1 supply bag?}}",
+          "*** {{topt|Yes.}}",
+          "**** '''Player:''' Sounds good to me.",
+          "**** {{tbox|pic=Bea's supplies detail.png|Bea gives you 1 supply bag in return for your darts.}}",
+          "**** {{tact|other}}",
+          "*** {{topt|No.}}",
+          "**** '''Player:''' Actually, I'll keep them.",
+          "**** {{tact|other}}",
+          "** {{tcond|If the player has at least 20 killer wasp darts:}}",
+          "*** '''Farmer Bea:''' Yeah I can give yer 1 supply bag. It'll cost yer 20 killer wasp darts. Is tha' okay?",
+          "*** {{tselect|Trade in 20 killer wasp darts for 1 supply bag?}}",
+          "*** {{topt|Yes.}}",
+          "**** '''Player:''' Sounds good to me.",
+          "**** {{tbox|pic=Bea's supplies detail.png|Bea gives you 1 supply bag in return for your darts.}}",
+          "**** {{tact|other}}",
+          "*** {{topt|No.}}",
+          "**** '''Player:''' Actually, I'll keep them.",
+          "**** {{tact|other}}"
+        ]
+      }
+    ]
   }
 }
