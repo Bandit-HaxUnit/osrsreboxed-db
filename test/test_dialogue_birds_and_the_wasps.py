@@ -123,3 +123,19 @@ def test_ids_rev_243_gave_to_the_quest_no_longer_index_the_retired_tutors():
             "Transcript:Magic combat tutor", "Transcript:Crafting tutor",
         }, npc_id
     assert {entry["page"] for entry in index["3218"]} == {"Transcript:Farmer Bea", "Transcript:The Birds and the Wasps"}
+
+
+def test_bea_s_quest_form_3217_indexes_her_quest_talks():
+    """Bea is baw_bea (3217) in every quest Talk-to of the capture (local 1002658, ticks 98-1651) and
+    baw_bea_3ops (3218) only after completion (1691); the Wiki's infobox lists 3218 alone."""
+    index = load(ROOT / "docs/npc-dialogue-index.json")
+    assert [entry["page"] for entry in index["3217"]] == ["Transcript:The Birds and the Wasps"]
+    variants = index["3217"][0]["variants"]
+    assert variants[0] == "starting-off" and len(variants) == 12
+    assert "post-quest-talking-to-bea" not in variants
+
+
+def test_the_honey_buzzard_catch_message_ends_in_a_full_stop():
+    """Live sends "You've caught a honey buzzard." at every catch (local 1002658, ticks 1281-1463)."""
+    steps = record("The Birds and the Wasps")["variants"]["hunting-the-birds-catching-a-honey-buzzard"]
+    assert [step["text"] for step in steps] == ["You've caught a honey buzzard."]
