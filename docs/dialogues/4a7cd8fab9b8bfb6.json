@@ -1,0 +1,246 @@
+{
+  "steps": [
+    {
+      "npc": "Alright, me luvver!"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "How's the farm going, Bea?",
+          "steps": [
+            {
+              "player": "How's the farm going Bea?"
+            },
+            {
+              "npc": "It's alright. Not surrounded by 'oney like what I intended, but I'm getting by."
+            },
+            {
+              "player": "Good to hear! I suppose you won't mind if I hunt some more of your creatures?"
+            },
+            {
+              "npc": "Not at all. Take as many as yer like! Remember, if yer make more darts, I can swap 'em for stuff."
+            },
+            {
+              "type": "jump",
+              "reference": "other",
+              "id": "z_EMCt"
+            }
+          ]
+        },
+        {
+          "text": "Do you have anything for sale?",
+          "steps": [
+            {
+              "player": "Do you have anything for sale?"
+            },
+            {
+              "npc": "I've got a stock o' hunting gear, given me farm seems t'revolve 'round it."
+            },
+            {
+              "type": "action",
+              "action": "open_shop",
+              "target": "Bea's Hunting Gear",
+              "id": "We3GZT"
+            }
+          ]
+        },
+        {
+          "text": "Can I trade in some darts?",
+          "steps": [
+            {
+              "player": "Can I trade in some darts?"
+            },
+            {
+              "type": "condition",
+              "text": "If the player has fewer than 35 wasp darts and fewer than 20 killer wasp darts:",
+              "steps": [
+                {
+                  "npc": "Yer can, but I'm 'fraid yer not got enough darts. For one supply bag it'll either be 35 wasp darts or 20 killer wasp darts."
+                },
+                {
+                  "type": "jump",
+                  "reference": "other",
+                  "id": "eex57R"
+                }
+              ],
+              "id": "EP0nv7"
+            },
+            {
+              "type": "condition",
+              "text": "If the player has at least 35 wasp darts:",
+              "steps": [
+                {
+                  "npc": "Yeah I can give yer 1 supply bag. It'll cost yer 35 wasp darts. Is tha' okay?"
+                },
+                {
+                  "type": "choice",
+                  "prompt": "Trade in 35 wasp darts for 1 supply bag?",
+                  "options": [
+                    {
+                      "text": "Yes.",
+                      "steps": [
+                        {
+                          "player": "Sounds good to me."
+                        },
+                        {
+                          "type": "message",
+                          "text": "Bea gives you 1 supply bag in return for your darts.",
+                          "id": "I4Um8l"
+                        },
+                        {
+                          "type": "jump",
+                          "reference": "other",
+                          "id": "uQ1O5H"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "No.",
+                      "steps": [
+                        {
+                          "player": "Actually, I'll keep them."
+                        },
+                        {
+                          "type": "jump",
+                          "reference": "other",
+                          "id": "AL5ByY"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "id": "n4ZkGO"
+            },
+            {
+              "type": "condition",
+              "text": "If the player has at least 20 killer wasp darts:",
+              "steps": [
+                {
+                  "npc": "Yeah I can give yer 1 supply bag. It'll cost yer 20 killer wasp darts. Is tha' okay?"
+                },
+                {
+                  "type": "choice",
+                  "prompt": "Trade in 20 killer wasp darts for 1 supply bag?",
+                  "options": [
+                    {
+                      "text": "Yes.",
+                      "steps": [
+                        {
+                          "player": "Sounds good to me."
+                        },
+                        {
+                          "type": "message",
+                          "text": "Bea gives you 1 supply bag in return for your darts.",
+                          "id": "JF4EdM"
+                        },
+                        {
+                          "type": "jump",
+                          "reference": "other",
+                          "id": "NgW4Ec"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "No.",
+                      "steps": [
+                        {
+                          "player": "Actually, I'll keep them."
+                        },
+                        {
+                          "type": "jump",
+                          "reference": "other",
+                          "id": "MNqiFz"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "id": "xomjLm"
+            }
+          ]
+        },
+        {
+          "text": "Do you have any hunting tips for me?",
+          "steps": [
+            {
+              "player": "Do you have any hunting tips for me?"
+            },
+            {
+              "npc": "As it 'appens, the bloke who sold me the 'untin' stock fer me shop wouldn' stop talkin', so I picked a bit up. Got some local info, or further out. Whatcha wantin'?"
+            },
+            {
+              "type": "choice",
+              "options": [
+                {
+                  "text": "Could you tell me about hunting locally?",
+                  "steps": [
+                    {
+                      "player": "Could you tell me about hunting locally?"
+                    },
+                    {
+                      "npc": "Well, if yer want ye can hunt some more o' the birds an' wasps here. If ya don't fancy that, I 'eard lots o' funny coloured birds 'ave popped up recently in places not too far from 'ere."
+                    },
+                    {
+                      "npc": "Some north o' Al Kharid, some at Musa Point and a few north o' Falador. Apparently there's some butterflies at Falador as well."
+                    },
+                    {
+                      "npc": "Birds I reckon yer know 'ow to catch. An' for butterflies, just catch 'em like wasps, ya do. Need jars for 'em though."
+                    },
+                    {
+                      "type": "jump",
+                      "reference": "other",
+                      "id": "ep7Khf"
+                    }
+                  ]
+                },
+                {
+                  "text": "Could you tell me about hunting further afield?",
+                  "steps": [
+                    {
+                      "player": "Could you tell me about hunting further afield?"
+                    },
+                    {
+                      "npc": "When ye have a bit o' experience, yer best bet is the Hunter Guild in Varlamore, I reckon. Else, there are a few big 'untin' grounds to try..."
+                    },
+                    {
+                      "npc": "Piscatoris 'as a load o' woodland creatures to trap. If ya don't mind the cold, north of Rellekka there's plenty o' animals in the ice 'n' snow. Finally, the Feldip Hills 'as a lot of jungle critters for 'untin'."
+                    },
+                    {
+                      "type": "jump",
+                      "reference": "other",
+                      "id": "b1rHaJ"
+                    }
+                  ]
+                },
+                {
+                  "text": "Actually, let's talk about something else.",
+                  "steps": [
+                    {
+                      "player": "Let's talk about something else."
+                    },
+                    {
+                      "type": "jump",
+                      "reference": "initial",
+                      "id": "pRPRlp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "I'd best be off.",
+          "steps": [
+            {
+              "player": "I'd best be off."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

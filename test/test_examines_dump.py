@@ -71,3 +71,21 @@ def test_npc_infobox_pairs_ids_with_examines():
         (3820, "A venerable and rich sage."),
         (3821, "A venerable and rich sage."),
     ]
+
+
+def test_a_retired_hist_id_is_not_given_the_page_examine():
+    # Rev 243 gave the Lumbridge tutors' old ids to The Birds and the Wasps; the Wiki marks them hist<id>.
+    page = "{{Infobox NPC|name=Ranged combat tutor|examine=Nemarti looks ready to teach you about ranged combat.|id=hist3217, 16808}}"
+    assert examines_of(infoboxes(page, "infobox npc")[0]) == [
+        (16808, "Nemarti looks ready to teach you about ranged combat."),
+    ]
+
+
+def test_the_npc_dump_gives_the_birds_and_the_wasps_ids_their_own_examines():
+    import json
+    from pathlib import Path
+
+    dump = json.loads((Path(__file__).resolve().parent.parent / "docs" / "npc-examines.json").read_text(encoding="utf-8"))
+    assert dump["3220"] == "A bee in the hand is worth two in the hive."  # the bee dealer, as live (local 1002658, t261)
+    assert dump["3218"] == "Bea believes bees be bringing big bucks."
+    assert "3217" not in dump  # was the Ranged combat tutor's
