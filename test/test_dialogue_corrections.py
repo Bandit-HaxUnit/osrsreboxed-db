@@ -3850,15 +3850,21 @@ def test_monkey_madness_i_follows_the_revision_243_capture():
     assert crate("chapter-2-monkey-amulet-searching-the-mould-crate") == (
         "This crate is full of... monkey amulet moulds!  Do you wish to take one?"
     )
-    # Continue takes the item: live has no Yes/No menu after the box (ticks 2129-2130 and
-    # 2181-2182).
+    # The box answers its own question with No and Yes buttons, so the choice repeats no
+    # prompt; Yes gives the item (sub=1 at ticks 2129 and 2181).
     for variant, item in (
         ("chapter-2-monkey-amulet-searching-the-denture-crate", "Monkey dentures"),
         ("chapter-2-monkey-amulet-searching-the-mould-crate", "M'amulet mould"),
     ):
         steps = page[variant]
-        assert [step["type"] for step in steps] == ["message", "action"], steps
-        assert (steps[1]["action"], steps[1]["text"]) == ("receive", item)
+        assert [step["type"] for step in steps] == ["message", "choice"], steps
+        choice = steps[1]
+        assert not choice.get("prompt"), choice
+        assert [option["text"] for option in choice["options"]] == ["No", "Yes"]
+        no, yes = choice["options"]
+        assert [step.get("action") for step in no["steps"]] in ([], ["end"]), no
+        (receive,) = yes["steps"]
+        assert (receive["action"], receive["text"]) == ("receive", item)
     text = json.dumps(page, ensure_ascii=False)
     for line in (
         "He was plotting to start a war between the Gnomes and humankind.",
