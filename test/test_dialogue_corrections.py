@@ -3834,3 +3834,42 @@ def test_jamila_hows_business_follows_the_revision_243_capture():
                     assert body[0] == {"player": "How's business?"}
                     answered += 1
     assert answered == 4
+
+
+def test_monkey_madness_i_follows_the_revision_243_capture():
+    dump = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+    page = dump["Monkey Madness I"]["variants"]
+
+    def crate(variant):
+        return page[variant][0]["text"]
+
+    # The question belongs to the box that shows the find (ticks 2126 and 2177).
+    assert crate("chapter-2-monkey-amulet-searching-the-denture-crate") == (
+        "This crate is full of... magical monkey talking dentures!  Do you wish to take one?"
+    )
+    assert crate("chapter-2-monkey-amulet-searching-the-mould-crate") == (
+        "This crate is full of... monkey amulet moulds!  Do you wish to take one?"
+    )
+    text = json.dumps(page, ensure_ascii=False)
+    for line in (
+        "He was plotting to start a war between the Gnomes and humankind.",
+        "I shall see personally to the decommission. You should report to the King immediately.",
+        "Caranock suggested they were blown off course by extreme southerly winds.",
+        "... because you're going to get one.",
+    ):
+        assert text.count(line) == 1, line
+    # Daero names the player every time (tick 1348).
+    assert "Speak to Waydar when you are ready to leave." not in text
+    # Lumo counts the fifth catch too (tick 4269), before the Wiki's tenth.
+    counts = [
+        step
+        for step in page["chapter-2-getting-sent-back-to-jail"]
+        if step.get("type") == "condition"
+    ]
+    assert [step["text"] for step in counts[:2]] == [
+        "After getting caught 5 times:",
+        "After getting caught 10 times:",
+    ]
+    assert counts[0]["steps"][0]["text"] == (
+        "Wow. I swear we've seen [him/her/them] five times already."
+    )
