@@ -3860,6 +3860,20 @@ def test_monkey_madness_i_follows_the_revision_243_capture():
         assert text.count(line) == 1, line
     # Daero names the player every time (tick 1348).
     assert "Speak to Waydar when you are ready to leave." not in text
+    # The worker's lower-case "sir" (tick 446), Daero's decoding message (tick 711), his
+    # "Talk about Caranock..." menu (tick 746), his order's full stop (tick 1333) and Waydar's
+    # "recognise" menu (tick 1523).
+    whole = json.dumps(dump["Monkey Madness I"], ensure_ascii=False)
+    for line in (
+        "Anyway. Please step inside, [sir/miss].",
+        "Daero starts decoding the orders.",
+        "Talk about Caranock...",
+        "I order you to fly to the south of Karamja with [player name].",
+        "Do you recognise the gnome on the beach?",
+    ):
+        assert line in whole, line
+    for line in ("[Sir/Miss]", "begins decoding", "recognize the gnome", '"Talk about Caranock"'):
+        assert line not in whole, line
     # Lumo counts the fifth catch too (tick 4269), before the Wiki's tenth.
     counts = [
         step
