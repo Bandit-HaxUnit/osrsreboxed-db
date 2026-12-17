@@ -3836,6 +3836,79 @@ def test_jamila_hows_business_follows_the_revision_243_capture():
     assert answered == 4
 
 
+def test_monkey_madness_i_follows_the_revision_243_capture():
+    dump = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+    page = dump["Monkey Madness I"]["variants"]
+
+    def crate(variant):
+        return page[variant][0]["text"]
+
+    # The question belongs to the box that shows the find (ticks 2126 and 2177).
+    assert crate("chapter-2-monkey-amulet-searching-the-denture-crate") == (
+        "This crate is full of... magical monkey talking dentures!  Do you wish to take one?"
+    )
+    assert crate("chapter-2-monkey-amulet-searching-the-mould-crate") == (
+        "This crate is full of... monkey amulet moulds!  Do you wish to take one?"
+    )
+    # The box answers its own question with No and Yes buttons, so the choice repeats no
+    # prompt; Yes gives the item (sub=1 at ticks 2129 and 2181).
+    for variant, item in (
+        ("chapter-2-monkey-amulet-searching-the-denture-crate", "Monkey dentures"),
+        ("chapter-2-monkey-amulet-searching-the-mould-crate", "M'amulet mould"),
+    ):
+        steps = page[variant]
+        assert [step["type"] for step in steps] == ["message", "choice"], steps
+        choice = steps[1]
+        assert not choice.get("prompt"), choice
+        assert [option["text"] for option in choice["options"]] == ["No", "Yes"]
+        no, yes = choice["options"]
+        assert [step.get("action") for step in no["steps"]] in ([], ["end"]), no
+        (receive,) = yes["steps"]
+        assert (receive["action"], receive["text"]) == ("receive", item)
+    text = json.dumps(page, ensure_ascii=False)
+    for line in (
+        "He was plotting to start a war between the Gnomes and humankind.",
+        "I shall see personally to the decommission. You should report to the King immediately.",
+        "Caranock suggested they were blown off course by extreme southerly winds.",
+        "... because you're going to get one.",
+    ):
+        assert text.count(line) == 1, line
+    # Daero names the player every time (tick 1348).
+    assert "Speak to Waydar when you are ready to leave." not in text
+    # The worker's lower-case "sir" (tick 446), Daero's decoding message (tick 711), his
+    # "Talk about Caranock..." menu (tick 746), his order's full stop (tick 1333) and Waydar's
+    # "recognise" menu (tick 1523).
+    whole = json.dumps(dump["Monkey Madness I"], ensure_ascii=False)
+    for line in (
+        "Anyway. Please step inside, [sir/miss].",
+        "Daero starts decoding the orders.",
+        "Talk about Caranock...",
+        "I order you to fly to the south of Karamja with [player name].",
+        "Do you recognise the gnome on the beach?",
+    ):
+        assert line in whole, line
+    for line in (
+        "[Sir/Miss]",
+        "begins decoding",
+        "recognize the gnome",
+        '"Talk about Caranock"',
+    ):
+        assert line not in whole, line
+    # Lumo counts the fifth catch too (tick 4269), before the Wiki's tenth.
+    counts = [
+        step
+        for step in page["chapter-2-getting-sent-back-to-jail"]
+        if step.get("type") == "condition"
+    ]
+    assert [step["text"] for step in counts[:2]] == [
+        "After getting caught 5 times:",
+        "After getting caught 10 times:",
+    ]
+    assert counts[0]["steps"][0]["text"] == (
+        "Wow. I swear we've seen [him/her/them] five times already."
+    )
+
+
 def test_rfd_goblin_generals_menu_follows_the_revision_243_capture():
     dialogues = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
     record = dialogues["Recipe for Disaster/Freeing the Goblin generals"]
