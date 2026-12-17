@@ -3834,3 +3834,23 @@ def test_jamila_hows_business_follows_the_revision_243_capture():
                     assert body[0] == {"player": "How's business?"}
                     answered += 1
     assert answered == 4
+
+
+def test_rfd_goblin_generals_menu_follows_the_revision_243_capture():
+    dialogues = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+    record = dialogues["Recipe for Disaster/Freeing the Goblin generals"]
+    (menu,) = record["variants"]["asking-around-goblin-village-talking-to-the-generals"]
+    # Live's first menu offers both questions (RFD-GoblinGenerals, rsprox index
+    # 1003228, revision 243.1, ticks 549 and 583) ...
+    assert [option["text"] for option in menu["options"]] == [
+        "Can I ask about what food you like?",
+        "So how is life for the goblins?",
+    ]
+    # ... and after "What? Why?" only the three answers (tick 555).
+    why = menu["options"][0]["steps"][2]
+    assert why["type"] == "choice"
+    assert [option["text"] for option in why["options"]] == [
+        "I need to save you from the Culinaromancer's spell.",
+        "Market research.",
+        "Erm... no particular reason.",
+    ]
