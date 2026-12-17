@@ -1981,7 +1981,8 @@ def test_auguste_capture_lines_add_the_what_motivates_you_option():
 
 def test_auguste_hand_in_menu_returns_to_the_item_menu():
     # After each hand-in or refusal live shows the item menu again, minus what was handed in
-    # (capture ticks 757, 765, 769, 774), not "Do you have anything for me?".
+    # (capture ticks 757, 765, 769, 774), not "Do you have anything for me?". The item just refused
+    # is still there (765), so the jumps are `same`, not `other`.
     quest = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())["Enlightened Journey"]
 
     def jumps(node):
@@ -2002,7 +2003,8 @@ def test_auguste_hand_in_menu_returns_to_the_item_menu():
     items = hand_in(quest["variants"]["preparing-for-the-expedition"])
     assert [option["text"] for option in items["options"]] == ["Dye.", "Sandbags.", "Silk.", "Bowl.", "Never mind."]
     references = list(jumps(items))
-    assert references.count("other") == 12 and "previous" not in references
+    assert references.count("same") == 12
+    assert not {"other", "previous"} & set(references)
     # The five last-hand-in "above" jumps resolve to the basket line (see the test below).
     assert references.count("continues") == 2 and "above" not in references
     shared = [name for name, steps in quest["branches"].items() if "Here's the bowl." in json.dumps(steps)]
@@ -3671,11 +3673,11 @@ def test_one_small_favour_follows_the_revision_243_capture():
     assert menu(
         variants["heading-back-to-complete-the-favours-arheim-with-the-weather-report"]
     )[2] == ("What did you want me to do again?")
-    # An answer inside a submenu shows the same submenu again (Brian, ticks 700-900); no "previous",
-    # "above" or "below" jump is left for the server to guess.
+    # An answer inside a submenu shows the same submenu again (Brian, ticks 700-900), the option
+    # just picked included; no "previous", "above" or "below" jump is left for the server to guess.
     assert set(
         jumps(variants["the-various-favours-are-asked-asking-brian-to-sharpen-the-axe"])
-    ) == {"other"}
+    ) == {"same"}
     for name in (
         "the-various-favours-are-asked-asking-johanhus-about-jimmy-s-release",
         "the-various-favours-are-asked-helping-gnormadium-with-the-gnome-glider-before-repairing-the-lights",

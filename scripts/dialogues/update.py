@@ -387,8 +387,11 @@ def parse_step(raw, issues, line, actors=()):
             # into the last random alternative.
             if AFTER_DRAW.fullmatch(text):
                 return dict(type="condition", text=text)
+            # `same` is not one of the Wiki's values: capture sources and corrections write it where a
+            # capture shows the menu just picked from again, the option just picked included.
+            # `other` ("Shows other options") is that menu without the option just picked.
             if re.fullmatch(
-                r"above|below|seebelow|previous\d*|initial|other|continues?", text
+                r"above|below|seebelow|previous\d*|initial|other|same|continues?", text
             ):
                 anchor = args.get("2", "").strip()
                 if anchor and text in ("above", "below"):

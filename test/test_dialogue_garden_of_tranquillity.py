@@ -243,8 +243,9 @@ def test_charm_refusals_show_the_deal_menu_again():
             "[Charm] Aarrrrrghhhh! I hate cabbages!!!! Give me the seeds!!!!!",
         ),
     ):
+        # The deal menu again with the [Charm] option (ticks 908, 1316, 1755), not without it.
         jump = option(variants[variant], text)["steps"][-1]
-        assert (jump["type"], jump["reference"]) == ("jump", "other"), variant
+        assert (jump["type"], jump["reference"]) == ("jump", "same"), variant
 
 
 def test_king_roald_menu_and_lines_as_recorded():
