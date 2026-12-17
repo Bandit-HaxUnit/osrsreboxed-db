@@ -3850,6 +3850,15 @@ def test_monkey_madness_i_follows_the_revision_243_capture():
     assert crate("chapter-2-monkey-amulet-searching-the-mould-crate") == (
         "This crate is full of... monkey amulet moulds!  Do you wish to take one?"
     )
+    # Continue takes the item: live has no Yes/No menu after the box (ticks 2129-2130 and
+    # 2181-2182).
+    for variant, item in (
+        ("chapter-2-monkey-amulet-searching-the-denture-crate", "Monkey dentures"),
+        ("chapter-2-monkey-amulet-searching-the-mould-crate", "M'amulet mould"),
+    ):
+        steps = page[variant]
+        assert [step["type"] for step in steps] == ["message", "action"], steps
+        assert (steps[1]["action"], steps[1]["text"]) == ("receive", item)
     text = json.dumps(page, ensure_ascii=False)
     for line in (
         "He was plotting to start a war between the Gnomes and humankind.",
@@ -3872,7 +3881,12 @@ def test_monkey_madness_i_follows_the_revision_243_capture():
         "Do you recognise the gnome on the beach?",
     ):
         assert line in whole, line
-    for line in ("[Sir/Miss]", "begins decoding", "recognize the gnome", '"Talk about Caranock"'):
+    for line in (
+        "[Sir/Miss]",
+        "begins decoding",
+        "recognize the gnome",
+        '"Talk about Caranock"',
+    ):
         assert line not in whole, line
     # Lumo counts the fifth catch too (tick 4269), before the Wiki's tenth.
     counts = [
