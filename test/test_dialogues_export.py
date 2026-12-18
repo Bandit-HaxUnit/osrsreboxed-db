@@ -35,6 +35,8 @@ from scripts.dialogues import update as dialogues_update
     [
         # Control-flow keywords are jumps, not gameplay the server must implement.
         ("{{tact|other}}", dict(type="jump", target=None, reference="other")),
+        # Not a Wiki value: capture sources write it for a menu shown again whole.
+        ("{{tact|same}}", dict(type="jump", target=None, reference="same")),
         ("{{tact|continue}}", dict(type="jump", target=None, reference="continue")),
         ("{{tact|continues}}", dict(type="jump", target=None, reference="continues")),
         ("{{tact|below}}", dict(type="jump", target=None, reference="below")),

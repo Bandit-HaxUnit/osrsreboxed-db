@@ -45,7 +45,8 @@ def test_client_of_kourend_exports_the_possessed_veos_colour_and_the_store_menus
     whisper = [s for s in orb if s.get("type") == "message" and s["text"].startswith("You hear a whisper")]
     assert whisper and whisper[0]["styled"].endswith("<col=000080>'Return... to Veos. My thanks...'</col>")
     # RSProx captures local 1001998/1002104: after the first question's answer each store owner's
-    # city menu shows again ({{tact|other}}), not the store's opening menu.
+    # city menu shows again with both questions ({{tact|same}}), not the store's opening menu. Horace's
+    # "Who are you?" keeps the transcript's own {{tact|other}}.
     for variant in (
         "leenz-the-port-piscarilius-general-store-owner",
         "horace-the-hosidius-general-store-owner",
@@ -54,7 +55,7 @@ def test_client_of_kourend_exports_the_possessed_veos_colour_and_the_store_menus
         "regath-the-arceuus-general-store-owner",
     ):
         references = [s["reference"] for s in walk(record["variants"][variant]) if s.get("type") == "jump"]
-        assert "other" in references and "previous" not in references, variant
+        assert "same" in references and "previous" not in references, variant
 
 
 def test_client_of_kourend_finishing_up_repeats_the_chosen_option_as_live():
