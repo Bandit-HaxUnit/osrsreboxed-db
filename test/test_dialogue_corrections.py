@@ -3941,3 +3941,87 @@ def test_rfd_goblin_generals_menu_follows_the_revision_243_capture():
         "Market research.",
         "Erm... no particular reason.",
     ]
+
+
+def _rfd(page):
+    dialogues = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+    return dialogues["Recipe for Disaster/" + page]["variants"]
+
+
+def test_rfd_skrach_inspect_again_is_aris_as_in_the_revision_243_capture():
+    ask, aris = _rfd("Freeing Skrach Uglogwee")[
+        "starting-off-inspecting-skrach-uglogwee-again"
+    ]
+    assert ask == {"player": "What should I do now to help Skrach?"}
+    # RFD-SkrachUglogwee, revision 243.1, ticks 88 and 1856: Aris's name and head.
+    assert aris["speaker"] == "Aris"
+    assert aris["speaker_ids"] == [11868, 11890, 11891]
+    assert aris["text"].startswith("Skrach needs Jubbly chompy in order to be unfrozen")
+
+
+def test_rfd_sir_amik_follows_the_revision_243_capture():
+    variants = _rfd("Freeing Sir Amik Varze")
+    first = variants["starting-out-inspecting-sir-amik-varze"]
+    again = variants["starting-out-inspecting-sir-amik-varze-again"]
+    # RFD-SirAmikVarze, revision 243.1, ticks 288-302 and 3126-3140: the whole
+    # first briefing after the two opening lines, both missing Aris lines included.
+    assert [step.get("text", step.get("player")) for step in again[:2]] == [
+        "Could you give me that recipe again, please?",
+        "Certainly, forgetful hero.",
+    ]
+    assert again[2:] == first
+    texts = [step.get("text") for step in again]
+    assert "Not just any creme brulee mind you, but a creme brulee supreme!" in texts
+    assert (
+        "Although I happen to know that one of the ingredients is the egg of the evil chicken."
+        in texts
+    )
+    assert len(again) == 14
+    # Tick 3149: after the reward scroll only Aris's council line, no message.
+    (finish,) = variants["finishing-up-using-the-brulee-supreme-on-sir-amik-varze"]
+    assert finish["speaker"] == "Aris"
+    assert finish["text"] == (
+        "Good work adventurer, I've teleported them away to safety! You only have "
+        "[number] council members left to protect!"
+    )
+
+
+def test_rfd_awowogei_follows_the_revision_243_capture():
+    variants = _rfd("Freeing King Awowogei")
+    talk = variants["ape-atoll-talking-to-the-three-wise-monkeys"][11]["options"]
+    branch = talk[0]["steps"][18]["options"][0]["steps"]
+    # RFD-KingAwowogei, revision 243.1, ticks 698-701: the same recipe as the
+    # top-level "What are you doing here?" branch, where the Wiki has {{tmissing}}.
+    assert branch[-6]["text"] == (
+        "Well, in that case, you definitely do need to know the recipe."
+    )
+    assert branch[-5:] == talk[1]["steps"][-5:]
+    assert branch[-5]["text"].startswith("The King has a real soft spot")
+    assert all(step.get("type") != "missing" for step in branch)
+    # Ticks 4505-4506: the King's line, then straight to the player's question.
+    hand_in = variants["finishing-up-feeding-king-awowogei"]
+    assert all(step.get("type") != "unavailable" for step in hand_in)
+    assert hand_in[10]["text"].endswith("Yes there is a spell.")
+    assert hand_in[11] == {"player": "Will you let me know how to cast it?"}
+
+
+def test_rfd_finale_text_follows_the_revision_243_capture():
+    variants = _rfd("Defeating the Culinaromancer")
+    # RFD-Finish, revision 243.1.
+    warning = variants[
+        "facing-the-culinaromancer-entering-the-portal-for-the-first-time"
+    ]
+    assert warning[2]["text"] == (
+        "Take care, I suspect the culinaromancer will not give up so easily!"
+    )
+    mother = variants["facing-the-culinaromancer-fighting-the-gelatinnoth-mother"]
+    assert mother[1]["text"] == "You've been lucky so far... but no more!"
+    cook = variants["starting-off-talking-to-the-cook"]
+    assert [step.get("text", step.get("player")) for step in cook] == [
+        "Do you remember what I did after the Culinaromancer escaped?",
+        "Of course I do! It was amazing!",
+        "You jumped into the magic portal right behind him and fought him to the death!",
+        "... oh yeah, that's right. And it was a really easy fight wasn't it...?",
+        "Oh no! You told me it was really hard, and that you had to defeat a string of monsters without any prayer!",
+        "Oh. I did, did I? Oh.",
+    ]
