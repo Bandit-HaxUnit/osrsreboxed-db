@@ -1980,9 +1980,10 @@ def test_auguste_capture_lines_add_the_what_motivates_you_option():
 
 
 def test_auguste_hand_in_menu_returns_to_the_item_menu():
-    # After each hand-in or refusal live shows the item menu again, minus what was handed in
-    # (capture ticks 757, 765, 769, 774), not "Do you have anything for me?". The item just refused
-    # is still there (765), so the jumps are `same`, not `other`.
+    # After each hand-in or refusal live shows the item menu again with only what is still owed
+    # (capture ticks 757, 765, 769, 774), not "Do you have anything for me?". After a hand-in the
+    # item is gone (757, 769, 774): `other`. After a refusal it is still there (765): `same`, as
+    # after one dye of the two, where "Dye." is still owed (not recorded).
     quest = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())["Enlightened Journey"]
 
     def jumps(node):
@@ -2003,8 +2004,8 @@ def test_auguste_hand_in_menu_returns_to_the_item_menu():
     items = hand_in(quest["variants"]["preparing-for-the-expedition"])
     assert [option["text"] for option in items["options"]] == ["Dye.", "Sandbags.", "Silk.", "Bowl.", "Never mind."]
     references = list(jumps(items))
-    assert references.count("same") == 12
-    assert not {"other", "previous"} & set(references)
+    assert references.count("same") == 8 and references.count("other") == 4
+    assert "previous" not in references
     # The five last-hand-in "above" jumps resolve to the basket line (see the test below).
     assert references.count("continues") == 2 and "above" not in references
     shared = [name for name, steps in quest["branches"].items() if "Here's the bowl." in json.dumps(steps)]
@@ -3678,6 +3679,17 @@ def test_one_small_favour_follows_the_revision_243_capture():
     assert set(
         jumps(variants["the-various-favours-are-asked-asking-brian-to-sharpen-the-axe"])
     ) == {"same"}
+    # Aggie's two question menus come back without the question just asked (ticks 1100-1142 and
+    # 1183-1194).
+    for name, count in (
+        ("the-various-favours-are-asked-asking-aggie-to-be-a-character-witness", 2),
+        (
+            "the-various-favours-are-asked-asking-aggie-to-be-a-character-witness-returning-to-aggie-without-completing-the-favour",
+            3,
+        ),
+    ):
+        found = jumps(variants[name])
+        assert found.count("other") == count and "same" not in found, name
     for name in (
         "the-various-favours-are-asked-asking-johanhus-about-jimmy-s-release",
         "the-various-favours-are-asked-helping-gnormadium-with-the-gnome-glider-before-repairing-the-lights",
