@@ -8930,5 +8930,315 @@
         }
       }
     ]
+  },
+  "Recipe for Disaster/Freeing Skrach Uglogwee": {
+    "reason": "Live names this speaker Aris, with Aris's chathead (rsprox recording RFD-SkrachUglogwee, revision 243.1, ticks 88 and 1856: IfSetText 231:4 \"Aris\", IfSetNpcHead npc 4847). The Wiki transcript labels the line \"Fortuneteller\", a name the client never shows.",
+    "sources": [
+      "https://github.com/RSPSApp/tsps/pull/8172"
+    ],
+    "base_sha256": "5d70c4f09177dd32b09ffedfd8eddaac05154cb5f7d2f20a54cf60d07f7227ac",
+    "audited_sha256": "57e9568314da104b50e2b2de2950df2f287d9f84dcf868924a0850e96b2598ff",
+    "changes": [
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing Skrach Uglogwee",
+          "variants",
+          "starting-off-inspecting-skrach-uglogwee-again",
+          1,
+          "speaker"
+        ],
+        "expected": "267ff14d8dd703f96163f908b3899e8006f3c0f9f034ddb2209b77f3836b89bf",
+        "value": "Aris"
+      }
+    ]
+  },
+  "Recipe for Disaster/Freeing Sir Amik Varze": {
+    "reason": "Asking Aris for the recipe again repeats the whole first briefing, including \"Not just any creme brulee mind you, but a creme brulee supreme!\" and \"Although I happen to know that one of the ingredients is the egg of the evil chicken.\" (rsprox recording RFD-SirAmikVarze, revision 243.1, ticks 292 and 296, and again at 3130 and 3134); without the egg line the player's \"The evil chicken? Great.\" answers nothing. At the hand-in live sends no \"Congratulations, you have saved Sir Amik Varze.\" message: the reward scroll opens (tick 3145) and Aris's council line follows when it closes (tick 3149), as the transcript's own stage direction says.",
+    "sources": [
+      "https://github.com/RSPSApp/tsps/pull/8184"
+    ],
+    "base_sha256": "f766d0c78a2b803b12f1b078ee9c1fca28fa43c0f006ad05f77b2925f521b433",
+    "audited_sha256": "25739ad9787683b3aeb506abb08a674d73c986b5bf88a1487ff22e325dfc3087",
+    "changes": [
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing Sir Amik Varze",
+          "variants",
+          "starting-out-inspecting-sir-amik-varze-again",
+          3
+        ],
+        "expected": "9e35b2f8909a43e92d291ec03bb2da9940af99a07d4e05bd6bef9f51b2828a52",
+        "insert": {
+          "type": "line",
+          "speaker": "Aris",
+          "text": "Not just any creme brulee mind you, but a creme brulee supreme!"
+        }
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing Sir Amik Varze",
+          "variants",
+          "starting-out-inspecting-sir-amik-varze-again",
+          6
+        ],
+        "expected": "88b514bc0eb06ba2da75f01ad553b9c81d8aad62f961fda74bf156d732a8c67a",
+        "insert": {
+          "type": "line",
+          "speaker": "Aris",
+          "text": "Although I happen to know that one of the ingredients is the egg of the evil chicken."
+        }
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing Sir Amik Varze",
+          "variants",
+          "finishing-up-using-the-brulee-supreme-on-sir-amik-varze",
+          0
+        ],
+        "expected": "01325cdd8428190c018c55cd12b6969cbab9a8cc44f3bba31ed7cce97aa78a88",
+        "value": {
+          "type": "line",
+          "speaker": "Aris",
+          "text": "Good work adventurer, I've teleported them away to safety! You only have [number] council members left to protect!"
+        }
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing Sir Amik Varze",
+          "variants",
+          "finishing-up-using-the-brulee-supreme-on-sir-amik-varze",
+          1
+        ],
+        "expected": "43354dd7e458356fdeaac0082b281239dfec9659c5138c754a2833b63e36eb01"
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing Sir Amik Varze",
+          "variants",
+          "finishing-up-using-the-brulee-supreme-on-sir-amik-varze",
+          2
+        ],
+        "expected": "8f77ec82fe776f665357f4a9ba9912b90cd8093ed40a3240f669b9d060f5d58e"
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing Sir Amik Varze",
+          "variants",
+          "finishing-up-using-the-brulee-supreme-on-sir-amik-varze",
+          3
+        ],
+        "expected": "2a23d6c462a1b579103a7b65a6a6018ab83af99bcce86a5efd4f3f0acfcdc965"
+      }
+    ]
+  },
+  "Recipe for Disaster/Freeing King Awowogei": {
+    "reason": "After \"Who are you?\" and \"So What exactly are you doing here?\" live gives the same recipe as the top-level \"What are you doing here?\" branch, where the Wiki transcript has {{tmissing}} (rsprox recording RFD-KingAwowogei, revision 243.1, ticks 698-701). The hand-in's unavailable step is a stray editor's note in the Wiki source (\"(the first n in that actually covers his ear slightly, neat.)\"); live goes straight from the King's line to the player's question (ticks 4505-4506).",
+    "sources": [
+      "https://github.com/RSPSApp/tsps/pull/8187"
+    ],
+    "base_sha256": "645692bcba59ee78769fb0a10beb70cd6904afc7138c9979c89b0f26af7db609",
+    "audited_sha256": "18ac8ec0a41435d8468ef4618f1e80f8f4c5b6917aa2db59e3c505f5c61494f8",
+    "changes": [
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing King Awowogei",
+          "variants",
+          "ape-atoll-talking-to-the-three-wise-monkeys",
+          11,
+          "options",
+          0,
+          "steps",
+          18,
+          "options",
+          0,
+          "steps",
+          37
+        ],
+        "expected": "5e0c8cf7e8234ac38de8eab7341a8013218d9b66e2a821d6ca2cc44cd6388924",
+        "value": {
+          "type": "line",
+          "speaker": "Mizaru",
+          "text": "The King has a real soft spot for Roasted Giant Snake stuffed with sliced banana and monkey nut paste."
+        }
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing King Awowogei",
+          "variants",
+          "ape-atoll-talking-to-the-three-wise-monkeys",
+          11,
+          "options",
+          0,
+          "steps",
+          18,
+          "options",
+          0,
+          "steps",
+          38
+        ],
+        "expected": null,
+        "insert": {
+          "type": "line",
+          "speaker": "Iwazaru",
+          "text": "GGHHMM! (Iwazaru starts jumping up and down)"
+        }
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing King Awowogei",
+          "variants",
+          "ape-atoll-talking-to-the-three-wise-monkeys",
+          11,
+          "options",
+          0,
+          "steps",
+          18,
+          "options",
+          0,
+          "steps",
+          38
+        ],
+        "expected": null,
+        "insert": {
+          "type": "line",
+          "speaker": "Mizaru",
+          "text": "Yup, you need to find some bananas, and some monkey nuts and stuff a Giant snake with them, It's as simple as that.  Stop hassling me Iwazaru."
+        }
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing King Awowogei",
+          "variants",
+          "ape-atoll-talking-to-the-three-wise-monkeys",
+          11,
+          "options",
+          0,
+          "steps",
+          18,
+          "options",
+          0,
+          "steps",
+          38
+        ],
+        "expected": null,
+        "insert": {
+          "player": "Where do I find this stuff then?"
+        }
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing King Awowogei",
+          "variants",
+          "ape-atoll-talking-to-the-three-wise-monkeys",
+          11,
+          "options",
+          0,
+          "steps",
+          18,
+          "options",
+          0,
+          "steps",
+          38
+        ],
+        "expected": null,
+        "insert": {
+          "type": "line",
+          "speaker": "Mizaru",
+          "text": "Every monkey knows where to get hold of nuts and bananas, but I believe that the snakes live on a nearby island.  Never seen one myself."
+        }
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Freeing King Awowogei",
+          "variants",
+          "finishing-up-feeding-king-awowogei",
+          11
+        ],
+        "expected": "51f349670edcddd450cb2d3d354c56e87d4e9e5b70eddae6abb25301799095fa"
+      }
+    ]
+  },
+  "Recipe for Disaster/Defeating the Culinaromancer": {
+    "reason": "Text as live shows it (rsprox recording RFD-Finish, revision 243.1): Aris's third warning line has \"culinaromancer\" in lower case (tick 136); the Culinaromancer's overhead summoning the Gelatinnoth Mother is \"You've been lucky so far... but no more!\" (NpcInfo say, ticks 1486 and 1809); talking to the Cook the player asks \"Do you remember what I did after the Culinaromancer escaped?\", the Cook says \"You jumped into the magic portal right behind him and fought him to the death!\" and the player answers \"... oh yeah, that's right. And it was a really easy fight wasn't it...?\" (ticks 79-84, repeated 93-101).",
+    "sources": [
+      "https://github.com/RSPSApp/tsps/pull/8264"
+    ],
+    "base_sha256": "f2b2b8d68f4ea664757192b93ce3cadc9add4a75c20bd487477b2bb69e849b1e",
+    "audited_sha256": "9673536f1a46fd539ac6496c06cd85b15bd0f4491a5bda616a331a7e05c463f9",
+    "changes": [
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Defeating the Culinaromancer",
+          "variants",
+          "facing-the-culinaromancer-entering-the-portal-for-the-first-time",
+          2,
+          "text"
+        ],
+        "expected": "174a2cf0953424416d4dedd661ae03e0c8563c212db768e80786e1c2403aa096",
+        "value": "Take care, I suspect the culinaromancer will not give up so easily!"
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Defeating the Culinaromancer",
+          "variants",
+          "facing-the-culinaromancer-fighting-the-gelatinnoth-mother",
+          1,
+          "text"
+        ],
+        "expected": "1957e9297749413bc7c069c299c9c3ae382c6e3da8f3513a56bc7a08e6c48ecf",
+        "value": "You've been lucky so far... but no more!"
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Defeating the Culinaromancer",
+          "variants",
+          "starting-off-talking-to-the-cook",
+          0,
+          "player"
+        ],
+        "expected": "e4a7f6bb67fffba1e9d011b3f3ee441c883173babadd40fc8a5162a02ab50afa",
+        "value": "Do you remember what I did after the Culinaromancer escaped?"
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Defeating the Culinaromancer",
+          "variants",
+          "starting-off-talking-to-the-cook",
+          2,
+          "text"
+        ],
+        "expected": "c4d751d8d6fc3e05463f718702a439099b9572cf16b9772a6aeb3afa02621b71",
+        "value": "You jumped into the magic portal right behind him and fought him to the death!"
+      },
+      {
+        "path": [
+          "records",
+          "Recipe for Disaster/Defeating the Culinaromancer",
+          "variants",
+          "starting-off-talking-to-the-cook",
+          3,
+          "player"
+        ],
+        "expected": "94c83d88a7e72fb59c73e4749e1add069ecc9ed99273c6bd4786c9f023b803a8",
+        "value": "... oh yeah, that's right. And it was a really easy fight wasn't it...?"
+      }
+    ]
   }
 }
