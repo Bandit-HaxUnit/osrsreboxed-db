@@ -957,6 +957,79 @@ def load_display_names(shop_keys) -> dict:
     return titles
 
 
+def load_recorded_stock(raw_shop_data) -> dict:
+    """Read stock levels a live recording shows where the Wiki page differs.
+
+    Each correction names the shop page, the item ID, the Wiki's stock it
+    replaces and the recordings (revision/recording, line and inventory gameval)
+    whose shop inventory shows the recorded stock. When the page's StoreLine no
+    longer has the replaced stock, the dump stops so the recording is checked
+    against the Wiki's new figure instead of overwriting it.
+
+    :param raw_shop_data: Shop page title -> raw shop data, from fetch().
+    :return: (shop page title, item ID) -> recorded stock.
+    """
+    path = Path(config.DATA_SHOPS_PATH / "shop-stock-recordings.json")
+    if not path.exists():
+        return {}
+
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate recorded shop stock field: {key}")
+            result[key] = value
+        return result
+
+    with path.open(encoding="utf-8") as source:
+        entries = json.load(source, object_pairs_hook=unique_object)
+    if not isinstance(entries, dict):
+        raise ValueError("Recorded shop stock must be keyed by Wiki page")
+    recorded = {}
+    for shop_name, rows in entries.items():
+        if shop_name not in raw_shop_data or not isinstance(rows, dict) or not rows:
+            raise ValueError(f"Unknown recorded shop stock source: {shop_name}")
+        stocked = {}
+        for item in raw_shop_data[shop_name].get("items", []):
+            if item.get("type") == "item":
+                stocked.setdefault(item["id"], []).append(item.get("stock"))
+        for item_key, row in rows.items():
+            label = f"{shop_name} item {item_key}"
+            if not re.fullmatch(r"[1-9][0-9]*", item_key) or not isinstance(row, dict):
+                raise ValueError(f"Invalid recorded shop stock: {label}")
+            sources = row.get("sources")
+            if (
+                set(row) != {"stock", "wiki_stock", "sources"}
+                or type(row["stock"]) is not int
+                or type(row["wiki_stock"]) is not int
+                or row["stock"] < 0
+                or row["stock"] == row["wiki_stock"]
+                or not isinstance(sources, list)
+                or not sources
+            ):
+                raise ValueError(f"Invalid recorded shop stock: {label}")
+            for source in sources:
+                if (
+                    not isinstance(source, dict)
+                    or set(source) != {"recording", "line", "inventory"}
+                    or not isinstance(source["recording"], str)
+                    or not re.fullmatch(r"[0-9]{3}/[0-9]{5,6}", source["recording"])
+                    or type(source["line"]) is not int
+                    or source["line"] <= 0
+                    or not isinstance(source["inventory"], str)
+                    or not re.fullmatch(r"[a-z][a-z0-9_]*", source["inventory"])
+                ):
+                    raise ValueError(f"Invalid recorded shop stock provenance: {label}")
+            item_id = int(item_key)
+            if stocked.get(item_id) != [row["wiki_stock"]]:
+                raise ValueError(
+                    f"Stale recorded shop stock: {label}; the Wiki page now has "
+                    f"{stocked.get(item_id)}, review the recording against it"
+                )
+            recorded[(shop_name, item_id)] = row["stock"]
+    return recorded
+
+
 def process() -> None:
     """Process the raw shop data into a more structured format."""
     # Load the raw shop data
@@ -971,6 +1044,7 @@ def process() -> None:
         raw_shop_data = json.load(f)
 
     display_names = load_display_names(raw_shop_data)
+    recorded_stock = load_recorded_stock(raw_shop_data)
 
     # The NPC that runs each shop, resolved by scripts.shops.shop_owners,
     # and the click options of every NPC, so the shop-opening one can be named
@@ -1007,7 +1081,7 @@ def process() -> None:
         items_export = [
             {
                 "id": item["id"],
-                "stock": item.get("stock"),
+                "stock": recorded_stock.get((shop_name, item["id"]), item.get("stock")),
                 "restock_time": item.get("restock_time"),
                 **({"sell": item["sell"]} if item.get("sell", "").strip() else {}),
                 **({"buy": item["buy"]} if item.get("buy", "").strip() else {}),
