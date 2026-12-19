@@ -329,9 +329,7 @@ class BuildItem:
                 self.template, "alchable" + str(self.infobox_version_number)))
         if alchable is None:
             alchable = infobox_alchable(self.extract_infobox_value(self.template, "alchable"))
-        if wiki_name and is_unalchable(
-            self.unalchable, wiki_name, wiki_page_name, wiki_versioned_name, alchable
-        ):
+        if wiki_name and is_unalchable(self.unalchable, wiki_name, wiki_page_name, alchable=alchable):
             self.item_dict["lowalch"] = None
             self.item_dict["highalch"] = None
 
