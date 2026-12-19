@@ -7,6 +7,10 @@ data/items/items-unalchable.json, the page titles in the wiki category "Items th
 alchemised": a versioned item's wiki_name ("Dragon defender (Normal)") is not a page title, so
 it is matched by its page name too. The category is per page, so it is only the fallback: a page
 lands in it when any one version is unalchable (Mining helmet: Unlit is alchable, Lit is not).
+
+The bare version name ("Red egg", "Stardust") is never matched: it is not the item's page, and it
+is often the title of another item's page in the category (Bird nest (egg) version "Red egg" is not
+the Red egg item; Soft clay pack version "Stardust" is not the Stardust item).
 """
 
 from typing import Optional
@@ -27,15 +31,12 @@ def infobox_alchable(value: Optional[str]) -> Optional[bool]:
 
 def is_unalchable(
     unalchable, wiki_name: Optional[str], wiki_page_name: Optional[str] = None,
-    wiki_versioned_name: Optional[str] = None, alchable: Optional[bool] = None
+    alchable: Optional[bool] = None
 ) -> bool:
     """True when the item cannot be alchemised (see the module docstring)."""
     if alchable is not None:
         return not alchable
-    return any(
-        name is not None and name in unalchable
-        for name in (wiki_name, wiki_page_name, wiki_versioned_name)
-    )
+    return any(name is not None and name in unalchable for name in (wiki_name, wiki_page_name))
 
 
 def page_name_from_url(wiki_url: Optional[str]) -> Optional[str]:

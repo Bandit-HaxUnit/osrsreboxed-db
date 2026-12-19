@@ -100,14 +100,40 @@ def test_item_alch_versioned_unalchables():
     assert not unalchable("5014")
     assert unalchable("5013")
     assert item_alch["1410"]["highalch"] == 12
-    # No alch values in the item files, but nothing says they can't be alchemised: left out of the export,
-    # not written as null (bird nests with red/green/blue eggs, the soft clay and essence packs).
-    for item_id in ("5070", "5071", "5072", "25533", "25535"):
-        assert item_id not in item_alch, item_id
+    # Bird nest (egg) and the Stardust soft clay and essence packs alch: the wiki gives no "alchable"
+    # for them, and their version names ("Red egg", "Stardust") are other items' pages in the
+    # unalchable category, which must not clear them (Bird nest (egg): value 453, high alch 271).
+    for item_id in ("5070", "5071", "5072"):
+        assert item_alch[item_id] == {"id": int(item_id), "highalch": 271, "lowalch": 181}, item_id
+    for item_id in ("25533", "25535"):
+        assert item_alch[item_id] == {"id": int(item_id), "highalch": 90, "lowalch": 60}, item_id
+
+
+def test_item_alch_new_weapon_types():
+    """Obligator and Zorya's tome are exported with their alch values.
+
+    Their weapon types (Extending Chain Mace, Powered Book) were missing from weapon-stances.json,
+    so building them raised and they were left out of every export.
+    """
+    with open(config.DOCS_PATH / "item-alch.json", encoding="utf-8") as f:
+        item_alch = json.load(f)
+    for item_id in ("34715", "34717", "34725", "34727"):
+        assert item_alch[item_id] == {"id": int(item_id), "highalch": 2400000, "lowalch": 1600000}, item_id
+
+
+def test_weapon_stances_new_types():
+    """Weapon stances follow the wiki's Module:CombatStyles for Extending Chain Mace and Powered Book."""
+    with open(config.DATA_ITEMS_PATH / "weapon-stances.json", encoding="utf-8") as f:
+        stances = json.load(f)
+    mace = stances["extending_chain_mace"]
+    assert [s["combat_style"] for s in mace] == ["thrust", "thrust", "smash"]
+    assert {s["attack_type"] for s in mace} == {"crush"}
+    assert [s["attack_style"] for s in mace] == ["accurate", "aggressive", "aggressive"]
+    assert stances["powered_book"] == stances["powered_staff"]
 
 
 def test_unalchable_rule():
-    """The infobox answer wins; the category is matched by wiki name, page name or version."""
+    """The infobox answer wins; the category is matched by wiki name or page name, never the bare version."""
     from builders.items.unalchable import is_unalchable, page_name_from_url, version_from_url
 
     category = {"Dragon defender", "Mining helmet"}
@@ -118,6 +144,9 @@ def test_unalchable_rule():
     assert not is_unalchable(category, "Mining helmet (Unlit)", "Mining helmet", alchable=True)
     assert is_unalchable(set(), "Anything", alchable=False)
     assert not is_unalchable(category, "Abyssal whip", "Abyssal whip")
+    # A version named like an unalchable item's page is not that item.
+    assert not is_unalchable({"Red egg", "Stardust"}, "Bird nest (egg) (Red egg)", "Bird nest")
+    assert not is_unalchable({"Red egg", "Stardust"}, "Soft clay pack (Stardust)", "Soft clay pack")
 
 
 def test_items_cache_data_noteable_key():
