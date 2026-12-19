@@ -112,9 +112,13 @@ def load_monster_wikitext() -> Dict[str, str]:
 # exact item name. The wiki's Giantsoul amulet page declares version 1 as
 # Uncharged (id 30637), and both Royal Titans drop that version; the charged
 # 30638 is created by charging it. Without the anchor, the plain-name fallback
-# picks 30638 because that is the charged item's name.
+# picks 30638 because that is the charged item's name. The Lithic sceptre page
+# lists Uncharged (33257) as version 1, and Grotesque Guardians (Echo) drop that
+# version (recording 237/01150 tick 6852: lithic_sceptre_uncharged); the charged
+# 33255 is the version named plain "Lithic sceptre".
 REVIEWED_DROP_VERSIONS = {
     "Giantsoul amulet": "Uncharged",
+    "Lithic sceptre": "Uncharged",
 }
 
 
