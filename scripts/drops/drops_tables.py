@@ -794,6 +794,124 @@ def _exclusive_source_pool(
     return entries, pool_size, accesses
 
 
+# Reviewed tables whose finer-denominator unique rows share the main roll. The
+# Zarosian spiritual mage page states "There is a 1 in 128 chance of hitting the
+# unique drop table." over its five 1/640 Ancient ceremonial rows, and its herbs
+# are 3.125/2.5/2.5/8.875 over 128, which only leave that slot free unrounded.
+# The spiritual ranger lists the same five rows, and its other rows leave exactly
+# that 1/128 slot. The spiritual warrior's published rows already come to 130/128
+# without the robes, so no exact pool can be read from it; it is not listed.
+# Other tables with the same shape (Blood Reaver, Cerberus, the God Wars
+# minions...) are not reviewed here and keep the usual handling.
+REVIEWED_SOURCE_POOLS = {
+    ("Spiritual_mage", "Zaros"),
+    ("Spiritual_ranger", "Zaros"),
+}
+
+SOURCE_RATE = re.compile(r"\s*(\d+(?:\.\d+)?)\s*/\s*([1-9]\d*)\s*")
+
+
+def _source_exact_pool(
+    main: List[ResolvedEntry],
+    subtable_accesses: List[wikitext.ParsedSubtableAccess],
+    source: str = "",
+) -> Tuple[List[ResolvedEntry], int, List[wikitext.ParsedSubtableAccess]]:
+    """Keep a main table's published rates exact when they fill its pool exactly.
+
+    Rounding a decimal rate ("3.125/128") to a whole weight, or splitting rows
+    stated on a finer denominator ("1/640" each for five pieces that share one
+    1/128 unique slot) into separate rolls, breaks a pool whose published rates
+    add up to exactly one roll. When every row has an explicit rate, every
+    off-pool row group (one per subsection) adds up to whole slots of the pool,
+    and the rows and shared-table accesses together come to exactly 1, the pool
+    is scaled to the least common denominator instead: all rows, the unique
+    pieces included, stay on the one main roll at their published rates.
+
+    Anything else (assumed rates, multiple rolls, an independent separate roll,
+    a pool that does not sum to 1) returns None and keeps the usual handling.
+    Only tables in ``REVIEWED_SOURCE_POOLS`` are read this way; for those, a
+    source that no longer fits raises instead of silently falling back.
+
+    :param main: Resolved main-table entries.
+    :param subtable_accesses: Shared table accesses on the same table.
+    :param source: The reviewed table's name, for the error message.
+    :return: (pool entries, pool size, scaled accesses), or None.
+    """
+    pool = _exact_pool_from_rates(main, subtable_accesses)
+    if pool is None:
+        raise ValueError(f"{source}: reviewed source pool no longer fits its rates")
+    return pool
+
+
+def _exact_pool_from_rates(
+    main: List[ResolvedEntry],
+    subtable_accesses: List[wikitext.ParsedSubtableAccess],
+) -> Optional[Tuple[List[ResolvedEntry], int, List[wikitext.ParsedSubtableAccess]]]:
+    if not main or any(
+        entry.assumed_rarity or entry.rolls != 1 or entry.roll_group for entry in main
+    ):
+        return None
+    if any(access.rolls != 1 for access in subtable_accesses):
+        return None
+    rates = []
+    stated = []
+    for entry in main:
+        match = SOURCE_RATE.fullmatch(entry.rarity_raw or "")
+        if not match:
+            return None
+        rates.append(Fraction(match.group(1)) / int(match.group(2)))
+        stated.append(int(match.group(2)))
+    counts: Dict[int, List[int]] = {}
+    for index, denominator in enumerate(stated):
+        counts.setdefault(denominator, []).append(index)
+    primary = max(
+        counts.items(),
+        key=lambda item: (
+            len(item[1]),
+            sum(main[index].weight or 0 for index in item[1]),
+            -item[0],
+        ),
+    )[0]
+    off_pool: Dict[str, Fraction] = {}
+    for entry, rate, denominator in zip(main, rates, stated):
+        if denominator != primary:
+            if denominator % primary:
+                return None
+            key = entry.subsection or "Other"
+            off_pool[key] = off_pool.get(key, Fraction(0)) + rate
+    # Only a finer-denominator group that fills whole pool slots marks a source
+    # pool; decimal rates alone are left to the usual handling.
+    if not off_pool or any(
+        (total * primary).denominator != 1 for total in off_pool.values()
+    ):
+        return None
+    access_rates = [Fraction(a.numerator, a.denominator) for a in subtable_accesses]
+    if sum(rates, Fraction(0)) + sum(access_rates, Fraction(0)) != 1:
+        return None
+    pool_size = 1
+    for rate in rates + access_rates:
+        pool_size = pool_size * rate.denominator // gcd(pool_size, rate.denominator)
+    entries = [
+        replace(
+            entry,
+            weight=rate.numerator * (pool_size // rate.denominator),
+            out_of=pool_size,
+            roll_denominator=pool_size,
+            published_rarity=entry.rarity_raw,
+        )
+        for entry, rate in zip(main, rates)
+    ]
+    accesses = [
+        replace(
+            access,
+            numerator=rate.numerator * (pool_size // rate.denominator),
+            denominator=pool_size,
+        )
+        for access, rate in zip(subtable_accesses, access_rates)
+    ]
+    return entries, pool_size, accesses
+
+
 def _apply_currency_replacements(
     entries: List[ResolvedEntry],
 ) -> Tuple[List[ResolvedEntry], int]:
@@ -1006,6 +1124,11 @@ def build_table_spec(
     elif {"gwdRareDrop", "gwdGem"}.issubset(a.table_key for a in accesses):
         main_entries, main_max_roll, accesses = _exclusive_source_pool(
             standard_main, accesses, wiki_page, unresolved_pool
+        )
+        separate_rolls = []
+    elif (wiki_page, table.drop_variant) in REVIEWED_SOURCE_POOLS:
+        main_entries, main_max_roll, accesses = _source_exact_pool(
+            standard_main, accesses, f"{wiki_page} ({table.drop_variant})"
         )
         separate_rolls = []
     else:
