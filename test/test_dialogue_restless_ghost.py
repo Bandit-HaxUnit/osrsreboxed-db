@@ -115,13 +115,20 @@ def test_recorded_menu_wording():
 
 
 def test_urhney_problem_menu_has_both_replies():
-    steps = page()["variants"]["talking-to-father-urhney"][1]["options"][1]["steps"]
+    record = page()
+    steps = record["variants"]["talking-to-father-urhney"][1]["options"][1]["steps"]
     kinds = [step.get("type", "player") for step in steps]
-    assert kinds == ["player", "line", "choice", "message"]
-    assert [option["text"] for option in steps[2]["options"]] == [
+    assert kinds == ["player", "line", "choice"]
+    first, second = steps[2]["options"]
+    assert [first["text"], second["text"]] == [
         "He's got a ghost haunting his graveyard.",
         "You mean he gets himself into lots of problems?",
     ]
-    # Both replies run on into the amulet handover that follows the menu.
-    assert steps[3]["text"] == "Father Urhney hands you an amulet."
-    assert steps[2]["options"][1]["steps"][-1]["type"] == "jump"
+    # Both replies run on into the amulet handover: the first inline, the second
+    # through the shared branch the source's outdent-free structure produces.
+    handover = "Father Urhney hands you an amulet."
+    assert any(step.get("text") == handover for step in first["steps"])
+    jump = second["steps"][-1]
+    assert jump["type"] == "jump"
+    branch = record["branches"][jump["steps"][0]["branch"]]
+    assert any(step.get("text") == handover for step in branch)
