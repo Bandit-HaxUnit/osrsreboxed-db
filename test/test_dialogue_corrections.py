@@ -2423,6 +2423,28 @@ def test_the_forsaken_tower_follows_the_revision_242_captures():
     assert "Hello there [laddie" not in record and "Hammer yet [laddie" not in record
 
 
+def test_undor_greeting_and_goodbye_follow_the_revision_233_recording():
+    source = json.loads(
+        (config.DATA_PATH / "dialogues" / "capture-sources.json").read_text(encoding="utf-8")
+    )["Undor"]
+    page = json.loads((config.DATA_PATH / "dialogues/wiki-pages.json").read_text())["Transcript:Undor"]
+    assert source["revision"] == page["revision"]
+    raw = apply_capture_lines("Undor", page["wikitext"], source, page["revision"])
+    with pytest.raises(ValueError, match="Stale dialogue capture source"):
+        apply_capture_lines("Undor", "\n" + page["wikitext"], source, page["revision"])
+    # 233/03265 (world 367): 'Hello there, laddie.' at tick 864, 'Until next time, laddie.' at tick 1830.
+    assert "* '''Undor:''' Hello there, [laddie/lass]." in raw.splitlines()
+    assert "** '''Undor:''' Until next time, [laddie/lass]." in raw.splitlines()
+    dialogues = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+    undor = json.dumps(dialogues["Undor"])
+    assert '"Hello there, [laddie/lass]."' in undor and '"Until next time, [laddie/lass]."' in undor
+    # The Forsaken Tower's Undor branches come from his page.
+    tower = json.dumps(dialogues["The Forsaken Tower"])
+    assert '"Until next time, [laddie/lass]."' in tower
+    for record in (undor, tower):
+        assert "Hello there [laddie" not in record and "Until next time [laddie" not in record
+
+
 def test_creature_of_fenkenstrain_follows_the_revision_243_capture():
     sources = json.loads(
         (config.DATA_PATH / "dialogues" / "capture-sources.json").read_text(encoding="utf-8")
