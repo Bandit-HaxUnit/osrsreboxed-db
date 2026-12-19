@@ -2998,20 +2998,50 @@ def test_merlins_crystal_follows_the_revision_242_capture():
         apply_capture_lines("Merlin's Crystal", page["wikitext"], source, page["revision"] + 1)
 
 
-def test_elnock_plays_the_wiki_transcript_without_league_only_corrections():
+def test_elnock_plays_the_current_wiki_transcript_without_league_only_corrections():
     # The Elnock correction (#159) rested only on Leagues recordings (67, revision 227
     # Leagues V; 1104, revision 237 Leagues VI). No normal-world recording has him talk,
-    # so the Wiki transcript decides.
+    # so the Wiki transcript decides. Since Varlamore: Part One (20 March 2024) he no
+    # longer offers a scroll every time; revision 15420201 (2026-11-30) has the new
+    # greeting and a separate scroll option.
     corrections = json.loads(
         (config.DATA_PATH / "dialogues" / "corrections.json").read_text(encoding="utf-8")
     )
     assert "Elnock Inquisitor" not in corrections
+    page = json.loads(
+        (config.DATA_PATH / "dialogues" / "wiki-pages.json").read_text(encoding="utf-8")
+    )["Transcript:Elnock Inquisitor"]
+    assert page["revision"] >= 15420201
     path = config.DOCS_PATH / "npc-dialogues.json"
     record = json.loads(path.read_text(encoding="utf-8"))["Elnock Inquisitor"]
     text = json.dumps(record)
     assert "Yes! I have some spare equipment for you." in text
     assert "elnock:" not in text
     assert "You'd better clear some space in your inventory" not in text
+    # The every-visit scroll offer is commented out on the Wiki page.
+    assert "Ah, I notice you don't own an impling collector's scroll." not in text
+    assert "Do you want an impling collector's scroll?" not in text
+
+    after = record["variants"]["standard-dialogue-after-learning-how-to-catch-implings-from-elnock"]
+    assert after[0] == {
+        "npc": "Ah, good day, it's you again. Would you like to trade, or get an impling "
+        "collector's scroll? Or can I help you some other way?"
+    }
+    assert after[1]["type"] == "choice"
+    scroll = next(
+        option
+        for option in after[1]["options"]
+        if option["text"] == "Can I have an impling collector's scroll, please?"
+    )
+    steps = scroll["steps"]
+    assert steps[0] == {"player": "Can I have an impling collector's scroll, please?"}
+    assert [step["text"] for step in steps[1:]] == [
+        "If the player doesn't have an impling scroll in their inventory",
+        "If the player has an impling scroll in their inventory",
+    ]
+    assert steps[1]["steps"][0]["type"] == "message"
+    assert steps[1]["steps"][0]["text"].startswith("Elnock gives you a scroll.")
+    assert steps[2]["steps"][0]["npc"].startswith("You've already got one with you")
 
 
 def test_mage_of_zamorak_abyss_answer_after_temple_of_the_eye():
