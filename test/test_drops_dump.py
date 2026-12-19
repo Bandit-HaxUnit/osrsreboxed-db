@@ -1177,7 +1177,7 @@ def test_adjacent_unique_templates_keep_their_uniques():
 
 
 def test_reviewed_drop_version_anchor_is_the_source_version1():
-    """The reviewed Giantsoul anchor matches the wiki page's version 1."""
+    """The reviewed Giantsoul and Lithic sceptre anchors match their pages' version 1."""
     import json
     from pathlib import Path
 
@@ -1190,7 +1190,14 @@ def test_reviewed_drop_version_anchor_is_the_source_version1():
     assert "|version1 = Uncharged" in source
     assert "|name1 = Giantsoul amulet (uncharged)" in source
     assert "|id1 = 30637" in source
-    assert update.REVIEWED_DROP_VERSIONS == {"Giantsoul amulet": "Uncharged"}
+    lithic = item_pages["Lithic sceptre"]
+    assert "|version1 = Uncharged" in lithic
+    assert "|name1 = Lithic sceptre (uncharged)" in lithic
+    assert "|id1 = 33257" in lithic
+    assert update.REVIEWED_DROP_VERSIONS == {
+        "Giantsoul amulet": "Uncharged",
+        "Lithic sceptre": "Uncharged",
+    }
 
     items = [
         FakeItem(

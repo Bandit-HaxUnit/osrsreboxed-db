@@ -118,10 +118,22 @@ def unique_drops(page, text, items):
     return table, unique
 
 
+def default_item_lookup():
+    """The drop dump's own item lookup, reviewed dropped versions included.
+
+    A bare drop name of a versioned item page ("Lithic sceptre") resolves to the
+    version the drop dump has reviewed as dropped, as in docs/drops-json.
+    """
+    from scripts.drops.update import load_drop_version_items
+
+    item_db = list(items_api.load())
+    return drops_tables.ItemIdLookup(item_db, load_drop_version_items(item_db))
+
+
 def build_encounter_variants(manifest=None, pages=None, items=None):
     manifest = manifest or json.loads(MANIFEST.read_text(encoding="utf-8"))
     pages = pages or json.loads(PAGES.read_text(encoding="utf-8"))
-    items = items or drops_tables.ItemIdLookup(items_api.load())
+    items = items or default_item_lookup()
     if manifest.get("schema_version") != 1:
         raise ValueError("Unsupported manifest version")
     bosses = {}
