@@ -121,3 +121,19 @@ def test_missing_or_changed_guarantee_is_rejected_instead_of_invented():
     assert changed != text
     with pytest.raises(ValueError, match="Missing or inconsistent first-copy guarantee"):
         unique_drops(page, changed, drops_tables.ItemIdLookup(items_api.load()))
+
+
+def test_echo_guardians_drop_the_uncharged_lithic_sceptre(data):
+    # The page names the bare "Lithic sceptre"; live drops lithic_sceptre_uncharged (33257),
+    # recording 237/01150 tick 6852. The charged 33255 is made by charging it.
+    guardians = data["bosses"]["grotesque-guardians"]
+    assert [entry["item_id"] for entry in guardians["unique_table"]["entries"]] == [33257]
+    assert [entry["itemId"] for entry in guardians["uniques"]] == [33257]
+
+
+def test_committed_export_matches_the_dump(data):
+    from scripts.monsters.encounter_variants import render
+    import config
+
+    committed = (config.DOCS_PATH / "npc-encounter-variants.json").read_text(encoding="utf-8")
+    assert committed == render(data)
