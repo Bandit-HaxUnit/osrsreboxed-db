@@ -9914,9 +9914,9 @@
   },
   "Patchy": {
     "revision": 15089078,
-    "reason": "Using a sewn item on Patchy as the revision 231 recording plays it; the Wiki transcript has only the Talk-to conversation. Patchy asks whether to separate the two items; 'Yes.' takes 600 coins and returns both items, 'No.' ends with his usual farewell.",
+    "reason": "Using a sewn item on Patchy as the revision 231 recording plays it; the Wiki transcript has only the Talk-to conversation. Patchy asks whether to separate the two items; 'Yes.' takes 600 coins and returns both items (without 600 coins in the inventory Patchy asks the player to come back later), 'No.' ends with his usual farewell.",
     "sources": [
-      "RSProx recording 3030 (revision 231, normal members world, SHA-256 fee3f80aaefd358eb211cdf4144f6fda14acda075109f705a280d846ae6fd15a): a pirate hat with an eyepatch used on Patchy, 'No' at ticks 9400-9481 and 'Yes' at ticks 9511-9514 (coins 447,401 to 446,801, eye patch and pirate hat returned)",
+      "RSProx recording 3030 (revision 231, normal members world, SHA-256 fee3f80aaefd358eb211cdf4144f6fda14acda075109f705a280d846ae6fd15a): a pirate hat with an eyepatch used on Patchy, 'No' at ticks 9400-9481 and 'Yes' at ticks 9511-9514 (coins 447,401 to 446,801, eye patch and pirate hat returned); after dropping all coins (tick 9598) a Wom head used on Patchy, 'Yes' at ticks 9602-9606 gets the 600-coin refusal",
       "Transcript:Patchy revision 15089078 as cached; all other lines are parsed unchanged"
     ],
     "lines": [
@@ -9929,9 +9929,13 @@
           "* {{tselect|Select an option}}",
           "* {{topt|Yes}}",
           "** '''Player:''' Yes.",
-          "** {{tact|gives=600 coins}}",
-          "** {{tact|receives=the two items, separated}}",
-          "** {{tact|end}}",
+          "** {{tcond|If the player has 600 coins in their inventory:}}",
+          "*** {{tact|gives=600 coins}}",
+          "*** {{tact|receives=the two items, separated}}",
+          "*** {{tact|end}}",
+          "** {{tcond|If the player does not have 600 coins in their inventory:}}",
+          "*** '''Patchy:''' I charge 600 coins te separate items, so if you don't have it you'll have to come back later!",
+          "*** {{tact|end}}",
           "* {{topt|No}}",
           "** '''Player:''' No.",
           "** '''Patchy:''' Fair enough. See you around!",
