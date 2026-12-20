@@ -178,14 +178,21 @@ must not replay the quest's opening menu. A plugin can handle that reference nod
 by ID and route to the appropriate stage. Repeated-line anchors, exact quoted references, matching conditions in repeated
 sections and unique same-option bodies resolve to local branch calls. Named
 section references also become calls. Ambiguous references and history-dependent
-`previous`, `other`, `same` and `initial` navigation retain their original jump markers.
-`other` is Template:Tact's "Shows other options": the menu the option was picked from,
-without that option, as captures show for topic lists (RSProx 331: Jex, the Sphinx and the
-High Priest; 3173: the Cooking tutor). `same` is not a Wiki value. Capture sources and
-corrections write `{{tact|same}}` where a capture shows that menu again with every option,
-the one just picked included: Client of Kourend's store owners, Enlightened Journey's item
-menu, One Small Favour, and Garden of Tranquillity's Charm refusals. Don't write `other`
-for that.
+`previous`, `other`, `same`, `without` and `initial` navigation retain their original jump markers.
+`other` is Template:Tact's "Shows other options": the menu the option was picked from, shown
+again. The Wiki doesn't say whether the option just picked is in it, and captures show both:
+the whole menu again (Dusty Aliv, RSProx 3009; Irene, 711) and the menu without that option
+(Jex, 331). A consumer plays `other` as the whole menu. `same` and `without` are not Wiki values;
+capture sources and corrections write them where a capture shows which it is:
+- `{{tact|same}}`: that menu again with every option, the one just picked included: Client of
+  Kourend's store owners, Enlightened Journey's item menu after a refusal, One Small Favour, and
+  Garden of Tranquillity's Charm refusals.
+- `{{tact|without}}`: that menu without the option just picked: Enlightened Journey's item menu
+  after a hand-in, Aggie's two One Small Favour question menus, and the topic menus that
+  corrections.json marks for Jex, the Sphinx, the High Priest, Jamila and Nathifa (RSProx 331),
+  Karim (3170), the Cooking tutor on a members world (3173), Undor and Esther (3265), and Ish the
+  Navigator, Captain Kalt and Ignisia (727).
+Mark each menu by its own capture, not each NPC: a menu that isn't recorded keeps `other`.
 Across sections, repeated speech resolves only to a unique substantive continuation.
 Shared nonquest replies are imported only from the explicitly named participant
 and only when the speaking NPC and response are unambiguous. A reviewed

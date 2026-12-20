@@ -1982,7 +1982,7 @@ def test_auguste_capture_lines_add_the_what_motivates_you_option():
 def test_auguste_hand_in_menu_returns_to_the_item_menu():
     # After each hand-in or refusal live shows the item menu again with only what is still owed
     # (capture ticks 757, 765, 769, 774), not "Do you have anything for me?". After a hand-in the
-    # item is gone (757, 769, 774): `other`. After a refusal it is still there (765): `same`, as
+    # item is gone (757, 769, 774): `without`. After a refusal it is still there (765): `same`, as
     # after one dye of the two, where "Dye." is still owed (not recorded).
     quest = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())["Enlightened Journey"]
 
@@ -2004,7 +2004,7 @@ def test_auguste_hand_in_menu_returns_to_the_item_menu():
     items = hand_in(quest["variants"]["preparing-for-the-expedition"])
     assert [option["text"] for option in items["options"]] == ["Dye.", "Sandbags.", "Silk.", "Bowl.", "Never mind."]
     references = list(jumps(items))
-    assert references.count("same") == 8 and references.count("other") == 4
+    assert references.count("same") == 8 and references.count("without") == 4 and "other" not in references
     assert "previous" not in references
     # The five last-hand-in "above" jumps resolve to the basket line (see the test below).
     assert references.count("continues") == 2 and "above" not in references
@@ -3749,7 +3749,7 @@ def test_one_small_favour_follows_the_revision_243_capture():
         ),
     ):
         found = jumps(variants[name])
-        assert found.count("other") == count and "same" not in found, name
+        assert found.count("without") == count and not {"same", "other"} & set(found), name
     for name in (
         "the-various-favours-are-asked-asking-johanhus-about-jimmy-s-release",
         "the-various-favours-are-asked-helping-gnormadium-with-the-gnome-glider-before-repairing-the-lights",
@@ -4085,3 +4085,53 @@ def test_rfd_finale_text_follows_the_revision_243_capture():
         "Oh no! You told me it was really hard, and that you had to defeat a string of monsters without any prayer!",
         "Oh. I did, did I? Oh.",
     ]
+
+
+def test_recorded_topic_menus_come_back_without_the_topic_just_asked():
+    # corrections.json marks each {{tact|other}} jump back to a recorded menu `without` where live
+    # shows that menu again without the option just picked: RSProx 331 (Jex, the Sphinx, the High
+    # Priest, Jamila, Nathifa), 3170 (Karim), 3173 (the Cooking tutor, members world), 3265 (Undor,
+    # Esther) and 727 (Ish the Navigator, Captain Kalt, Ignisia).
+    dump = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+
+    def back_to(steps, first, inside=False):
+        found = []
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            if step.get("type") == "jump" and inside:
+                found.append(step["reference"])
+            if step.get("options"):
+                mine = step["options"][0].get("text") == first
+                for option in step["options"]:
+                    found += back_to(option.get("steps") or [], first, mine)
+            elif step.get("steps"):
+                found += back_to(step["steps"], first, inside)
+        return found
+
+    for page, variant, first, count in (
+        ("Jex", "standard-dialogue", "Could you tell me more about Apmeken?", 4),
+        ("Sphinx", "standard-dialogue-with-a-cat-follower-or-in-the-inventory", "Tell me about Tumeken.", 4),
+        ("High Priest (Sophanem)", "standard-dialogue-after-finishing-beneath-cursed-sands", "How are things going here?", 1),
+        ("Jamila", None, "Show me what you have.", 1),
+        ("Nathifa", "standard-dialogue", "What do you have for sale?", 1),
+        ("Karim", "standard-dialogue", "I think I'll give it a miss.", 1),
+        ("Cooking tutor", "dialogue-on-members-worlds", "How can I train my cooking?", 1),
+        ("Cooking tutor", "dialogue-on-members-worlds", "Tell me about Fish and Meat.", 4),
+        ("Undor", None, "Tell me about the Wintertodt.", 4),
+        ("Esther", None, "Tell me about the Wintertodt.", 4),
+        ("Ish the Navigator", None, "Tell me about the Wintertodt.", 3),
+        ("Captain Kalt", None, "Tell me about the Wintertodt.", 2),
+        ("Ignisia", "first-time-talking-to-her", "Tell me about the Wintertodt.", 4),
+    ):
+        record = dump[page]
+        steps = record["steps"] if variant is None else record["variants"][variant]
+        found = back_to(steps, first)
+        assert found.count("without") == count and "other" not in found, (page, first)
+    # Not recorded: the free-to-play tutor keeps the Wiki's `other`.
+    free = back_to(dump["Cooking tutor"]["variants"]["dialogue-on-free-to-play-worlds"], "Tell me about Fish and Meat.")
+    assert free.count("other") == 4 and "without" not in free
+    # Recorded the other way, the whole menu again, so they stay `other` (RSProx 3009, ticks
+    # 1623-1777-1894; 711, ticks 9825-9951-10074).
+    for page in ("Dusty Aliv", "Irene"):
+        assert '"reference": "without"' not in json.dumps(dump[page]), page
