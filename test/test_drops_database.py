@@ -146,8 +146,9 @@ def test_quantity_export_preserves_npc_mappings_and_unrelated_reward_paths():
     # Goblin (Goblin Village)'s red and green goblins, for one), and leaves Damis' first
     # form and four of the Scar's lesser demons, with no row of their own, no table.
     # Bork, the Smorks and Xarth have a table each for the MVP's bones or ashes.
+    # The Zombie page lists unused level 24 zombie 53 under its own version now.
     assert len(dump["tables"]) == 1153
-    assert len(dump["npcs"]) == 3243
+    assert len(dump["npcs"]) == 3244
     for table_id, npc_ids in (
         ("black_dragon_drop_table_wilderness", ("7861", "7862", "7863")),
         ("ice_giant_drop_table_wilderness", ("7878", "7879", "7880")),
