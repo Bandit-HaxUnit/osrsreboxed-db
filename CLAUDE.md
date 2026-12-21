@@ -40,7 +40,7 @@ A **Python** data pipeline and **`osrsreboxed`** package that produces **OSRS** 
 - **Untradeable item components** are a `scripts/` domain (**`scripts/components/`**, output **`docs/untradeable-components.json`**, one
   item per line): untradeable item ID -> what it is made of, `[item_id, quantity]` pairs, from the Wiki's `recipe` bucket (`source`
   `recipe`), the tradeable new version of a used or degraded one (`base`), or the version on the same page that has either (`version`;
-  never for a broken or mangled one). Item names resolve through `infobox_item`. Death fees value an untradeable by these parts.
+  never for a broken or mangled one). A recipe row makes only the untradeables on its own page (named as its output, or all of them for a recolour page whose items keep the base name), and a material name resolves through `infobox_item` to the item on the page of that name first, so event and minigame copies are not picked. Death fees value an untradeable by these parts.
   It fetches with its own generic User-Agent (no name or address). `--save-export` / `--from-export` keep and replay the raw bucket rows.
 - **Sequence (animation) names** live in **`scripts/sequences/`** → **`docs/sequence-names.json`** (+ `sequence-names.LICENSE`):
   sequence ID -> RuneLite's gameval `AnimationID` name, read at a pinned RuneLite commit (`RUNELITE_REF`, cache revision 241). Bump

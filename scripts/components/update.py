@@ -153,7 +153,7 @@ class Items:
         self.name: Dict[int, str] = {}
         self.tradeable: Dict[int, bool] = {}
         self.page: Dict[int, str] = {}
-        self.by_name: Dict[str, List[Tuple[bool, int]]] = {}
+        self.by_name: Dict[str, List[Tuple[bool, int, str]]] = {}
         self.by_page: Dict[str, List[Tuple[str, bool, int]]] = {}
         for row in rows:
             name = row.get("item_name")
@@ -166,24 +166,43 @@ class Items:
                 self.name[item_id] = name
                 self.tradeable[item_id] = tradeable
                 self.page[item_id] = row["page_name"]
-                self.by_name.setdefault(name.lower(), []).append((tradeable, item_id))
+                self.by_name.setdefault(name.lower(), []).append(
+                    (tradeable, item_id, row["page_name"])
+                )
                 self.by_page.setdefault(row["page_name"], []).append(
                     (name, tradeable, item_id)
                 )
 
     def resolve(self, name: str) -> Optional[int]:
-        """The item a material name means: a tradeable one first, then the lowest ID."""
-        candidates = self.by_name.get(name.strip().lower())
+        """
+        The item a material name means: one on the page of that name first (an Abyssal
+        tentacle is 12006, not a minigame or event copy on a qualified page), then a
+        tradeable one, then the lowest ID.
+        """
+        key = name.strip().lower()
+        candidates = self.by_name.get(key)
         if not candidates:
             return None
-        return min(candidates, key=lambda entry: (not entry[0], entry[1]))[1]
-
-    def untradeable_ids(self, name: str) -> List[int]:
-        return sorted(
-            item_id
-            for tradeable, item_id in self.by_name.get(name.strip().lower(), [])
-            if not tradeable
+        best = min(
+            candidates,
+            key=lambda entry: (entry[2].lower() != key, not entry[0], entry[1]),
         )
+        return best[1]
+
+    def recipe_targets(self, page: str, output: str) -> List[int]:
+        """
+        The untradeable items a recipe row on ``page`` makes: those on that page named
+        ``output``; or, when none is and the output is the page's own name (a recolour
+        whose items keep the base name, as Crystal body (Iorwerth) does), every
+        untradeable on the page but a broken or mangled one. A same-named item on
+        another page (Shark in My Arm's Big Adventure) is not made by it.
+        """
+        entries = self.by_page.get(page, [])
+        key = output.strip().lower()
+        named = [i for n, t, i in entries if not t and n.lower() == key]
+        if named or key != page.lower():
+            return sorted(named)
+        return sorted(i for n, t, i in entries if not t and not SKIPPED_FORMS.search(n))
 
     def tradeable_base(self, item_id: int) -> Optional[int]:
         """The tradeable version of the same name on the same page, for a used or degraded one."""
@@ -223,7 +242,7 @@ def components_dump(export: dict) -> Dict[int, dict]:
     items = Items(export["items"])
     dump: Dict[int, dict] = {}
 
-    recipes: Dict[str, List[List[Tuple[int, int]]]] = {}
+    recipes: Dict[Tuple[str, str], List[List[Tuple[int, int]]]] = {}
     for row in export["recipes"]:
         parsed = recipe_of(row)
         if parsed is None:
@@ -246,15 +265,16 @@ def components_dump(export: dict) -> Dict[int, dict]:
             )
         ):
             continue
-        recipes.setdefault(output.strip().lower(), []).append(resolved)
+        key = (row["page_name"], output.strip().lower())
+        recipes.setdefault(key, []).append(resolved)
 
     def rank(option):
         untradeable = sum(1 for item_id, _ in option if not items.tradeable[item_id])
         return (untradeable, len(option), option)
 
-    for output, options in recipes.items():
+    for (page, output), options in sorted(recipes.items()):
         chosen = min(options, key=rank)
-        for item_id in items.untradeable_ids(output):
+        for item_id in items.recipe_targets(page, output):
             dump[item_id] = {
                 "name": items.name[item_id],
                 "source": "recipe",

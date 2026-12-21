@@ -148,3 +148,61 @@ def test_the_dump_is_one_item_per_line_and_reproducible(tmp_path):
     lines = first.read_text(encoding="utf-8").splitlines()
     assert lines[0] == "{" and lines[-1] == "}"
     assert json.loads(first.read_text(encoding="utf-8"))["12006"]["source"] == "recipe"
+
+
+def test_a_material_name_means_the_item_on_the_page_of_that_name():
+    items = ITEMS + [
+        # An event copy with the same name on a qualified page, a lower ID and tradeable.
+        item("Abyssal whip (Last Man Standing)", "Abyssal whip", 20405, tradeable=True),
+        item("Abyssal tentacle (or)", "Abyssal tentacle (or)", 26484),
+        item("Abyssal tentacle (Pete)", "Abyssal tentacle", 3461),
+        item("Ornament kit", "Ornament kit", 26421, tradeable=True),
+    ]
+    dump = components_dump(
+        {
+            "items": items,
+            "recipes": [
+                recipe("Abyssal tentacle", ("Abyssal whip", 1), ("Kraken tentacle", 1)),
+                recipe(
+                    "Abyssal tentacle (or)",
+                    ("Abyssal tentacle", 1),
+                    ("Ornament kit", 1),
+                ),
+            ],
+        }
+    )
+    assert dump[12006]["components"] == [[4151, 1], [12004, 1]]
+    assert dump[26484]["components"] == [[12006, 1], [26421, 1]]
+
+
+def test_a_recipe_makes_only_the_items_on_its_own_page():
+    items = ITEMS + [
+        item("Rope", "Rope", 954, tradeable=True),
+        item("Ball of wool", "Ball of wool", 1759, tradeable=True),
+        item("Rope (Cabin Fever)", "Rope", 7155),
+        item("Crystal body (Iorwerth)", "Crystal body", 27721, sub="#Active"),
+        item(
+            "Crystal body (Iorwerth)", "Crystal body (inactive)", 27723, sub="#Inactive"
+        ),
+        item("Crystal of Iorwerth", "Crystal of Iorwerth", 23929),
+    ]
+    export = {
+        "items": items,
+        "recipes": [
+            recipe("Rope", ("Ball of wool", 4)),
+            recipe("Crystal body", ("Crystal armour seed", 3), ("Crystal shard", 150)),
+            recipe(
+                "Crystal body (Iorwerth)",
+                ("Crystal body", 1),
+                ("Crystal of Iorwerth", 1),
+            ),
+        ],
+    }
+    dump = components_dump(export)
+    assert (
+        7155 not in dump
+    ), "a same-named quest copy on another page is not made by the recipe"
+    assert dump[23975]["components"] == [[23956, 3], [23962, 150]]
+    # The recolour's items keep the base name; its own page's recipe makes them.
+    assert dump[27721]["components"] == [[23929, 1], [23975, 1]]
+    assert dump[27723]["components"] == [[23929, 1], [23975, 1]]
