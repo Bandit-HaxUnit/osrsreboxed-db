@@ -55,6 +55,9 @@ DOCS_NPC_EXAMINES_FILE = Path(DOCS_PATH / "npc-examines.json")
 # Generated weapon equipment-stat dump
 DOCS_WEAPON_STATS_FILE = Path(DOCS_PATH / "weapon-stats.json")
 
+# Generated untradeable item component dump
+DOCS_UNTRADEABLE_COMPONENTS_FILE = Path(DOCS_PATH / "untradeable-components.json")
+
 # Generated animation (sequence) name dump, and the license of its source
 DOCS_SEQUENCE_NAMES_FILE = Path(DOCS_PATH / "sequence-names.json")
 DOCS_SEQUENCE_NAMES_LICENSE = Path(DOCS_PATH / "sequence-names.LICENSE")
