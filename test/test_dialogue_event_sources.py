@@ -93,3 +93,57 @@ def test_empty_event_category_fails_before_publishing_source_caches(wiki):
         fetch.fetch()
     assert not fetch.CACHE.exists()
     assert not fetch.QUEST_CACHE.exists()
+
+
+def _seed(path, titles):
+    fetch.save(
+        path,
+        {
+            title: {"revision": 1, "wikitext": "* '''Player:''' Old."}
+            for title in titles
+        },
+    )
+
+
+def test_full_fetch_prunes_transcripts_that_left_the_categories(wiki):
+    # A cache from before the Wiki renamed or removed some transcripts.
+    _seed(fetch.CACHE, ["Transcript:Existing NPC", "Transcript:Renamed tutor"])
+    _seed(fetch.QUEST_CACHE, ["Transcript:Existing quest", "Transcript:Retired quest"])
+    result = fetch.fetch()
+    assert set(result) == {"Transcript:Existing NPC"}
+    assert set(fetch.read_cache(fetch.CACHE)) == {"Transcript:Existing NPC"}
+    reference = fetch.read_cache(fetch.QUEST_CACHE)
+    assert "Transcript:Retired quest" not in reference
+    assert "Transcript:Renamed tutor" not in reference
+    # Listed roots and what they link stay.
+    assert {
+        "Transcript:Existing quest",
+        "Transcript:2025 Christmas event",
+        "Transcript:Holiday dependency",
+    } <= set(reference)
+
+
+def test_a_delisted_npc_transcript_that_is_still_linked_becomes_a_reference_page(wiki):
+    categories, _ = wiki
+    categories["NPC dialogue"] = [
+        "Transcript:Existing NPC",
+        "Transcript:Holiday dependency",
+    ]
+    fetch.fetch()
+    assert "Transcript:Holiday dependency" in fetch.read_cache(fetch.CACHE)
+    categories["NPC dialogue"] = ["Transcript:Existing NPC"]
+    fetch.fetch()
+    assert "Transcript:Holiday dependency" not in fetch.read_cache(fetch.CACHE)
+    assert (
+        fetch.read_cache(fetch.QUEST_CACHE)["Transcript:Holiday dependency"]["revision"]
+        == 17
+    )
+
+
+def test_targeted_download_refreshes_named_titles_without_pruning(wiki):
+    _seed(fetch.CACHE, ["Transcript:Existing NPC", "Transcript:Renamed tutor"])
+    session = requests.Session()
+    fetch.download(["Transcript:Existing NPC"], fetch.CACHE, session, refresh=True)
+    cached = fetch.read_cache(fetch.CACHE)
+    assert cached["Transcript:Existing NPC"]["revision"] == 17
+    assert "Transcript:Renamed tutor" in cached
