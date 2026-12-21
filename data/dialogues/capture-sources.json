@@ -9944,5 +9944,168 @@
         ]
       }
     ]
+  },
+  "Ned": {
+    "revision": 15127859,
+    "reason": "After Dragon Slayer I, Ned's menu also offers the wig request while Prince Ali Rescue still needs it, and its last option reads \"No thanks, Ned.\" as the captures show. The wig conversation is the Prince Ali Rescue transcript's own lines, offered only under that quest condition; all other lines are parsed unchanged.",
+    "sources": [
+      "RSProx capture 900240 (revision 242): after Dragon Slayer I, Ned opens \"Hello again\" with the menu \"How did you get back from Crandor?|Could you make other things apart from rope?|Yes, I would like some rope.|No thanks, Ned. I don't need any.\" while Prince Ali Rescue needs the wig (ticks 8334-8382), and the wig is made in that conversation (transcript lines 8428-8617)",
+      "RSProx submission 1718 (revision 227): the same page for a player who does not need a wig is the menu without the wig line",
+      "Transcript:Ned revision 15127859 as cached; all other lines are parsed unchanged"
+    ],
+    "lines": [
+      {
+        "line": 25,
+        "sha256": "ab2e9f97cddb8ced2e0507ef9941eca4f04daa67733d6e2bc7e35b228ff6e13a",
+        "insert_before": [
+          "* {{topt|cond=If the player needs a wig for Prince Ali Rescue:|Could you make other things apart from rope?}}",
+          "** '''Player:''' Could you make other things apart from rope?",
+          "** '''Ned:''' I'm sure I can. What are you thinking of?",
+          "** {{tselect|Select an Option}}",
+          "** {{topt|Could you knit me a sweater?}}",
+          "*** '''Player:''' Could you knit me a sweater?",
+          "*** '''Ned:''' Do I look like a member of a sewing circle? Be off wi' you. I have fought monsters that would turn your hair blue.",
+          "*** '''Ned:''' I don't need to be laughed at just 'cos I'm getting a bit old.",
+          "*** {{tact|end}}",
+          "** {{topt|How about some sort of wig?}}",
+          "*** '''Player:''' How about some sort of wig?",
+          "*** '''Ned:''' Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.",
+          "*** {{tcond|If the player does not have three balls of wool:}}",
+          "**** '''Player:''' Great, I will get some. I think a wig would be useful.",
+          "**** {{tact|end}}",
+          "*** {{tcond|If the player has three balls of wool:}}",
+          "**** {{tselect|Select an Option}}",
+          "**** {{topt|I have them here. Please make me a wig.}}",
+          "***** '''Player:''' I have them here. Please make me a wig.",
+          "***** '''Ned:''' Okay, I'll have a go.",
+          "***** {{tbox|pic=Wig detail.png|Ned gives you a pretty good wig.}}",
+          "***** '''Ned:''' Here you go. How's that for a quick effort? Not bad I think!",
+          "***** '''Player:''' Thanks Ned. There's more to you than meets the eye.",
+          "***** {{tact|end}}",
+          "*** {{topt|Actually, I don't need one right now.}}",
+          "**** '''Player:''' Actually, I don't need one right now.",
+          "**** '''Ned:''' Fair enough.",
+          "**** {{tact|end}}",
+          "** {{topt|Could you repair the arrow holes in the back of my shirt?}}",
+          "*** '''Player:''' Could you repair the arrow holes in the back of my shirt?",
+          "*** '''Ned:''' Ah yes, it's a tough world these days. There's a few brave enough to attack from ten metres away.",
+          "*** {{tbox|Ned pulls out a needle and attacks your shirt.}}",
+          "*** '''Ned:''' There you go, good as new.",
+          "*** '''Player:''' Thanks Ned. Maybe next time they will attack me face to face.",
+          "*** {{tact|end}}",
+          "** {{topt|quest=No|Actually, I don't need anything.}}",
+          "*** '''Player:''' Actually, I don't need anything.",
+          "*** {{tact|end}}"
+        ]
+      },
+      {
+        "line": 78,
+        "sha256": "1df328fa8d5f7e58b3f4ff610081df8123bc084b1176e53600ed1eca75272c5f",
+        "text": "* {{topt|No thanks, Ned. I don't need any.}}"
+      },
+      {
+        "line": 79,
+        "sha256": "ba07e8d8dd0d0a7f24cbedd9289255c8f377ed527c92fd0c8246f4dfd493db1b",
+        "text": "** '''Player:''' No thanks, Ned. I don't need any."
+      }
+    ]
+  },
+  "Dragon Slayer I": {
+    "revision": 15263213,
+    "reason": "While Dragon Slayer I is in progress, Ned's opening menus also offer the wig request while Prince Ali Rescue still needs it, as the revision 243 capture shows next to \"You're a sailor? Could you take me to Crandor?\". The wig conversation is the Prince Ali Rescue transcript's own lines, offered only under that quest condition; all other lines are parsed unchanged.",
+    "sources": [
+      "RSProx capture 921038 (revision 243): the menu \"You're a sailor? Could you take me to Crandor?|Could you make other things apart from rope?|Yes, I would like some rope.|No thanks, Ned. I don't need any.\" at Dragon Slayer I stage 2 with Prince Ali Rescue at stage 20 (ticks 49776-50300)",
+      "Transcript:Dragon Slayer I revision 15263213 as cached; all other lines are parsed unchanged"
+    ],
+    "lines": [
+      {
+        "line": 574,
+        "sha256": "53af831a92c13141bbc59e6442ff750b6db315db83767c613581267961b17737",
+        "insert_before": [
+          "* {{topt|cond=If the player needs a wig for Prince Ali Rescue:|Could you make other things apart from rope?}}",
+          "** '''Player:''' Could you make other things apart from rope?",
+          "** '''Ned:''' I'm sure I can. What are you thinking of?",
+          "** {{tselect|Select an Option}}",
+          "** {{topt|Could you knit me a sweater?}}",
+          "*** '''Player:''' Could you knit me a sweater?",
+          "*** '''Ned:''' Do I look like a member of a sewing circle? Be off wi' you. I have fought monsters that would turn your hair blue.",
+          "*** '''Ned:''' I don't need to be laughed at just 'cos I'm getting a bit old.",
+          "*** {{tact|end}}",
+          "** {{topt|How about some sort of wig?}}",
+          "*** '''Player:''' How about some sort of wig?",
+          "*** '''Ned:''' Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.",
+          "*** {{tcond|If the player does not have three balls of wool:}}",
+          "**** '''Player:''' Great, I will get some. I think a wig would be useful.",
+          "**** {{tact|end}}",
+          "*** {{tcond|If the player has three balls of wool:}}",
+          "**** {{tselect|Select an Option}}",
+          "**** {{topt|I have them here. Please make me a wig.}}",
+          "***** '''Player:''' I have them here. Please make me a wig.",
+          "***** '''Ned:''' Okay, I'll have a go.",
+          "***** {{tbox|pic=Wig detail.png|Ned gives you a pretty good wig.}}",
+          "***** '''Ned:''' Here you go. How's that for a quick effort? Not bad I think!",
+          "***** '''Player:''' Thanks Ned. There's more to you than meets the eye.",
+          "***** {{tact|end}}",
+          "*** {{topt|Actually, I don't need one right now.}}",
+          "**** '''Player:''' Actually, I don't need one right now.",
+          "**** '''Ned:''' Fair enough.",
+          "**** {{tact|end}}",
+          "** {{topt|Could you repair the arrow holes in the back of my shirt?}}",
+          "*** '''Player:''' Could you repair the arrow holes in the back of my shirt?",
+          "*** '''Ned:''' Ah yes, it's a tough world these days. There's a few brave enough to attack from ten metres away.",
+          "*** {{tbox|Ned pulls out a needle and attacks your shirt.}}",
+          "*** '''Ned:''' There you go, good as new.",
+          "*** '''Player:''' Thanks Ned. Maybe next time they will attack me face to face.",
+          "*** {{tact|end}}",
+          "** {{topt|quest=No|Actually, I don't need anything.}}",
+          "*** '''Player:''' Actually, I don't need anything.",
+          "*** {{tact|end}}"
+        ]
+      },
+      {
+        "line": 605,
+        "sha256": "53af831a92c13141bbc59e6442ff750b6db315db83767c613581267961b17737",
+        "insert_before": [
+          "* {{topt|cond=If the player needs a wig for Prince Ali Rescue:|Could you make other things apart from rope?}}",
+          "** '''Player:''' Could you make other things apart from rope?",
+          "** '''Ned:''' I'm sure I can. What are you thinking of?",
+          "** {{tselect|Select an Option}}",
+          "** {{topt|Could you knit me a sweater?}}",
+          "*** '''Player:''' Could you knit me a sweater?",
+          "*** '''Ned:''' Do I look like a member of a sewing circle? Be off wi' you. I have fought monsters that would turn your hair blue.",
+          "*** '''Ned:''' I don't need to be laughed at just 'cos I'm getting a bit old.",
+          "*** {{tact|end}}",
+          "** {{topt|How about some sort of wig?}}",
+          "*** '''Player:''' How about some sort of wig?",
+          "*** '''Ned:''' Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it.",
+          "*** {{tcond|If the player does not have three balls of wool:}}",
+          "**** '''Player:''' Great, I will get some. I think a wig would be useful.",
+          "**** {{tact|end}}",
+          "*** {{tcond|If the player has three balls of wool:}}",
+          "**** {{tselect|Select an Option}}",
+          "**** {{topt|I have them here. Please make me a wig.}}",
+          "***** '''Player:''' I have them here. Please make me a wig.",
+          "***** '''Ned:''' Okay, I'll have a go.",
+          "***** {{tbox|pic=Wig detail.png|Ned gives you a pretty good wig.}}",
+          "***** '''Ned:''' Here you go. How's that for a quick effort? Not bad I think!",
+          "***** '''Player:''' Thanks Ned. There's more to you than meets the eye.",
+          "***** {{tact|end}}",
+          "*** {{topt|Actually, I don't need one right now.}}",
+          "**** '''Player:''' Actually, I don't need one right now.",
+          "**** '''Ned:''' Fair enough.",
+          "**** {{tact|end}}",
+          "** {{topt|Could you repair the arrow holes in the back of my shirt?}}",
+          "*** '''Player:''' Could you repair the arrow holes in the back of my shirt?",
+          "*** '''Ned:''' Ah yes, it's a tough world these days. There's a few brave enough to attack from ten metres away.",
+          "*** {{tbox|Ned pulls out a needle and attacks your shirt.}}",
+          "*** '''Ned:''' There you go, good as new.",
+          "*** '''Player:''' Thanks Ned. Maybe next time they will attack me face to face.",
+          "*** {{tact|end}}",
+          "** {{topt|quest=No|Actually, I don't need anything.}}",
+          "*** '''Player:''' Actually, I don't need anything.",
+          "*** {{tact|end}}"
+        ]
+      }
+    ]
   }
 }
