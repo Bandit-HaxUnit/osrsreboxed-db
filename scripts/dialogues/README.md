@@ -5,6 +5,10 @@ Build with `python -m scripts.dialogues.update`. The collector fetches the wiki'
 and **Event transcript** categories, follows explicit transcript
 links, and fetches NPC identity pages named by transcripts. Cached revisions are
 reused; `--refresh` fetches them again. `--offline` rebuilds only from cached sources.
+An online run prunes `wiki-pages.json` to the NPC and pet categories and `quest-pages.json`
+to the listed transcripts and the pages they link, so a transcript the Wiki renamed or took out
+of its category is not exported again; a delisted page that is still linked is kept as a
+reference page. Calling `download()` for named titles adds or refreshes them and prunes nothing.
 A failed download does not publish a partial gameplay export. Explicitly missing
 wiki pages remain cached and unresolved; use `--refresh` to retry them.
 
