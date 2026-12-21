@@ -73,7 +73,8 @@ def clean(raw, colours=False):
             tag = colour_tag(template) if colours else None
             code.replace(template, f"{tag}{inner}</col>" if tag and inner else inner)
         elif name == "overhead" and template.has(1):
-            code.replace(template, clean(template.get(1).value, colours))
+            # Replacing parses again: "{{overhead|*Whistles*}}" would lose its first asterisk as a list marker.
+            code.replace(template, TEXT_START + clean(template.get(1).value, colours))
         elif name in ("sic", "^", "fact", "citation needed"):
             code.replace(template, "")
     # A <ref> is an editor's footnote, never speech: strip_code would keep its body.
@@ -86,7 +87,7 @@ def clean(raw, colours=False):
     for template in code.filter_templates(recursive=False):
         saved.append(str(template))
         code.replace(template, f"\ue000{len(saved)-1}\ue001")
-    text = code.strip_code().replace(TEXT_START, "", 1).strip()
+    text = code.strip_code().replace(TEXT_START, "").strip()
     for i, template in enumerate(saved):
         text = text.replace(f"\ue000{i}\ue001", template)
     return text

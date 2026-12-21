@@ -19,6 +19,12 @@ def test_speech_keeps_its_leading_asterisk_and_markup_is_still_stripped():
     assert clean("'''Bold''' *still*") == "Bold *still*"
 
 
+def test_an_overhead_line_keeps_its_leading_asterisk():
+    node = parse_step("'''Guard:''' {{overhead|*Whistles*}}", [], 1)
+    assert (node["text"], node["display"]) == ("*Whistles*", "overhead")
+    assert clean("{{overhead|*Snort*}} Go away.") == "*Snort* Go away."
+
+
 def test_citation_templates_are_not_spoken():
     assert clean("Ice Mountain.{{fact}}") == "Ice Mountain."
     assert clean("Level 42{{Fact|Confirm this}} Magic:") == "Level 42 Magic:"
