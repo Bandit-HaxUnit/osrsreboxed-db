@@ -87,7 +87,7 @@
                         "steps": [
                           {
                             "type": "call",
-                            "branch": "jump-c7e54f931da99b6e"
+                            "branch": "jump-9e5ce21aee745d07"
                           }
                         ]
                       }
@@ -96,6 +96,145 @@
                 ]
               }
             ]
+          },
+          {
+            "text": "Could you make other things apart from rope?",
+            "condition": "If the player needs a wig for Prince Ali Rescue:",
+            "steps": [
+              {
+                "player": "Could you make other things apart from rope?"
+              },
+              {
+                "npc": "I'm sure I can. What are you thinking of?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could you knit me a sweater?",
+                    "steps": [
+                      {
+                        "player": "Could you knit me a sweater?"
+                      },
+                      {
+                        "npc": "Do I look like a member of a sewing circle? Be off wi' you. I have fought monsters that would turn your hair blue."
+                      },
+                      {
+                        "npc": "I don't need to be laughed at just 'cos I'm getting a bit old."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "How about some sort of wig?",
+                    "steps": [
+                      {
+                        "player": "How about some sort of wig?"
+                      },
+                      {
+                        "npc": "Well... that's an interesting thought. Yes, I think I could do something. Give me three balls of wool and I might be able to do it."
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player does not have three balls of wool:",
+                        "steps": [
+                          {
+                            "player": "Great, I will get some. I think a wig would be useful."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "S6Wk50"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has three balls of wool:",
+                        "steps": [
+                          {
+                            "type": "choice",
+                            "options": [
+                              {
+                                "text": "I have them here. Please make me a wig.",
+                                "steps": [
+                                  {
+                                    "player": "I have them here. Please make me a wig."
+                                  },
+                                  {
+                                    "npc": "Okay, I'll have a go."
+                                  },
+                                  {
+                                    "type": "message",
+                                    "text": "Ned gives you a pretty good wig.",
+                                    "id": "TtiBoa"
+                                  },
+                                  {
+                                    "npc": "Here you go. How's that for a quick effort? Not bad I think!"
+                                  },
+                                  {
+                                    "player": "Thanks Ned. There's more to you than meets the eye."
+                                  },
+                                  {
+                                    "type": "end"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "id": "DvjKiV"
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Actually, I don't need one right now.",
+                            "steps": [
+                              {
+                                "player": "Actually, I don't need one right now."
+                              },
+                              {
+                                "npc": "Fair enough."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could you repair the arrow holes in the back of my shirt?",
+                    "steps": [
+                      {
+                        "player": "Could you repair the arrow holes in the back of my shirt?"
+                      },
+                      {
+                        "npc": "Ah yes, it's a tough world these days. There's a few brave enough to attack from ten metres away."
+                      },
+                      {
+                        "type": "message",
+                        "text": "Ned pulls out a needle and attacks your shirt.",
+                        "id": "6jD3jB"
+                      },
+                      {
+                        "npc": "There you go, good as new."
+                      },
+                      {
+                        "player": "Thanks Ned. Maybe next time they will attack me face to face."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Actually, I don't need anything.",
+                    "steps": [
+                      {
+                        "player": "Actually, I don't need anything."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "8s64ZN"
           },
           {
             "text": "Yes, I would like some rope.",
@@ -309,10 +448,10 @@
             ]
           },
           {
-            "text": "No thanks Ned, I don't need any.",
+            "text": "No thanks, Ned. I don't need any.",
             "steps": [
               {
-                "player": "No thanks Ned, I don't need any."
+                "player": "No thanks, Ned. I don't need any."
               },
               {
                 "npc": "Well, old Neddy is always here if you do. Tell your friends. I can always be using the business."
@@ -600,10 +739,7 @@
         ]
       }
     ],
-    "jump-c7e54f931da99b6e": [
-      {
-        "player": "No thanks Ned, I don't need any."
-      },
+    "jump-9e5ce21aee745d07": [
       {
         "npc": "Well, old Neddy is always here if you do. Tell your friends. I can always be using the business."
       },

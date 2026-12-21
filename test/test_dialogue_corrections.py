@@ -4135,3 +4135,38 @@ def test_recorded_topic_menus_come_back_without_the_topic_just_asked():
     # 1623-1777-1894; 711, ticks 9825-9951-10074).
     for page in ("Dusty Aliv", "Irene"):
         assert '"reference": "without"' not in json.dumps(dump[page]), page
+
+
+def test_ned_offers_the_wig_and_the_rope_on_every_page_that_greets_him():
+    # RSProx 900240 (revision 242) after Dragon Slayer I, 921038 (revision 243) during it.
+    records = json.loads((config.DOCS_PATH / "npc-dialogues.json").read_text())
+    pages = {
+        "after": records["Ned"]["variants"][
+            "standard-dialogue-after-completion-of-dragon-slayer-i"
+        ],
+        **{
+            name: records["Dragon Slayer I"]["variants"][name]
+            for name in (
+                "an-old-crandorian-ship-finding-a-willing-captain-ned",
+                "an-old-crandorian-ship-finding-a-willing-captain-talking-to-ned-again-if-the-player-wasn-t-ready-the-first-time",
+                "the-dragon-of-crandor-talking-to-ned-after-giving-him-the-crandor-map",
+            )
+        },
+    }
+    for name, steps in pages.items():
+        options = next(step for step in steps if step.get("type") == "choice")[
+            "options"
+        ]
+        texts = [option["text"] for option in options]
+        rope = options[texts.index("Yes, I would like some rope.")]
+        assert any("15 coins" in json.dumps(step) for step in rope["steps"]), name
+        assert texts[-1] == "No thanks, Ned. I don't need any.", name
+        wig = [option for option in options if "apart from rope" in option["text"]]
+        if name.endswith("map"):
+            assert not wig, name
+            continue
+        assert [option["condition"] for option in wig] == [
+            "If the player needs a wig for Prince Ali Rescue:"
+        ], name
+        assert texts.index(wig[0]["text"]) == 1, name
+        assert "three balls of wool" in json.dumps(wig[0]["steps"]), name
