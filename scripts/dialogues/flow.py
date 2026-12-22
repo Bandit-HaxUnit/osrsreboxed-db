@@ -948,12 +948,29 @@ def resolve_navigation(record, anchors=None):
                         if target:
                             break
             # The final alternative often spells out the continuation shared by
-            # earlier replies. Only borrow its explicit follow-up menu.
-            if target is None and not resumes_locally(steps, index):
+            # earlier replies: nested under its own "continue", or as its explicit
+            # follow-up menu. Only borrow one of those.
+            if (
+                target is None
+                and not node.get("steps")
+                and not resumes_locally(steps, index)
+            ):
                 alternatives = menu["options"]
                 at = alternatives.index(option)
                 for candidate in alternatives[at + 1 :]:
                     body = candidate.get("steps", [])
+                    target = next(
+                        (
+                            child["steps"]
+                            for child in body
+                            if child.get("type") == "jump"
+                            and child.get("reference") in ("continue", "continues")
+                            and child.get("steps")
+                        ),
+                        None,
+                    )
+                    if target:
+                        break
                     next_menu = next(
                         (
                             i
