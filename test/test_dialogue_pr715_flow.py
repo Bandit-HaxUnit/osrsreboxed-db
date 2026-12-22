@@ -91,8 +91,10 @@ def test_temple_acceptance_and_nested_below_keep_required_ids():
 def test_corsair_both_chompy_conditions_reach_the_shared_tail():
     record = exports()["The Corsair Curse"]
     variant = record["variants"]["colin-s-curse-returning-to-colin"]
-    first, second = variant[2], variant[3]
-    assert first["id"] == "q6KWx3" and second["id"] == "Kk6cWa"
+    # Colin's "What?" (rsprox 911356 tick 6047, 923595 tick 18154, 970603 tick 672) comes before the two conditions,
+    # so they are found by their ids, not their position.
+    by_id = {node.get("id"): node for node in variant if node.get("type") == "condition"}
+    first, second = by_id["q6KWx3"], by_id["Kk6cWa"]
     for condition in (first, second):
         expanded = list(nodes(record, condition["steps"]))
         assert not any(node.get("reference") == "below" for node in expanded)
