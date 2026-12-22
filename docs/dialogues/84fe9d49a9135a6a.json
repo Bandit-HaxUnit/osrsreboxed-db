@@ -1,0 +1,4222 @@
+{
+  "default": "starting-off",
+  "variants": {
+    "starting-off": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Greetings, adventurer. Captain Harlan, leader of the Lumbridge Guard, at your service. Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Do you need help with anything?",
+            "steps": [
+              {
+                "player": "Do you need help with anything?"
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Well, I do actually have a bounty available at the moment that you might be interested in. 1,000 coins to whoever can bring justice to some thieves that robbed the General Store.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "prompt": "Start the Mudfoot's Big Adventure quest?",
+                "options": [
+                  {
+                    "text": "Yes.",
+                    "steps": [
+                      {
+                        "player": "Sounds like a job for me. What do you know about these thieves?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "It happened in the night, so no one got a clear view, but a traveller passing through reckons he saw some of those goblins on the other side of the river playing with the stolen goods.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      },
+                      {
+                        "player": "I guess I'll start over there then."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Good luck, adventurer.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      }
+                    ],
+                    "hook": "quest:mudfoot-s-big-adventure:start",
+                    "quest": "Mudfoot's Big Adventure"
+                  },
+                  {
+                    "text": "No.",
+                    "steps": [
+                      {
+                        "player": "Sorry, but I don't think I can help with that right now."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Fair enough. Just let me know if you change your mind.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "About that cape you're wearing...",
+            "steps": [
+              {
+                "player": "About that cape you're wearing..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. What about it?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could I buy another one?",
+                    "steps": [
+                      {
+                        "player": "Could I buy another one?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Of course! However, there is a price for a cape like this. It will cost you 99,000 coins.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Sounds good to me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "t7WIzP"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "99,000 coins? That's too much for me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "Uj7sbB"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could I have another hood for mine?",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "0Rtx3u"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "MsSmCH"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-harlan-again-before-starting-the-quest": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Do you need help with anything?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "c0ywmv",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-6f9e75c6308b0acb"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "About that cape you're wearing...",
+            "steps": [
+              {
+                "player": "About that cape you're wearing..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. What about it?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could I buy another one?",
+                    "steps": [
+                      {
+                        "player": "Could I buy another one?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Of course! However, there is a price for a cape like this. It will cost you 99,000 coins.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Sounds good to me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "t7WIzP"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "99,000 coins? That's too much for me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "Uj7sbB"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could I have another hood for mine?",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "0Rtx3u"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "MsSmCH"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-harlan-again-after-starting-the-quest": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Could you remind me where those stolen goods were seen?",
+            "steps": [
+              {
+                "player": "Could you remind me where those stolen goods were seen?"
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "A traveller passing through reckons he saw some of those goblins on the other side of the river playing with them.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "player": "I see. Sounds like that's where I should start then."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Good luck, adventurer.",
+                "speaker_ids": [
+                  16821
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "About that cape you're wearing...",
+            "steps": [
+              {
+                "player": "About that cape you're wearing..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. What about it?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could I buy another one?",
+                    "steps": [
+                      {
+                        "player": "Could I buy another one?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Of course! However, there is a price for a cape like this. It will cost you 99,000 coins.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Sounds good to me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "t7WIzP"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "99,000 coins? That's too much for me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "Uj7sbB"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could I have another hood for mine?",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "0Rtx3u"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "MsSmCH"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-shop-keeper": [
+      {
+        "type": "line",
+        "speaker": "Shop keeper",
+        "text": "Can I help you at all?",
+        "speaker_ids": [
+          2813
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes please. What are you selling?",
+            "steps": [
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Lumbridge General Store",
+                "id": "9PFgqg"
+              }
+            ]
+          },
+          {
+            "text": "I'm looking into the recent robbery.",
+            "steps": [
+              {
+                "player": "I'm looking into the recent robbery."
+              },
+              {
+                "type": "line",
+                "speaker": "Shop keeper",
+                "text": "That's good to hear. Hopefully you can bring some quick justice to the thieves responsible!",
+                "speaker_ids": [
+                  2813
+                ]
+              },
+              {
+                "player": "I'm sure I will."
+              },
+              {
+                "type": "line",
+                "speaker": "Shop keeper",
+                "text": "Very good. Now, can I help you at all?",
+                "speaker_ids": [
+                  2813
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Yes please. What are you selling?",
+                    "steps": [
+                      {
+                        "type": "action",
+                        "action": "open_shop",
+                        "target": "Lumbridge General Store",
+                        "id": "9PFgqg"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No thanks.",
+                    "steps": [
+                      {
+                        "player": "No thanks."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "No thanks.",
+            "steps": [
+              {
+                "player": "No thanks."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-mudfoot": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Die, human, die!",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mudfoot hits the player for 0 damage.",
+        "id": "FrZJS0"
+      },
+      {
+        "player": "Er... What are you doing?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me killing you.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mudfoot hits the player for 0 damage.",
+        "id": "SQAXyJ"
+      },
+      {
+        "player": "You're not doing a very good job..."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Wrong. You dead now.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Okay... And why are you killing me?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me on quest.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "A quest?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes. Me going to be great goblin adventurer. Other goblins will call me Mudfoot the... good at quests.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "And what is this quest you're on?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me kill the nasty humans. Nasty humans rob other humans, but then they dump the stuff they rob here. Now we get blamed.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Wait, so it wasn't you goblins who robbed the General Store?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "No. We goblins innocent. We never rob, apart from all the other times when we did, but this not those times. This time we no do it.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Look, me have proof.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Mudfoot shows you a collection of items from the General Store.",
+        "id": "a9qe_v"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "See. We keep things safe. No touch them at all, apart from when Damptoes try to eat chisel, but he no do that again now. Eating chisel make him throw up and die.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "I see... Well, perhaps I can help you with your quest. I'm actually on a quest myself to find whoever robbed the General Store. Maybe we can work together?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Hmm... me not really need help. Me very good at quest...",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "But me generous also. Maybe me let human join as sidekick. Human can learn thing or two from Mudfoot.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "That sounds... wonderful. Where do we begin?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Other goblins see three humans who dump robbed stuff. We find all humans and make them dead. First one was man with bow. Other goblins see him go back across river. We find him there.",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the player has a follower:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "You pick up follower first. Me no follow you otherwise.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ],
+            "id": "xOVRKc"
+          },
+          {
+            "type": "end"
+          },
+          {
+            "type": "condition",
+            "text": "If the player does not have a follower:",
+            "id": "7OMDQE"
+          },
+          {
+            "player": "Alright, let's get going then."
+          },
+          {
+            "type": "line",
+            "speaker": "Mudfoot",
+            "text": "Okay. Me behind you.",
+            "speaker_ids": [
+              16829,
+              16830,
+              16831,
+              16832
+            ]
+          }
+        ],
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-mudfoot": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Where to, Mudfoot?",
+            "steps": [
+              {
+                "player": "Where to, Mudfoot?"
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Other goblins see man with bow go back across river from goblin house. We find him there.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I need to do something else.",
+            "steps": [
+              {
+                "player": "I need to do something else."
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Okay. Me meet you back outside goblin house when you done.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-mudfoot-when-straying-too-far": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me no want go this way. Me meet you back outside goblin house.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-bartender": [
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "No goblins in the pub please!",
+        "speaker_ids": [
+          7546
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay, me go. Goblins have better super secret pub anyway.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-bob": [
+      {
+        "type": "line",
+        "speaker": "Bob",
+        "text": "A goblin? Get out! Get out! Get out!",
+        "speaker_ids": [
+          10619
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Stupid human have no manners. You need learn to say please.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-border-guard": [
+      {
+        "type": "line",
+        "speaker": "Border Guard",
+        "text": "No goblins allowed! Be gone with you!",
+        "speaker_ids": [
+          4287,
+          4288
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Rude. Me no want go through stupid gate anyway.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-cook": [
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "A goblin? I don't think you should be in here...",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay, but cook man just scared that me cook better than him.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-duke-horacio": [
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "What's this goblin doing in the castle? Remove it at once!",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Fine. Castle rubbish anyway.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-father-aereck": [
+      {
+        "type": "line",
+        "speaker": "Father Aereck",
+        "text": "No goblins in the church please!",
+        "speaker_ids": [
+          2812
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Church? Sorry, me thought this poo pile. That what it look like. Rubbish church for rubbish god.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-father-urhney": [
+      {
+        "type": "line",
+        "speaker": "Father Urhney",
+        "text": "Go away! I'm meditating!",
+        "speaker_ids": [
+          923
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Meditating? Stupid humans with stupid word for thinking hard. Be more like goblin. We never think hard.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-feoras": [
+      {
+        "type": "line",
+        "speaker": "Feoras",
+        "text": "Oh... you have a goblin with you... Er... What can I do for you?",
+        "speaker_ids": [
+          3224,
+          16806
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What do you have for sale?",
+            "steps": [
+              {
+                "player": "What do you have for sale?"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Not much compared to the bigger shops up in Varrock, but maybe something will still take your fancy. Why don't you take a look?",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Lumbridge Blacksmith",
+                "id": "etgLb5"
+              }
+            ]
+          },
+          {
+            "text": "Could you give me some smithing advice?",
+            "steps": [
+              {
+                "player": "Could you give me some smithing advice?"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Absolutely! Smithing is the art of making weapons and armour from metal. While you can always buy the equipment you need from shops like mine, it's often beneficial to know how to make your own.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Now, to get started, you're going to want to get yourself some ore. You can either buy it or mine it yourself. If you do decide to mine it, the mine south of Lumbridge is a good place to start.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Ores can be mined at mining sites, provided you have a pickaxe. To find a mining site, just look for the relevant icon on your map.",
+                "id": "2ZLLua"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Once you have some ore, you'll want to use a furnace, like this one here, to smelt it into bars.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Ores can be smelted into bars at a furnace. To find a furnace, just look for the relevant icon on your map.",
+                "id": "gx445-"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Once you've got your bars, you can then smith them into weapons and armour. To do so, just take a hammer and the bars to an anvil.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Metal bars can be smithed into weapons and armour at an anvil, provided you have a hammer. To find an anvil, just look for the relevant icon on your map.",
+                "id": "uZMdUf"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Feel free to use my furnace or anvil any time you like. I should warn you though, my anvil is getting a bit old. I've found it's only good enough for smithing with bronze these days.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "If you want to work with any other kind of metal, you'll need to find a better anvil. That shouldn't be too hard. For example, I know Varrock has plenty.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Anyway, I think that covers everything you need to get started, though I'm sure you'll end up learning plenty more as you progress.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "To learn more about Smithing, see the guide for it in the Skills panel.",
+                "id": "YWNnKd"
+              },
+              {
+                "player": "Great! Thanks for the help."
+              },
+              {
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "n3A566"
+                  }
+                ],
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Don't mention it. Now, is there anything else I can do for you?",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Could I have a hammer?",
+            "steps": [
+              {
+                "player": "Could I have a hammer?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has room in their inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Feoras",
+                    "text": "Yes, I have a spare one here.",
+                    "speaker_ids": [
+                      3224,
+                      16806
+                    ]
+                  },
+                  {
+                    "type": "message",
+                    "text": "Feoras gives you a hammer.",
+                    "id": "eu_btY"
+                  }
+                ],
+                "id": "ZLjr5d"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have room in their inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Feoras",
+                    "text": "Well, I do have one spare, but it doesn't look like you have room to carry it.",
+                    "speaker_ids": [
+                      3224,
+                      16806
+                    ]
+                  }
+                ],
+                "id": "Z74oMV"
+              }
+            ]
+          },
+          {
+            "text": "Nothing, thanks.",
+            "steps": [
+              {
+                "player": "Nothing, thanks."
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Fair enough.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-fred-the-farmer": [
+      {
+        "type": "line",
+        "speaker": "Fred the Farmer",
+        "text": "Hey! Get out of here!",
+        "speaker_ids": [
+          732
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Fine. Your farm rubbish anyway. You so rubbish you not even got rid of weird not-sheep outside.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-hans": [
+      {
+        "type": "line",
+        "speaker": "Hans",
+        "text": "Oh, a goblin... Hello there, goblin.",
+        "speaker_ids": [
+          3105
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Hello. You walk a lot.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hans",
+        "text": "Yes, I suppose I do.",
+        "speaker_ids": [
+          3105
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "That good. Walking a lot stop you being fat.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hans",
+        "text": "Yes... I guess you're right.",
+        "speaker_ids": [
+          3105
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-millie-miller": [
+      {
+        "type": "line",
+        "speaker": "Millie Miller",
+        "text": "Oh, sorry, but we don't really want goblins in here...",
+        "speaker_ids": [
+          4627
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Loss for you. Goblins way better than humans.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-shop-keeper-or-assistant": [
+      {
+        "type": "line",
+        "speaker": "Shop keeper",
+        "text": "Hey, it's one of the goblins that robbed us. Get out!",
+        "speaker_ids": [
+          2813
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "We no even rob you! You be nice, or you never get back things that we no rob.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-sigmund": [
+      {
+        "type": "line",
+        "speaker": "Sigmund",
+        "text": "Get this monster away from me!",
+        "speaker_ids": [
+          990,
+          991,
+          992,
+          993,
+          994,
+          4328,
+          5139,
+          5142,
+          5143,
+          5144,
+          5145,
+          5146,
+          5322,
+          5323,
+          5329
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Ha! You scared of goblin? Stupid human is stupid wimp.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-captain-harlan": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "So, about those thieves...",
+            "steps": [
+              {
+                "player": "So, about those thieves..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "You seem to have a goblin with you. Is he one of them?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "player": "No. It seems things might not be as simple as we first thought. I'll let you know once I've learnt more."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Very well...",
+                "speaker_ids": [
+                  16821
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "About that cape you're wearing...",
+            "steps": [
+              {
+                "player": "About that cape you're wearing..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. What about it?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could I buy another one?",
+                    "steps": [
+                      {
+                        "player": "Could I buy another one?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Of course! However, there is a price for a cape like this. It will cost you 99,000 coins.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Sounds good to me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "t7WIzP"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "99,000 coins? That's too much for me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "Uj7sbB"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could I have another hood for mine?",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "0Rtx3u"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "MsSmCH"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-npcs-while-mudfoot-is-following-talking-to-captain-harlan-again": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "So, about those thieves...",
+            "steps": [
+              {
+                "player": "So, about those thieves..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "You still have that goblin with you. Have you worked out what's going on yet.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "player": "No, but I'll let you know once I've learnt more."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Very well...",
+                "speaker_ids": [
+                  16821
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "About that cape you're wearing...",
+            "steps": [
+              {
+                "player": "About that cape you're wearing..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. What about it?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could I buy another one?",
+                    "steps": [
+                      {
+                        "player": "Could I buy another one?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Of course! However, there is a price for a cape like this. It will cost you 99,000 coins.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Sounds good to me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "t7WIzP"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "99,000 coins? That's too much for me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "Uj7sbB"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could I have another hood for mine?",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "0Rtx3u"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "MsSmCH"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-captain-harlan-again-without-mudfoot": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "So, about those thieves...",
+            "steps": [
+              {
+                "player": "So, about those thieves..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. How goes your search?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "player": "It seems things might not be as simple as we first thought. I'll let you know once I've learnt more."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Very well. Good luck, adventurer.",
+                "speaker_ids": [
+                  16821
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "About that cape you're wearing...",
+            "steps": [
+              {
+                "player": "About that cape you're wearing..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. What about it?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could I buy another one?",
+                    "steps": [
+                      {
+                        "player": "Could I buy another one?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Of course! However, there is a price for a cape like this. It will cost you 99,000 coins.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Sounds good to me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "t7WIzP"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "99,000 coins? That's too much for me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "Uj7sbB"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could I have another hood for mine?",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "0Rtx3u"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "MsSmCH"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-mudfoot-again-after-he-is-sent-away": [
+      {
+        "player": "Okay, Mudfoot... We need to find whoever robbed the General Store. Where do we begin?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Other goblins see three humans who dump robbed stuff. We find all humans and make them dead. First one was man with bow. Other goblins see him go back across river. We find him there.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Alright, let's get going then."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me behind you.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "approaching-the-outlaw": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Look, that him there!",
+        "presentation": "overhead",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "approaching-the-outlaw-talking-to-mudfoot-near-the-outlaw": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Where to, Mudfoot?",
+            "steps": [
+              {
+                "player": "Where to, Mudfoot?"
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Look, that him right there. We kill now.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I need to do something else.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "U66Ddt",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-5df14c99a690b616"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "approaching-the-outlaw-attempting-to-confront-the-outlaw-without-mudfoot": [
+      {
+        "player": "Hmm... I should go and get Mudfoot first."
+      }
+    ],
+    "approaching-the-outlaw-confronting-the-outlaw": [
+      {
+        "type": "line",
+        "speaker": "Outlaw",
+        "text": "Er... What is this?",
+        "speaker_ids": [
+          16835,
+          16836,
+          16837,
+          16839,
+          16840,
+          16842,
+          16843
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Evil human! Mudfoot kill you now!",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mudfoot attacks the outlaw, dealing 0 damage.",
+        "id": "GXVb6b"
+      },
+      {
+        "type": "line",
+        "speaker": "Outlaw",
+        "text": "...",
+        "speaker_ids": [
+          16835,
+          16836,
+          16837,
+          16839,
+          16840,
+          16842,
+          16843
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Outlaw",
+        "text": "Okay... Good luck with that...",
+        "speaker_ids": [
+          16835,
+          16836,
+          16837,
+          16839,
+          16840,
+          16842,
+          16843
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The outlaw walks away.",
+        "id": "COG_iO"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me no understand. Why no work?",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Captain Harlan approaches the player and Mudfoot.",
+        "id": "VU5xII"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "What's happening here? What's all the commotion?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player didn't speak with Captain Harlan with Mudfoot before:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Captain Harlan",
+            "text": "A goblin? Is this the one responsible for the robbery, adventurer?",
+            "speaker_ids": [
+              16821
+            ]
+          },
+          {
+            "player": "As it turns out, no. Mudfoot here is actually trying to deal with the thieves as well."
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "6ic7Hp"
+          }
+        ],
+        "id": "BKC9wA"
+      },
+      {
+        "type": "condition",
+        "text": "If the player spoke with Captain Harlan with Mudfoot before:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Captain Harlan",
+            "text": "Adventurer? You still have that goblin with you. What's going on?",
+            "speaker_ids": [
+              16821
+            ]
+          },
+          {
+            "player": "Well, as it turns out, Mudfoot here is actually trying to deal with the thieves as well."
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "GkUqDZ"
+          }
+        ],
+        "id": "g4t6Vl"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "He is?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes. Nasty humans try to frame innocent goblins. Me here to stop them. Me make them go dead.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "You killed them?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "player": "Not yet. Mudfoot seems to be having some... difficulties with that."
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "I see... In that case, come. Let us discuss this further.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Captain Harlan returns to his post, followed by the player and Mudfoot. The cutscene ends.",
+        "id": "JjwF9P"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Right, regarding these thieves... You said that your goblin friend wasn't able to kill them?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me try hit them with big hammer, but it no work.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "I see. Did they have armour?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "player": "Yes, the armour of a ranger."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes, ranger. Other goblins tell me rangers die best when you hit them up close. That what me do. Go close and big smack.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Ah... Tell me... Mudfoot... have you heard of something called the combat triangle?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Triangle? Like roof?",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Yes, sometimes...",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Anyway, when those goblin friends of yours told you that melee works best against a ranger, that's what they were referring to.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "But why triangle?",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Well, melee often works best against an opponent using ranged, ranged typically works best when fighting an opponent using magic, and magic is normally the best option when fighting someone using melee.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "But that what me do. Me do the close up hit. Why no work?",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "The combat triangle isn't the only thing to consider when taking on a foe. The way that you're attacking is also important. Take melee for example. You have crushing attacks, slashing attacks and stabbing attacks.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Oh, me like to do big crush best. That why me have big hammer.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Indeed, but the armour typically worn by a ranger is quite resilient to crushing attacks. You'll likely find you have better luck with a stabbing attack instead.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Of course, for that, you'll need the right weapon. As you've already noted, something like a warhammer works well for crushing, but if your aim is to stab, a weapon like a dagger or shortsword will work best.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "So me go get big poker, then nasty bow man die?",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Well, there are no guarantees of course, but it will definitely improve your odds.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes... Me know all this already of course. Me just pretended not to so trusty human sidekick can do learning. Me know human afraid to ask for help.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "That's not-"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "It okay though. This why human sidekick and me in charge.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Hmm... Shall we go and find that outlaw and try again?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes! They go north towards that windmill. Me go grab poker and meet sidekick there. You make sure you grab poker as well.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "I can sort you out with a suitable weapon if needed, adventurer. Alternatively, the local blacksmith should be able to sell you one, or give you some advice on making your own.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Weapon good. No steal one though. Stealing bad, as Mudfoot always say, apart from when it okay, which isn't now.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Words to live by... Anything else we should grab before we do this?"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Given you're going into a fight, some food would be wise.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "This true. Food make you feel better if you get hit, but me never get hit, so me never need food.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "If you say so."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay, time to go now.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Mudfoot departs.",
+        "id": "9mQBxZ"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "It seems you know what you need to do next. Good luck, adventurer.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Could you run me through combat basics again?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "TH5ouI",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-15ca1efa393c9f79"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Could I have a weapon for stabbing?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "wn_D1a",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-235528a264da6cf3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Thanks. I'd best get going.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "below",
+                "id": "sDpGuR"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "approaching-the-outlaw-talking-to-captain-harlan-again": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "So, about those thieves...",
+            "steps": [
+              {
+                "player": "So, about those thieves..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. Your goblin friend said you should meet him up near the windmill, north of here. Don't forget to take an appropriate weapon as well. You'll want something that can stab, like a dagger or a shortsword.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "If needed, I can sort you out with a suitable weapon. Alternatively, the blacksmith should be able to sell you one, or give you some advice on making your own. Oh, and you should probably take some food as well.",
+                "steps": [
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Could you run me through combat basics again?",
+                        "steps": [
+                          {
+                            "player": "Could you run me through combat basics again?"
+                          },
+                          {
+                            "type": "reference",
+                            "target": "Transcript:Captain Harlan",
+                            "section": "",
+                            "text": "Continues in Transcript:Captain Harlan",
+                            "id": "PJQF_d",
+                            "resolved": false,
+                            "page_available": true
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Could I have a weapon for stabbing?",
+                        "steps": [
+                          {
+                            "player": "Could I have a weapon for stabbing?"
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player has not received any items in the last 30 minutes:",
+                            "steps": [
+                              {
+                                "type": "line",
+                                "speaker": "Captain Harlan",
+                                "text": "Of course!",
+                                "steps": [
+                                  {
+                                    "type": "reference",
+                                    "target": "Transcript:Captain Harlan",
+                                    "section": "",
+                                    "text": "Continues in Transcript:Captain Harlan",
+                                    "id": "l4E_jT",
+                                    "resolved": false,
+                                    "page_available": true
+                                  },
+                                  {
+                                    "player": "Thanks. I'd best get going."
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Captain Harlan",
+                                    "text": "Good luck, adventurer.",
+                                    "speaker_ids": [
+                                      16821
+                                    ]
+                                  },
+                                  {
+                                    "type": "end"
+                                  }
+                                ],
+                                "speaker_ids": [
+                                  16821
+                                ]
+                              }
+                            ],
+                            "id": "mO2iMk"
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player has already received any items in the last 30 minutes",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "lajCxQ"
+                              }
+                            ],
+                            "id": "4pjJy0"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I'd best get going.",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "murA1v"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "speaker_ids": [
+                  16821
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "About that cape you're wearing...",
+            "steps": [
+              {
+                "player": "About that cape you're wearing..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. What about it?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could I buy another one?",
+                    "steps": [
+                      {
+                        "player": "Could I buy another one?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Captain Harlan",
+                        "text": "Of course! However, there is a price for a cape like this. It will cost you 99,000 coins.",
+                        "speaker_ids": [
+                          16821
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Sounds good to me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "t7WIzP"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "99,000 coins? That's too much for me.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "Uj7sbB"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could I have another hood for mine?",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "0Rtx3u"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "MsSmCH"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "approaching-the-outlaw-confronting-the-ranging-outlaw-again": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Look. Nasty human over there. Kill time now.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player isn't using a stab weapon:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mudfoot",
+            "text": "Stupid human no listen. You need to have weapon that do stab.",
+            "presentation": "overhead",
+            "speaker_ids": [
+              16829,
+              16830,
+              16831,
+              16832
+            ]
+          }
+        ],
+        "id": "mKEglQ"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is using slash style with a weapon that can also stab:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mudfoot",
+            "text": "Stupid human no listen. You need to do stab, not slash.",
+            "presentation": "overhead",
+            "speaker_ids": [
+              16829,
+              16830,
+              16831,
+              16832
+            ]
+          }
+        ],
+        "id": "uTayku"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is using crush style with a weapon that can also stab:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mudfoot",
+            "text": "Stupid human no listen. You need to do stab, not crush.",
+            "presentation": "overhead",
+            "speaker_ids": [
+              16829,
+              16830,
+              16831,
+              16832
+            ]
+          }
+        ],
+        "id": "-wjtfA"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is using ranged or magic:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mudfoot",
+            "text": "Human being stupid. You meant to be doing close up stabby hits.",
+            "presentation": "overhead",
+            "speaker_ids": [
+              16829,
+              16830,
+              16831,
+              16832
+            ]
+          }
+        ],
+        "id": "ZmNqUx"
+      },
+      {
+        "type": "condition",
+        "text": "If the player drops to 3 or less health:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "AlldZ7"
+          }
+        ],
+        "id": "-6X3Id"
+      }
+    ],
+    "approaching-the-outlaw-after-the-battle": [
+      {
+        "player": "Right, that's the first one of those outlaws dealt with."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes, we do good work making them dead. Me do good work especially, but human not bad either.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Thanks... So, what's next?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Other goblins tell me about next thief. They say she carry big stick that make air go magic.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "So she's a mage. That means we'll want to use ranged against her."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes, that why me bring best ranged weapon of all: rocks.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Rocks?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me throw them hard. Harder me throw, more death happen.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "I see... I think I'll stick to a bow."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes, bow okay as well, but not as good as rocks. Maybe you use bow that first thief had, or maybe guard man tell you how to get one.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "And once we're ready, where do we find this mage?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Other goblins say they see her by ruined building, west of shop.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "So directly south of here. In that case, shall we get going?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me behind you.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "approaching-the-outlaw-talking-to-mudfoot-again": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Where to, Mudfoot?",
+            "steps": [
+              {
+                "player": "Where to, Mudfoot?"
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Other goblins say they see next thief by ruined building, west of shop. They say she use big stick that make air go magic.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I need to do something else.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "VcyUFP"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "approaching-the-outlaw-talking-to-mudfoot-when-straying-too-far": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me no want go this way. Me meet you back outside windmill.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "approaching-the-outlaw-talking-to-mudfoot-again-after-he-is-sent-away": [
+      {
+        "player": "Ready to continue, Mudfoot?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes. Other goblins say they see next thief by ruined building, west of shop. They say she use big stick that make air go magic.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "So directly south of here. In that case, shall we get going?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me behind you.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "approaching-the-outlaw-talking-to-captain-harlan": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "So, about those thieves...",
+            "steps": [
+              {
+                "player": "So, about those thieves..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. How goes your hunt?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "player": "The first one has been dealt with. We're now moving on to the second. Apparently, this one is a mage."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, well you'll want to make sure you have a ranged weapon then.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could you run me through combat basics again?",
+                    "steps": [
+                      {
+                        "player": "Could you run me through combat basics again?"
+                      },
+                      {
+                        "type": "jump",
+                        "id": "5P3IS-",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-15ca1efa393c9f79"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Do you have a spare ranged weapon?",
+                    "steps": [
+                      {
+                        "player": "Do you have a spare ranged weapon?",
+                        "steps": [
+                          {
+                            "type": "condition",
+                            "text": "If the player has not received any items in the last 30 minutes:",
+                            "steps": [
+                              {
+                                "type": "line",
+                                "speaker": "Captain Harlan",
+                                "text": "I do indeed!",
+                                "speaker_ids": [
+                                  16821
+                                ]
+                              },
+                              {
+                                "type": "reference",
+                                "target": "Transcript:Captain Harlan",
+                                "section": "",
+                                "text": "Continues in Transcript:Captain Harlan",
+                                "id": "co1GBQ",
+                                "resolved": false,
+                                "page_available": true
+                              },
+                              {
+                                "player": "Thanks. I'd best get going."
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Captain Harlan",
+                                "text": "Good luck, adventurer.",
+                                "speaker_ids": [
+                                  16821
+                                ]
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "dwwt0P"
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player has already received any items in the last 30 minutes",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "lajCxQ"
+                              }
+                            ],
+                            "id": "BsNWxB"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "More options..."
+          }
+        ]
+      }
+    ],
+    "approaching-the-mage-outlaw": [
+      {
+        "type": "unavailable",
+        "id": "zJTyaf"
+      }
+    ],
+    "approaching-the-mage-outlaw-talking-to-mudfoot-near-the-mage-outlaw": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Where to, Mudfoot?",
+            "steps": [
+              {
+                "player": "Where to, Mudfoot?"
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Look! There she is! Time for kill!",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I need to do something else.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "VcyUFP"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "approaching-the-mage-outlaw-attempting-to-confront-the-mage-outlaw-without-mudfoot": [
+      {
+        "player": "Hmm... I should talk to Mudfoot first."
+      }
+    ],
+    "approaching-the-mage-outlaw-confronting-the-maging-outlaw": [
+      {
+        "type": "unavailable",
+        "id": "85U1Tf"
+      },
+      {
+        "type": "unavailable",
+        "id": "agm5hY"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is using magic:",
+        "steps": [
+          {
+            "type": "unavailable",
+            "id": "b_typb"
+          }
+        ],
+        "id": "5Kq7YW"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is using melee:",
+        "steps": [
+          {
+            "type": "unavailable",
+            "id": "alpBOs"
+          }
+        ],
+        "id": "qqo0_U"
+      },
+      {
+        "type": "condition",
+        "text": "If the player drops to 3 or less health:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "AlldZ7"
+          }
+        ],
+        "id": "mxtbkp"
+      }
+    ],
+    "approaching-the-mage-outlaw-after-the-battle": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Another nasty thief go dead!",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "She mentioned H.A.M."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Nasty human must be member of nasty group. Always calling goblins monsters. We no monsters... apart from maybe Dungface. He once kill chicken just because it lay egg on his foot.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "I suppose this explains why they were trying to frame you."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me impossible to frame. Rattrap try it once, but he fail. Me too wriggly.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "What?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Humans silly anyway. They no consider powerful hero like Mudfoot! Me on quest to stop all the nasty humans.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Well, on that note, just one left to go. What do you know about the last thief?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Other goblins say this one great warrior, but not as great as me.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Meaning they're using melee, so we need to use magic."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Magic? Me try that once. They say to cast spell you wave hands, but me just wave big hammer instead. Work just as good.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Are you sure?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes. That why me stick with spear. This good for us though. Goblins say human do big religion.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Big religion?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "He pray to his stupid god to help him. Means he protected. You do close up poke, he pray to stop close up poke. You do far away throw, he pray to stop far away throw.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "But he stupid. He no have good god like goblins have Big High War God. His god have short attention span and only listen to one prayer at time. If me use spear and you use fancy magic, he can't stop both.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "I see. Sounds like we have a plan then."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes, best plan. You get yourself magic stick. Take one from dead magic woman, or maybe guard man help. Then we kill last thief. Other goblins see him down in graveyard.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "So south east of here. Shall we get going?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me behind you.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "approaching-the-mage-outlaw-talking-to-mudfoot-again": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Where to, Mudfoot?",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Other goblins say they see last thief in graveyard. He big warrior, but he also like to pray to stupid god.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I need to do something else.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "N_IY8h"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "approaching-the-mage-outlaw-talking-to-mudfoot-when-straying-too-far": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me no want go this way. Me meet you back outside ruined building behind castle.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "approaching-the-mage-outlaw-talking-to-mudfoot-again-after-he-is-sent-away": [
+      {
+        "player": "Ready to continue, Mudfoot?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes. Other goblins see last thief in graveyard. He big warrior, but he also like to pray to stupid god.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "So south east of here. Shall we get going?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me behind you.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "approaching-the-mage-outlaw-talking-to-captain-harlan": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "So, about those thieves...",
+            "steps": [
+              {
+                "player": "So, about those thieves..."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, yes. How goes your hunt?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "player": "The first two have been dealt with. We're now moving on to the last one. Apparently, this one is a warrior, but one that uses prayers to help protect himself in battle."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Ah, well against a warrior, magic will work best, but you'll likely also need a second attack style to overcome his prayers.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "player": "Yes, Mudfoot's going to use melee while I use magic."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Very good.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Could you run me through combat basics again?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "7xQY_F",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-15ca1efa393c9f79"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Do you have a spare magic weapon?",
+                    "steps": [
+                      {
+                        "player": "Do you have a spare magic weapon?",
+                        "steps": [
+                          {
+                            "type": "condition",
+                            "text": "If the player has not received any items in the last 30 minutes:",
+                            "steps": [
+                              {
+                                "type": "line",
+                                "speaker": "Captain Harlan",
+                                "text": "I do indeed!",
+                                "speaker_ids": [
+                                  16821
+                                ]
+                              },
+                              {
+                                "type": "reference",
+                                "target": "Transcript:Captain Harlan",
+                                "section": "",
+                                "text": "Continues in Transcript:Captain Harlan",
+                                "id": "bv3yXZ",
+                                "resolved": false,
+                                "page_available": true
+                              },
+                              {
+                                "player": "Thanks. I'd best get going."
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Captain Harlan",
+                                "text": "Good luck, adventurer.",
+                                "speaker_ids": [
+                                  16821
+                                ]
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "SNyuiA"
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player has already received any items in the last 30 minutes",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "lajCxQ"
+                              }
+                            ],
+                            "id": "cott4x"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'd best get going.",
+                    "steps": [
+                      {
+                        "type": "call",
+                        "branch": "murA1v"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "Could you give me some combat advice?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "AN1bXv"
+              }
+            ]
+          },
+          {
+            "text": "More options..."
+          }
+        ]
+      }
+    ],
+    "confronting-the-armoured-outlaw": [
+      {
+        "type": "unavailable",
+        "id": "_aOLE_"
+      }
+    ],
+    "confronting-the-armoured-outlaw-talking-to-mudfoot-near-the-armoured-outlaw": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Where to, Mudfoot?",
+            "steps": [
+              {
+                "player": "Where to, Mudfoot?"
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Look! He right there! We kill now!",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I need to do something else.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "N_IY8h"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "confronting-the-armoured-outlaw-attempting-to-confront-the-armoured-outlaw-without-mudfoot": [
+      {
+        "player": "Hmm... I should go and get Mudfoot first."
+      }
+    ],
+    "confronting-the-armoured-outlaw-during-the-battle": [
+      {
+        "type": "unavailable",
+        "id": "g-5a08"
+      },
+      {
+        "type": "unavailable",
+        "id": "ul_vxC"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is using ranged:",
+        "steps": [
+          {
+            "type": "unavailable",
+            "id": "Qg32Ht"
+          }
+        ],
+        "id": "N01-Dd"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is using melee:",
+        "steps": [
+          {
+            "type": "unavailable",
+            "id": "FcQ-16"
+          }
+        ],
+        "id": "IxjVNR"
+      },
+      {
+        "type": "condition",
+        "text": "If the player drops to 3 or less health:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "AlldZ7"
+          }
+        ],
+        "id": "0Pmz4P"
+      }
+    ],
+    "confronting-the-armoured-outlaw-after-the-battle": [
+      {
+        "player": "That's the last of those thieves dealt with!"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Stupid humans should never have crossed Mudfoot the good at quests. Guard man will want to know about good job. He probably clap for us. Humans like clapping.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Shall we go tell him then?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me behind you.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "confronting-the-armoured-outlaw-talking-to-mudfoot": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What now, Mudfoot?",
+            "steps": [
+              {
+                "player": "What now, Mudfoot?"
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "We should go tell guard man that nasty thieves have gone dead.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I need to do something else.",
+            "steps": [
+              {
+                "player": "I need to do something else."
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Okay. Me meet you back in graveyard when you done.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "confronting-the-armoured-outlaw-talking-to-mudfoot-when-straying-too-far": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Me no want go this way. Me meet you back in graveyard.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "confronting-the-armoured-outlaw-talking-to-mudfoot-again-after-he-is-sent-away": [
+      {
+        "player": "Ready to continue, Mudfoot?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Yes. Guard man will want to know about good job.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "player": "Agreed. Shall we go tell him?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me behind you.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "finishing-up": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Hello again, adventurer, Is there anything I can do for you?",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "All of those thieves have been dealt with.",
+            "steps": [
+              {
+                "player": "All of those thieves have been dealt with."
+              },
+              {
+                "type": "condition",
+                "text": "If the player has Mudfoot with them:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Captain Harlan",
+                    "text": "Excellent! Did you manage to work out why they did it?",
+                    "speaker_ids": [
+                      16821
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "HYG9uN"
+                  }
+                ],
+                "id": "GxWCqk"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have Mudfoot with them:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Captain Harlan",
+                    "text": "Excellent! Why don't you go and fetch your goblin friend, and then we can discuss your reward.",
+                    "speaker_ids": [
+                      16821
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "yu25pk"
+              },
+              {
+                "player": "It seems they were trying to stir up trouble and frame the goblins for it. At least one of them was a H.A.M. supporter, or maybe a full member."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "I see... It seems H.A.M. are starting to become more problematic. That is unfortunate...",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Anyway, that's one for me to worry about. Shall we get you sorted out with your reward?",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Yes, reward good. Me also give back stolen items. Me take good care of them. Nothing missing at all. Me check two times.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Mudfoot gives Captain Harlan the items from the General Store.",
+                "id": "y2FVgD"
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Many thanks. Now, the bounty was for 1,000 coins, so that's 500 coins each.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "500? But me the boss. Human just trusty sidekick. Me should get more money. Bigger money too. Boss always bigger than sidekick, so money be bigger to match.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              },
+              {
+                "player": "Mudfoot..."
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Hmm... But me suppose you do good job. Me actually quite proud of sidekick. Not as proud as me am of me, but still close. One day you maybe be as good at quests as me.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Okay, just this once, sidekick can have full 500.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Captain Harlan gives Mudfoot his half of the bounty.",
+                "id": "ay8Fns"
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Okay, me go now. Time to find new quest. Maybe me solve big mystery this time.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              },
+              {
+                "player": "What kind of mystery?"
+              },
+              {
+                "type": "line",
+                "speaker": "Mudfoot",
+                "text": "Me no know. That why it mystery. Bye now.",
+                "speaker_ids": [
+                  16829,
+                  16830,
+                  16831,
+                  16832
+                ]
+              },
+              {
+                "player": "See you around, Mudfoot."
+              },
+              {
+                "type": "message",
+                "text": "Mudfoot departs.",
+                "id": "YT94sC"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has no inventory space:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Captain Harlan",
+                    "text": "Right then... Let's get you sorted with your half of the bounty. Alongside the coins I promised, I also have some lamps here that I think you'll find useful. I just need you to make some space for them.",
+                    "speaker_ids": [
+                      16821
+                    ]
+                  },
+                  {
+                    "player": "Okay, I'll be back shortly."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "4WYuOR"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has inventory space:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Captain Harlan",
+                    "text": "Right then... Thanks for all of your help with those thieves, adventurer. Here's your half of the bounty, along with some lamps that I think you'll find useful. All the best!",
+                    "speaker_ids": [
+                      16821
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  },
+                  {
+                    "type": "action",
+                    "text": "Quest complete!",
+                    "id": "_EGYo4"
+                  }
+                ],
+                "id": "dFEx8Q"
+              }
+            ]
+          },
+          {
+            "text": "If you lead the Lumbridge Guard, where are the other guards?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "0JnYK7"
+              }
+            ]
+          },
+          {
+            "text": "Could you give me some combat advice?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "AN1bXv"
+              }
+            ]
+          },
+          {
+            "text": "More options..."
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "jump-6f9e75c6308b0acb": [
+      {
+        "player": "Do you need help with anything?"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Well, I do actually have a bounty available at the moment that you might be interested in. 1,000 coins to whoever can bring justice to some thieves that robbed the General Store.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "Start the Mudfoot's Big Adventure quest?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "player": "Sounds like a job for me. What do you know about these thieves?"
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "It happened in the night, so no one got a clear view, but a traveller passing through reckons he saw some of those goblins on the other side of the river playing with the stolen goods.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "player": "I guess I'll start over there then."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Good luck, adventurer.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "hook": "quest:mudfoot-s-big-adventure:start",
+            "quest": "Mudfoot's Big Adventure"
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "player": "Sorry, but I don't think I can help with that right now."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Fair enough. Just let me know if you change your mind.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "end"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-5df14c99a690b616": [
+      {
+        "player": "I need to do something else."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me meet you back outside goblin house when you done.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-15ca1efa393c9f79": [
+      {
+        "type": "reference",
+        "target": "Transcript:Captain Harlan",
+        "section": "",
+        "text": "Continues in Transcript:Captain Harlan",
+        "id": "PJQF_d",
+        "resolved": false,
+        "page_available": true
+      }
+    ],
+    "jump-235528a264da6cf3": [
+      {
+        "player": "Could I have a weapon for stabbing?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has not received any items in the last 30 minutes:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Captain Harlan",
+            "text": "Of course!",
+            "steps": [
+              {
+                "type": "reference",
+                "target": "Transcript:Captain Harlan",
+                "section": "",
+                "text": "Continues in Transcript:Captain Harlan",
+                "id": "l4E_jT",
+                "resolved": false,
+                "page_available": true
+              },
+              {
+                "player": "Thanks. I'd best get going."
+              },
+              {
+                "type": "line",
+                "speaker": "Captain Harlan",
+                "text": "Good luck, adventurer.",
+                "speaker_ids": [
+                  16821
+                ]
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "speaker_ids": [
+              16821
+            ]
+          }
+        ],
+        "id": "mO2iMk"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has already received any items in the last 30 minutes",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Captain Harlan",
+            "text": "I'm afraid I've already given you some items recently. I only have so many available, so I can't go overboard. You'll have to come back in [number] minutes.",
+            "speaker_ids": [
+              16821
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "4pjJy0"
+      }
+    ],
+    "0JnYK7": [
+      {
+        "player": "If you lead the Lumbridge Guard, where are the other guards?"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Ah, well, with Lumbridge being a fairly peaceful town, the King requested the Duke send all able bodies up to help in Varrock instead. They have much greater need for guards up there.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "player": "So it's just you? Does that not cause any problems at all?"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Well, like I say, this is a mostly peaceful town, so we don't have too many issues... though I suppose it is true that one or two problems do crop up from time to time...",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "4mx4sV"
+      }
+    ],
+    "MsSmCH": [
+      {
+        "player": "I'd better be off."
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Until next time, adventurer.",
+        "speaker_ids": [
+          16821
+        ]
+      }
+    ],
+    "lajCxQ": [
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "I'm afraid I've already given you some items recently. I only have so many available, so I can't go overboard. You'll have to come back in [number] minutes.",
+        "speaker_ids": [
+          16821
+        ]
+      }
+    ],
+    "murA1v": [
+      {
+        "player": "I'd best get going."
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Good luck, adventurer.",
+        "speaker_ids": [
+          16821
+        ]
+      }
+    ],
+    "AlldZ7": [
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Human going to die if human not careful. Human eat food quick.",
+        "presentation": "overhead",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "VcyUFP": [
+      {
+        "player": "I need to do something else."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me meet you back outside windmill when you done.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "N_IY8h": [
+      {
+        "player": "I need to do something else."
+      },
+      {
+        "type": "line",
+        "speaker": "Mudfoot",
+        "text": "Okay. Me meet you back outside ruined building behind castle when you done.",
+        "speaker_ids": [
+          16829,
+          16830,
+          16831,
+          16832
+        ]
+      }
+    ],
+    "AN1bXv": [
+      {
+        "player": "Could you give me some combat advice?"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Well, first up, there are three types of combat: melee, ranged and magic. Melee uses close up weapons like swords and warhammers, whereas ranged uses things like bows, crossbows or throwing knives.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Magic is a little different. It's an innate ability, so doesn't actually need any weapons at all. That said, your spells will work better if you channel them using a staff.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "player": "And the three together make up the combat triangle?"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Indeed. Melee often works best against an opponent using ranged, ranged typically works best when fighting an opponent using magic, and magic is normally the best option when fighting someone using melee.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Now, that said, do bear in mind that the combat triangle isn't an absolute rule. It's a good starting point, but you will sometimes come across foes that don't follow it.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "player": "I see. And what about different weapon types?"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Well, there are also many different kinds of weapons, and different ways of using them. Take melee for example. You have crushing attacks, slashing attacks and stabbing attacks.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Different styles of attack will work better against different types of opponent, but you'll need to make sure you have the right weapon for the job.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "For example, if you want to use a crushing attack, you'll be wanting something like a mace or a warhammer, but if your aim is to stab, a dagger or shortsword will be what you'll need.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Different pieces of equipment have different stats, making them effective in different situations. You can view your equipment stats in the Worn Equipment panel.",
+        "id": "oK3JXd"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Many weapons are capable of attacking with multiple styles, but in most cases, one style will be the preferred one. Take a scimitar for example. You can stab with it, but slashing is where it works best.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "message",
+        "text": "The same weapon can be used in multiple ways. You can use the attack options in the Combat Options panel to select how you want to use your currently equipped weapon.",
+        "id": "oWTmBh"
+      },
+      {
+        "type": "message",
+        "text": "Different attack options will also grant different types of XP. For example, some options will reward Attack XP when used, whereas others will reward Strength XP. Each attack option shows what XP will be given.",
+        "id": "Inw5lP"
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "If you find yourself needing a weapon, I do have a few spares. Alternatively, you might want to buy one or make one yourself. The local blacksmith might be able to help with that.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "The last important thing to note is food. It's most likely that when it combat, you're going to take some damage. Make sure to have some food with you so that you can heal yourself.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "You could just buy some, though you might want to gather and cook it yourself instead. For help with the latter, you might want to speak to the cook in the castle.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Captain Harlan",
+        "text": "Anyway, I think that covers the basics. I'd say practice is the best way to learn more, though I'm sure there are plenty of other ways for you to learn as well.",
+        "speaker_ids": [
+          16821
+        ]
+      },
+      {
+        "type": "message",
+        "text": "To learn more about combat, see the guides for Attack, Strength, Defence, Ranged, Magic, Prayer and Hitpoints in the Skills panel.",
+        "id": "MF7i2-"
+      },
+      {
+        "player": "I see. Thanks for the information."
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "dBQd1k"
+      }
+    ]
+  }
+}

@@ -5,6 +5,10 @@ Build with `python -m scripts.dialogues.update`. The collector fetches the wiki'
 and **Event transcript** categories, follows explicit transcript
 links, and fetches NPC identity pages named by transcripts. Cached revisions are
 reused; `--refresh` fetches them again. `--offline` rebuilds only from cached sources.
+An online run prunes `wiki-pages.json` to the NPC and pet categories and `quest-pages.json`
+to the listed transcripts and the pages they link, so a transcript the Wiki renamed or took out
+of its category is not exported again; a delisted page that is still linked is kept as a
+reference page. Calling `download()` for named titles adds or refreshes them and prunes nothing.
 A failed download does not publish a partial gameplay export. Explicitly missing
 wiki pages remain cached and unresolved; use `--refresh` to retry them.
 
@@ -326,13 +330,11 @@ record or edited path that no longer matches stops publication with
 do not just accept a new fingerprint. The original correction commits remain linked
 in the correction file. Parser diagnostics describe the source before corrections.
 
-General Montoya and Record Keeper are capture-only inputs preserved from TSPS
-commit `7a3e4ea0a` (release-day RSProx 241.1; provenance links are in the correction
-file). Their `base_sha256: null` requires that the Wiki parser has no record yet.
-If a later fetch supplies one, the dump stops for review instead of overwriting
-the Wiki record. Their named runtime hooks, cache NPC identities, authoring
-metadata and shards are exported together. Capture metadata uses `source.capture`
-rather than inventing a Wiki revision.
+General Montoya and Record Keeper were capture-only records (TSPS commit `7a3e4ea0a`,
+release-day RSProx 241.1) until the Wiki published their transcripts. They are now parsed
+from the Wiki like any NPC, and `capture-sources.json` keeps the two lines where the capture
+differs: Montoya's one-line Archive briefing ("establish our defences there.") and the Record
+Keeper's "my dear".
 
 Never hand-edit any generated JSON, including during merge conflict resolution.
 Fix source collection, parsing or reviewed source inputs here, regenerate the

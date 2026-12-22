@@ -15,81 +15,76 @@
         "player": "Is there anything we can do about this doom?"
       },
       {
-        "npc": "There is nothing you need to do my friend! I am the Doomsayer, although my real title could be something like the Danger Tutor."
-      },
-      {
-        "player": "Danger Tutor?"
-      },
-      {
-        "npc": "Yes! I roam the world sensing danger."
-      },
-      {
-        "npc": "If you see the signs often enough, then you can turn them off; by that time you likely know what the area has in store for you."
+        "npc": "There is nothing you need to do my friend, for I am the Doomsayer! I roam the world sensing danger."
       },
       {
         "npc": "If I find a dangerous area, then I put up warning signs that will tell you what is so dangerous about that area."
       },
       {
-        "player": "But what if I want to see the warnings again?"
-      },
-      {
-        "npc": "That's why I'm waiting here!"
-      },
-      {
-        "npc": "If you want to see the warning messages again, I can turn them back on for you."
-      },
-      {
-        "type": "condition",
-        "text": "If the player hasn't disabled any warnings:",
-        "steps": [
+        "type": "choice",
+        "options": [
           {
-            "player": "Thanks, I'll remember that if I see any warning messages."
-          },
-          {
-            "npc": "You're welcome!"
-          },
-          {
-            "type": "end"
-          }
-        ],
-        "id": "RG7Vfa"
-      },
-      {
-        "type": "condition",
-        "text": "If the player has disabled some warnings:",
-        "steps": [
-          {
-            "npc": "Do you need to turn on any warnings right now?"
-          },
-          {
-            "type": "choice",
-            "options": [
+            "text": "I'd like to get rid of some of your warning signs.",
+            "steps": [
               {
-                "text": "Yes, I do.",
-                "steps": [
-                  {
-                    "player": "Yes, I do."
-                  }
-                ]
+                "player": "I'd like to get rid of some of your warning signs."
               },
               {
-                "text": "Not right now.",
+                "npc": "Oh... Very well."
+              },
+              {
+                "type": "action",
+                "text": "Reset Warning Messages interface opens",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Reset Warning Messages",
+                "id": "qdRjPp"
+              }
+            ]
+          },
+          {
+            "text": "Thanks, I'll remember that if I see any warning signs.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "GU3MsL"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-subsequent-times": [
+      {
+        "npc": "Dooooom!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'd like to get rid of some of your warning signs.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "c_s0RG",
                 "steps": [
                   {
-                    "player": "Not right now."
-                  },
-                  {
-                    "npc": "Ok, keep an eye out for the messages though!"
-                  },
-                  {
-                    "player": "I will."
+                    "type": "call",
+                    "branch": "jump-f5beef92fec4f115"
                   }
                 ]
               }
             ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "player": "I'd better be off."
+              }
+            ]
           }
-        ],
-        "id": "YtDWVO"
+        ]
       }
     ],
     "treasure-trails-easy": [
@@ -336,8 +331,9 @@
                             "npc": "On your head be it!"
                           },
                           {
-                            "type": "missing",
-                            "id": "hgHAkO"
+                            "type": "message",
+                            "text": "Your PvP protection has been removed. You can now be attacked.",
+                            "id": "a0UlWg"
                           }
                         ]
                       },
@@ -373,6 +369,115 @@
             ]
           }
         ]
+      }
+    ],
+    "historical-dialogue": [
+      {
+        "npc": "Dooooom!"
+      },
+      {
+        "player": "Where?"
+      },
+      {
+        "npc": "All around us! I can feel it in the air, hear it on the wind, smell it... also in the air!"
+      },
+      {
+        "player": "Is there anything we can do about this doom?"
+      },
+      {
+        "npc": "There is nothing you need to do my friend! I am the Doomsayer, although my real title could be something like the Danger Tutor."
+      },
+      {
+        "player": "Danger Tutor?"
+      },
+      {
+        "npc": "Yes! I roam the world sensing danger."
+      },
+      {
+        "npc": "If you see the signs often enough, then you can turn them off; by that time you likely know what the area has in store for you."
+      },
+      {
+        "npc": "If I find a dangerous area, then I put up warning signs that will tell you what is so dangerous about that area."
+      },
+      {
+        "player": "But what if I want to see the warnings again?"
+      },
+      {
+        "npc": "That's why I'm waiting here!"
+      },
+      {
+        "npc": "If you want to see the warning messages again, I can turn them back on for you."
+      },
+      {
+        "type": "condition",
+        "text": "If the player hasn't disabled any warnings:",
+        "steps": [
+          {
+            "player": "Thanks, I'll remember that if I see any warning messages."
+          },
+          {
+            "npc": "You're welcome!"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "FomJvA"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has disabled some warnings:",
+        "steps": [
+          {
+            "npc": "Do you need to turn on any warnings right now?"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Yes, I do.",
+                "steps": [
+                  {
+                    "player": "Yes, I do."
+                  }
+                ]
+              },
+              {
+                "text": "Not right now.",
+                "steps": [
+                  {
+                    "player": "Not right now."
+                  },
+                  {
+                    "npc": "Ok, keep an eye out for the messages though!"
+                  },
+                  {
+                    "player": "I will."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "jNdPuD"
+      }
+    ]
+  },
+  "branches": {
+    "jump-f5beef92fec4f115": [
+      {
+        "player": "I'd like to get rid of some of your warning signs."
+      },
+      {
+        "npc": "Oh... Very well."
+      },
+      {
+        "type": "action",
+        "text": "Reset Warning Messages interface opens",
+        "action": "open_interface",
+        "action_source": "text",
+        "target": "Reset Warning Messages",
+        "id": "qdRjPp"
       }
     ]
   }

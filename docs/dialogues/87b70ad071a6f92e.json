@@ -1,0 +1,97 @@
+{
+  "default": null,
+  "variants": {
+    "standard-dialogue-on-normal-worlds": [
+      {
+        "npc": "Hi there, looking to sign up for the Wilderness Wars?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Sign me up!",
+            "steps": [
+              {
+                "player": "Sign me up!"
+              },
+              {
+                "npc": "Not so fast, soldier. I need to make sure you've been chosen by one of the champions taking part."
+              },
+              {
+                "type": "action",
+                "text": "Opens redeem-code option",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "redeem-code option",
+                "id": "I2BexA"
+              }
+            ]
+          },
+          {
+            "text": "What is that?",
+            "steps": [
+              {
+                "player": "What is that?"
+              },
+              {
+                "npc": "Wilderness Wars is a battle between 5 armies, each led by a fearless champion!"
+              },
+              {
+                "npc": "The champions hand-pick their teams, if you are chosen, you are given a secret code. You redeem your code with me, and I'll make sure you get access to the tournament when it takes place."
+              },
+              {
+                "npc": "Can I help you with anything else?"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "_LQIzn"
+              }
+            ]
+          },
+          {
+            "text": "No, thanks.",
+            "steps": [
+              {
+                "player": "No, thanks."
+              },
+              {
+                "npc": "Okay, I'll be here if you change your mind!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-on-the-wilderness-wars-world": [
+      {
+        "type": "condition",
+        "text": "If not on a team yet:",
+        "steps": [
+          {
+            "npc": "Welcome, [player name], please sign up with your team and make your way to the designated preparation area."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "xYLi7B"
+      },
+      {
+        "type": "condition",
+        "text": "Otherwise:",
+        "steps": [
+          {
+            "npc": "Welcome, [player name], please make your way to the designated preparation area."
+          },
+          {
+            "type": "action",
+            "text": "The player is equipped with their team's cape.",
+            "id": "Jvup5e"
+          }
+        ],
+        "id": "8RLjwH"
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "default": "standard-dialogue",
+  "variants": {
+    "standard-dialogue": [
+      {
+        "player": "Hello!"
+      },
+      {
+        "npc": "Ah, hello! We've managed to resupply, if you'd like to take a look?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'd like to resupply.",
+            "steps": [
+              {
+                "player": "I'd like to resupply."
+              },
+              {
+                "npc": "Very good."
+              },
+              {
+                "type": "action",
+                "text": "Opens shop interface",
+                "action": "open_interface",
+                "action_source": "text",
+                "id": "B8vb5p"
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "player": "Who are you?"
+              },
+              {
+                "npc": "My name is Liam, the Quartermaster. I don't engage in combat anymore, but I'm here to support others that do."
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "I'd like to resupply.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "i8SM1q",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-83e0964cd80bc1ad"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'll keep that in mind.",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "z7ETvG"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm fine for now, thanks.",
+            "steps": [
+              {
+                "player": "I'm fine for now, thanks."
+              },
+              {
+                "npc": "Of course. Do bear in mind that our stock runs low rather quickly, so opportunities to resupply are limited."
+              },
+              {
+                "player": "I'll keep that in mind."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "overhead": [
+      {
+        "type": "random",
+        "options": []
+      },
+      {
+        "presentation": "overhead",
+        "npc": "Supplies are available!"
+      },
+      {
+        "presentation": "overhead",
+        "npc": "Supplies are ready!"
+      },
+      {
+        "presentation": "overhead",
+        "npc": "Shop's open!"
+      }
+    ]
+  },
+  "branches": {
+    "jump-83e0964cd80bc1ad": [
+      {
+        "player": "I'd like to resupply."
+      },
+      {
+        "npc": "Very good."
+      },
+      {
+        "type": "action",
+        "text": "Opens shop interface",
+        "action": "open_interface",
+        "action_source": "text",
+        "id": "B8vb5p"
+      }
+    ]
+  }
+}

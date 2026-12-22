@@ -215,8 +215,34 @@
                             "condition": "If the player has at least 400,000 coins in inventory:",
                             "steps": [
                               {
-                                "type": "missing",
-                                "id": "XcNnsJ"
+                                "player": "Here's 400,000 coins. Please upgrade the staff."
+                              },
+                              {
+                                "type": "message",
+                                "text": "You give the mage 400,000 coins and the staff...",
+                                "id": "f3wY1v"
+                              },
+                              {
+                                "type": "action",
+                                "text": "Dark Mage performs a spell (emote).",
+                                "id": "aWm5jq"
+                              },
+                              {
+                                "type": "action",
+                                "text": "Player loses 400,000 coins.",
+                                "id": "9Xhdxe"
+                              },
+                              {
+                                "type": "action",
+                                "action": "receive",
+                                "text": "Iban's staff (u)",
+                                "id": "o2rLWb"
+                              },
+                              {
+                                "player": "Thanks, I really appreciate that."
+                              },
+                              {
+                                "npc": "You be really careful with that thing!"
                               }
                             ],
                             "id": "e094cD"
@@ -370,8 +396,9 @@
             "condition": "If the player has a broken Iban's staff:",
             "steps": [
               {
-                "type": "unavailable",
-                "id": "atrqen"
+                "type": "message",
+                "text": "You show the mage your broken staff.",
+                "id": "OhG8Mx"
               },
               {
                 "type": "jump",
@@ -448,7 +475,7 @@
     ],
     "using-other-items-on-the-dark-mage": [
       {
-        "npc": "Your items interest me not, traveller."
+        "npc": "That interests me not, traveller."
       }
     ]
   },

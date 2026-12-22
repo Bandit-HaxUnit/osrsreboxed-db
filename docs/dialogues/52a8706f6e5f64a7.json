@@ -1245,6 +1245,13 @@
         ]
       }
     ],
+    "clothes-fit-for-a-king-loading-the-spinning-machine": [
+      {
+        "type": "message",
+        "text": "You load the spinning machine with coal and logs.",
+        "id": "eQpZmh"
+      }
+    ],
     "clothes-fit-for-a-king-lighting-the-spinning-machine": [
       {
         "type": "message",
@@ -1896,6 +1903,18 @@
           }
         ],
         "id": "tFYZ8M"
+      },
+      {
+        "type": "condition",
+        "text": "If the player casts Telekinetic Grab on the boots from too far away:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "This is going to be a very difficult grab, try moving a little closer.",
+            "id": "q6naSJ"
+          }
+        ],
+        "id": "bTSXlG"
       }
     ],
     "boots-fit-for-a-king-trying-to-pick-up-the-left-or-right-boot-while-already-having-the-exquisite-boots": [
@@ -1903,6 +1922,13 @@
         "type": "message",
         "text": "You already have the perfect pair of boots, you don't need to bother with this one.",
         "id": "SITaFC"
+      }
+    ],
+    "boots-fit-for-a-king-trying-to-pick-up-a-boot-while-already-having-one-that-looks-similar": [
+      {
+        "type": "message",
+        "text": "That looks like a different boot than you need. Besides, you already have one that looks similar.",
+        "id": "yzuGxw"
       }
     ],
     "boots-fit-for-a-king-wearing-the-boots": [
@@ -2499,6 +2525,46 @@
                   }
                 ],
                 "id": "qL1UIV"
+              },
+              {
+                "type": "condition",
+                "text": "If the player lost the axe after having Thurgo repair it:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Santiri",
+                    "text": "Ah, you mean King Alvis' axe? You still have it, yes?",
+                    "speaker_ids": [
+                      2357
+                    ]
+                  },
+                  {
+                    "player": "Er, well... I had it repaired by an Imcando dwarf, but..."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Santiri",
+                    "text": "Yes, [player name]?",
+                    "speaker_ids": [
+                      2357
+                    ]
+                  },
+                  {
+                    "player": "I lost it! I don't remember where I put it!"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Santiri",
+                    "text": "Then you'd better go back to your Imcando dwarf and find out!",
+                    "speaker_ids": [
+                      2357
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "qFX6T8"
               },
               {
                 "type": "condition",
@@ -3206,6 +3272,119 @@
         ]
       }
     ],
+    "an-axe-fit-for-a-king-talking-to-thurgo-after-being-asked-for-an-iron-bar": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Can you repair that axe now?",
+            "steps": [
+              {
+                "player": "Can you repair that axe now?"
+              },
+              {
+                "type": "line",
+                "speaker": "Thurgo",
+                "text": "Do you have a bar of iron for me?",
+                "speaker_ids": [
+                  4733
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have an iron bar:",
+                "steps": [
+                  {
+                    "player": "No, not yet."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Thurgo",
+                    "text": "Better go get one then, huh?",
+                    "speaker_ids": [
+                      4733
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "NUr5wo"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has an iron bar:",
+                "steps": [
+                  {
+                    "player": "I've got one right here."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Thurgo",
+                    "text": "Good, good! Hand me the axe and I'll get to work.",
+                    "speaker_ids": [
+                      4733
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "above",
+                    "id": "rr8NT0"
+                  }
+                ],
+                "id": "__w9gF"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "an-axe-fit-for-a-king-talking-to-thurgo-after-he-has-repaired-the-axe": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Thanks for fixing that axe!",
+            "condition": "If the player still has the axe:",
+            "steps": [
+              {
+                "player": "Thanks for fixing that axe!"
+              },
+              {
+                "type": "line",
+                "speaker": "Thurgo",
+                "text": "You're welcome - thanks for the pie!",
+                "speaker_ids": [
+                  4733
+                ]
+              }
+            ],
+            "id": "eZxzb6"
+          },
+          {
+            "text": "I've lost that axe you repaired for me.",
+            "condition": "If the player has lost the axe:",
+            "steps": [
+              {
+                "player": "I've lost that axe you repaired for me."
+              },
+              {
+                "type": "line",
+                "speaker": "Thurgo",
+                "text": "I did find something washed up on the beach. It looks like the axe I repaired for you, yes.",
+                "speaker_ids": [
+                  4733
+                ]
+              },
+              {
+                "player": "Thanks!"
+              }
+            ],
+            "id": "gugFNR"
+          }
+        ]
+      }
+    ],
     "an-axe-fit-for-a-king-using-sapphires-on-the-axe-before-having-thurgo-repair-it": [
       {
         "type": "message",
@@ -3216,6 +3395,13 @@
         "type": "message",
         "text": "Great, all it needs now is a little sharpening!",
         "id": "gd_vEa"
+      }
+    ],
+    "an-axe-fit-for-a-king-using-fewer-than-three-sapphires-on-the-axe": [
+      {
+        "type": "message",
+        "text": "You need three sapphires to properly do this job.",
+        "id": "YDzzih"
       }
     ],
     "an-axe-fit-for-a-king-using-the-sapphires-on-the-axe-after-having-thurgo-repair-it": [
@@ -3255,6 +3441,29 @@
           }
         ],
         "id": "FQow_g"
+      },
+      {
+        "type": "condition",
+        "text": "If the player only has one boot:",
+        "steps": [
+          {
+            "player": "Well, I have one of your boots... if that helps?"
+          },
+          {
+            "type": "line",
+            "speaker": "Blasidar the sculptor",
+            "text": "Don't be silly now! Is my statue supposed to stand on one leg? Philistine!",
+            "speaker_ids": [
+              2347
+            ]
+          },
+          {
+            "type": "jump",
+            "reference": "continues",
+            "id": "s2qWqv"
+          }
+        ],
+        "id": "vle8ye"
       },
       {
         "type": "condition",
@@ -3341,12 +3550,44 @@
         "id": "bKTj1I"
       },
       {
-        "type": "line",
-        "speaker": "Blasidar the sculptor",
-        "text": "And? The battleaxe?",
-        "speaker_ids": [
-          2347
-        ]
+        "type": "condition",
+        "text": "If the player has given the boots and clothes to Riki:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Blasidar the sculptor",
+            "text": "You're getting on well so far, but what about the battleaxe?",
+            "speaker_ids": [
+              2347
+            ]
+          },
+          {
+            "type": "jump",
+            "reference": "continues",
+            "id": "l62OmR"
+          }
+        ],
+        "id": "kH-fYV"
+      },
+      {
+        "type": "condition",
+        "text": "Otherwise:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Blasidar the sculptor",
+            "text": "And? The battleaxe?",
+            "speaker_ids": [
+              2347
+            ]
+          },
+          {
+            "type": "jump",
+            "reference": "continues",
+            "id": "WmkWdC"
+          }
+        ],
+        "id": "0SWTvT"
       },
       {
         "type": "condition",

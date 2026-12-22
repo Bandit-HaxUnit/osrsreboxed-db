@@ -229,45 +229,61 @@ def download(names, path, session, refresh=False, with_categories=False):
     missing = sorted(set(names) if refresh else set(names) - pages.keys())
     for offset in range(0, len(missing), 50):
         batch = missing[offset : offset + 50]
-        response = session.get(
-            API,
-            headers=config.custom_agent,
-            params={
-                "action": "query",
-                "format": "json",
-                "formatversion": 2,
-                "prop": "revisions|categories" if with_categories else "revisions",
-                "rvprop": "ids|content",
-                "rvslots": "main",
-                "redirects": 1,
-                "titles": "|".join(batch),
-            },
-            timeout=60,
-        )
-        response.raise_for_status()
-        result = response.json()
-        if "error" in result:
-            raise ValueError(result["error"])
-        query = result["query"]
-        fetched = {}
-        for page in query["pages"]:
-            if "missing" in page or "invalid" in page:
-                fetched[page["title"]] = {"missing": True}
-                continue
-            revision = page["revisions"][0]
-            fetched[page["title"]] = {
-                "revision": revision["revid"],
-                "wikitext": revision["slots"]["main"]["content"],
-            }
-            if with_categories:
-                fetched[page["title"]]["categories"] = [
-                    category["title"] for category in page.get("categories", [])
-                ]
-        aliases = {
-            item["from"]: item["to"]
-            for kind in ("normalized", "redirects")
-            for item in query.get(kind, [])
+        params = {
+            "action": "query",
+            "format": "json",
+            "formatversion": 2,
+            "prop": "revisions|categories" if with_categories else "revisions",
+            "rvprop": "ids|content",
+            "rvslots": "main",
+            "redirects": 1,
+            "titles": "|".join(batch),
         }
+        if with_categories:
+            # Without cllimit the API returns only 10 categories for the whole batch
+            # and the rest behind clcontinue; follow it so every page keeps its list.
+            params["cllimit"] = "max"
+        fetched, aliases, continuation = {}, {}, {}
+        while True:
+            response = session.get(
+                API,
+                headers=config.custom_agent,
+                params={**params, **continuation},
+                timeout=60,
+            )
+            response.raise_for_status()
+            result = response.json()
+            if "error" in result:
+                raise ValueError(result["error"])
+            query = result["query"]
+            for page in query["pages"]:
+                if "missing" in page or "invalid" in page:
+                    fetched[page["title"]] = {"missing": True}
+                    continue
+                entry = fetched.setdefault(page["title"], {})
+                if page.get("revisions"):
+                    revision = page["revisions"][0]
+                    entry["revision"] = revision["revid"]
+                    entry["wikitext"] = revision["slots"]["main"]["content"]
+                if with_categories:
+                    entry.setdefault("categories", []).extend(
+                        category["title"] for category in page.get("categories", [])
+                    )
+            aliases.update(
+                (item["from"], item["to"])
+                for kind in ("normalized", "redirects")
+                for item in query.get(kind, [])
+            )
+            continuation = result.get("continue")
+            if not continuation:
+                break
+        incomplete = [
+            title
+            for title, page in fetched.items()
+            if not page.get("missing") and "wikitext" not in page
+        ]
+        if incomplete:
+            raise ValueError(f"No revision returned: {incomplete[0]}")
         for title in batch:
             target, seen = title, set()
             while target in aliases and target not in seen:
@@ -287,6 +303,42 @@ def download(names, path, session, refresh=False, with_categories=False):
     return pages
 
 
+def prune(path, pages, keep, what):
+    """Drop cached pages a full fetch no longer reaches, as the shop page cache does.
+
+    download() only adds or refreshes titles, so a transcript the Wiki renamed or took out
+    of its category would stay cached and keep being exported. The category listing (and,
+    for reference pages, what the listed transcripts link) is authoritative. Targeted
+    downloads of named titles never call this.
+    """
+    kept = {title: page for title, page in pages.items() if title in keep}
+    if len(kept) != len(pages):
+        print(
+            f"{path.name}: dropping {len(pages) - len(kept)} cached pages no longer {what}",
+            flush=True,
+        )
+        save(path, kept)
+    return kept
+
+
+def referenced(npc_pages, quests, roots, npc_names):
+    """The reference pages a full fetch keeps: the listed roots and every page they or the NPC transcripts link."""
+    keep = set(roots)
+    frontier = [
+        *npc_pages.values(),
+        *(quests[title] for title in roots if title in quests),
+    ]
+    while frontier:
+        page = frontier.pop()
+        for target in transcript_targets(page.get("wikitext", "")):
+            if target in npc_names or target in keep:
+                continue
+            keep.add(target)
+            if target in quests:
+                frontier.append(quests[target])
+    return keep
+
+
 def fetch(refresh=False):
     categories = {}
     for category in DIALOGUE_CATEGORIES:
@@ -304,15 +356,23 @@ def fetch(refresh=False):
         ITEM_TRANSCRIPTS,
     )
     pages = download(npc_names, CACHE, session, refresh)
-    quests = download(transcript_names - npc_names, QUEST_CACHE, session, refresh)
-    if refresh:
-        quests = download(set(quests) - transcript_names, QUEST_CACHE, session, True)
+    # Pruned before the links are followed, so a transcript that left the NPC
+    # categories but is still linked is fetched again as a reference page.
+    pages = prune(CACHE, pages, npc_names, "in the NPC or pet dialogue categories")
+    roots = transcript_names - npc_names
+    quests = download(roots, QUEST_CACHE, session, refresh)
     # A page previously reached only through a transcript link can later be
     # listed as an NPC/pet. Its authoritative copy now lives in the NPC cache;
     # keeping the old reference copy would make the exporter reject both groups.
-    if npc_names & quests.keys():
-        quests = {name: page for name, page in quests.items() if name not in npc_names}
-        save(QUEST_CACHE, quests)
+    # Pages nothing listed links any more go too, before a refresh spends calls on them.
+    quests = prune(
+        QUEST_CACHE,
+        quests,
+        referenced(pages, quests, roots, npc_names),
+        "listed or linked",
+    )
+    if refresh:
+        quests = download(set(quests) - transcript_names, QUEST_CACHE, session, True)
     # Follow explicit dependencies to a fixed point. Cache missing pages too, so a
     # broken wiki link is reported once rather than retried forever.
     while True:
@@ -326,6 +386,13 @@ def fetch(refresh=False):
         if not missing:
             break
         quests = download(missing, QUEST_CACHE, session)
+    # A refreshed revision can drop a link; what it alone reached goes as well.
+    quests = prune(
+        QUEST_CACHE,
+        quests,
+        referenced(pages, quests, roots, npc_names),
+        "listed or linked",
+    )
     footer_templates = set()
     for title, page in [*pages.items(), *quests.items()]:
         template = trailing_template_name(

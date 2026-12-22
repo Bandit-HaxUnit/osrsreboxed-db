@@ -1,37 +1,110 @@
 {
-  "steps": [
-    {
-      "npc": "Welcome, iknami. What can I get you?"
-    },
-    {
-      "type": "choice",
-      "options": [
-        {
-          "text": "Let's see what you have.",
-          "steps": [
-            {
-              "player": "Let's see what you have."
-            },
-            {
-              "type": "action",
-              "action": "open_shop",
-              "target": "The King's Inn",
-              "id": "bUtKP0"
-            }
-          ]
-        },
-        {
-          "text": "Nothing, thanks.",
-          "steps": [
-            {
-              "player": "Nothing, thanks."
-            },
-            {
-              "npc": "Fair enough."
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "default": "standard-dialogue",
+  "variants": {
+    "standard-dialogue": [
+      {
+        "npc": "Welcome, iknami. What can I get you?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Let's see what you have.",
+            "steps": [
+              {
+                "player": "Let's see what you have."
+              },
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "The King's Inn",
+                "id": "bUtKP0"
+              }
+            ]
+          },
+          {
+            "text": "Nothing, thanks.",
+            "steps": [
+              {
+                "player": "Nothing, thanks."
+              },
+              {
+                "npc": "Fair enough."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "one-time-after-scrambled": [
+      {
+        "npc": "Welcome back, iknami. I hear you managed to solve your egg problem."
+      },
+      {
+        "player": "I did. Your men were a big help."
+      },
+      {
+        "npc": "Glad to hear it. Now, what can I get you?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Let's see what you have.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "HGdpCG",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-827d970b6e87ed27"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Nothing, thanks.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "-oVr-A",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-b68e913a8f8e58ee"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "jump-827d970b6e87ed27": [
+      {
+        "player": "Let's see what you have."
+      },
+      {
+        "type": "action",
+        "action": "open_shop",
+        "target": "The King's Inn",
+        "id": "bUtKP0"
+      }
+    ],
+    "jump-b68e913a8f8e58ee": [
+      {
+        "player": "Nothing, thanks."
+      },
+      {
+        "npc": "Fair enough."
+      },
+      {
+        "type": "end"
+      }
+    ]
+  }
 }

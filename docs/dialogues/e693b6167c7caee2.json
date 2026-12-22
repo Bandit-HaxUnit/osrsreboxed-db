@@ -163,8 +163,12 @@
                     "text": "If the task selected has a Slayer experience modifier:",
                     "steps": [
                       {
-                        "type": "missing",
-                        "id": "gG-7Z-"
+                        "id": "KoGvhE",
+                        "type": "action",
+                        "action": "slayer_assignment",
+                        "target": "Mortimer",
+                        "text": "Your new task is to kill [amount] [task monster]. Creatures on this task will award bonus Slayer XP.",
+                        "action_source": "text"
                       }
                     ],
                     "id": "FgeoRA"
@@ -198,8 +202,13 @@
                         "text": "Can I cancel that task? (100 Points)",
                         "steps": [
                           {
-                            "type": "missing",
-                            "id": "bp3m7p"
+                            "npc": "Your task has been cancelled."
+                          },
+                          {
+                            "player": "Okay, great!"
+                          },
+                          {
+                            "npc": "Good luck! Don't forget to come back when you when a new assignment."
                           }
                         ]
                       },
@@ -408,38 +417,13 @@
                       },
                       {
                         "type": "condition",
-                        "text": "Less than 25 tasks completed:",
+                        "text": "Less than 50 tasks completed:",
                         "steps": [
                           {
                             "npc": "By my records, I count [X]. You've got a ways to go. Better get slayin'!"
-                          },
-                          {
-                            "type": "end"
                           }
                         ],
-                        "id": "qPX7QE"
-                      },
-                      {
-                        "type": "condition",
-                        "text": "25-39 tasks completed:",
-                        "steps": [
-                          {
-                            "type": "missing",
-                            "id": "h_YS9_"
-                          }
-                        ],
-                        "id": "r2fWZT"
-                      },
-                      {
-                        "type": "condition",
-                        "text": "40-49 tasks completed:",
-                        "steps": [
-                          {
-                            "type": "missing",
-                            "id": "VBKqzu"
-                          }
-                        ],
-                        "id": "SDcTxY"
+                        "id": "NRDz-R"
                       },
                       {
                         "type": "condition",
@@ -575,6 +559,16 @@
       {
         "npc": "I may be a skeleton, but I still have feelings! Come talk to me face to... face."
       }
+    ],
+    "getting-a-task-bypassing-the-combat-level-requirement-with-a-slayer-cape": [
+      {
+        "npc": "Your cape attests that you are experienced enough to be taught by me. I will overlook your lack of experience in combat."
+      },
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "OX-4UJ"
+      }
     ]
   },
   "branches": {
@@ -677,8 +671,12 @@
             "text": "If the task selected has a Slayer experience modifier:",
             "steps": [
               {
-                "type": "missing",
-                "id": "gG-7Z-"
+                "id": "KoGvhE",
+                "type": "action",
+                "action": "slayer_assignment",
+                "target": "Mortimer",
+                "text": "Your new task is to kill [amount] [task monster]. Creatures on this task will award bonus Slayer XP.",
+                "action_source": "text"
               }
             ],
             "id": "FgeoRA"
@@ -712,8 +710,13 @@
                 "text": "Can I cancel that task? (100 Points)",
                 "steps": [
                   {
-                    "type": "missing",
-                    "id": "bp3m7p"
+                    "npc": "Your task has been cancelled."
+                  },
+                  {
+                    "player": "Okay, great!"
+                  },
+                  {
+                    "npc": "Good luck! Don't forget to come back when you when a new assignment."
                   }
                 ]
               },

@@ -1,0 +1,329 @@
+{
+  "default": null,
+  "variants": {
+    "right-click-spellbook-option-with-swaps-available-standard-spellbook": [
+      {
+        "type": "choice",
+        "prompt": "Choose spellbook: ([#]/5 left)",
+        "options": [
+          {
+            "text": "Ancient",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The player's spellbook changes to Ancient Magicks.",
+                "id": "W2C7Gv"
+              },
+              {
+                "type": "message",
+                "text": "You have changed your spellbook [#]/5 times today.",
+                "id": "aPLroa"
+              }
+            ]
+          },
+          {
+            "text": "Lunar",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The player's spellbook changes to the Lunar spellbook.",
+                "id": "PBh4O4"
+              },
+              {
+                "type": "message",
+                "text": "You have changed your spellbook [#]/5 times today.",
+                "id": "X04GWs"
+              }
+            ]
+          },
+          {
+            "text": "Arceuus",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The player's spellbook changes to the Arceuus spellbook.",
+                "id": "ReuDzu"
+              },
+              {
+                "type": "message",
+                "text": "You have changed your spellbook [#]/5 times today.",
+                "id": "SQ6en9"
+              }
+            ]
+          },
+          {
+            "text": "Cancel",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "right-click-spellbook-option-with-swaps-available-ancient-magicks": [
+      {
+        "type": "choice",
+        "prompt": "Choose spellbook: ([#]/5 left)",
+        "options": [
+          {
+            "text": "Standard",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The player's spellbook changes to the standard spellbook.",
+                "id": "gqdoDH"
+              },
+              {
+                "type": "message",
+                "text": "You have changed your spellbook [#]/5 times today.",
+                "id": "c3acXt"
+              }
+            ]
+          },
+          {
+            "text": "Lunar",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "TqU0ya",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-0e564443938ffade"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Arceuus",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "uH069G",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-3e317ad01d98971b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "XL4quP"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "right-click-spellbook-option-with-swaps-available-lunar-spellbook": [
+      {
+        "type": "choice",
+        "prompt": "Choose spellbook: ([#]/5 left)",
+        "options": [
+          {
+            "text": "Standard",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "YAAwgr",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-5136c50ad7fbfb0a"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Ancient",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "jtc1II",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-a49eea50ec5aa22c"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Arceuus",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "jWIXe7",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-3e317ad01d98971b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "b5wivG"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "right-click-spellbook-option-with-swaps-available-arceuus-spellbook": [
+      {
+        "type": "choice",
+        "prompt": "Choose spellbook: ([#]/5 left)",
+        "options": [
+          {
+            "text": "Standard",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "AAV8l8",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-5136c50ad7fbfb0a"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Ancient",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "nBIpW3",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-a49eea50ec5aa22c"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Lunar",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "nMT8jY",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-0e564443938ffade"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "gDofsw"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "attempting-to-swap-after-using-all-five-available-swaps": [
+      {
+        "type": "message",
+        "text": "You may only switch spellbooks five times per day. Try again tomorrow.",
+        "id": "WsCObU"
+      }
+    ],
+    "attempting-to-swap-to-the-current-spellbook-via-the-right-click-option": [
+      {
+        "type": "message",
+        "text": "You're already on that spellbook.",
+        "id": "Sg2z39"
+      }
+    ],
+    "attempting-to-swap-to-the-lunar-spellbook-while-under-the-effect-of-spellbook-swap": [
+      {
+        "type": "message",
+        "text": "You'll already have that spellbook when the Spellbook Swap spell wears off.",
+        "id": "MPOVOD"
+      }
+    ],
+    "right-click-check-option": [
+      {
+        "type": "message",
+        "text": "You have changed your spellbook [#]/5 times today.",
+        "id": "M_W7q0"
+      }
+    ]
+  },
+  "branches": {
+    "jump-0e564443938ffade": [
+      {
+        "type": "action",
+        "text": "The player's spellbook changes to the Lunar spellbook.",
+        "id": "PBh4O4"
+      },
+      {
+        "type": "message",
+        "text": "You have changed your spellbook [#]/5 times today.",
+        "id": "X04GWs"
+      }
+    ],
+    "jump-3e317ad01d98971b": [
+      {
+        "type": "action",
+        "text": "The player's spellbook changes to the Arceuus spellbook.",
+        "id": "ReuDzu"
+      },
+      {
+        "type": "message",
+        "text": "You have changed your spellbook [#]/5 times today.",
+        "id": "SQ6en9"
+      }
+    ],
+    "jump-5136c50ad7fbfb0a": [
+      {
+        "type": "action",
+        "text": "The player's spellbook changes to the standard spellbook.",
+        "id": "gqdoDH"
+      },
+      {
+        "type": "message",
+        "text": "You have changed your spellbook [#]/5 times today.",
+        "id": "c3acXt"
+      }
+    ],
+    "jump-a49eea50ec5aa22c": [
+      {
+        "type": "action",
+        "text": "The player's spellbook changes to Ancient Magicks.",
+        "id": "W2C7Gv"
+      },
+      {
+        "type": "message",
+        "text": "You have changed your spellbook [#]/5 times today.",
+        "id": "aPLroa"
+      }
+    ]
+  }
+}

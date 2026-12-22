@@ -661,7 +661,259 @@
         "id": "h0RXmB"
       }
     ],
-    "trading-in-giantsoul-amulet-first-time": [
+    "after-rag-and-bone-man-iii": [
+      {
+        "npc": "Oh, hello again."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I still don't really understand what happened with those bones.",
+            "steps": [
+              {
+                "player": "I still don't really understand what happened with those bones."
+              },
+              {
+                "npc": "No, I don't really know where they came from. I assumed it was your doing."
+              },
+              {
+                "npc": "All I can tell you is that I was working away over at the digsite with a few of my students, when one of them found this big rift that had opened nearby. It was all very exciting, so we went in to have a look."
+              },
+              {
+                "npc": "Sadly, we didn't find anything interesting, so I came back out again."
+              },
+              {
+                "npc": "I went for a little walk, then came back to my little hut here and found you... along with all the bones. They definitely weren't here before."
+              },
+              {
+                "player": "And nothing else happened to you down in that rift... No bone monsters? No asylums? No... big eyeball creatures?"
+              },
+              {
+                "npc": "Oh, no, I'd definitely remember that sort of thing. No, there wasn't really much of anything down there, just this odd skull... It smelt awful, so I threw it in a sack!"
+              },
+              {
+                "player": "I see..."
+              },
+              {
+                "npc": "You know, now that I think about it... that skull was a bit odd. When I first saw it, I'm sure I heard a voice..."
+              },
+              {
+                "player": "What did it say?"
+              },
+              {
+                "npc": "Hmm... Let's see..."
+              },
+              {
+                "npc": "Ah, I remember! It said..."
+              },
+              {
+                "npc": "In an ocean of echoes, the city of shadows lies. Neither you nor I will ever go there, but we will be its herald all the same."
+              },
+              {
+                "npc": "Rebuild me... Make me whole once more... The silence approaches... and we both have a part to play."
+              },
+              {
+                "npc": "You see, there is an empire of darkness where eternity dies..."
+              },
+              {
+                "npc": "A stranger in shadow with a black mask under their skin...."
+              },
+              {
+                "npc": "A song so loud that you only hear silence...."
+              },
+              {
+                "npc": "This... is... inevitable... And this... is..."
+              },
+              {
+                "npc": "Hmm... I don't really remember what came after that... It was probably nothing anyway. Just one of my students playing around."
+              },
+              {
+                "player": "Right..."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "8WQmO0"
+              }
+            ]
+          },
+          {
+            "text": "I think I lost that helmet you gave me.",
+            "steps": [
+              {
+                "player": "I think I lost that helmet you gave me."
+              },
+              {
+                "npc": "Hmm... I don't remember giving you a helmet... but it does seem like I have quite a few around here. I don't see why you can't have one."
+              },
+              {
+                "type": "message",
+                "text": "The Odd Old Man gives you another ram skull helm.",
+                "id": "vPp1zr"
+              },
+              {
+                "player": "Thanks!"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "3ew2N0"
+              }
+            ]
+          },
+          {
+            "text": "I think I lost that sack you gave me.",
+            "condition": "If the player does not have the bonesack:",
+            "steps": [
+              {
+                "player": "I think I lost that sack you gave me."
+              },
+              {
+                "npc": "Hmm... I don't remember giving you a sack... but it does seem like I have quite a few around here. I don't see why you can't have one."
+              },
+              {
+                "type": "message",
+                "text": "The Odd Old Man gives you another bonesack.",
+                "id": "_9JGe-"
+              },
+              {
+                "player": "Thanks!"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "_R1cJD"
+              }
+            ],
+            "id": "29Dqfv"
+          },
+          {
+            "text": "Could you upgrade this sack for me?",
+            "condition": "If the player has a bonesack on them:",
+            "steps": [
+              {
+                "player": "Could you upgrade this sack for me?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player hasn't upgraded a bonesack before:",
+                "steps": [
+                  {
+                    "npc": "Upgrade? Hmm... Yes, I think I could reinforce the lining so it could hold whatever bones it is that folks like you find out on your adventures..."
+                  },
+                  {
+                    "npc": "Seeing as you were so willing to lend me an ear, and I do for some reason seem to have plenty of materials on hand, I'd be willing to do it for free."
+                  },
+                  {
+                    "type": "choice",
+                    "prompt": "Upgrade the bonesack?",
+                    "options": [
+                      {
+                        "text": "Yes!",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "The Odd Old Man starts working on upgrading your bonesack...",
+                            "id": "qaxDhj"
+                          },
+                          {
+                            "npc": "There, that should do it! I reckon you'll be able to fit about 28 sets of bones in there. Now, is there anything else I can do for you?"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "other",
+                            "id": "9XEayK"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No.",
+                        "steps": [
+                          {
+                            "player": "Maybe some other time."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "dtaL0E"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has upgraded a bonesack before:",
+                "steps": [
+                  {
+                    "npc": "Certainly, but I'll need you to cover material costs. I think 10,000 coins should cover it."
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player has 10,000 coins:",
+                    "steps": [
+                      {
+                        "type": "choice",
+                        "prompt": "Upgrade the bonesack for 10,000 coins?",
+                        "options": [
+                          {
+                            "text": "Yes!",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "H13ile"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "No.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "xigv4I"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "id": "j7EPDe"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player doesn't have 10,000 coins:",
+                    "steps": [
+                      {
+                        "player": "I don't have that kind of money on me."
+                      },
+                      {
+                        "npc": "Well, I'd love to be able to help you for free again, but I'm afraid I don't have the spare materials lying around this time."
+                      }
+                    ],
+                    "id": "BSTaOh"
+                  }
+                ],
+                "id": "DUF3W1"
+              }
+            ],
+            "id": "4gl1-1"
+          },
+          {
+            "text": "I'd best be off.",
+            "steps": [
+              {
+                "player": "I'd best be off."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "trading-in-giantsoul-amulet-first-time-before-completing-rag-and-bone-man-iii": [
       {
         "player": "Hello."
       },
@@ -713,7 +965,7 @@
                     "type": "action",
                     "action": "receive",
                     "text": "30 noted big bones",
-                    "id": "1F3DZq"
+                    "id": "NUmknE"
                   },
                   {
                     "npc": "Here's 30 big bones, come back if you find another amulet."
@@ -737,7 +989,7 @@
             ]
           }
         ],
-        "id": "7TCZOg"
+        "id": "p-ifVM"
       },
       {
         "type": "condition",
@@ -746,7 +998,7 @@
           {
             "type": "input",
             "text": "How many amulets would you like to exchange?",
-            "id": "Z-YINR"
+            "id": "6Az9tr"
           },
           {
             "type": "condition",
@@ -756,7 +1008,7 @@
                 "type": "end"
               }
             ],
-            "id": "sc0OJz"
+            "id": "Cq3Ctq"
           },
           {
             "type": "condition",
@@ -766,28 +1018,106 @@
                 "type": "action",
                 "action": "receive",
                 "text": "[Input * 30] noted big bones",
-                "id": "U1hE47"
+                "id": "gsQt9Y"
               },
               {
                 "npc": "Here's [input * 30] big bones, come back if you find another amulet."
               }
             ],
-            "id": "-K66r6"
+            "id": "9Tm3pV"
           }
         ],
-        "id": "rZ8puJ"
+        "id": "Ph186k"
+      }
+    ],
+    "trading-in-giantsoul-amulet-first-time-after-completing-rag-and-bone-man-iii": [
+      {
+        "player": "Hello."
+      },
+      {
+        "npc": "Hello?"
+      },
+      {
+        "player": "I found this amulet. Do you know what it is?"
+      },
+      {
+        "npc": "It doesn't look like anything I've seen in the past. I'm not sure if I'll have a use for it... but I suppose I can take it off your hands if you'd like?"
+      },
+      {
+        "player": "For free? Do you have anything I could exchange it for?"
+      },
+      {
+        "npc": "I could give you 30 big bones per amulet. It seems I've somehow built up quite a collection of them."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has one giantsoul amulet:",
+        "steps": [
+          {
+            "type": "choice",
+            "prompt": "Exchange your Giantsoul amulet (uncharged) for 30 big bones?",
+            "options": []
+          },
+          {
+            "type": "jump",
+            "reference": "above",
+            "id": "c2SeAG"
+          }
+        ],
+        "id": "5b3p6p"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has more than one giantsoul amulet:",
+        "steps": [
+          {
+            "type": "input",
+            "text": "How many amulets would you like to exchange?",
+            "id": "OP-cyn"
+          },
+          {
+            "type": "jump",
+            "reference": "above",
+            "id": "wlxjx8"
+          }
+        ],
+        "id": "Ao_xjb"
       }
     ],
     "trading-in-giantsoul-amulet-subsequent-dialogue": [
       {
-        "type": "input",
-        "text": "How many amulets would you like to exchange?",
-        "id": "IGyuJ-"
+        "type": "condition",
+        "text": "If the player has one giantsoul amulet:",
+        "steps": [
+          {
+            "type": "choice",
+            "prompt": "Exchange your Giantsoul amulet (uncharged) for 30 big bones?",
+            "options": []
+          },
+          {
+            "type": "jump",
+            "reference": "above",
+            "id": "WZ2Klm"
+          }
+        ],
+        "id": "fzMJEx"
       },
       {
-        "type": "jump",
-        "reference": "above",
-        "id": "5mmGey"
+        "type": "condition",
+        "text": "If the player has more than one giantsoul amulet:",
+        "steps": [
+          {
+            "type": "input",
+            "text": "How many amulets would you like to exchange?",
+            "id": "ytOsxb"
+          },
+          {
+            "type": "jump",
+            "reference": "above",
+            "id": "Mnm1yP"
+          }
+        ],
+        "id": "LpunF3"
       }
     ]
   },

@@ -182,26 +182,68 @@
                 "steps": [
                   {
                     "type": "condition",
-                    "text": "If the player is an Ultimate Ironman:",
+                    "text": "If the player is an Ultimate Ironman and is currently receiving daeyalt essence unnoted:",
                     "steps": [
                       {
                         "npc": "As you wish. I'll give any shards I convert straight to you. How many would you like me to convert?"
+                      },
+                      {
+                        "type": "input",
+                        "text": "How many would you like to convert?",
+                        "id": "0FXxjK"
+                      },
+                      {
+                        "type": "missing",
+                        "id": "X6eLB9"
                       }
                     ],
-                    "id": "SBlDK2"
+                    "id": "1ihJX1"
                   },
                   {
                     "type": "condition",
-                    "text": "If the player is not an Ultimate Ironman:",
+                    "text": "If the player is not an Ultimate Ironman and is currently sending daeyalt essence to the bank:",
                     "steps": [
                       {
                         "npc": "As you wish. Once I convert these shards, I will send them to your bank. How many would you like me to convert?"
+                      },
+                      {
+                        "type": "input",
+                        "text": "How many would you like to convert?",
+                        "id": "8WkJ8T"
+                      },
+                      {
+                        "type": "message",
+                        "text": "Noranna converts [number] of your daeyalt shards into daeyalt essence. She then sends the essence to your bank.",
+                        "id": "Cj_zah"
+                      },
+                      {
+                        "type": "end"
                       }
                     ],
-                    "id": "Qj4Afb"
+                    "id": "I64ie9"
                   },
                   {
-                    "type": "end"
+                    "type": "condition",
+                    "text": "If the player is currently receiving daeyalt essence noted:",
+                    "steps": [
+                      {
+                        "npc": "As you wish. I'll note any shards I convert then give them straight to you. How many would you like me to convert?"
+                      },
+                      {
+                        "type": "input",
+                        "text": "How many would you like to convert?",
+                        "id": "WBY1gv"
+                      },
+                      {
+                        "type": "message",
+                        "text": "Noranna converts [number] of your daeyalt shards into daeyalt essence. She then hands the essence to you in noted form.",
+                        "id": "GeCpht"
+                      },
+                      {
+                        "type": "end"
+                      }
+                    ],
+                    "id": "2dc69A"
                   }
                 ],
                 "id": "bMtQzi"
@@ -217,6 +259,57 @@
                 "id": "IoTBcS"
               }
             ]
+          },
+          {
+            "text": "Could you give me my essence noted?",
+            "condition": "If the player is not an Ultimate Ironman and is currently sending daeyalt essence to their bank:",
+            "steps": [
+              {
+                "player": "Could you give me my essence noted?"
+              },
+              {
+                "npc": "Of course. Please note that this means I will no longer send the essence to your bank, as I will give it to you instead."
+              },
+              {
+                "type": "choice",
+                "prompt": "Receive noted essence?",
+                "options": [
+                  {
+                    "text": "Yes.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "SXD1bd"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No.",
+                    "steps": []
+                  }
+                ]
+              }
+            ],
+            "id": "WE1mLm"
+          },
+          {
+            "text": "Could you send the essence to my bank?",
+            "condition": "If the player is not an Ultimate Ironman and is currently receiving daeyalt essence noted:",
+            "steps": [
+              {
+                "player": "Could you send the essence to my bank?"
+              },
+              {
+                "npc": "Of course."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "0dBa95"
+              }
+            ],
+            "id": "WRZmJI"
           },
           {
             "text": "Tell me about daeyalt.",
@@ -319,6 +412,30 @@
             ]
           }
         ]
+      }
+    ],
+    "standard-dialogue-right-click-convert-shards-option": [
+      {
+        "type": "condition",
+        "text": "If the player has at least one Daeyalt shard:",
+        "steps": [
+          {
+            "type": "jump",
+            "reference": "above",
+            "id": "6NTOQ3"
+          }
+        ],
+        "id": "i0MQnG"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no Daeyalt shards:",
+        "steps": [
+          {
+            "npc": "You don't have any shards for me to convert."
+          }
+        ],
+        "id": "KpeHc0"
       }
     ],
     "standard-dialogue-if-the-player-is-not-disguised": [

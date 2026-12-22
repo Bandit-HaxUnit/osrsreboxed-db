@@ -3,7 +3,8 @@
   "variants": {
     "standard-dialogue-before-a-porcine-of-interest": [
       {
-        "npc": "I've only recently moved in and I'm still getting unpacked. Could you come back later?"
+        "type": "call",
+        "branch": "knd783"
       }
     ],
     "standard-dialogue-after-a-porcine-of-interest": [
@@ -21,7 +22,85 @@
               },
               {
                 "type": "condition",
-                "text": "If the player has a high combat level:",
+                "text": "If the player has a combat level of 20-39:",
+                "steps": [
+                  {
+                    "npc": "You're actually very strong, are you sure you don't want Mazchna in Morytania to assign you a task?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "No that's okay, I'll take a task from you.",
+                        "steps": [
+                          {
+                            "player": "No that's okay, I'll take a task from you."
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "continues",
+                            "id": "26KOfL"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Oh okay then, I'll go talk to Mazchna.",
+                        "steps": [
+                          {
+                            "player": "Oh okay then, I'll go talk to Mazchna."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "B3-P8e"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a combat level of 40-69:",
+                "steps": [
+                  {
+                    "npc": "You're actually very strong, are you sure you don't want Vannaka under Edgeville to assign you a task?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "No that's okay, I'll take a task from you.",
+                        "steps": [
+                          {
+                            "player": "No that's okay, I'll take a task from you."
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "continues",
+                            "id": "8o179i"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Oh okay then, I'll go talk to Vannaka.",
+                        "steps": [
+                          {
+                            "player": "Oh okay then, I'll go talk to Vannaka."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "44chZW"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a combat level of 70+:",
                 "steps": [
                   {
                     "npc": "You're actually very strong, are you sure you don't want Chaeldar in Zanaris to assign you a task?"
@@ -38,7 +117,7 @@
                           {
                             "type": "jump",
                             "reference": "continues",
-                            "id": "DcFTI7"
+                            "id": "unklq2"
                           }
                         ]
                       },
@@ -56,7 +135,7 @@
                     ]
                   }
                 ],
-                "id": "2LqhLT"
+                "id": "X7T7j_"
               },
               {
                 "type": "condition",
@@ -296,6 +375,19 @@
             ]
           }
         ]
+      }
+    ],
+    "standard-dialogue-with-an-active-slayer-task-that-requires-morytania-access-but-without-priest-in-peril-completed": [
+      {
+        "type": "call",
+        "branch": "knd783"
+      }
+    ]
+  },
+  "branches": {
+    "knd783": [
+      {
+        "npc": "Oh, you have returned. I have cancelled your current assignment; I do not feel Morytania to be a suitable place for you to slay."
       }
     ]
   }

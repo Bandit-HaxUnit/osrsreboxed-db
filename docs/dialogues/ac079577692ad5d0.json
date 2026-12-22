@@ -1,0 +1,746 @@
+{
+  "default": null,
+  "variants": {
+    "the-mysterious-messenger": [
+      {
+        "type": "condition",
+        "text": "Delivering the letter for the first time:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Messenger",
+            "text": "I have a letter for you. I'm told it's quite important. Please read it when you get a chance.",
+            "speaker_ids": [
+              11287
+            ]
+          },
+          {
+            "type": "action",
+            "text": "An important letter is given to the player.",
+            "id": "nSvbBt"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "2CzeXf"
+      },
+      {
+        "type": "condition",
+        "text": "If the player destroys the letter without reading it:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Messenger",
+            "text": "Apparently you destroyed that last letter I gave you without reading it, or something like that. The sender doesn't appreciate that sort of thing, so I've got another one for you.",
+            "speaker_ids": [
+              11287
+            ]
+          },
+          {
+            "type": "action",
+            "text": "The important letter is given to the player again.",
+            "id": "FzOhVW"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "z9Rlqg"
+      },
+      {
+        "type": "condition",
+        "text": "If the player destroys the letter without reading it for the second time:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Messenger",
+            "text": "Look, you can destroy that letter as many times as you want, but it won't change anything. The sender isn't the kind of individual who takes no for an answer, so for both of our sakes, please just read it.",
+            "speaker_ids": [
+              11287
+            ]
+          },
+          {
+            "type": "action",
+            "text": "The important letter is given to the player once more.",
+            "id": "UX8k_5"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "DUVV1y"
+      },
+      {
+        "type": "condition",
+        "text": "If the player destroys the letter without reading it for the third time:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Messenger",
+            "text": "Please... don't keep doing this. You don't know who you're dealing with...",
+            "speaker_ids": [
+              11287
+            ]
+          },
+          {
+            "type": "action",
+            "text": "The important letter is given to the player... again.",
+            "id": "lv4WBK"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "kEHzqD"
+      },
+      {
+        "type": "condition",
+        "text": "If the player destroys the letter without reading it for the fourth time:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "The messenger says nothing as he hands you another letter. However, the fear in his eyes is clear to see.",
+            "id": "Z2_eFC"
+          },
+          {
+            "type": "action",
+            "text": "The important letter is, again, given to the player. The same message will be given if destroyed again without reading it.",
+            "id": "jhgPwG"
+          }
+        ],
+        "id": "A0CrYD"
+      }
+    ],
+    "the-frozen-key": [
+      {
+        "type": "condition",
+        "text": "If the player does not have all four pieces of the key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough pieces to assemble the key. It looks like you'll need four separate pieces in total.",
+            "id": "Twyd6j"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "oysm2Y"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has all four pieces of the key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You line up all four pieces of the key and they magically snap together.",
+            "id": "gUwNdd"
+          }
+        ],
+        "id": "CaRdH0"
+      }
+    ],
+    "the-frozen-door": [
+      {
+        "type": "condition",
+        "text": "If the player does have not the frozen key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You try to open the door, but it doesn't seem to budge.",
+            "id": "ZDR3m7"
+          },
+          {
+            "type": "random",
+            "options": [
+              {
+                "text": "Dialogue 1",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "All those who oppose us will perish...",
+                    "id": "dDT_9p"
+                  }
+                ]
+              },
+              {
+                "text": "Dialogue 2",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Face me and know despair...",
+                    "id": "N8Jnv-"
+                  }
+                ]
+              },
+              {
+                "text": "Dialogue 3",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Give me the power of shadow...",
+                    "id": "KfoK4b"
+                  }
+                ]
+              },
+              {
+                "text": "Dialogue 4",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Mortals, only death awaits you here...",
+                    "id": "EFid-v"
+                  }
+                ]
+              },
+              {
+                "text": "Dialogue 5",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "My revenge will be great...",
+                    "id": "-QmGa3"
+                  }
+                ]
+              },
+              {
+                "text": "Dialogue 6",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You cannot imprison me forever...",
+                    "id": "aZG41m"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "y8gYb0"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has the frozen key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You use the frozen key to unlock the door. It disintegrates as you do.",
+            "id": "4QTJ58"
+          }
+        ],
+        "id": "x65lD3"
+      }
+    ],
+    "the-nature-spirit-attempting-to-enter-the-followers-area-before-ashuelot-departs": [
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "I can't let you go in there.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      }
+    ],
+    "the-nature-spirit-speaking-to-ashuelot": [
+      {
+        "player": "Hello? Who are you? What is this place?"
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "I'm... Ashuelot... Ashuelot Reis. But I don't understand... How are you here?",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "Oh... Well I'm [player name], and I'm here because I was told there was a great treasure to be found."
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "Treasure? I fear you have been misled. There is no treasure here, only our great mistake.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "Mistake?"
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "This place is a prison. Here, a being of incomprehensible power was sealed away. Things would have stayed that way, if not for our foolishness.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "What happened?"
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "We thought we were doing good, but we were led astray. We opened the prison, and unleashed the horror within.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "But the door was locked until I came along."
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "Yes... After our great mistake, four opposing armies united to contain the evil again. They managed to reseal the prison, but they were unable to repair the original enchantments.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "This place has remained vulnerable ever since.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "And now I've opened it again."
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "If what you've told me is true, you were fooled just as we were. But I suppose that means little now. With the prison now open again, there isn't much to prevent the evil escaping once more.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "There must be something I can do to stop it."
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "There is only one thing you can do. You can fight.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "Then that is what I will do."
+      },
+      {
+        "player": "Though, now that I think about it, I'm still not overly clear what this evil is."
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "She is a being of darkness. A servant of the Ruinous Powers. She is the Angel of Death. She is Nex.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "I'll stop her."
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "I hope so. Nex can be found in the inner section of the prison. Join me there. But be warned, Nex was not imprisoned alone. You'll need to fight through her followers to reach her.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "Good luck.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Ashuelot Reis departs for the inner section of the prison.",
+        "id": "NVe84E"
+      }
+    ],
+    "the-nature-spirit-talking-to-ashuelot-in-the-safe-room": [
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "You made it?",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "You didn't think I would?"
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "Nex's followers are capable of bringing down even the strongest of warriors. I did fear you might not make it past them.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "Still, they are nothing compared to the Angel of Death herself.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "player": "So how do I deal with her?"
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "You will never be able to truly defeat her. The best you can do is to try and keep her contained. When you are ready to face her, just go through the barrier.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Ashuelot Reis",
+        "text": "If it helps, while my magic is limited here, I should still be able to transfer items in and out of the prison for you. Let me know if you'd like me to do this before you enter.",
+        "speaker_ids": [
+          11288,
+          11289
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Tell me more about Nex.",
+            "steps": [
+              {
+                "player": "Tell me more about Nex."
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Long ago, these lands were dominated by a great empire, ruled over by an ancient god. The Empty Lord is what they often called him, but his true name was Zaros.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "Zaros? I've heard of him."
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "At the height of his power, Zaros seemed untouchable, but he was eventually defeated by those he trusted the most. With him gone, the empire collapsed. War broke out soon after.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Although their god was gone, many Zarosians fought to keep his empire alive. Among them was Nex. She was Zaros' most powerful weapon, and she led a great army to try and restore his empire.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Not that she needed an army of course. Nex alone was powerful enough to hold back hundreds of lesser beings.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "So how did she end up here?"
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "The forces of Saradomin knew that Nex needed to be dealt with. They were able to lure her into these caverns.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "After great effort and sacrifice, they managed to place Nex and her followers into a frozen, enchanted sleep.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Once Nex was no longer an immediate threat, they built the Temple of Lost Ancients around her. Most of the temple has since fallen to ruin, but you can still see some of the remains.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "But she wasn't frozen forever, was she? You said you were fooled into freeing her."
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Yes. Later in the war, a great battle broke out in the Temple of Lost Ancients. I was a Saradominist soldier at the time, and I was among those who fought for him in that battle.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "By then, many of us had grown tired of war. One of our priests discovered this. He came to us and revealed that he felt the same way, and that he had secretly converted to Guthix. He encouraged us to join him.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "We abandoned the cause of Saradomin and became followers of Guthix. Our new leader taught us the ways of the druids, including an ancient ritual that had the power to awaken Guthix himself.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "We believed this ritual to be the only way to end the war.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "But I'm guessing that's not how things went?"
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "No... When our leader led us to perform the ritual, it was not Guthix we woke, but Nex and her forces. The ritual also destroyed the protective enchantments on their prison.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "And that was exactly what your leader wanted?"
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "It was. He had never been a follower of Guthix, or Saradomin. His real goal had always been to free Nex.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "The rest is as I already told you. Nex posed such a danger, that the four armies temorarily joined forces to drive her back into the prison. They resealed it, but were unable to fix the enchantments we destroyed.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "As for me, I was one of the first to fall after Nex was freed, but I didn't truly die. Something about our ritual tied me to this place. I've been trapped here ever since. Not dead, but not really alive either.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "I'm sorry."
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Don't be. This is the punishment for my sins.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "What of the one that led the ritual. What came of him?"
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "He'd achieved his goal, so he left. I never saw him again.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "But who was he really?"
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "He never gave us his true name, but as Nex was freed, she spoke to him.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "She knew him?"
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "It seemed that way. I heard little of what they said, but I did hear what she called him.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "What was it?"
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Sliske.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Forgive me, but this conversation has brought back many memories. Let us speak no more of this.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "player": "Of course."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "ZrMRFr"
+              }
+            ]
+          },
+          {
+            "text": "Can I access my bank?",
+            "steps": [
+              {
+                "player": "Can I access my bank?"
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Of course.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "action",
+                "text": "bank interface opens",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "bank",
+                "id": "SFrJxx"
+              }
+            ]
+          },
+          {
+            "text": "I'd like to collect some items.",
+            "steps": [
+              {
+                "player": "I'd like to collect some items."
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Of course.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              },
+              {
+                "type": "action",
+                "text": "Grand Exchange collection opens",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Grand Exchange collection",
+                "id": "b1Iroc"
+              }
+            ]
+          },
+          {
+            "text": "I need to go.",
+            "steps": [
+              {
+                "player": "I need to go."
+              },
+              {
+                "type": "line",
+                "speaker": "Ashuelot Reis",
+                "text": "Good luck out there.",
+                "speaker_ids": [
+                  11288,
+                  11289
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "default": null,
+  "variants": {
+    "random-spawns-picking-up-a-tradeable-item": [
+      {
+        "type": "message",
+        "text": "You have found a {{mes|tradeable|color=red}} rare item. If you lose it, you will {{mes|not|color=red}} be able to get a replacement.",
+        "id": "E7_toN"
+      }
+    ],
+    "random-spawns-picking-up-an-untradeable-item": [
+      {
+        "type": "message",
+        "text": "You have found an {{mes|untradeable|color=red}} rare item. If you lose it, you can get it back from {{mes|Diango|color=red}}.",
+        "id": "xy61aZ"
+      }
+    ],
+    "random-spawns-attempting-to-pick-up-an-already-owned-untradeable-item": [
+      {
+        "type": "message",
+        "text": "You already have that item. You don't need another.",
+        "id": "nR9lOs"
+      }
+    ],
+    "cracker-jack-clue-hunt-dommik": [
+      {
+        "type": "line",
+        "speaker": "Dommik",
+        "text": "That stuff you're carrying - is it for Jack?",
+        "speaker_ids": [
+          2879
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "What would you like to say?",
+        "options": [
+          {
+            "text": "Yes, help yourself.",
+            "steps": [
+              {
+                "player": "Yes, help yourself."
+              },
+              {
+                "type": "line",
+                "speaker": "Dommik",
+                "text": "Thanks, mate, Jack'll be over the moon. Here's your cracker.",
+                "speaker_ids": [
+                  2879
+                ]
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "Christmas cracker",
+                "id": "J0E8_0"
+              },
+              {
+                "player": "Thank you."
+              }
+            ]
+          },
+          {
+            "text": "Maybe later.",
+            "steps": [
+              {
+                "player": "Maybe later."
+              },
+              {
+                "type": "action",
+                "text": "Continues with standard dialogue",
+                "id": "20H-80"
+              }
+            ]
+          },
+          {
+            "text": "What are you talking about?",
+            "steps": [
+              {
+                "player": "What are you talking about?"
+              },
+              {
+                "type": "line",
+                "speaker": "Dommik",
+                "text": "Um... never mind. I thought you were here for something else.",
+                "speaker_ids": [
+                  2879
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cracker-jack-clue-hunt-dommik-talking-to-him-again-with-the-items-after-claiming-the-cracker": [
+      {
+        "type": "line",
+        "speaker": "Dommik",
+        "text": "You're not going to get another cracker out of me, you know. Jack's odd, but he's not stupid.",
+        "speaker_ids": [
+          2879
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Continues with standard dialogue",
+        "id": "ujlsE5"
+      }
+    ],
+    "cracker-jack-clue-hunt-advisor-ghrim": [
+      {
+        "type": "line",
+        "speaker": "Advisor Ghrim",
+        "text": "Greetings, Your Royal Highness.",
+        "speaker_ids": [
+          5447,
+          5448
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Advisor Ghrim",
+        "text": "Those items you're carrying, Your Royal Highness, are they for Jack?",
+        "speaker_ids": [
+          5447,
+          5448
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "What would you like to say?",
+        "options": [
+          {
+            "text": "Yes, help yourself.",
+            "steps": [
+              {
+                "player": "Yes, help yourself."
+              },
+              {
+                "type": "line",
+                "speaker": "Advisor Ghrim",
+                "text": "Thank you, Your Royal Highness, Jack will be very happy. I present you with your cracker.",
+                "speaker_ids": [
+                  5447,
+                  5448
+                ]
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "Christmas cracker",
+                "id": "D7TFmA"
+              },
+              {
+                "player": "Thank you."
+              }
+            ]
+          },
+          {
+            "text": "Maybe later.",
+            "steps": [
+              {
+                "player": "Maybe later."
+              },
+              {
+                "type": "action",
+                "text": "Continues with standard dialogue",
+                "id": "GdXIUP"
+              }
+            ]
+          },
+          {
+            "text": "What are you talking about?",
+            "steps": [
+              {
+                "player": "What are you talking about?"
+              },
+              {
+                "type": "line",
+                "speaker": "Advisor Ghrim",
+                "text": "Sorry, I thought you were here for something else.",
+                "speaker_ids": [
+                  5447,
+                  5448
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cracker-jack-clue-hunt-advisor-ghrim-talking-to-him-again-with-the-items-after-claiming-the-cracker": [
+      {
+        "type": "line",
+        "speaker": "Advisor Ghrim",
+        "text": "Jack doesn't need anything more from you, thank you.",
+        "speaker_ids": [
+          5447,
+          5448
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Continues with standard dialogue",
+        "id": "8dwHPy"
+      }
+    ],
+    "cracker-jack-clue-hunt-tzhaar-ket-zuh": [
+      {
+        "type": "line",
+        "speaker": "TzHaar-Ket-Zuh",
+        "text": "You are bringing items for JalYt-Hur-Jack?",
+        "speaker_ids": [
+          7677
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "What would you like to say?",
+        "options": [
+          {
+            "text": "Yes, help yourself.",
+            "steps": [
+              {
+                "player": "Yes, help yourself."
+              },
+              {
+                "type": "line",
+                "speaker": "TzHaar-Ket-Zuh",
+                "text": "I pass the items to JalYt-Hur-Jack. You get little toy in thanks.",
+                "speaker_ids": [
+                  7677
+                ]
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "Christmas cracker",
+                "id": "m5_oor"
+              },
+              {
+                "player": "Thank you."
+              }
+            ]
+          },
+          {
+            "text": "Maybe later.",
+            "steps": [
+              {
+                "player": "Maybe later."
+              },
+              {
+                "type": "action",
+                "text": "Continues with standard dialogue",
+                "id": "4ohhFc"
+              }
+            ]
+          },
+          {
+            "text": "What are you talking about?",
+            "steps": [
+              {
+                "player": "What are you talking about?"
+              },
+              {
+                "type": "line",
+                "speaker": "TzHaar-Ket-Zuh",
+                "text": "Never mind, I see you are not.",
+                "speaker_ids": [
+                  7677
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cracker-jack-clue-hunt-tzhaar-ket-zuh-talking-to-them-again-with-the-items-after-claiming-the-cracker": [
+      {
+        "type": "line",
+        "speaker": "TzHaar-Ket-Zuh",
+        "text": "JalYt-Hur-Jack does not require more items from you today.",
+        "speaker_ids": [
+          7677
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Continues with standard dialogue",
+        "id": "ISLHNV"
+      }
+    ],
+    "cracker-jack-clue-hunt-barker": [
+      {
+        "type": "line",
+        "speaker": "Barker",
+        "text": "You have stuff for my friend Jack, yes?",
+        "speaker_ids": [
+          6524
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "What would you like to say?",
+        "options": [
+          {
+            "text": "Yes, help yourself.",
+            "steps": [
+              {
+                "player": "Yes, help yourself."
+              },
+              {
+                "type": "line",
+                "speaker": "Barker",
+                "text": "Good, good, I will pass it to Jack soon. Here is your reward.",
+                "speaker_ids": [
+                  6524
+                ]
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "Christmas cracker",
+                "id": "I366bS"
+              },
+              {
+                "player": "Thank you."
+              }
+            ]
+          },
+          {
+            "text": "Maybe later.",
+            "steps": [
+              {
+                "player": "Maybe later."
+              },
+              {
+                "type": "action",
+                "text": "Continues with standard dialogue",
+                "id": "PQhNVX"
+              }
+            ]
+          },
+          {
+            "text": "What are you talking about?",
+            "steps": [
+              {
+                "player": "What are you talking about?"
+              },
+              {
+                "type": "line",
+                "speaker": "Barker",
+                "text": "Very sorry, I misunderstood.",
+                "speaker_ids": [
+                  6524
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cracker-jack-clue-hunt-barker-talking-to-him-again-with-the-items-after-claiming-the-cracker": [
+      {
+        "type": "line",
+        "speaker": "Barker",
+        "text": "Jack won't need anything more from you today.",
+        "speaker_ids": [
+          6524
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Continues with standard dialogue",
+        "id": "6lQ3Ax"
+      }
+    ],
+    "cracker-jack-clue-hunt-lumbridge-cook": [
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "Is that lot for Jack?",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "What would you like to say?",
+        "options": [
+          {
+            "text": "Yes, help yourself.",
+            "steps": [
+              {
+                "player": "Yes, help yourself."
+              },
+              {
+                "type": "line",
+                "speaker": "Cook",
+                "text": "Cheers, I'll pass it on. Here's your cracker.",
+                "speaker_ids": [
+                  4626
+                ]
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "Christmas cracker",
+                "id": "n4hhFh"
+              },
+              {
+                "player": "Thank you."
+              }
+            ]
+          },
+          {
+            "text": "Maybe later.",
+            "steps": [
+              {
+                "player": "Maybe later."
+              },
+              {
+                "type": "action",
+                "text": "Continues with standard dialogue",
+                "id": "mA5Nlk"
+              }
+            ]
+          },
+          {
+            "text": "What are you talking about?",
+            "steps": [
+              {
+                "player": "What are you talking about?"
+              },
+              {
+                "type": "line",
+                "speaker": "Cook",
+                "text": "Oh, right, I thought it was for Jack.",
+                "speaker_ids": [
+                  4626
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cracker-jack-clue-hunt-lumbridge-cook-talking-to-him-again-with-the-items-after-claiming-the-cracker": [
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "Jack won't need anything more from you today.",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Continues with standard dialogue",
+        "id": "zsDFwv"
+      }
+    ],
+    "cracker-jack-clue-hunt-baker": [
+      {
+        "type": "line",
+        "speaker": "Baker",
+        "text": "Is this ze delivery for Monsiuer Jacques?",
+        "speaker_ids": [
+          3208,
+          8724,
+          8725
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "What would you like to say?",
+        "options": [
+          {
+            "text": "Yes, help yourself.",
+            "steps": [
+              {
+                "player": "Yes, help yourself."
+              },
+              {
+                "type": "line",
+                "speaker": "Baker",
+                "text": "Merci, I shall pass it to Monsieur Jacques tout de suite. Here is ze cracker as promised.",
+                "speaker_ids": [
+                  3208,
+                  8724,
+                  8725
+                ]
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "Christmas cracker",
+                "id": "62m93t"
+              },
+              {
+                "player": "Thank you."
+              }
+            ]
+          },
+          {
+            "text": "Maybe later.",
+            "steps": [
+              {
+                "player": "Maybe later."
+              },
+              {
+                "type": "action",
+                "text": "Continues with standard dialogue",
+                "id": "NkmmOy"
+              }
+            ]
+          },
+          {
+            "text": "What are you talking about?",
+            "steps": [
+              {
+                "player": "What are you talking about?"
+              },
+              {
+                "type": "line",
+                "speaker": "Baker",
+                "text": "Monsieur Jacques? You do not know Monsieur Cracker Jacques? How strange, I thought you did.",
+                "speaker_ids": [
+                  3208,
+                  8724,
+                  8725
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cracker-jack-clue-hunt-baker-talking-to-him-again-with-the-items-after-claiming-the-cracker": [
+      {
+        "type": "line",
+        "speaker": "Baker",
+        "text": "Non, non, you have already brought a delivery for Monsiuer Jacques today.",
+        "speaker_ids": [
+          3208,
+          8724,
+          8725
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Continues with standard dialogue",
+        "id": "aWDYIm"
+      }
+    ],
+    "cracker-jack-clue-hunt-emily": [
+      {
+        "type": "line",
+        "speaker": "Emily",
+        "text": "Are you leaving that stuff for Jack?",
+        "speaker_ids": [
+          1315
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "What would you like to say?",
+        "options": [
+          {
+            "text": "Yes, help yourself.",
+            "steps": [
+              {
+                "player": "Yes, help yourself."
+              },
+              {
+                "type": "line",
+                "speaker": "Emily",
+                "text": "Sure, thanks. Here's your cracker.",
+                "speaker_ids": [
+                  1315
+                ]
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "Christmas cracker",
+                "id": "fDmSkM"
+              },
+              {
+                "player": "Thank you."
+              }
+            ]
+          },
+          {
+            "text": "Maybe later.",
+            "steps": [
+              {
+                "player": "Maybe later."
+              },
+              {
+                "type": "action",
+                "text": "Continues with standard dialogue",
+                "id": "tWZiHV"
+              }
+            ]
+          },
+          {
+            "text": "What are you talking about?",
+            "steps": [
+              {
+                "player": "What are you talking about?"
+              },
+              {
+                "type": "line",
+                "speaker": "Emily",
+                "text": "Oh, sorry, I thought you were doing something else.",
+                "speaker_ids": [
+                  1315
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cracker-jack-clue-hunt-emily-talking-to-her-again-with-the-items-after-claiming-the-cracker": [
+      {
+        "type": "line",
+        "speaker": "Emily",
+        "text": "Just one per day, thanks.",
+        "speaker_ids": [
+          1315
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Continues with standard dialogue",
+        "id": "ddWFw9"
+      }
+    ]
+  },
+  "activation": "explicit"
+}

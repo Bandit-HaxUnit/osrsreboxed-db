@@ -1,0 +1,267 @@
+{
+  "default": "standard-dialogue",
+  "variants": {
+    "standard-dialogue": [
+      {
+        "npc": "Hello there. What can I do for you?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What do you have for sale?",
+            "steps": [
+              {
+                "player": "What do you have for sale?"
+              },
+              {
+                "npc": "Not much compared to the bigger shops up in Varrock, but maybe something will still take your fancy. Why don't you take a look?"
+              },
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Lumbridge Blacksmith",
+                "id": "etgLb5"
+              }
+            ]
+          },
+          {
+            "text": "Could you give me some smithing advice?",
+            "steps": [
+              {
+                "player": "Could you give me some smithing advice?"
+              },
+              {
+                "npc": "Absolutely! Smithing is the art of making weapons and armour from metal. While you can always buy the equipment you need from shops like mine, it's often beneficial to know how to make your own."
+              },
+              {
+                "npc": "Now, to get started, you're going to want to get yourself some ore. You can either buy it or mine it yourself. If you do decide to mine it, the mine south of Lumbridge is a good place to start."
+              },
+              {
+                "type": "message",
+                "text": "Ores can be mined at mining sites, provided you have a pickaxe. To find a mining site, just look for the relevant icon on your map.",
+                "id": "2ZLLua"
+              },
+              {
+                "npc": "Once you have some ore, you'll want to use a furnace, like this one here, to smelt it into bars."
+              },
+              {
+                "type": "message",
+                "text": "Ores can be smelted into bars at a furnace. To find a furnace, just look for the relevant icon on your map.",
+                "id": "gx445-"
+              },
+              {
+                "npc": "Once you've got your bars, you can then smith them into weapons and armour. To do so, just take a hammer and the bars to an anvil."
+              },
+              {
+                "type": "message",
+                "text": "Metal bars can be smithed into weapons and armour at an anvil, provided you have a hammer. To find an anvil, just look for the relevant icon on your map.",
+                "id": "uZMdUf"
+              },
+              {
+                "npc": "Feel free to use my furnace or anvil any time you like. I should warn you though, my anvil is getting a bit old. I've found it's only good enough for smithing with bronze these days."
+              },
+              {
+                "npc": "If you want to work with any other kind of metal, you'll need to find a better anvil. That shouldn't be too hard. For example, I know Varrock has plenty."
+              },
+              {
+                "npc": "Anyway, I think that covers everything you need to get started, though I'm sure you'll end up learning plenty more as you progress."
+              },
+              {
+                "type": "message",
+                "text": "To learn more about Smithing, see the guide for it in the Skills panel.",
+                "id": "YWNnKd"
+              },
+              {
+                "player": "Great! Thanks for the help."
+              },
+              {
+                "npc": "Don't mention it. Now, is there anything else I can do for you?",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "n3A566"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Could I have a hammer?",
+            "steps": [
+              {
+                "player": "Could I have a hammer?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has room in their inventory:",
+                "steps": [
+                  {
+                    "npc": "Yes, I have a spare one here."
+                  },
+                  {
+                    "type": "message",
+                    "text": "Feoras gives you a hammer.",
+                    "id": "eu_btY"
+                  }
+                ],
+                "id": "ZLjr5d"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have room in their inventory:",
+                "steps": [
+                  {
+                    "npc": "Well, I do have one spare, but it doesn't look like you have room to carry it."
+                  }
+                ],
+                "id": "Z74oMV"
+              }
+            ]
+          },
+          {
+            "text": "Nothing, thanks.",
+            "steps": [
+              {
+                "player": "Nothing, thanks."
+              },
+              {
+                "npc": "Fair enough."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical-dialogue": [
+      {
+        "type": "condition",
+        "text": "If the player has level 1-13 Smithing:",
+        "steps": [
+          {
+            "player": "Can you teach me the basics of smelting please?"
+          },
+          {
+            "type": "message",
+            "text": "Look for this icon on your minimap to find a furnace to smelt ores into metal.",
+            "id": "NC7pTl"
+          },
+          {
+            "type": "condition",
+            "text": "If the player has no ore in their inventory:",
+            "steps": [
+              {
+                "npc": "You'll need to have mined some ore to smelt first. Go see the mining tutor to the south if you're not sure how to do this."
+              },
+              {
+                "type": "message",
+                "text": "Look for this icon to the south of here, in the swamp.",
+                "id": "rvPXpP"
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "O5W5HE"
+          },
+          {
+            "type": "condition",
+            "text": "If the player has ore in their inventory:",
+            "steps": [
+              {
+                "npc": "I see you have some ore with you to smelt, so let's get started."
+              },
+              {
+                "npc": "Click on the furnace to bring up a menu of metal bars you can try to make from your ore."
+              },
+              {
+                "npc": "When you have a full inventory, take it to the bank, you can find it on the roof of the castle in Lumbridge."
+              },
+              {
+                "type": "message",
+                "text": "To find a bank, look for this symbol on your minimap after climbing the stairs of the Lumbridge Castle to the top. There are banks all over the world with this symbol.",
+                "id": "Edv8KL"
+              },
+              {
+                "npc": "If you have a hammer with you, you can smith the bronze bars into equipment on the anvil outside."
+              },
+              {
+                "npc": "I'm afraid the weather over the years has rusted it down, so it can only be used to work bronze."
+              },
+              {
+                "npc": "Alternatively you can run up to Varrock. Look for my Master, the Smithing Tutor, in the west of the city, he can help you smith better gear."
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "f21UrS"
+          }
+        ],
+        "id": "Q1Dne7"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has level 14-28 Smithing:",
+        "steps": [
+          {
+            "player": "I already know about the basics of smelting, got any tips?"
+          },
+          {
+            "npc": "I find it useful to stockpile my ore before smelting it in one go, or even do it on the way to the bank in such places as Al Kharid or Falador. But you can do it anyway you want, one load at a time is fine too!"
+          },
+          {
+            "npc": "Not too much can go wrong with smelting."
+          },
+          {
+            "type": "condition",
+            "text": "If the player is a member:",
+            "steps": [
+              {
+                "npc": "You will lose some iron when smelting that ore, but a Ring of Forging or the Superheat Item spell will soon solve that."
+              },
+              {
+                "npc": "You should also investigate Keldagrim, the dwarven city, you may find better places to smelt your ore with friends."
+              },
+              {
+                "type": "jump",
+                "reference": "continues",
+                "id": "kOHkpq"
+              }
+            ],
+            "id": "epX3Ft"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "POGM6J"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has level 29-99 Smithing:",
+        "steps": [
+          {
+            "player": "What do I do after smelting the ore?"
+          },
+          {
+            "npc": "Ahh you'll need to learn to smith. You can use bronze bars on the anvil outside with a hammer."
+          },
+          {
+            "npc": "But for the best advice, go to Varrock. That's where my master, the Smithing Tutor, plies his trade. Ask him to teach you how to smith."
+          },
+          {
+            "type": "message",
+            "text": "Look for this icon in the west of Varrock.",
+            "id": "lb9ISl"
+          },
+          {
+            "npc": "Smelt some ore and store it in the bank. Grab a hammer from the general store before you go too!"
+          }
+        ],
+        "id": "1FMlDF"
+      }
+    ]
+  }
+}

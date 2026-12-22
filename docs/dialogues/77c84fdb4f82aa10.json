@@ -1,0 +1,212 @@
+{
+  "steps": [
+    {
+      "npc": "Greetings, mortal."
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Who are you?",
+          "steps": [
+            {
+              "player": "Who are you?"
+            },
+            {
+              "npc": "I am a headhunter of sorts. My master seeks fresh adventurers for his challenge. The brave, the reckless, the prodigial."
+            },
+            {
+              "player": "How about all three?"
+            },
+            {
+              "npc": "Very good. Death would be pleased with me for bringing you in."
+            },
+            {
+              "player": "Wait... Death...? As in The Death? The one who awaits at the end of all roads?"
+            },
+            {
+              "npc": "Indeed. The one and only. He wishes for participants for his Hardcore Mode challenge. What say you now, [player name]?"
+            },
+            {
+              "type": "jump",
+              "reference": "other",
+              "id": "rMqRyW"
+            }
+          ]
+        },
+        {
+          "text": "Tell me more about Hardcore Mode.",
+          "steps": [
+            {
+              "player": "Tell me more about Hardcore Mode."
+            },
+            {
+              "npc": "In Hardcore Mode you play on worlds that only Hardcore players may access."
+            },
+            {
+              "npc": "These worlds have their own economy, separate from other worlds. However, while on them, you only have one life."
+            },
+            {
+              "npc": "Should you lose the challenge, you may continue your journey on Non-Hardcore worlds, keeping most of your items and stats."
+            },
+            {
+              "npc": "Upon dying, you will lose everything on your person, except protected items. Other items, like the ones in your bank, are protected."
+            },
+            {
+              "npc": "If you are not easily dissuaded by such setbacks, you may choose to fully reset your progress. You will have a fresh start, wiping all your items, stats and progress, but retaining access to Hardcore worlds."
+            },
+            {
+              "npc": "Note that Death counts any death as a failure. A Brutal Hardcore ruleset, if you will."
+            },
+            {
+              "npc": "So, what say you, [player name]? Will you accept Death's challenge and become a Hardcore player?"
+            },
+            {
+              "type": "jump",
+              "reference": "other",
+              "id": "DYSxv-"
+            }
+          ]
+        },
+        {
+          "text": "I would like to become a Hardcore player.",
+          "condition": "If the player is not a Hardcore player:",
+          "steps": [
+            {
+              "player": "I would like to become a Hardcore player.",
+              "steps": [
+                {
+                  "type": "condition",
+                  "text": "If the player is not a member",
+                  "id": "DijXLu"
+                },
+                {
+                  "npc": "I should warn you... this mode is only for members. You don't seem to be one."
+                },
+                {
+                  "npc": "Death will greet you once you leave as a Hardcore player. However, once you reach his office, you can only proceed as a member, or by opting out of his challenge."
+                }
+              ]
+            },
+            {
+              "npc": "Are you sure you wish to proceed? You cannot become any kind of Ironman if you do."
+            },
+            {
+              "type": "choice",
+              "prompt": "Do you want to become a Hardcore player?",
+              "options": [
+                {
+                  "text": "Yes. I know this means I cannot be an Ironman.",
+                  "steps": [
+                    {
+                      "npc": "Excellent. You are now a Hardcore player. Death will be pleased. He will be waiting for you in his office once you're done here."
+                    },
+                    {
+                      "type": "end"
+                    }
+                  ]
+                },
+                {
+                  "text": "No thank you. That's not for me.",
+                  "steps": [
+                    {
+                      "player": "No thank you. That's not for me."
+                    },
+                    {
+                      "npc": "As you wish."
+                    },
+                    {
+                      "type": "end"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "condition",
+              "text": "If the player has already chose to become an Ironman:",
+              "steps": [
+                {
+                  "npc": "It seems you have already opted to be some sort of Ironman. Death has a vision for his challenge and it does not include Ironmen."
+                },
+                {
+                  "npc": "Would you like to stop being an Ironman and become a Hardcore player instead?"
+                },
+                {
+                  "type": "choice",
+                  "options": [
+                    {
+                      "text": "I would like to become a Hardcore player.",
+                      "steps": [
+                        {
+                          "player": "I would like to become a Hardcore player."
+                        },
+                        {
+                          "npc": "Excellent. You are now a Hardcore player. Death will be pleased. He will be waiting for you in his office once you're done here."
+                        }
+                      ]
+                    },
+                    {
+                      "text": "No thank you. That's not for me.",
+                      "steps": [
+                        {
+                          "player": "No thank you. That's not for me."
+                        },
+                        {
+                          "npc": "As you wish."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "id": "Sx-beE"
+            }
+          ],
+          "id": "mwVRS8"
+        },
+        {
+          "text": "I don't want to be a Hardcore player.",
+          "condition": "If the player is a Hardcore player:",
+          "steps": [
+            {
+              "player": "I don't want to be a Hardcore player."
+            },
+            {
+              "npc": "As you wish. You are no longer a Hardcore player. The offer stands until you leave Tutorial Island, should you change your mind."
+            }
+          ],
+          "id": "gVBfce"
+        },
+        {
+          "text": "Why are you here?",
+          "steps": [
+            {
+              "player": "Why are you here?"
+            },
+            {
+              "npc": "My master, Death, has trusted me with seeking out promising adventurers for his challenge."
+            },
+            {
+              "player": "And what does he get out of it?"
+            },
+            {
+              "npc": "Over the years, he has made his rules more lenient for the adventurers of the world. Death storage, gravestones, lenience on fees..."
+            },
+            {
+              "npc": "He is kind, at heart. He does not wish to walk back these changes, but he misses being able to watch a world where people tread carefully around danger."
+            },
+            {
+              "npc": "So this is his compromise. A set of more dangerous worlds for those who can handle them."
+            },
+            {
+              "type": "jump",
+              "reference": "other",
+              "id": "atDP3D"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

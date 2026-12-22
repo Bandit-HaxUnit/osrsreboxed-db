@@ -1155,6 +1155,45 @@
         ]
       }
     ],
+    "crisis-using-the-mud-on-the-tree-talking-to-asleif-again": [
+      {
+        "player": "Uh, hey, hello! Asleif spirit thing?"
+      },
+      {
+        "type": "message",
+        "text": "'Yes, [player name/fremennik name], what is it?'",
+        "id": "c9Zdi6"
+      },
+      {
+        "player": "I forgot what you wanted me to do."
+      },
+      {
+        "type": "condition",
+        "text": "If the player hasn't found a new supply of food yet:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "'I wish that my people find a new supply of food.'",
+            "id": "TEtPNt"
+          }
+        ],
+        "id": "Y7lx2R"
+      },
+      {
+        "type": "condition",
+        "text": "If the player hasn't improved relations between the groups yet:",
+        "steps": [
+          {
+            "type": "missing",
+            "id": "OQVVow"
+          }
+        ],
+        "id": "LK73FF"
+      },
+      {
+        "player": "Okay, got it."
+      }
+    ],
     "crisis-using-the-mud-on-the-tree-returning-to-shore": [
       {
         "type": "choice",
@@ -1438,47 +1477,45 @@
             "text": "About your food supplies...",
             "steps": [
               {
-                "player": "About your food supplies...",
-                "steps": [
-                  {
-                    "player": "From what I understand you're starting to run out?"
-                  },
-                  {
-                    "type": "line",
-                    "speaker": "Hamal the Chieftain",
-                    "text": "Where did you get that idea from, outerlander?",
-                    "speaker_ids": [
-                      1373
-                    ]
-                  },
-                  {
-                    "player": "Er, I just happened to overhear it."
-                  },
-                  {
-                    "type": "line",
-                    "speaker": "Hamal the Chieftain",
-                    "text": "There is some truth to it, yes. If it were not for my missing daughter, we would have moved on already, and finding food would be easier again for a while.",
-                    "speaker_ids": [
-                      1373
-                    ]
-                  },
-                  {
-                    "player": "Can I help you with finding a new supply of food?"
-                  },
-                  {
-                    "type": "line",
-                    "speaker": "Hamal the Chieftain",
-                    "text": "I would be interested to see how you would manage that, outerlander. But if you insist on trying, go ahead.",
-                    "speaker_ids": [
-                      1373
-                    ]
-                  },
-                  {
-                    "type": "jump",
-                    "reference": "other",
-                    "id": "0XP4dE"
-                  }
+                "player": "About your food supplies..."
+              },
+              {
+                "player": "From what I understand you're starting to run out?"
+              },
+              {
+                "type": "line",
+                "speaker": "Hamal the Chieftain",
+                "text": "Where did you get that idea from, outerlander?",
+                "speaker_ids": [
+                  1373
                 ]
+              },
+              {
+                "player": "Er, I just happened to overhear it."
+              },
+              {
+                "type": "line",
+                "speaker": "Hamal the Chieftain",
+                "text": "There is some truth to it, yes. If it were not for my missing daughter, we would have moved on already, and finding food would be easier again for a while.",
+                "speaker_ids": [
+                  1373
+                ]
+              },
+              {
+                "player": "Can I help you with finding a new supply of food?"
+              },
+              {
+                "type": "line",
+                "speaker": "Hamal the Chieftain",
+                "text": "I would be interested to see how you would manage that, outerlander. But if you insist on trying, go ahead.",
+                "speaker_ids": [
+                  1373
+                ]
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "AZHbq3"
               }
             ]
           }
@@ -2259,6 +2296,41 @@
         ]
       }
     ],
+    "making-peace-talking-to-svidi-with-half-a-rock": [
+      {
+        "player": "Weren't you on your way to Rellekka?"
+      },
+      {
+        "type": "line",
+        "speaker": "Svidi",
+        "text": "Weren't you on your way to get me a guarantee of safe passage into Rellekka?",
+        "speaker_ids": [
+          1375
+        ]
+      },
+      {
+        "player": "Well, I split this rock in your camp in two, you see, and I'm going to give half of it to Brundt so he will speak to you."
+      },
+      {
+        "type": "line",
+        "speaker": "Svidi",
+        "text": "What, you broke our stone in two?",
+        "speaker_ids": [
+          1375
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Svidi",
+        "text": "You'd better have the permission of Hamal to do this, outerlander.",
+        "speaker_ids": [
+          1375
+        ]
+      },
+      {
+        "player": "Uhm... of course I do."
+      }
+    ],
     "making-peace-talking-to-brundt-the-chieftain-after-obtaining-half-a-rock": [
       {
         "type": "choice",
@@ -2471,6 +2543,78 @@
         ]
       }
     ],
+    "making-peace-talking-to-brundt-the-chieftain-again": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Ask about the mountain camp.",
+            "steps": [
+              {
+                "player": "Did you meet with the representative from the mountain camp yet?"
+              },
+              {
+                "type": "line",
+                "speaker": "Brundt the Chieftain",
+                "text": "No, we haven't seen him yet. Did you give him that safe passage guarantee yet?",
+                "speaker_ids": [
+                  8048,
+                  8145,
+                  8153,
+                  8161,
+                  8169,
+                  9263,
+                  9265,
+                  9266,
+                  9267,
+                  9268,
+                  9278,
+                  9279
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the guarantee was lost:",
+                "steps": [
+                  {
+                    "player": "I'm afraid to say that I lost it."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Brundt the Chieftain",
+                    "text": "Okay, here's another, try not to lose it this time.",
+                    "speaker_ids": [
+                      8048,
+                      8145,
+                      8153,
+                      8161,
+                      8169,
+                      9263,
+                      9265,
+                      9266,
+                      9267,
+                      9268,
+                      9278,
+                      9279
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "Kg7hP8"
+              },
+              {
+                "player": "No, I still need to give him that."
+              }
+            ]
+          },
+          {
+            "text": "Ask about anything else."
+          }
+        ]
+      }
+    ],
     "making-peace-returning-to-svidi-with-the-safety-guarantee": [
       {
         "player": "Brundt gave me the guarantee of safe passage to give to you!"
@@ -2482,6 +2626,48 @@
         "speaker_ids": [
           1375
         ]
+      },
+      {
+        "type": "condition",
+        "text": "If the safety guarantee is in the bank:",
+        "steps": [
+          {
+            "player": "Well, I have it in the bank."
+          },
+          {
+            "type": "line",
+            "speaker": "Svidi",
+            "text": "It's not much good for me there, is it?",
+            "speaker_ids": [
+              1375
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "uNsunA"
+      },
+      {
+        "type": "condition",
+        "text": "If the safety guarantee was lost:",
+        "steps": [
+          {
+            "player": "Oh, I seem to have lost it somewhere."
+          },
+          {
+            "type": "line",
+            "speaker": "Svidi",
+            "text": "That doesn't help me much, does it?",
+            "speaker_ids": [
+              1375
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "dyJhiP"
       },
       {
         "player": "Here you go."
@@ -2509,6 +2695,86 @@
       },
       {
         "player": "Great!"
+      }
+    ],
+    "making-peace-talking-to-svidi-again": [
+      {
+        "player": "Why aren't you in Rellekka yet?"
+      },
+      {
+        "type": "line",
+        "speaker": "Svidi",
+        "text": "I'll go in there, don't worry. I'm just waiting for the right moment.",
+        "speaker_ids": [
+          1375
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Svidi",
+        "text": "You can go back to Hamal to tell him I'm on my way.",
+        "speaker_ids": [
+          1375
+        ]
+      }
+    ],
+    "making-peace-talking-to-brundt-the-chieftain-after-delivering-the-guarantee": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Ask about the mountain camp.",
+            "steps": [
+              {
+                "player": "Did you meet with the representative from the mountain camp yet?"
+              },
+              {
+                "type": "line",
+                "speaker": "Brundt the Chieftain",
+                "text": "No, we're still waiting for him, but I'm sure he'll be here in due time.",
+                "speaker_ids": [
+                  8048,
+                  8145,
+                  8153,
+                  8161,
+                  8169,
+                  9263,
+                  9265,
+                  9266,
+                  9267,
+                  9268,
+                  9278,
+                  9279
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Brundt the Chieftain",
+                "text": "Perhaps you should go back to their chieftain to tell him about the meeting.",
+                "speaker_ids": [
+                  8048,
+                  8145,
+                  8153,
+                  8161,
+                  8169,
+                  9263,
+                  9265,
+                  9266,
+                  9267,
+                  9268,
+                  9278,
+                  9279
+                ]
+              },
+              {
+                "player": "Good idea."
+              }
+            ]
+          },
+          {
+            "text": "Ask about anything else."
+          }
+        ]
       }
     ],
     "making-peace-returning-to-hamal": [
@@ -2969,36 +3235,17 @@
         "player": "Ah... well, glad to be of help."
       }
     ],
-    "finding-food-talking-to-hamal-before-fighting-the-kendal": [
-      {
-        "player": "Hamal, I'm sorry, but your daughter is dead."
-      },
+    "fighting-the-kendal-talking-to-hamal-after-completing-both-tasks": [
       {
         "type": "line",
         "speaker": "Hamal the Chieftain",
-        "text": "I told you before not to say such things.",
+        "text": "What is it, outerlander?",
         "speaker_ids": [
           1373
         ]
       },
       {
-        "type": "line",
-        "speaker": "Hamal the Chieftain",
-        "text": "What proof of it do you have anyway?",
-        "speaker_ids": [
-          1373
-        ]
-      },
-      {
-        "player": "Ehm, none really..."
-      },
-      {
-        "type": "line",
-        "speaker": "Hamal the Chieftain",
-        "text": "Then do not say it again. I appreciate what you've done for us already, but don't try our patience.",
-        "speaker_ids": [
-          1373
-        ]
+        "player": "Never mind."
       }
     ],
     "fighting-the-kendal-shining-pool": [
@@ -3048,6 +3295,48 @@
         "type": "message",
         "text": "'Perhaps this will help you, I cannot provide further assistance.'",
         "id": "tJyi4O"
+      }
+    ],
+    "fighting-the-kendal-shining-pool-talking-to-asleif-again": [
+      {
+        "player": "What was the task you wanted me to do again?"
+      },
+      {
+        "type": "message",
+        "text": "'You must convince the tribe that I am dead and that they need to move on. Convince my father, and the rest will follow.'",
+        "id": "OCmRZG"
+      }
+    ],
+    "fighting-the-kendal-talking-to-hamal-before-fighting-the-kendal": [
+      {
+        "player": "Hamal, I'm sorry, but your daughter is dead."
+      },
+      {
+        "type": "line",
+        "speaker": "Hamal the Chieftain",
+        "text": "I told you before not to say such things.",
+        "speaker_ids": [
+          1373
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hamal the Chieftain",
+        "text": "What proof of it do you have anyway?",
+        "speaker_ids": [
+          1373
+        ]
+      },
+      {
+        "player": "Ehm, none really..."
+      },
+      {
+        "type": "line",
+        "speaker": "Hamal the Chieftain",
+        "text": "Then do not say it again. I appreciate what you've done for us already, but don't try our patience.",
+        "speaker_ids": [
+          1373
+        ]
       }
     ],
     "fighting-the-kendal-entering-the-cave": [
@@ -3499,6 +3788,17 @@
               }
             ]
           }
+        ]
+      }
+    ],
+    "fighting-the-kendal-the-kendal-trying-to-pick-up-the-corpse-of-woman-after-talking-to-him": [
+      {
+        "type": "line",
+        "speaker": "The Kendal",
+        "text": "Stay away from there!",
+        "speaker_ids": [
+          1377,
+          1378
         ]
       }
     ],
