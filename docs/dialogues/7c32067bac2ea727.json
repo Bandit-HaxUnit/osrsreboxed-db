@@ -623,72 +623,99 @@
         ]
       },
       {
-        "type": "message",
-        "text": "The sisters pick up your cat and take a powerful whiff of it before placing it gently back on the ground.",
-        "id": "y8ZblR"
-      },
-      {
-        "player": "Are you alright, cat?"
-      },
-      {
         "type": "condition",
-        "text": "If the player is wearing a catspeak amulet:",
+        "text": "If the player's cat is following them:",
         "steps": [
           {
+            "type": "message",
+            "text": "The sisters pick up your cat and take a powerful whiff of it before placing it gently back on the ground.",
+            "id": "kwVmuI"
+          },
+          {
+            "player": "Are you alright, cat?"
+          },
+          {
+            "type": "condition",
+            "text": "If the player is wearing a catspeak amulet:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Cat",
+                "text": "I'll live.",
+                "speaker_ids": [
+                  1619,
+                  1620,
+                  1621,
+                  1622,
+                  1623,
+                  1624,
+                  6662,
+                  6663,
+                  6664,
+                  6665,
+                  6666,
+                  6667
+                ]
+              }
+            ],
+            "id": "qPzFE2"
+          },
+          {
+            "type": "condition",
+            "text": "If the player is not wearing a catspeak amulet:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Cat",
+                "text": "Miaoww!",
+                "speaker_ids": [
+                  1619,
+                  1620,
+                  1621,
+                  1622,
+                  1623,
+                  1624,
+                  6662,
+                  6663,
+                  6664,
+                  6665,
+                  6666,
+                  6667
+                ]
+              }
+            ],
+            "id": "p6XN7V"
+          },
+          {
             "type": "line",
-            "speaker": "Cat",
-            "text": "I'll live.",
+            "speaker": "Phingspet",
+            "text": "Yup. Definitely a cat!",
             "speaker_ids": [
-              1619,
-              1620,
-              1621,
-              1622,
-              1623,
-              1624,
-              6662,
-              6663,
-              6664,
-              6665,
-              6666,
-              6667
+              4587
             ]
           }
         ],
-        "id": "ISEuKW"
+        "id": "W34JbN"
       },
       {
         "type": "condition",
-        "text": "If the player is not wearing a catspeak amulet:",
+        "text": "If the player's cat is in their inventory:",
         "steps": [
           {
+            "type": "message",
+            "text": "The sisters walk over and take a powerful whiff of your bag.",
+            "id": "L5RSkS"
+          },
+          {
             "type": "line",
-            "speaker": "Cat",
-            "text": "Miaoww!",
+            "speaker": "Phingspet",
+            "text": "There's a cat in there alright!",
             "speaker_ids": [
-              1619,
-              1620,
-              1621,
-              1622,
-              1623,
-              1624,
-              6662,
-              6663,
-              6664,
-              6665,
-              6666,
-              6667
+              4587
             ]
           }
         ],
-        "id": "22paRj"
-      },
-      {
-        "type": "line",
-        "speaker": "Phingspet",
-        "text": "Yup. Definitely a cat!",
-        "speaker_ids": [
-          4587
-        ]
+        "id": "vBRIIK"
       },
       {
         "type": "line",
@@ -780,7 +807,12 @@
         "text": "If you haven't caught any rats:",
         "steps": [
           {
-            "player": "Nope!"
+            "type": "line",
+            "speaker": "Phingspet",
+            "text": "Nope!",
+            "speaker_ids": [
+              4587
+            ]
           },
           {
             "type": "line",
@@ -791,7 +823,12 @@
             ]
           },
           {
-            "player": "Rubbish!"
+            "type": "line",
+            "speaker": "Phingspet",
+            "text": "Rubbish!",
+            "speaker_ids": [
+              4587
+            ]
           },
           {
             "type": "line",
@@ -1044,7 +1081,7 @@
       {
         "type": "line",
         "speaker": "Phingspet",
-        "text": "You can stick all the ratsies your cat splats on it.",
+        "text": "You can stick the ratsies your cat splats on it.",
         "speaker_ids": [
           4587
         ]
@@ -1214,7 +1251,12 @@
         ]
       },
       {
-        "player": "I will absolutely not be doing that."
+        "type": "line",
+        "speaker": "Phingspet",
+        "text": "I will absolutely not be doing that.",
+        "speaker_ids": [
+          4587
+        ]
       }
     ],
     "jimmy-dazzler-s-task-after-helping-grimesquit-and-phingspet": [
@@ -1737,7 +1779,7 @@
               {
                 "type": "line",
                 "speaker": "Guard",
-                "text": "Whistles*",
+                "text": "*Whistles*",
                 "presentation": "overhead",
                 "speaker_ids": [
                   998,
@@ -2250,26 +2292,7 @@
         ]
       },
       {
-        "player": "A what?"
-      },
-      {
-        "type": "line",
-        "speaker": "Cat",
-        "text": "Well, we had better get out of here. Let's do it quietly.",
-        "speaker_ids": [
-          1619,
-          1620,
-          1621,
-          1622,
-          1623,
-          1624,
-          6662,
-          6663,
-          6664,
-          6665,
-          6666,
-          6667
-        ]
+        "player": "Well, we had better get out of here. Let's do it quietly."
       }
     ],
     "jimmy-dazzler-s-task-returning-to-jimmy": [
@@ -2645,6 +2668,37 @@
             ]
           },
           {
+            "type": "condition",
+            "text": "If the player has a vial, kwuarm, and red spiders' eggs in their inventory:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Hooknosed Jack",
+                "text": "Oh, looks like you've actually got all the ingredients on you at the moment.",
+                "speaker_ids": [
+                  4588
+                ]
+              },
+              {
+                "player": "What a coincidence!"
+              },
+              {
+                "type": "line",
+                "speaker": "Hooknosed Jack",
+                "text": "Hand them over, and I'll get to work.",
+                "speaker_ids": [
+                  4588
+                ]
+              },
+              {
+                "type": "message",
+                "text": "You hand Jack the ingredients and quick as a flash he hands you back a vial of the rat poison.",
+                "id": "DenKMw"
+              }
+            ],
+            "id": "SmLs0E"
+          },
+          {
             "type": "jump",
             "reference": "continue",
             "id": "6SG_45"
@@ -2995,7 +3049,7 @@
                         ]
                       },
                       {
-                        "player": "How about rat poisons and anti-posisons for cats?"
+                        "player": "How about rat poisons and anti-poisons for cats?"
                       },
                       {
                         "type": "line",
@@ -3310,6 +3364,19 @@
             ]
           }
         ]
+      }
+    ],
+    "hooknosed-jack-talking-to-jack-before-speaking-to-the-apothecary": [
+      {
+        "type": "line",
+        "speaker": "Hooknosed Jack",
+        "text": "Have you spoken to the apothecary yet?",
+        "speaker_ids": [
+          4588
+        ]
+      },
+      {
+        "player": "Not yet. I'll do that right away."
       }
     ],
     "hooknosed-jack-returning-to-jack": [
@@ -4542,7 +4609,7 @@
       {
         "type": "line",
         "speaker": "The Face",
-        "text": "Stop right there. You'll get not hints out of me.",
+        "text": "Stop right there. You'll get no hints out of me.",
         "speaker_ids": [
           4590
         ]
@@ -4734,7 +4801,7 @@
       {
         "type": "line",
         "speaker": "The Face",
-        "text": "Felkrash told me of the task she set you.",
+        "text": "Felkrash told me about the task she set you.",
         "speaker_ids": [
           4590
         ]
