@@ -1,0 +1,749 @@
+{
+  "default": "starting-off",
+  "variants": {
+    "starting-off": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "Hello? Can you hear me? I need help!"
+      },
+      {
+        "player": "Hello? This is [player name] here. What's going on?"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "This is the Easter Bunny. I'm stuck in my office, and I'm having to use my emergency broadcast system to talk to you."
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "We're having some sort of infestation down here. The chocolate's gone mad! Please come down to my office and help me. There's a reward."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Is it safe for me?",
+            "steps": [
+              {
+                "player": "Is it safe for me?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny (speaker)",
+                "text": "I expect so. Just... don't eat the chocolate. Can you come to my office now, please?"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "VcU8mP"
+              }
+            ]
+          },
+          {
+            "text": "Sure, I'll come down to your office.",
+            "steps": [
+              {
+                "player": "Sure, I'll come down to your office."
+              },
+              {
+                "type": "action",
+                "text": "The player enters the warrens, and is approached by a chocolate chicken and chocolate bunny.",
+                "id": "pOwz3X"
+              },
+              {
+                "type": "line",
+                "speaker": "Chocolate chicken",
+                "text": "Grrr!",
+                "presentation": "overhead"
+              },
+              {
+                "player": "Um... what are those things? Get away from me!"
+              }
+            ]
+          },
+          {
+            "text": "Nope, I'm not interested.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "nDQXqI"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-trying-to-enter-the-storerooms": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "The storeroom's full of the dratted critters! Fortunately I don't need anything from there just now, so you can leave them alone."
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "My office is at the eastern side of the warren. Please come and help me."
+      }
+    ],
+    "starting-off-getting-attacked-by-the-chocolate-creatures": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "0lLMwv"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "RkmZbD"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "XIN9Es"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-listening-to-the-speakers": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "My office is at the eastern side of the warren. Please come and help me."
+      }
+    ],
+    "starting-off-talking-to-the-easter-bunny-in-his-office": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Ah, [player name], thank you so much for coming to help me. It's terrible, simply terrible. I can't understand it at all."
+      },
+      {
+        "player": "What are you talking about?"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "My job's supposed to be simple - I get chocolate eggs from the bird and tell the rabbits to deliver them in the springtime. That's all I should have to do!"
+      },
+      {
+        "player": "Focus! What's been happening here?"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "It's the eggs, the chocolate eggs for Easter. They've been hatching. Now my warren's infested by demonic chocolate critters. They're terrifying!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What could have made the eggs start hatching?",
+            "steps": [
+              {
+                "player": "What could have made the eggs start hatching?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "I've no idea. The bird doesn't know either. I suspect magical sabotage. Maybe someone really hates Easter eggs."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "ocHYiW"
+              }
+            ]
+          },
+          {
+            "text": "How do I get rid of the creatures?",
+            "steps": [
+              {
+                "player": "How do I get rid of the creatures?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "I have a plan! Last Halloween, that Diango fellow sold me a 'Phantasmic Destabliser Mark 500'. He said they were brilliant, and he only wanted 1,000,000 coins."
+              },
+              {
+                "type": "condition",
+                "text": "If the player completed the 2013 Halloween event:",
+                "steps": [
+                  {
+                    "player": "You paid Diango 1,000,000 coins for a ghost buster? He was just handing them out last year. I had one."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "Oh... drat. Maybe I should just use the Grand Exchange."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continues",
+                    "id": "CEvMwi"
+                  }
+                ],
+                "id": "WGyuZP"
+              },
+              {
+                "type": "condition",
+                "text": "If the player didn't complete the 2013 Halloween event:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "It's a sort of weapon. I gather Diango originally had it built to attack some ghosts."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continues",
+                    "id": "ykmTfv"
+                  }
+                ],
+                "id": "qDXaec"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Anyway, this blaster might be just what we need. If we load it with different ammunition, it should work on chocolate instead of ghosts."
+              },
+              {
+                "player": "So where is the blaster, and what ammunition are we going to use on it?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "It's in a crate in the bird's room, at the north end of my warren. I'll use the loudspeakers to give more instructions when you've found it."
+              }
+            ]
+          },
+          {
+            "text": "I'm not interested.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "PWV1HY"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-the-easter-bunny-again": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Have you found the blaster yet? It's in a crate in the bird's room, at the north end of my warren."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Remind me what I'm supposed to be doing.",
+            "steps": [
+              {
+                "player": "Remind me what I'm supposed to be doing."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Go to the bird's room, at the north of my warren. In a crate, you'll find a weapon that we can adapt to work on the creatures."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "I'll use the loudspeakers to give more instructions when you've found it."
+              }
+            ]
+          },
+          {
+            "text": "I'll be back.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "WKtbmt"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "off-to-the-bird-s-room": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Have you found the blaster yet? It's in a crate in the bird's room, at the north end of my warren."
+      }
+    ],
+    "off-to-the-bird-s-room-searching-the-crate": [
+      {
+        "type": "message",
+        "text": "You find a blaster and a pickaxe.",
+        "id": "fZdxqN"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "Great! Now, there are some rocks in the middle of my warren containing an explosive mineral. Mine some, and load the blaster."
+      }
+    ],
+    "off-to-the-bird-s-room-searching-the-crate-trying-to-fire-the-unloaded-blaster": [
+      {
+        "type": "message",
+        "text": "The blaster doesn't have any suitable ammunition for that.",
+        "id": "Odi_V3"
+      }
+    ],
+    "off-to-the-bird-s-room-talking-to-the-easter-bunny-after-finding-the-blaster": [
+      {
+        "type": "missing",
+        "id": "RmRavs"
+      }
+    ],
+    "off-to-the-bird-s-room-entering-the-room-with-the-minerals": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "The rocks containing explosive minerals are in the middle of my warren, near the entrance. Mine some, and load it into the blaster."
+      }
+    ],
+    "off-to-the-bird-s-room-entering-the-room-with-the-minerals-mining-the-minerals": [
+      {
+        "type": "message",
+        "text": "You swing your pick at the rock.",
+        "id": "3XBlYX"
+      },
+      {
+        "type": "message",
+        "text": "You manage to mine some of the mineral.",
+        "id": "aBlfq0"
+      }
+    ],
+    "off-to-the-bird-s-room-talking-to-the-easter-bunny-after-loading-the-blaster-with-minerals": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Have you loaded the blaster with the oil yet?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Remind me what I'm supposed to be doing.",
+            "steps": [
+              {
+                "player": "Remind me what I'm supposed to be doing."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Near the mining rocks, there's a gungy pool where a flammable oil floats to the surface. Try to suck some up the blaster's nozzle."
+              },
+              {
+                "player": "I'll be back."
+              }
+            ]
+          },
+          {
+            "text": "I'll be back.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "ivWB7y"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "off-to-the-bird-s-room-loading-the-blaster": [
+      {
+        "type": "message",
+        "text": "You load the blaster with explosive rounds.",
+        "id": "fiiDAR"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "Excellent! Now you need some flammable oil. There's a gungy pool near the mining rocks with an oily scum on the surface."
+      }
+    ],
+    "off-to-the-bird-s-room-filling-the-blaster-with-oil": [
+      {
+        "type": "message",
+        "text": "Some oil has oozed up to the surface from the rotting vegetation in the pool's depths. You suck some of it into the blaster.",
+        "id": "bSZ0Xj"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "That's the weapon all prepared. Now you can use it to wipe out those horrible critters."
+      }
+    ],
+    "off-to-the-bird-s-room-talking-to-the-easter-bunny-after-filling-the-blaster-with-oil": [
+      {
+        "type": "missing",
+        "id": "W537FH"
+      }
+    ],
+    "off-to-the-bird-s-room-talking-to-the-easter-bunny-after-filling-the-blaster-with-oil-chocolate-creature-upon-death": [
+      {
+        "type": "unavailable",
+        "id": "TRsbwW"
+      }
+    ],
+    "off-to-the-bird-s-room-talking-to-the-easter-bunny-after-filling-the-blaster-with-oil-trying-to-shoot-the-blaster-while-too-close-to-a-wall": [
+      {
+        "type": "message",
+        "text": "You might get hurt if you shoot the wall at short range!",
+        "id": "B_mf7R"
+      }
+    ],
+    "off-to-the-bird-s-room-talking-to-the-easter-bunny-after-filling-the-blaster-with-oil-trying-to-shoot-the-blaster-outside-the-warren": [
+      {
+        "type": "message",
+        "text": "This blaster is for use on the chocolate critters infesting the Easter Bunny's warren.",
+        "id": "h9IoBu"
+      }
+    ],
+    "off-to-the-bird-s-room-talking-to-the-easter-bunny-after-filling-the-blaster-with-oil-trying-to-shoot-the-blaster-in-the-easter-bunny-s-office": [
+      {
+        "type": "message",
+        "text": "The Easter Bunny is unlikely to appreciate you doing that in here.",
+        "id": "x2H8D5"
+      }
+    ],
+    "off-to-the-bird-s-room-chocolate-creature-massacre": [
+      {
+        "type": "condition",
+        "text": "After killing 1 creature:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Easter Bunny (speaker)",
+            "text": "Excellent! 4 more left to kill."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "Eavr3U"
+      },
+      {
+        "type": "condition",
+        "text": "After killing 2 creatures:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Easter Bunny (speaker)",
+            "text": "You're doing great. Three more to go."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "re8QjY"
+      },
+      {
+        "type": "condition",
+        "text": "After killing 3 creatures:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Easter Bunny (speaker)",
+            "text": "Excellent! 2 more left to kill."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "UXD9uF"
+      },
+      {
+        "type": "condition",
+        "text": "After killing 4 creatures:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Easter Bunny (speaker)",
+            "text": "Just one left now."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "wvzEmw"
+      },
+      {
+        "type": "condition",
+        "text": "After killing 5 creatures:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Easter Bunny (speaker)",
+            "text": "Well done - you've got them all!"
+          },
+          {
+            "type": "action",
+            "text": "The chocolate demon reveals itself.",
+            "id": "HB9pjo"
+          },
+          {
+            "type": "line",
+            "speaker": "Chocolate demon",
+            "text": "Graaaah! How dare you slay my creatures? But I shall not fail my master."
+          },
+          {
+            "player": "Your creatures? You mean you made those chocolate things come out of the eggs?"
+          },
+          {
+            "type": "line",
+            "speaker": "Chocolate demon",
+            "text": "My master summoned me to end this Easter foolishness. Humans seize any excuse to pretend a season is special, with frivolous gifts and unhealthy foodstuffs."
+          },
+          {
+            "player": "Who is your master?"
+          },
+          {
+            "type": "line",
+            "speaker": "Chocolate demon",
+            "text": "He calls himself Anti-Santa. Normally he focuses on destroying Christmas, but he gets very bored in the springtime, so he's branching out."
+          },
+          {
+            "type": "condition",
+            "text": "If the player participated in the 2014 Christmas event:",
+            "steps": [
+              {
+                "player": "Oh, him. Yes, I met Anti-Santa last Christmas. So he summoned a chocolate demon to attack Easter?"
+              },
+              {
+                "type": "jump",
+                "reference": "continues",
+                "id": "QiDJ_k"
+              }
+            ],
+            "id": "Ea8OpA"
+          },
+          {
+            "type": "condition",
+            "text": "If the player didn't participate in the 2014 Christmas event:",
+            "steps": [
+              {
+                "player": "So this Anti-Santa person summoned a chocolate demon to attack Easter?"
+              },
+              {
+                "type": "jump",
+                "reference": "continues",
+                "id": "KTOqc3"
+              }
+            ],
+            "id": "3y-NDc"
+          },
+          {
+            "type": "line",
+            "speaker": "Chocolate demon",
+            "text": "My chocolatey powers make me the ideal agent to attack the Easter Bunny's chocolate eggs."
+          },
+          {
+            "type": "line",
+            "speaker": "Chocolate demon",
+            "text": "With no chocolate eggs, there can be no celebration. And the eggs were easy to sabotage - it took very little of my magic to animate and possess them."
+          },
+          {
+            "player": "Are you going to give up now?"
+          },
+          {
+            "type": "line",
+            "speaker": "Chocolate demon",
+            "text": "No! You have slain my creatures, but I still have my magic. As long as I live, there will be no Easter festivity here!"
+          },
+          {
+            "type": "line",
+            "speaker": "Easter Bunny (speaker)",
+            "text": "He's made of chocolate. That means you can destroy him with the blaster. Quick - save Easter!"
+          }
+        ],
+        "id": "OTTqr_"
+      }
+    ],
+    "off-to-the-bird-s-room-slaying-the-chocolate-demon": [
+      {
+        "type": "condition",
+        "text": "Upon killing the chocolate demon:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Chocolate demon",
+            "text": "Aaarrgh!",
+            "presentation": "overhead"
+          },
+          {
+            "type": "line",
+            "speaker": "Easter Bunny (speaker)",
+            "text": "It's dead! You've saved Easter! Come back to my office - I've got a reward for you."
+          }
+        ],
+        "id": "ymW9BF"
+      }
+    ],
+    "finishing-up": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Thank you so much for your help! Now those critters and the demon have gone, my rabbits can get back to work."
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "I'm gonna give you my spare boots. I think they'll suit you. I'll give you a couple Easter eggs too."
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "If you'd like more Easter eggs, go up to my storeroom. It's still infested with the critters, but there are Easter eggs in there somewhere."
+      },
+      {
+        "type": "message",
+        "text": "The Easter Bunny awards you a pair of bunny feet boots.",
+        "id": "_XpEiE"
+      }
+    ],
+    "post-event-dialogue-easter-bunny": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Thanks again for helping to save the Easter festivities! Have a word with Diango if you need to collect your holiday items."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Can I have some more Easter eggs, please?",
+            "steps": [
+              {
+                "player": "Can I have some more Easter eggs, please?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Sure, go up to my storeroom. It's still infested with the critters, but there are Easter eggs in there somewhere. Take the blaster."
+              }
+            ]
+          },
+          {
+            "text": "Okay, bye.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "-c24yQ"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-talking-to-the-easter-bunny-through-the-speakers": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny (speaker)",
+        "text": "Thanks again for helping to save the Easter festivities!"
+      }
+    ],
+    "post-event-dialogue-cleaning-up-the-storeroom-chocolate-creatures": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "Lh8Oao"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "0iB8JL"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "Zg7kE7"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "JagANo"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "HJGoQe"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 6",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "sG9fur"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 7",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "RwcLV3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-cleaning-up-the-storeroom-after-obtaining-5-easter-eggs-from-the-chocolate-creatures": [
+      {
+        "type": "message",
+        "text": "You have now received all the rewards you can gain from killing these critters.",
+        "id": "guFp62"
+      }
+    ]
+  },
+  "activation": "explicit"
+}

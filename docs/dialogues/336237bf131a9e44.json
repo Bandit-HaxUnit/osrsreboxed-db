@@ -1,0 +1,244 @@
+{
+  "default": null,
+  "variants": {
+    "standard-dialogue-chef": [
+      {
+        "type": "line",
+        "speaker": "Chef",
+        "text": "Happy Thanksgiving, human!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What are you doing here?",
+            "steps": [
+              {
+                "player": "What are you doing here?"
+              },
+              {
+                "type": "line",
+                "speaker": "Chef",
+                "text": "Why, we're having a feast. I'm cooking while the kids have some fun with the gnomeball net."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "28QU9t"
+              }
+            ]
+          },
+          {
+            "text": "Can I have some food?",
+            "condition": "If the player hasn't received a turkey in the last 12 seconds and doesn't have two cooked turkeys:",
+            "steps": [
+              {
+                "player": "Can I have some food?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has room in their inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Chef",
+                    "text": "Oh, I suppose I can spare you a bit of turkey."
+                  },
+                  {
+                    "player": "Thank you very much!"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "ne6zP7"
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have room in their inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Chef",
+                    "text": "Looks to me like you're carrying enough stuff already."
+                  },
+                  {
+                    "player": "Oh yes, so I am."
+                  }
+                ],
+                "id": "H0jW5U"
+              }
+            ],
+            "id": "ndTv8L"
+          },
+          {
+            "text": "Cheers.",
+            "steps": [
+              {
+                "player": "Cheers."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-chef-talking-to-the-chef-while-having-two-cooked-turkeys": [
+      {
+        "type": "line",
+        "speaker": "Chef",
+        "text": "Happy Thanksgiving, human!"
+      },
+      {
+        "player": "What are you doing here?"
+      },
+      {
+        "type": "line",
+        "speaker": "Chef",
+        "text": "Why, we're having a feast. I'm cooking while the kids have some fun with the gnomeball net."
+      },
+      {
+        "player": "Cheers."
+      }
+    ],
+    "standard-dialogue-cocktail-seller": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes, what have you got?",
+            "steps": [
+              {
+                "player": "Yes, what have you got?"
+              },
+              {
+                "type": "action",
+                "action": "open_interface",
+                "target": "Party Cocktails",
+                "id": "PvDoNz"
+              }
+            ]
+          },
+          {
+            "text": "Why are you here?",
+            "steps": [
+              {
+                "player": "Why are you here?"
+              },
+              {
+                "type": "line",
+                "speaker": "Cocktail seller",
+                "text": "You couldn't have a party without a selection of Blurberry's finest cocktails! So can I offer you something?"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "nMPNWx"
+              }
+            ]
+          },
+          {
+            "text": "I'm not interested, sorry.",
+            "steps": [
+              {
+                "player": "I'm not interested, sorry."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-party-gnome": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party gnome",
+                "text": "Party party party!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party gnome",
+                "text": "Mmm, turkey!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party gnome",
+                "text": "I'm grateful!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party gnome",
+                "text": "Woohoo!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-scoring-a-goal-at-the-gnomeball-net": [
+      {
+        "type": "condition",
+        "text": "Each different party gnome will say the same line every time:",
+        "id": "4H75_v"
+      },
+      {
+        "type": "line",
+        "speaker": "Party gnome",
+        "text": "[player name] scored!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "line",
+        "speaker": "Party gnome",
+        "text": "[player name] hit the goal!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "line",
+        "speaker": "Party gnome",
+        "text": "[player name] rules!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "line",
+        "speaker": "Party gnome",
+        "text": "[player name] rocks!",
+        "presentation": "overhead"
+      }
+    ],
+    "standard-dialogue-gnome": [
+      {
+        "type": "line",
+        "speaker": "Gnome",
+        "text": "Happy Thanksgiving, human!"
+      }
+    ],
+    "standard-dialogue-gnome-child": [
+      {
+        "type": "line",
+        "speaker": "Gnome",
+        "text": "Happy Thanksgiving, human!"
+      }
+    ]
+  },
+  "activation": "explicit"
+}

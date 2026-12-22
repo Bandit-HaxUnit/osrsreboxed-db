@@ -1,0 +1,914 @@
+{
+  "default": "standard-dialogue",
+  "variants": {
+    "standard-dialogue": [
+      {
+        "npc": "Alright there. Here for some mining?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Could you give me some mining advice?",
+            "steps": [
+              {
+                "player": "Could you give me some mining advice?"
+              },
+              {
+                "npc": "Aye! To get mining, just grab yourself a pickaxe and find some suitable rocks. There are lots of different types. Here for example we've got tin and copper rocks."
+              },
+              {
+                "type": "message",
+                "text": "Rocks can be mined at mining sites, provided you have a pickaxe. To find a mining site, just look for the relevant icon on your map.",
+                "id": "vFekcy"
+              },
+              {
+                "npc": "Both tin and copper are pretty common, but there are plenty of rarer rocks out there as well. In most cases, the rarer ones will take a bit more skill to mine."
+              },
+              {
+                "npc": "Not really much else to it, to be honest. Get some practice in though, and I'm sure you'll pick up and extra thing or two."
+              },
+              {
+                "type": "message",
+                "text": "To learn more about Mining, see the guide for it in the Skills panel.",
+                "id": "NkYzOx"
+              },
+              {
+                "player": "Thanks!"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "2zkKXx"
+              }
+            ]
+          },
+          {
+            "text": "Do you have a pickaxe I could have?",
+            "steps": [
+              {
+                "player": "Do you have a pickaxe I could have?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have one:",
+                "steps": [
+                  {
+                    "npc": "Aye, I do have one spare."
+                  },
+                  {
+                    "type": "message",
+                    "text": "Monlum gives you a bronze pickaxe.",
+                    "id": "FjoB_1"
+                  },
+                  {
+                    "player": "Thanks!"
+                  },
+                  {
+                    "npc": "No problem."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "xxBctV"
+                  }
+                ],
+                "id": "WURfW8"
+              },
+              {
+                "type": "condition",
+                "text": "If the player already has one:",
+                "steps": [
+                  {
+                    "npc": "Aye, I do have one spare, but it doesn't look like you need it, given you already have one on you."
+                  },
+                  {
+                    "player": "Oh, so I do."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "5cLs_v"
+                  }
+                ],
+                "id": "yan1F1"
+              }
+            ]
+          },
+          {
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "player": "I'd better be off."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical-dialogue": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Can you teach me the basics of mining please?",
+            "condition": "If the player has level 1-24 Mining",
+            "steps": [
+              {
+                "player": "Can you teach me the basics of mining please?"
+              },
+              {
+                "type": "message",
+                "text": "Look for this icon on your minimap to find mining rocks.",
+                "id": "dlYsmG"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have a pickaxe equipped or in the inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "As you're already here, have a pick so that you can mine the rocks around me."
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "a bronze pickaxe",
+                    "id": "CClwu5"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "xIzyya"
+                  }
+                ],
+                "id": "DSgvlv"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have a pickaxe equipped or in the inventory and has no inventory space:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "I'd give you a pick to mine the rocks around me, but you don't have room in your inventory."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "VlHjx9"
+                  }
+                ],
+                "id": "2eGF0O"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a pickaxe equipped or in the inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "As you already have a pick, you can mine the rocks around me."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "1KP4eZ"
+                  }
+                ],
+                "id": "AkOwXS"
+              },
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "You can tell the ore you'll get from a rock by looking at it. The colour of the rock helps, too."
+              },
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "To mine, simply click on the rock to mine it, while you've got a pickaxe with you."
+              },
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "When you have a full inventory, take it to the bank. There's a bank on the roof of the castle in Lumbridge."
+              },
+              {
+                "type": "message",
+                "text": "Look for this symbol on your minimap after climbing the stairs of the Lumbridge Castle to the top.",
+                "id": "jtgzcR"
+              },
+              {
+                "type": "jump",
+                "reference": "initial",
+                "id": "PaGPHH"
+              }
+            ],
+            "id": "gCalTS"
+          },
+          {
+            "text": "I already know about the basics of mining, got any tips?",
+            "condition": "If the player has level 25-38 Mining",
+            "steps": [
+              {
+                "player": "I already know about the basics of mining, got any tips?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have a pickaxe equipped or in the inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "As you're already here, have a pick so that you can mine the rocks around me."
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "a bronze pickaxe",
+                    "id": "gt1kP6"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "bY8ukT"
+                  }
+                ],
+                "id": "siqIY6"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have a pickaxe equipped or in the inventory and has no inventory space:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "I'd give you a pick to mine the rocks around me, but you don't have room in your inventory."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "XtrRGh"
+                  }
+                ],
+                "id": "t-SQNg"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a pickaxe equipped or in the inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "As you already have a pick, you can mine the rocks around me."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "6jEhVC"
+                  }
+                ],
+                "id": "Tr9caZ"
+              },
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "You can get different rocks in different places throughout the land, explore and find them."
+              },
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "You could start by traveling to the Al Kharid mine. Follow the path north and pay the 10 coins toll to go through the gate. Head north after passing through the gate and you will find the mine."
+              },
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "Be careful though, the scorpions in the mine will attack you."
+              },
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "I could show you where Al Kharid mine is on your map if you like?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Yes please.",
+                    "steps": [
+                      {
+                        "player": "Yes please."
+                      },
+                      {
+                        "type": "action",
+                        "text": "The world map opens and pans to the location of the Al Kharid mine.",
+                        "action": "open_interface",
+                        "action_source": "text",
+                        "target": "The world map",
+                        "id": "5SlfnC"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No thanks.",
+                    "steps": [
+                      {
+                        "player": "No thanks."
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "initial",
+                        "id": "PCsOfk"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "921Fim"
+          },
+          {
+            "text": "Any advice for an advanced miner?",
+            "condition": "If the player has level 39-99 Mining",
+            "steps": [
+              {
+                "player": "Any advice for an advanced miner?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have a pickaxe equipped or in the inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "As you're already here, have a pick so that you can mine the rocks around me."
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "a bronze pickaxe",
+                    "id": "2wCm4L"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "1ZS3gn"
+                  }
+                ],
+                "id": "lP411Z"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have a pickaxe equipped or in the inventory and has no inventory space:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "I'd give you a pick to mine the rocks around me, but you don't have room in your inventory."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "r8NCoo"
+                  }
+                ],
+                "id": "YphyPw"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a pickaxe equipped or in the inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "As you already have a pick, you can mine the rocks around me."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "5eWwOm"
+                  }
+                ],
+                "id": "INv-j9"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is logged into a members' world:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "Investigate the mining guild, the entrance to this is in the east of Falador down some steps. It could be most useful to you!"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "You might also like to check out the coal mine west of Seers' village. This will enable you to use the coal trucks."
+                  },
+                  {
+                    "player": "Thank you, I'll remember that."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "I could show you where either of the places are on your map if you like?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Can you show me where the mining guild is?",
+                        "steps": [
+                          {
+                            "player": "Can you show me where the mining guild is?"
+                          },
+                          {
+                            "type": "action",
+                            "text": "The world map opens and pans to the location of the Mining Guild.",
+                            "action": "open_interface",
+                            "action_source": "text",
+                            "target": "The world map",
+                            "id": "WB-V5a"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Can you show me where the coal mine is?",
+                        "steps": [
+                          {
+                            "player": "Can you show me where the coal mine is?"
+                          },
+                          {
+                            "type": "action",
+                            "text": "The world map opens and pans to the location of the coal truck mining area.",
+                            "action": "open_interface",
+                            "action_source": "text",
+                            "target": "The world map",
+                            "id": "2Mxias"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No thanks.",
+                        "steps": [
+                          {
+                            "player": "No thanks."
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "initial",
+                            "id": "iEH0bJ"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "YsySh3"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is logged into a free-to-play world:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "Investigate the mining guild, the entrance to this is in the east of Falador down some steps. It could be most useful to you!"
+                  },
+                  {
+                    "player": "Thank you, I'll remember that."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "I could show you where the mining guild is on your map if you like?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Yes please.",
+                        "steps": [
+                          {
+                            "player": "Yes please."
+                          },
+                          {
+                            "type": "action",
+                            "text": "The world map opens and pans to the location of the Mining Guild.",
+                            "action": "open_interface",
+                            "action_source": "text",
+                            "target": "The world map",
+                            "id": "wHBed5"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No thanks.",
+                        "steps": [
+                          {
+                            "player": "No thanks."
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "initial",
+                            "id": "4IinvL"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "WiFCQc"
+              }
+            ],
+            "id": "6oOrsR"
+          },
+          {
+            "text": "Are there any mining related quests?",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "Oh yes, if you haven't already, speak to Doric who can be found around the anvils north of Falador. I'm sure he can help you out."
+              },
+              {
+                "type": "condition",
+                "text": "If the player is a member:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mining tutor",
+                    "text": "You could investigate the Dig Site east of Varrock, I'm sure you'll find something rewarding there."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "rrlR_7"
+                  }
+                ],
+                "id": "Az3DbA"
+              },
+              {
+                "type": "jump",
+                "reference": "previous",
+                "id": "E3r431"
+              }
+            ]
+          },
+          {
+            "text": "Tell me about different rocks and picks.",
+            "steps": [
+              {
+                "player": "Tell me about different rocks and picks."
+              },
+              {
+                "type": "line",
+                "speaker": "Mining tutor",
+                "text": "Ok then.. here goes...."
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Rocks and Ores.",
+                    "steps": [
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Clay and Rune Essence.",
+                            "steps": [
+                              {
+                                "type": "message",
+                                "text": "Clay can be mined in many places. Try south west of Varrock or the crafting guild. See the crafting tutor upstairs in Lumbridge Castle for more information on what you can make with clay.",
+                                "id": "oAwg73"
+                              },
+                              {
+                                "type": "message",
+                                "text": "Rune Essence can only be mined at secret places... I don't know where these are but you can speak to the Duke of Lumbridge to find out more.",
+                                "id": "s3UJEo"
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Mining tutor",
+                                "text": "You can make all sorts of things from clay, if you have the crafting skill. Rune Essence is used for magic to cast spells."
+                              },
+                              {
+                                "type": "choice",
+                                "options": [
+                                  {
+                                    "text": "Teach me about mining.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "initial",
+                                        "id": "vaJcZ3"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Teach me about different rocks.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "previous",
+                                        "id": "FfvWtB"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Copper and Tin.",
+                            "steps": [
+                              {
+                                "type": "message",
+                                "text": "Rocks which yield copper ore can be found around here, and other places such as Al Kharid, Rimmington or Varrock mines. They're quite common.",
+                                "id": "nYpF-b"
+                              },
+                              {
+                                "type": "message",
+                                "text": "Tin ore is much the same as copper. It can be found around this area as well as Varrock, Al Kharid and the Barbarian Village.",
+                                "id": "eKzo-D"
+                              },
+                              {
+                                "type": "choice",
+                                "options": [
+                                  {
+                                    "text": "Teach me about mining.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "initial",
+                                        "id": "3nkB7V"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Teach me about different rocks.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "previous",
+                                        "id": "McPdCC"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Iron and Coal.",
+                            "steps": [
+                              {
+                                "type": "message",
+                                "text": "Iron can be mined around Rimmington, Al Kharid and Varrock. It's tricky to smelt though - see the boy at the furnace in Lumbridge for tips.",
+                                "id": "nlq-Ah"
+                              },
+                              {
+                                "type": "message",
+                                "text": "Look for this icon on your minimap to find the furnace.",
+                                "id": "I8mNDK"
+                              },
+                              {
+                                "type": "message",
+                                "text": "You'll need to be a fairly good miner before you can start mining coal. You can find it in the Dwarf mine, Al Kharid and quite a few other places.",
+                                "id": "7pRsZq"
+                              },
+                              {
+                                "type": "choice",
+                                "options": [
+                                  {
+                                    "text": "Teach me about mining.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "initial",
+                                        "id": "MhBVCo"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Teach me about different rocks.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "previous",
+                                        "id": "WUah2J"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Teach me about mining.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "initial",
+                                "id": "fg4ygx"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "More...",
+                            "steps": [
+                              {
+                                "type": "choice",
+                                "options": [
+                                  {
+                                    "text": "Silver and Gold.",
+                                    "steps": [
+                                      {
+                                        "type": "message",
+                                        "text": "Silver can be mined to help you with your crafting. You can find it in the Crafting guild, Al Kharid and many other mines.",
+                                        "id": "KBYCSB"
+                                      },
+                                      {
+                                        "type": "message",
+                                        "text": "Gold requires quite a lot of experience in mining before you can successfully extract it from the rocks. It can be found in Al Kharid, the Crafting guild, Rimmington and other places.",
+                                        "id": "5nF0se"
+                                      },
+                                      {
+                                        "type": "choice",
+                                        "options": [
+                                          {
+                                            "text": "Teach me about mining.",
+                                            "steps": [
+                                              {
+                                                "type": "jump",
+                                                "reference": "initial",
+                                                "id": "ICWscD"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "text": "Teach me about different rocks.",
+                                            "steps": [
+                                              {
+                                                "type": "jump",
+                                                "reference": "previous2",
+                                                "id": "3ghESp"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Mithril, Adamantite and Runite.",
+                                    "steps": [
+                                      {
+                                        "type": "message",
+                                        "text": "Mithril and Adamantite rocks are fairly rare and require great skill to mine. You can find them in Al Kharid, the Dwarven mines, Lumbridge Swamps and other places.",
+                                        "id": "gGRbtK"
+                                      },
+                                      {
+                                        "type": "message",
+                                        "text": "Runite is the most prized of ores and is very rare. I'll leave you to find where to mine it.",
+                                        "id": "nOtcNY"
+                                      },
+                                      {
+                                        "type": "choice",
+                                        "options": [
+                                          {
+                                            "text": "Teach me about mining.",
+                                            "steps": [
+                                              {
+                                                "type": "jump",
+                                                "reference": "initial",
+                                                "id": "Lqm0zy"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "text": "Teach me about different rocks.",
+                                            "steps": [
+                                              {
+                                                "type": "jump",
+                                                "reference": "previous2",
+                                                "id": "1Dola8"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Teach me about mining.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "initial",
+                                        "id": "N9qWUu"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Back...",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "previous",
+                                        "id": "RxGe5g"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Pickaxes.",
+                    "steps": [
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Bronze, Iron and Steel.",
+                            "steps": [
+                              {
+                                "type": "message",
+                                "text": "The Bronze Pick is your basic tool of the trade. You can buy one from Bob's Axe shop very cheaply, that's north of here in Lumbridge, I also heard that exploring the castle walls may yield a surprise or two.",
+                                "id": "zLPcCw"
+                              },
+                              {
+                                "type": "message",
+                                "text": "The Iron and Steel Picks are faster than the bronze pickaxe, but you will need to progress with your mining a little before you can use them. You can buy them from Nurmof in the Dwarven mines.",
+                                "id": "vfFIKH"
+                              },
+                              {
+                                "type": "jump",
+                                "reference": "previous",
+                                "id": "PRacqA"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Mithril, Adamantite and Runite.",
+                            "steps": [
+                              {
+                                "type": "message",
+                                "text": "Mithril, Adamantite, and Rune Picks may be used as you progress with your skill of mining. They can be obtained from Nurmof in the Dwarven mines.",
+                                "id": "ANtm9N"
+                              },
+                              {
+                                "type": "jump",
+                                "reference": "previous",
+                                "id": "jSxlTJ"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Teach me about mining.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "initial",
+                                "id": "wj1Yx9"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Teach me about mining.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "pqqZ1Q"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Goodbye.",
+            "steps": [
+              {
+                "player": "Goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,922 @@
+{
+  "default": null,
+  "variants": {
+    "using-the-sober-up-option-on-skippy-without-a-bucket-of-water": [
+      {
+        "player": "You know, I could shock him out of it if I could find some cold water..."
+      }
+    ],
+    "using-a-bucket-of-water-on-skippy-to-sober-him-up": [
+      {
+        "type": "condition",
+        "text": "Sober-Up option:",
+        "steps": [
+          {
+            "player": "Well, I could dump this bucket of water over him. That would sober him up a little..."
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Throw the water!",
+                "steps": [
+                  {
+                    "type": "condition",
+                    "text": "If Skippy is moving around:",
+                    "steps": [
+                      {
+                        "type": "unavailable",
+                        "id": "8bn5zF"
+                      },
+                      {
+                        "type": "end"
+                      }
+                    ],
+                    "id": "grmsb_"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If Skippy is immobile:",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "continue",
+                        "id": "BOPSYB"
+                      }
+                    ],
+                    "id": "gRvCE4"
+                  }
+                ]
+              },
+              {
+                "text": "I think I'll leave it for now.",
+                "steps": [
+                  {
+                    "player": "I think I'll leave it for now."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "nEAL3L"
+      },
+      {
+        "type": "condition",
+        "text": "Use bucket of water -> Skippy:",
+        "steps": [
+          {
+            "player": "Hey, Skippy!"
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "What?",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "type": "action",
+            "text": "The player tosses a bucket of water over Skippy",
+            "id": "mdZoml"
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "Ahhhhhhhhhhgh! That's cold! Are you trying to kill me?",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "player": "Nope, just sober you up. Memory coming back yet?"
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "No. But I could do with a bowl of tea to warm myself up a bit. Go grab me one and we'll talk.",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "player": "Any particular type of tea?"
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "Nettle for preference. Just make sure it's hot.",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "And don't throw it at me!",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "player": "What's your problem? You're all clean now."
+          }
+        ],
+        "id": "FeZTy1"
+      }
+    ],
+    "using-a-bucket-of-water-on-skippy-to-sober-him-up-talking-to-him-before-obtaining-nettle-tea": [
+      {
+        "player": "Hey, Skippy!"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Gaah! Don't drench me again!",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "Hey! I only did that once! Try not to be such a big baby!"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "So what are you here for then?",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "No real reason. I just thought I would check up on you is all."
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Well, I'm still wet, still cold and still waiting on that nettle tea.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      }
+    ],
+    "giving-skippy-nettle-tea": [
+      {
+        "player": "Hey, Skippy!"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Gaah! Don't drench me again!",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "Hey! I only did that once! Try not to be such a big baby!"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "So what are you here for then?",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "I've come to give you your tea."
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Excellent! I was thinking I was going to freeze out here!",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Skippy drinks the tea and clutches his forehead in pain.",
+        "id": "o7BnuI"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Ohhhhh...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "What? What's wrong?"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Not so loud...I think I have a hangover...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "Great...Well, I doubt you can remember anything through a hangover. What a waste of nettle tea..."
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Hey! A little sympathy here?",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Owwowwoww... must remember not to shout...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Look, I do know a hangover cure. If you can get me a bucket of the stuff I think I'll be ok.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player has learned the hangover cure recipe during Plague City:",
+        "action_source": "text",
+        "steps": [
+          {
+            "player": "Wait... is this cure a bucket of chocolate milk and snape grass?"
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "Yes! That's the stuff!",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "player": "Ahhh. Yes, I've made some of that stuff before. I should be able to get you some, no problem."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "fGasJr"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has not learned the hangover cure recipe:",
+        "action_source": "text",
+        "steps": [
+          {
+            "player": "So what is it you need?"
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "A bucket of milk with chocolate ground into it, with a handful of snape grass thrown in on top.",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "player": "What? Run that past me again?"
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "Take a bucket of milk, a bar of chocolate and some snape grass.",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "Grind the chocolate with a mortar and pestle.",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "Add the chocolate powder to the milk, then add the snape grass.",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "Then bring it here and I will drink it.",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Skippy",
+            "text": "The end, and we all live happily ever after. Got it?",
+            "speaker_ids": [
+              2587,
+              2588,
+              2589,
+              2590,
+              3320
+            ]
+          }
+        ],
+        "id": "I9kcks"
+      }
+    ],
+    "giving-skippy-nettle-tea-talking-to-him-before-obtaining-hangover-cure": [
+      {
+        "player": "Hey, Skippy!"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Egad! Don't you know not to shout around a guy with a hangover?",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Ahhhhhg...No more shouting for me...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "What is it anyway?",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "I just came back to ask you something."
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "What?",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "How do I make that hangover cure again?",
+            "steps": [
+              {
+                "player": "How do I make that hangover cure again?"
+              },
+              {
+                "type": "line",
+                "speaker": "Skippy",
+                "text": "Give me strength...Here's what you do. Pay attention!",
+                "speaker_ids": [
+                  2587,
+                  2588,
+                  2589,
+                  2590,
+                  3320
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Skippy",
+                "text": "You take a bucket of milk, a bar of chocolate and some snape grass.",
+                "speaker_ids": [
+                  2587,
+                  2588,
+                  2589,
+                  2590,
+                  3320
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Skippy",
+                "text": "Grind the chocolate with a pestle and mortar.",
+                "speaker_ids": [
+                  2587,
+                  2588,
+                  2589,
+                  2590,
+                  3320
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Skippy",
+                "text": "Add the chocolate powder to the milk, then add the snape grass.",
+                "speaker_ids": [
+                  2587,
+                  2588,
+                  2589,
+                  2590,
+                  3320
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Skippy",
+                "text": "Then bring it here and I will drink it.",
+                "speaker_ids": [
+                  2587,
+                  2588,
+                  2589,
+                  2590,
+                  3320
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Skippy",
+                "text": "Are you likely to remember that or should I go get some crayons and draw you a picture?",
+                "speaker_ids": [
+                  2587,
+                  2588,
+                  2589,
+                  2590,
+                  3320
+                ]
+              },
+              {
+                "player": "Hey! I remember it now, ok! See you in a bit."
+              }
+            ]
+          },
+          {
+            "text": "Why do they call you 'Skippy'?",
+            "steps": [
+              {
+                "player": "Why do they call you Skippy?"
+              },
+              {
+                "type": "line",
+                "speaker": "Skippy",
+                "text": "I think it may have something to do with my near- constant raving about mudskippers.",
+                "speaker_ids": [
+                  2587,
+                  2588,
+                  2589,
+                  2590,
+                  3320
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Skippy",
+                "text": "That or it's something to do with that time with the dress and the field full of daisies...",
+                "speaker_ids": [
+                  2587,
+                  2588,
+                  2589,
+                  2590,
+                  3320
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "bringing-him-the-hangover-cure": [
+      {
+        "player": "Hey, Skippy!"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Egad! Don't you know not to shout around a guy with a hangover?",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Ahhhhhg...No more shouting for me...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "What is it anyway?",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "Well Skippy, you will no doubt be glad to hear that I got you your hangover cure!"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Gimme!",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Skippy chugs the hangover cure... very impressive.",
+        "id": "mE-7Bc"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Ahhhhhhhhhhhhhhh...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Much better...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "Feeling better?"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Considerably.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "Then tell me where the mudskippers are!"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "I wish you wouldn't go looking for them. Those vicious killers will tear you apart.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "It's all becoming clear to me now...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "I was fishing using a Fishing Explosive...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "A Fishing Explosive?"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Well, Slayer Masters sell these highly volatile potions for killing underwater creatures.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "If you don't feel like lobbing a net about all day you can use them to fish with...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "But this time I was startled by what I thought was a giant mudskipper.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "What it was, infact, was a...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "Dramatic Pause...",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "A Mogre!",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "What exactly is a Mogre?"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "A Mogre is a type of Ogre that spends most of its time underwater.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "They hunt giant mudskippers by wearing their skins and swimming close until they can attack them.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "When I used the Fishing Explosive I scared off all the fish, and so the Mogre got out of the water to express its extreme displeasure.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "With an iron mace.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "I take it the head injury is responsible for the staggering and yelling?"
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "No, no.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "My addiction to almost-lethal alcohol did that.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Skippy",
+        "text": "But if you are set on finding these Mogres just head south from here until you find Mudskipper Point.",
+        "speaker_ids": [
+          2587,
+          2588,
+          2589,
+          2590,
+          3320
+        ]
+      },
+      {
+        "player": "The mudskipper-eating monsters are to be found at Mudskipper point?"
+      },
+      {
+        "player": "Shock!"
+      },
+      {
+        "player": "Thanks. I'll be careful."
+      }
+    ]
+  }
+}

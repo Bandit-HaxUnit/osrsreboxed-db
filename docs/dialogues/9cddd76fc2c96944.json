@@ -24,6 +24,101 @@
       {
         "player": "Not today, but if he does, you will be the first to know."
       }
+    ],
+    "after-the-graveyard": [
+      {
+        "player": "Hey, Volf."
+      },
+      {
+        "npc": "Hello, [Fremennik name]. What can I do for you?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is carrying sunken treasure:",
+        "steps": [
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "I found some treasure at the Graveyard...",
+                "steps": [
+                  {
+                    "player": "I found some treasure at the Graveyard which may have been from the fleet that made it to Acheron. Would you be interested in it?"
+                  },
+                  {
+                    "npc": "You found it? Why of course I'd be interested!"
+                  },
+                  {
+                    "npc": "I'm not sure what I could give you in return, however I have managed to get my hands on some kind of token that other adventurers have sought after."
+                  },
+                  {
+                    "type": "message",
+                    "text": "Volf reaches into his pocket and shows you a Mark of Grace.",
+                    "id": "F95MOA"
+                  },
+                  {
+                    "npc": "I could trade you these for the treasure if you'd like?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Sure.",
+                        "steps": [
+                          {
+                            "player": "Sure. Let's see..."
+                          },
+                          {
+                            "type": "message",
+                            "text": "You exchange [number] sunken treasure for [number] marks of grace.",
+                            "id": "v6LLHe"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No thanks.",
+                        "steps": [
+                          {
+                            "player": "No thanks. Maybe another time."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Nothing.",
+                "steps": [
+                  {
+                    "player": "Nothing. Just saying hello."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "YHDJT7"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is not carrying sunken treasure:",
+        "steps": [
+          {
+            "player": "Nothing. Just saying hello."
+          }
+        ],
+        "id": "Z2bb57"
+      }
     ]
   }
 }

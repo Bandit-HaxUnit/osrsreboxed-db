@@ -16,7 +16,6 @@
       },
       {
         "type": "choice",
-        "prompt": "Select an option",
         "options": [
           {
             "text": "Tell me more about the Archive.",
@@ -37,7 +36,7 @@
                 "player": "He did, did he?"
               },
               {
-                "npc": "Yes! He seemed confident you would help. 'I can see it in [his/her] eyes. The flame of justice!'"
+                "npc": "Yes! He seemed confident you would help. 'I can see it in [his/her/their] eyes. The flame of justice!'"
               },
               {
                 "npc": "He is a bit eccentric, but he is a fine leader, and a good judge of character."
@@ -62,8 +61,8 @@
               },
               {
                 "type": "jump",
-                "reference": "previous",
-                "id": "tfa-montoya-archive-back"
+                "reference": "other",
+                "id": "q8WFOs"
               }
             ]
           },
@@ -129,8 +128,8 @@
               },
               {
                 "type": "jump",
-                "reference": "previous",
-                "id": "tfa-montoya-enemies-back"
+                "reference": "other",
+                "id": "_JPri8"
               }
             ]
           },
@@ -151,8 +150,8 @@
               },
               {
                 "type": "jump",
-                "reference": "previous",
-                "id": "tfa-montoya-everybody-back"
+                "reference": "other",
+                "id": "LKXq1E"
               }
             ]
           },
@@ -160,11 +159,123 @@
             "text": "Thank you.",
             "steps": [
               {
-                "type": "end"
+                "player": "Thank you."
+              },
+              {
+                "npc": "It was my pleasure, [player name]. Good luck in there."
               }
             ]
           }
         ]
+      }
+    ],
+    "standard-dialogue-after-completing-the-fractured-archive": [
+      {
+        "player": "Hello!"
+      },
+      {
+        "npc": "Good day!"
+      },
+      {
+        "player": "What do you do here?"
+      },
+      {
+        "npc": "I organise people according to the Alliance's defence plans. That means bringing newcomers quickly up to speed, and communicating any changes to the plan across the troops."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Tell me more about the Archive.",
+            "steps": [
+              {
+                "player": "Tell me more about the Archive."
+              },
+              {
+                "npc": "I imagine you're somewhat familiar with it now, but if needed, you can see the Archive's layout on the board beside me."
+              },
+              {
+                "npc": "The Nexus in the centre is the place where we establish our defences. However, a hostile automaton there does keep making that difficult for us. We can put it down for a while, but it just keeps getting back up."
+              },
+              {
+                "npc": "Anyway, beyond that, there are six peripheral chambers that can be reached from the Nexus. It is through these chambers that our enemies mount their attacks."
+              },
+              {
+                "npc": "Finally, we have the inner vault. It is home to the Blade and its guardian, Ocellus. He should be an ally to us, but it seems his time here has driven him quite mad."
+              },
+              {
+                "npc": "Unfortunately, to keep the Archive safe, we must be ready to deal with him as well."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "a78I-W"
+              }
+            ]
+          },
+          {
+            "text": "Who are our enemies?",
+            "steps": [
+              {
+                "player": "Who are our enemies?"
+              },
+              {
+                "npc": "The Bandosian forces are mostly goblins. You wouldn't think they'd pose much of a threat, but they've managed to build some sort of siege engine. If that weren't enough, they're being led by a huge ork."
+              },
+              {
+                "npc": "The Zamorakians seems to consist of two separate groups. One is a group of mages intent on summoning some sort of powerful demon. The other is the Dagon'hai, who seem to have cut ties with Lucien."
+              },
+              {
+                "npc": "On a similar note, Lucien's forces also seem to be split in two. First we have Moia, a powerful necromancer leading a horde of skeletons."
+              },
+              {
+                "npc": "As well as her, we have a tormented demon, only this one seems to be fully in control of its flames, lending it both greater power and durability."
+              },
+              {
+                "npc": "Unfortunately, alongside these foes, it seems we also have to deal with individuals who should be natural allies to us."
+              },
+              {
+                "npc": "First up, a Saradominist knight seems intent on raiding the Archive. We've tried to convince him we fight for the same thing, but to no avail."
+              },
+              {
+                "npc": "Finally, we have Ocellus, the guardian of the Archive. Unfortunately, it seems his time here has driven him quite mad. We must consider him an enemy as well."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "7qyiSu"
+              }
+            ]
+          },
+          {
+            "text": "Thank you.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "NfEPYI",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-93b3cef4a311b191"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "jump-93b3cef4a311b191": [
+      {
+        "player": "Thank you."
+      },
+      {
+        "npc": "It was my pleasure, [player name]. Good luck in there."
+      },
+      {
+        "type": "end"
       }
     ]
   }

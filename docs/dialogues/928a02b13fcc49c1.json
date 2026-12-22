@@ -138,7 +138,27 @@
                 "player": "I want to try the maze again!"
               },
               {
-                "npc": "Certainly, when you enter the maze I'll give you another jewel. Good luck!"
+                "type": "condition",
+                "text": "If the player doesn't have a mystic jewel:",
+                "steps": [
+                  {
+                    "npc": "Certainly, when you enter the maze I'll give you another jewel. Good luck!"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "W-hWxc"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a mystic jewel:",
+                "steps": [
+                  {
+                    "npc": "Great, well you've already got a jewel so away you go!"
+                  }
+                ],
+                "id": "7yf0V_"
               }
             ]
           },
@@ -279,7 +299,7 @@
         "id": "pLZD5n"
       }
     ],
-    "while-inside-the-maze-activating-the-mystic-jewel": [
+    "while-inside-the-maze-activating-the-mystic-jewel-inside-the-maze": [
       {
         "npc": "Want to come out then? Giving up are you? You know there's no time limit here."
       },
@@ -298,7 +318,7 @@
               {
                 "type": "action",
                 "text": "The player exits the maze",
-                "id": "0xR5_-"
+                "id": "4cAN4F"
               },
               {
                 "type": "condition",
@@ -311,7 +331,7 @@
                     "type": "end"
                   }
                 ],
-                "id": "9vvNaP"
+                "id": "vLJdEG"
               },
               {
                 "type": "condition",
@@ -323,13 +343,13 @@
                   {
                     "type": "message",
                     "text": "You gained: [number] Thieving Experience. [number] Agility Experience.",
-                    "id": "5Bsh7h"
+                    "id": "oDrGnK"
                   },
                   {
                     "type": "end"
                   }
                 ],
-                "id": "Y323zH"
+                "id": "B7V0TD"
               },
               {
                 "type": "condition",
@@ -341,10 +361,10 @@
                   {
                     "type": "message",
                     "text": "You gained: [number] Thieving Experience. [number] Agility Experience.",
-                    "id": "EFSN-V"
+                    "id": "V8TM1q"
                   }
                 ],
-                "id": "tnQgRj"
+                "id": "m1WRd2"
               }
             ]
           },
@@ -357,6 +377,11 @@
             ]
           }
         ]
+      }
+    ],
+    "while-inside-the-maze-activating-the-mystic-jewel-outside-the-maze": [
+      {
+        "npc": "You don't really need my help do you? You're not even in the maze yet!"
       }
     ]
   },

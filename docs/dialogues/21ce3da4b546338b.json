@@ -48,12 +48,138 @@
                 "player": "I'd like to claim some trophies."
               },
               {
-                "npc": "I'm afraid you don't have any trophies to claim."
+                "type": "condition",
+                "text": "If the player has no trophies to claim:",
+                "steps": [
+                  {
+                    "npc": "I'm afraid you don't have any trophies to claim."
+                  },
+                  {
+                    "type": "message",
+                    "text": "A Speedrun Trophy can only be claimed on your main profile if you have earned that trophy for every quest available on Speedrunning Worlds.",
+                    "id": "HyFCOd"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "_DC3jA"
               },
               {
-                "type": "message",
-                "text": "A Speedrun Trophy can only be claimed on your main profile if you have earned that trophy for every quest available on Speedrunning Worlds.",
-                "id": "SzBdbD"
+                "type": "condition",
+                "text": "If the player has trophies to claim:",
+                "steps": [
+                  {
+                    "type": "choice",
+                    "prompt": "Which trophy would you like?",
+                    "options": [
+                      {
+                        "text": "Bronze.",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "Eliza gives you a Bronze speedrun trophy.",
+                            "id": "g7zGMC"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "previous",
+                            "id": "wO47bY"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Silver.",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "Eliza gives you a Silver speedrun trophy.",
+                            "id": "FkNoNH"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "previous",
+                            "id": "4PKhc6"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Gold.",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "Eliza gives you a Gold speedrun trophy.",
+                            "id": "yXvPUG"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "previous",
+                            "id": "Kkl2mx"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "More options...",
+                        "steps": [
+                          {
+                            "type": "choice",
+                            "prompt": "Which trophy would you like?",
+                            "options": [
+                              {
+                                "text": "Platinum.",
+                                "steps": [
+                                  {
+                                    "type": "message",
+                                    "text": "Eliza gives you a Platinum speedrun trophy.",
+                                    "id": "jFj-6V"
+                                  },
+                                  {
+                                    "type": "jump",
+                                    "reference": "previous",
+                                    "id": "knI0j-"
+                                  }
+                                ]
+                              },
+                              {
+                                "text": "Diamond.",
+                                "steps": [
+                                  {
+                                    "npc": "I'm afraid you're not eligible for that trophy."
+                                  },
+                                  {
+                                    "type": "message",
+                                    "text": "A Speedrun Trophy can only be claimed on your main profile if you have earned that trophy for all 15 quests available on Speedrunning Worlds. You have earned [X] diamond trophies.",
+                                    "id": "pkYM2l"
+                                  },
+                                  {
+                                    "type": "jump",
+                                    "reference": "previous",
+                                    "id": "zLr8KO"
+                                  }
+                                ]
+                              },
+                              {
+                                "text": "None.",
+                                "steps": []
+                              },
+                              {
+                                "text": "Previous options...",
+                                "steps": [
+                                  {
+                                    "type": "jump",
+                                    "reference": "previous",
+                                    "id": "oSGPq1"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "UMFFu5"
               }
             ]
           },
@@ -136,8 +262,13 @@
                     "steps": [
                       {
                         "type": "jump",
-                        "reference": "below",
-                        "id": "ivjhPc"
+                        "id": "3rpsX0",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-f111333e9440132e"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -146,8 +277,13 @@
                     "steps": [
                       {
                         "type": "jump",
-                        "reference": "below",
-                        "id": "QON1JJ"
+                        "id": "f7KsBc",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-1a404b2c6c666ea3"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -157,7 +293,18 @@
           },
           {
             "text": "I'd like to claim some trophies.",
-            "steps": []
+            "steps": [
+              {
+                "type": "jump",
+                "id": "c7P8Qs",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-f111333e9440132e"
+                  }
+                ]
+              }
+            ]
           },
           {
             "text": "I'll pass.",
@@ -229,6 +376,149 @@
         "action_source": "text",
         "target": "Speedrunning Reward Shop",
         "id": "enxKcR"
+      }
+    ],
+    "jump-f111333e9440132e": [
+      {
+        "player": "I'd like to claim some trophies."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no trophies to claim:",
+        "steps": [
+          {
+            "npc": "I'm afraid you don't have any trophies to claim."
+          },
+          {
+            "type": "message",
+            "text": "A Speedrun Trophy can only be claimed on your main profile if you have earned that trophy for every quest available on Speedrunning Worlds.",
+            "id": "HyFCOd"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "_DC3jA"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has trophies to claim:",
+        "steps": [
+          {
+            "type": "choice",
+            "prompt": "Which trophy would you like?",
+            "options": [
+              {
+                "text": "Bronze.",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Eliza gives you a Bronze speedrun trophy.",
+                    "id": "g7zGMC"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "previous",
+                    "id": "wO47bY"
+                  }
+                ]
+              },
+              {
+                "text": "Silver.",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Eliza gives you a Silver speedrun trophy.",
+                    "id": "FkNoNH"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "previous",
+                    "id": "4PKhc6"
+                  }
+                ]
+              },
+              {
+                "text": "Gold.",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Eliza gives you a Gold speedrun trophy.",
+                    "id": "yXvPUG"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "previous",
+                    "id": "Kkl2mx"
+                  }
+                ]
+              },
+              {
+                "text": "More options...",
+                "steps": [
+                  {
+                    "type": "choice",
+                    "prompt": "Which trophy would you like?",
+                    "options": [
+                      {
+                        "text": "Platinum.",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "Eliza gives you a Platinum speedrun trophy.",
+                            "id": "jFj-6V"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "previous",
+                            "id": "knI0j-"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Diamond.",
+                        "steps": [
+                          {
+                            "npc": "I'm afraid you're not eligible for that trophy."
+                          },
+                          {
+                            "type": "message",
+                            "text": "A Speedrun Trophy can only be claimed on your main profile if you have earned that trophy for all 15 quests available on Speedrunning Worlds. You have earned [X] diamond trophies.",
+                            "id": "pkYM2l"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "previous",
+                            "id": "zLr8KO"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "None.",
+                        "steps": [
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Previous options...",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "reference": "previous",
+                            "id": "oSGPq1"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "UMFFu5"
       }
     ],
     "jump-1a404b2c6c666ea3": [

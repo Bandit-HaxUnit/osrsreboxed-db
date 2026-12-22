@@ -4,8 +4,8 @@
     "starting-off": [
       {
         "type": "message",
-        "text": "Irena seems to be very upset and cries as your approach her.",
-        "id": "Nvm-ws"
+        "text": "Irena seems to be very upset and cries as you approach her.",
+        "id": "7T-0nK"
       },
       {
         "type": "line",
@@ -111,7 +111,7 @@
               {
                 "type": "line",
                 "speaker": "Irena",
-                "text": "It may already have happened you thoughtless oaf! My daughter, Ana, has gone missing in the desert. I fear that she is lost, or perhaps... *sobs* even worse.",
+                "text": "It may already have happened you thoughtless oaf! My daughter, Ana, has gone missing in the desert. I fear that she is lost, or perhaps... *sob* even worse.",
                 "speaker_ids": [
                   4640,
                   4641
@@ -148,7 +148,7 @@
       {
         "type": "line",
         "speaker": "Irena",
-        "text": "Please bring my daughter back to me. She is most likely list in the Desert somewhere. I miss her so much... Wahhhhh! *Sob*",
+        "text": "Please bring my daughter back to me. She is most likely lost in the Desert somewhere. I miss her so much... Wahhhhh! *Sob*",
         "speaker_ids": [
           4640,
           4641
@@ -245,16 +245,60 @@
     ],
     "starting-off-looking-at-the-footprints": [
       {
-        "type": "message",
-        "text": "This looks like some disturbed sand. Footsteps seem to be heading off towards the South.",
-        "id": "8_zs8z"
+        "type": "condition",
+        "text": "Before starting the quest:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You see some footsteps in the sand.",
+            "id": "GNs2NN"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "e6785k"
+      },
+      {
+        "type": "condition",
+        "text": "During the quest:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "This looks like some disturbed sand. Footsteps seem to be heading off towards the South.",
+            "id": "9feulT"
+          }
+        ],
+        "id": "yQpRb5"
       }
     ],
     "starting-off-searching-the-footprints": [
       {
-        "type": "message",
-        "text": "You search the footsteps more closely. You can see that there are five sets of footprints. One set of footprints seems lighter than the others. The four other footsteps were made by heavier people with boots.",
-        "id": "xDh-vV"
+        "type": "condition",
+        "text": "Before starting the quest:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You see some footsteps in the sand.",
+            "id": "CXCa9R"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "Pm4Ixs"
+      },
+      {
+        "type": "condition",
+        "text": "During the quest:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You search the footsteps more closely. You can see that there are five sets of footprints. One set of footprints seems lighter than the others. The four other footsteps were made by heavier people with boots.",
+            "id": "bCb1Ik"
+          }
+        ],
+        "id": "4zYWr1"
       }
     ],
     "starting-off-inspecting-a-cactus-with-a-scarf-on-it": [
@@ -1001,8 +1045,8 @@
                                                                       {
                                                                         "type": "line",
                                                                         "speaker": "Mercenary",
-                                                                        "text": "Ok, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. -- The guard walks off. --",
-                                                                        "styled": "Ok, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. <col=000080>-- The guard walks off. --</col>",
+                                                                        "text": "Okay, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. -- The guard walks off. --",
+                                                                        "styled": "Okay, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. <col=000080>-- The guard walks off. --</col>",
                                                                         "speaker_ids": [
                                                                           4656,
                                                                           4657,
@@ -1723,9 +1767,80 @@
                 ]
               },
               {
-                "type": "action",
-                "text": "(A guard attacks you 4 times before you're transported into the desert.)",
-                "id": "a8Lp43"
+                "type": "line",
+                "speaker": "Guard",
+                "text": "Guards!! Guards!",
+                "speaker_ids": [
+                  4660,
+                  4661,
+                  4662,
+                  4663,
+                  4664,
+                  4665,
+                  4666,
+                  4667,
+                  4668,
+                  4669
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Guard",
+                "text": "Let's see how good you are with Desert Survival techniques.",
+                "speaker_ids": [
+                  4660,
+                  4661,
+                  4662,
+                  4663,
+                  4664,
+                  4665,
+                  4666,
+                  4667,
+                  4668,
+                  4669
+                ]
+              },
+              {
+                "type": "message",
+                "text": "You're bundled into the back of a cart and blindfolded...",
+                "id": "mBflp6"
+              },
+              {
+                "type": "message",
+                "text": "Sometime later you wake up in the desert.",
+                "id": "8RkAxn"
+              },
+              {
+                "type": "line",
+                "speaker": "Guard",
+                "text": "You won't be needing that water anymore!",
+                "speaker_ids": [
+                  4660,
+                  4661,
+                  4662,
+                  4663,
+                  4664,
+                  4665,
+                  4666,
+                  4667,
+                  4668,
+                  4669
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Guard: You won't be needing that water anymore!",
+                "id": "XhzxmW"
+              },
+              {
+                "type": "message",
+                "text": "The guards throw your water away.",
+                "id": "QMPAqE"
+              },
+              {
+                "type": "message",
+                "text": "The guards move off leaving you stranded in the desert.",
+                "id": "38CliJ"
               }
             ]
           },
@@ -1794,7 +1909,7 @@
                               {
                                 "type": "line",
                                 "speaker": "Mercenary Captain",
-                                "text": "Oh yes, ready your weapon then! I'm sure you won't mind if my men join in? Har, har, har! Guards kill this gutter dwelling slime.",
+                                "text": "Oh yes, ready your weapon then! I'm sure you won't mind if my men join in? Har, har, har! Guards, kill this gutter dwelling slime.",
                                 "speaker_ids": [
                                   4635
                                 ]
@@ -1807,10 +1922,10 @@
                             ]
                           },
                           {
-                            "text": "Err, sorry. I thought I was talking to someone else.",
+                            "text": "Err, sorry, I thought I was talking to someone else.",
                             "steps": [
                               {
-                                "player": "Err, sorry. I thought I was talking to someone else."
+                                "player": "Err, sorry, I thought I was talking to someone else."
                               },
                               {
                                 "type": "line",
@@ -1831,7 +1946,7 @@
                               {
                                 "type": "action",
                                 "text": "(Continues with Guards eviction dialogue.)",
-                                "id": "Hf9wO7"
+                                "id": "OovJ8r"
                               }
                             ]
                           }
@@ -1890,7 +2005,7 @@
                                         "steps": [
                                           {
                                             "type": "call",
-                                            "branch": "jump-28c69456ee3c399d"
+                                            "branch": "jump-cef15f3b6a4800c3"
                                           }
                                         ]
                                       }
@@ -1923,8 +2038,8 @@
                               },
                               {
                                 "type": "message",
-                                "text": "The Captain ponders a moment and then looks at your critically.",
-                                "id": "UgM5-N"
+                                "text": "The Captain ponders a moment and then looks at you critically.",
+                                "id": "Jqaoxl"
                               },
                               {
                                 "type": "line",
@@ -1970,7 +2085,7 @@
                                       {
                                         "type": "line",
                                         "speaker": "Mercenary Captain",
-                                        "text": "Hmm, well yes. I did consider you might not be right for the job. Be off with you then before I turn my men loose on you.",
+                                        "text": "Hmm, well yes, I did consider that you might not be right for the job. Be off with you then before I turn my men loose on you.",
                                         "speaker_ids": [
                                           4635
                                         ]
@@ -2077,7 +2192,7 @@
                       {
                         "type": "line",
                         "speaker": "Mercenary Captain",
-                        "text": "We are not a charity effendi. Be off with you before I have your head removed from your body.",
+                        "text": "We are not a charity effendi, Be off with you before I have your head removed from your body.",
                         "speaker_ids": [
                           4635
                         ]
@@ -2167,15 +2282,16 @@
                         "type": "choice",
                         "options": [
                           {
-                            "text": "Do you have sand in your ears? I said. 'What are you guarding?'",
+                            "text": "Do you have sand in your ears? I said, 'What are you guarding?'",
                             "steps": [
                               {
-                                "player": "Do you have sand in your ears? I said. 'What are you guarding?'"
+                                "player": "Do you have sand in your ears, I said, 'What are you guarding?'"
                               },
                               {
                                 "type": "line",
                                 "speaker": "Mercenary Captain",
-                                "text": "Why... you ignorant, rude and eternally damned infidel, {{colour|#000090-- The Captain is very angry at what you just said. --}} Guards, kill this infidel!",
+                                "text": "Why... you ignorant, rude and eternally damned infidel, -- The Captain is very angry at what you just said. -- Guards, kill this infidel!",
+                                "styled": "Why... you ignorant, rude and eternally damned infidel, <col=000080>-- The Captain is very angry at what you just said. --</col> Guards, kill this infidel!",
                                 "speaker_ids": [
                                   4635
                                 ]
@@ -2183,7 +2299,7 @@
                               {
                                 "type": "action",
                                 "text": "(Continues with Guards eviction dialogue.)",
-                                "id": "mJSDXi"
+                                "id": "wwKctm"
                               }
                             ]
                           },
@@ -2219,15 +2335,15 @@
               {
                 "type": "line",
                 "speaker": "Mercenary Captain",
-                "text": "I will not tolerate such insults.. Guards, kill [him/her].",
+                "text": "I will not tolerate such insults.. Guards, kill [him/her]!",
                 "speaker_ids": [
                   4635
                 ]
               },
               {
                 "type": "message",
-                "text": "The captain marches away in disgust leaving his guards to tackle you",
-                "id": "EWmdM2"
+                "text": "The captain marches away in disgust leaving his guards to tackle you.",
+                "id": "n8CCFy"
               },
               {
                 "type": "action",
@@ -2244,23 +2360,6 @@
         "type": "condition",
         "text": "If this is the first time being evicted by the guards:",
         "steps": [
-          {
-            "type": "line",
-            "speaker": "Guard",
-            "text": "Prepare to die effendi!",
-            "speaker_ids": [
-              4660,
-              4661,
-              4662,
-              4663,
-              4664,
-              4665,
-              4666,
-              4667,
-              4668,
-              4669
-            ]
-          },
           {
             "type": "message",
             "text": "A guard approaches you and pretends to start hitting you.",
@@ -2300,28 +2399,50 @@
         "id": "tqgyT9"
       },
       {
-        "type": "action",
+        "type": "condition",
         "text": "If this is the second time being evicted by the guards:",
         "steps": [
           {
             "type": "message",
             "text": "The guard approaches you again and gives you a sharp kick.",
-            "id": "xBQGwN"
+            "id": "aGbeci"
           },
           {
             "player": "Ow!",
             "presentation": "overhead"
           },
           {
+            "type": "line",
+            "speaker": "Guard",
+            "text": "Take that you mad child of a dog!",
+            "speaker_ids": [
+              4660,
+              4661,
+              4662,
+              4663,
+              4664,
+              4665,
+              4666,
+              4667,
+              4668,
+              4669
+            ]
+          },
+          {
             "type": "end"
           }
         ],
-        "id": "pRVK9N"
+        "id": "01eU1Y"
       },
       {
         "type": "condition",
         "text": "If this is the third time being evicted by the guards:",
         "steps": [
+          {
+            "type": "message",
+            "text": "A guard approaches you and looks very angry, he slaps you across the face.",
+            "id": "NeEDlB"
+          },
           {
             "type": "line",
             "speaker": "Mercenary",
@@ -2419,7 +2540,7 @@
           {
             "type": "line",
             "speaker": "Guard",
-            "text": "Okay men, we need to teach this person a lesson",
+            "text": "Okay men, we need to teach this person a thing or two",
             "presentation": "overhead",
             "speaker_ids": [
               4660,
@@ -2437,7 +2558,7 @@
           {
             "type": "line",
             "speaker": "Guard",
-            "text": "about desert survival.",
+            "text": "about desert survival techniques.",
             "presentation": "overhead",
             "speaker_ids": [
               4660,
@@ -2464,8 +2585,25 @@
           },
           {
             "type": "message",
-            "text": "Sometimes later you're dumped in the middle of the desert.",
-            "id": "K9FG83"
+            "text": "Sometime later you're dumped in the middle of the desert.",
+            "id": "ftjwHY"
+          },
+          {
+            "type": "line",
+            "speaker": "Guard",
+            "text": "You won't be needing that water anymore!",
+            "speaker_ids": [
+              4660,
+              4661,
+              4662,
+              4663,
+              4664,
+              4665,
+              4666,
+              4667,
+              4668,
+              4669
+            ]
           },
           {
             "type": "message",
@@ -3049,8 +3187,8 @@
           {
             "type": "line",
             "speaker": "Mercenary",
-            "text": "20 gold for cleaning up the mess. You have won 10 Gold pieces! Well done..! Ha, ha, ha, ha! -- The guards walk off chuckling to themselves. --",
-            "styled": "20 gold for cleaning up the mess. You have won 10 Gold pieces! Well done..! Ha, ha, ha, ha! <col=000080>-- The guards walk off chuckling to themselves. --</col>",
+            "text": "20 gold for cleaning up the mess. You have won 10 Gold pieces! Well done..! Ha, ha, ha ha! -- The guards walk off chuckling to themselves. --",
+            "styled": "20 gold for cleaning up the mess. You have won 10 Gold pieces! Well done..! Ha, ha, ha ha! <col=000080>-- The guards walk off chuckling to themselves. --</col>",
             "speaker_ids": [
               4656,
               4657,
@@ -3085,6 +3223,47 @@
         ]
       }
     ],
+    "getting-into-the-camp-talking-to-the-cart-camel": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "player": "I wonder if I can catch something from that camel?"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "player": "That camel looks vicious, it'll probably eat me if I go too near!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "player": "Mmm... looks like that camel would make a nice kebab."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "getting-into-the-camp-talking-to-an-ugthanki-in-the-desert": [
+      {
+        "player": "Mmm... looks like that camel would make a nice kebab."
+      },
+      {
+        "type": "message",
+        "text": "The camel turns its head and glares at you.",
+        "id": "_zu-cH"
+      }
+    ],
     "inside-the-camp-entering-the-camp": [
       {
         "type": "message",
@@ -3093,6 +3272,11 @@
       }
     ],
     "inside-the-camp-trying-to-enter-the-camp-with-a-weapon-equipped": [
+      {
+        "type": "condition",
+        "text": "With armour instead of a weapon, the first line is \"Hey - you with the armour!\".",
+        "id": "If5Kwv"
+      },
       {
         "type": "message",
         "text": "Guard: Hey - you with the weapon!",
@@ -3105,8 +3289,8 @@
       },
       {
         "type": "message",
-        "text": "Guard: Quick men, get [him/her/them]!!",
-        "id": "W9To3G"
+        "text": "Guard: Quick, men, get [him/her/them]!!",
+        "id": "UowFOM"
       },
       {
         "type": "line",
@@ -4519,8 +4703,8 @@
     "getting-a-tenti-pineapple-talking-to-the-guard-by-the-cave-opening": [
       {
         "type": "message",
-        "text": "The guard looks as if he's been down here a while.",
-        "id": "jZJCvV"
+        "text": "This guard looks as if he's been down here a while.",
+        "id": "UW10f3"
       },
       {
         "type": "line",
@@ -4860,8 +5044,8 @@
               },
               {
                 "type": "jump",
-                "reference": "initial",
-                "id": "GdN_4x"
+                "reference": "above",
+                "id": "-oPjvQ"
               }
             ]
           },
@@ -4874,7 +5058,7 @@
               {
                 "type": "line",
                 "speaker": "Bedabin Nomad",
-                "text": "Oooh, sir is looking for a really very special item then! You must go and talk to our very illustrious leader, Al Shabim. He's located in the largest tent in our village.",
+                "text": "Oooh, you're looking for a really very special item then! You must go and talk to our very illustrious leader, Al Shabim. He's located in the largest tent in our village.",
                 "speaker_ids": [
                   4638
                 ]
@@ -4897,8 +5081,8 @@
               },
               {
                 "type": "jump",
-                "reference": "initial",
-                "id": "DUc_Pt"
+                "reference": "above",
+                "id": "cQIoB0"
               }
             ]
           },
@@ -5408,7 +5592,7 @@
                               {
                                 "type": "line",
                                 "speaker": "Captain Siad",
-                                "text": "Really! Where? I don't see any dragons young [man/lady]? Now, please get out of my office, I have work to do.",
+                                "text": "Really! Where? I don't see any dragons? Now, please get out of my office, I have work to do.",
                                 "speaker_ids": [
                                   15049
                                 ]
@@ -5448,7 +5632,7 @@
                         "steps": [
                           {
                             "type": "call",
-                            "branch": "jump-db615ed74fbb3e8b"
+                            "branch": "jump-f414c56916eefce9"
                           }
                         ]
                       }
@@ -5612,7 +5796,7 @@
                                                 "steps": [
                                                   {
                                                     "type": "call",
-                                                    "branch": "jump-16c49a27e6e2dcb2"
+                                                    "branch": "jump-386af56e1be2a0a9"
                                                   }
                                                 ]
                                               }
@@ -5837,62 +6021,84 @@
                 "player": "All the slaves have broken free!"
               },
               {
-                "type": "line",
-                "speaker": "Captain Siad",
-                "text": "Don't talk rubbish, the warning siren isn't sounding. Now state your business before I have you thrown out.",
-                "speaker_ids": [
-                  15049
-                ]
+                "type": "condition",
+                "text": "If the captain is distracted:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "The captain seems distracted with what you just said. The captain looks out of the window to see if there are any prisoners escaping.",
+                    "id": "RE7zsd"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "grXN-y"
               },
               {
-                "type": "choice",
-                "options": [
+                "type": "condition",
+                "text": "Otherwise:",
+                "steps": [
                   {
-                    "text": "I'm here to take your plans, hand them over now or I'll kill you!",
-                    "steps": [
-                      {
-                        "type": "jump",
-                        "id": "RAfGe8",
-                        "steps": [
-                          {
-                            "type": "call",
-                            "branch": "jump-f0ebd9ce13567679"
-                          }
-                        ]
-                      }
+                    "type": "line",
+                    "speaker": "Captain Siad",
+                    "text": "Don't talk rubbish, the warning siren isn't sounding. Now state your business before I have you thrown out.",
+                    "speaker_ids": [
+                      15049
                     ]
                   },
                   {
-                    "text": "The guard downstairs said you were lonely.",
-                    "steps": [
+                    "type": "choice",
+                    "options": [
                       {
-                        "type": "jump",
-                        "id": "Z59gSP",
+                        "text": "I'm here to take your plans, hand them over now or I'll kill you!",
                         "steps": [
                           {
-                            "type": "call",
-                            "branch": "jump-fb5f9d065e6123b3"
+                            "type": "jump",
+                            "id": "65ZZrW",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "jump-f0ebd9ce13567679"
+                              }
+                            ]
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "I need to service your chest.",
-                    "steps": [
+                      },
                       {
-                        "type": "jump",
-                        "id": "2AH4nU",
+                        "text": "The guard downstairs said you were lonely.",
                         "steps": [
                           {
-                            "type": "call",
-                            "branch": "jump-3400bba4686c582e"
+                            "type": "jump",
+                            "id": "TJzq1-",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "jump-fb5f9d065e6123b3"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I need to service your chest.",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "id": "t4NzWc",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "jump-3400bba4686c582e"
+                              }
+                            ]
                           }
                         ]
                       }
                     ]
                   }
-                ]
+                ],
+                "id": "Ah3m9d"
               }
             ]
           },
@@ -6085,8 +6291,8 @@
     "the-quest-for-tenti-s-searching-captain-siad-s-desk-when-he-is-distracted": [
       {
         "type": "message",
-        "text": "You search the captains desk while he's not looking..",
-        "id": "JI24Z9"
+        "text": "You search the captains desk while he's not looking...",
+        "id": "I7jwvp"
       },
       {
         "type": "condition",
@@ -6551,7 +6757,13 @@
           },
           {
             "text": "No, not just yet.",
-            "steps": []
+            "steps": [
+              {
+                "type": "message",
+                "text": "You decide not to follow the technical plans.",
+                "id": "R2VWGi"
+              }
+            ]
           }
         ]
       }
@@ -6664,8 +6876,8 @@
       },
       {
         "type": "message",
-        "text": "You receive a tasty looking pineapple from Al Shabim",
-        "id": "NJ2t2J"
+        "text": "You receive a tasty looking pineapple from Al Shabim.",
+        "id": "jnIM0w"
       }
     ],
     "the-quest-for-tenti-s-talking-to-al-shabim-after-losing-the-pineapple": [
@@ -7091,14 +7303,38 @@
         "id": "cgk7QL"
       },
       {
-        "type": "message",
-        "text": "You walk into the darkness of the cavern...",
-        "id": "qy-q5v"
+        "type": "condition",
+        "text": "Going in, to the deeper mine:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You walk into the dark of the cavern...",
+            "id": "IQcZTI"
+          },
+          {
+            "type": "message",
+            "text": "And emerge in a different part of this huge underground complex.",
+            "id": "UGKoq7"
+          }
+        ],
+        "id": "dpxaA7"
       },
       {
-        "type": "message",
-        "text": "... and emerge in a different part of this huge underground complex.",
-        "id": "MXpWim"
+        "type": "condition",
+        "text": "Coming back out:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You walk into the darkness of the cavern...",
+            "id": "KHKd73"
+          },
+          {
+            "type": "message",
+            "text": "... and emerge in a different part of this huge underground complex.",
+            "id": "8xBJD9"
+          }
+        ],
+        "id": "_SKu3f"
       }
     ],
     "the-deeper-mine-look-in-full-barrel": [
@@ -7690,11 +7926,85 @@
         "id": "mPt81o"
       }
     ],
+    "the-deeper-mine-talking-to-the-guard-outside-the-prison-mine": [
+      {
+        "type": "line",
+        "speaker": "Guard",
+        "text": "Yeah, what do you want?",
+        "speaker_ids": [
+          4660,
+          4661,
+          4662,
+          4663,
+          4664,
+          4665,
+          4666,
+          4667,
+          4668,
+          4669
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What are you guarding?",
+            "steps": [
+              {
+                "player": "What are you guarding?"
+              },
+              {
+                "type": "line",
+                "speaker": "Guard",
+                "text": "I'm guarding troublesome prisoners. They think they can get away with attacking the guards. Well, we taught them a thing or two.",
+                "speaker_ids": [
+                  4660,
+                  4661,
+                  4662,
+                  4663,
+                  4664,
+                  4665,
+                  4666,
+                  4667,
+                  4668,
+                  4669
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Oh, nothing sorry for disturbing you.",
+            "steps": [
+              {
+                "player": "Oh, nothing sorry for disturbing you."
+              },
+              {
+                "type": "line",
+                "speaker": "Guard",
+                "text": "I should think so too, now get back to work.",
+                "speaker_ids": [
+                  4660,
+                  4661,
+                  4662,
+                  4663,
+                  4664,
+                  4665,
+                  4666,
+                  4667,
+                  4668,
+                  4669
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "the-deeper-mine-open-gate-to-enter-the-prison-mine": [
       {
         "type": "message",
-        "text": "The gate seems to be locked.",
-        "id": "5m5l_L"
+        "text": "This gate seems to be locked.",
+        "id": "HALQn-"
       },
       {
         "type": "message",
@@ -7726,8 +8036,8 @@
         "steps": [
           {
             "type": "message",
-            "text": "The gate seems to be locked.",
-            "id": "RaZcdi"
+            "text": "This gate seems to be locked.",
+            "id": "1SKHoZ"
           },
           {
             "type": "line",
@@ -9181,8 +9491,8 @@
       },
       {
         "type": "message",
-        "text": "You operate the winch but nothing significant seems to happen.",
-        "id": "Vnbbwu"
+        "text": "You operate the winch but nothing significant seems to happen. You're not really sure what it should do.",
+        "id": "YTJEbE"
       }
     ],
     "returning-to-the-surface-look-in-barrel-containing-ana": [
@@ -9277,6 +9587,11 @@
         ]
       },
       {
+        "type": "message",
+        "text": "The guards prise the lid off the barrel...",
+        "id": "SahIvA"
+      },
+      {
         "type": "line",
         "speaker": "Guard",
         "text": "Blimey - it's a jail break!  Guards! Guards! Apprehend them!",
@@ -9338,6 +9653,14 @@
         "speaker_ids": [
           4629
         ]
+      }
+    ],
+    "returning-to-the-surface-trying-to-teleport-while-holding-ana-in-a-barrel": [
+      {
+        "type": "line",
+        "speaker": "Ana (in a Barrel)",
+        "text": "-- You can't teleport while holding the barrel, it's just too difficult to concentrate. --",
+        "styled": "<col=000080>-- You can't teleport while holding the barrel, it's just too difficult to concentrate. --</col>"
       }
     ],
     "returning-to-the-surface-trying-to-escape-through-the-cell-window-while-holding-ana-in-a-barrel": [
@@ -10326,8 +10649,8 @@
             "steps": [
               {
                 "type": "message",
-                "text": "You decide to climb on the cart.",
-                "id": "XjDSJO"
+                "text": "You decide to climb onto the cart.",
+                "id": "7fFqMk"
               },
               {
                 "type": "message",
@@ -10724,6 +11047,11 @@
     ],
     "finishing-up-talking-to-irena-after-choosing-both-skills": [
       {
+        "type": "message",
+        "text": "Irena seems happy now that her daughter has returned home.",
+        "id": "lu3Zja"
+      },
+      {
         "type": "line",
         "speaker": "Irena",
         "text": "Thanks so much for returning my daughter to me. I expect that she will go on another trip soon though. She is the adventurous type... a bit like yourself really! Okay, see you around then!",
@@ -10731,6 +11059,11 @@
           4640,
           4641
         ]
+      },
+      {
+        "type": "message",
+        "text": "Irena goes back to work.",
+        "id": "hn1hxx"
       }
     ]
   },
@@ -11175,8 +11508,8 @@
                                       {
                                         "type": "line",
                                         "speaker": "Mercenary",
-                                        "text": "Ok, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. -- The guard walks off. --",
-                                        "styled": "Ok, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. <col=000080>-- The guard walks off. --</col>",
+                                        "text": "Okay, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. -- The guard walks off. --",
+                                        "styled": "Okay, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. <col=000080>-- The guard walks off. --</col>",
                                         "speaker_ids": [
                                           4656,
                                           4657,
@@ -11943,8 +12276,8 @@
                                               {
                                                 "type": "line",
                                                 "speaker": "Mercenary",
-                                                "text": "Ok, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. -- The guard walks off. --",
-                                                "styled": "Ok, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. <col=000080>-- The guard walks off. --</col>",
+                                                "text": "Okay, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. -- The guard walks off. --",
+                                                "styled": "Okay, if you win, you'll get 30 gold back. Anyway, I have to get going, I do have work to do. <col=000080>-- The guard walks off. --</col>",
                                                 "speaker_ids": [
                                                   4656,
                                                   4657,
@@ -12163,14 +12496,14 @@
         ]
       }
     ],
-    "jump-28c69456ee3c399d": [
+    "jump-cef15f3b6a4800c3": [
       {
         "player": "Can't I do something for a strong Captain like you?"
       },
       {
         "type": "message",
-        "text": "The Captain ponders a moment and then looks at your critically.",
-        "id": "UgM5-N"
+        "text": "The Captain ponders a moment and then looks at you critically.",
+        "id": "Jqaoxl"
       },
       {
         "type": "line",
@@ -12219,7 +12552,7 @@
               {
                 "type": "line",
                 "speaker": "Mercenary Captain",
-                "text": "Hmm, well yes. I did consider you might not be right for the job. Be off with you then before I turn my men loose on you.",
+                "text": "Hmm, well yes, I did consider that you might not be right for the job. Be off with you then before I turn my men loose on you.",
                 "speaker_ids": [
                   4635
                 ]
@@ -12342,15 +12675,16 @@
         "type": "choice",
         "options": [
           {
-            "text": "Do you have sand in your ears? I said. 'What are you guarding?'",
+            "text": "Do you have sand in your ears? I said, 'What are you guarding?'",
             "steps": [
               {
-                "player": "Do you have sand in your ears? I said. 'What are you guarding?'"
+                "player": "Do you have sand in your ears, I said, 'What are you guarding?'"
               },
               {
                 "type": "line",
                 "speaker": "Mercenary Captain",
-                "text": "Why... you ignorant, rude and eternally damned infidel, {{colour|#000090-- The Captain is very angry at what you just said. --}} Guards, kill this infidel!",
+                "text": "Why... you ignorant, rude and eternally damned infidel, -- The Captain is very angry at what you just said. -- Guards, kill this infidel!",
+                "styled": "Why... you ignorant, rude and eternally damned infidel, <col=000080>-- The Captain is very angry at what you just said. --</col> Guards, kill this infidel!",
                 "speaker_ids": [
                   4635
                 ]
@@ -12358,7 +12692,7 @@
               {
                 "type": "action",
                 "text": "(Continues with Guards eviction dialogue.)",
-                "id": "mJSDXi"
+                "id": "wwKctm"
               }
             ]
           },
@@ -12496,7 +12830,7 @@
                       {
                         "type": "line",
                         "speaker": "Mercenary Captain",
-                        "text": "Oh yes, ready your weapon then! I'm sure you won't mind if my men join in? Har, har, har! Guards kill this gutter dwelling slime.",
+                        "text": "Oh yes, ready your weapon then! I'm sure you won't mind if my men join in? Har, har, har! Guards, kill this gutter dwelling slime.",
                         "speaker_ids": [
                           4635
                         ]
@@ -12509,10 +12843,10 @@
                     ]
                   },
                   {
-                    "text": "Err, sorry. I thought I was talking to someone else.",
+                    "text": "Err, sorry, I thought I was talking to someone else.",
                     "steps": [
                       {
-                        "player": "Err, sorry. I thought I was talking to someone else."
+                        "player": "Err, sorry, I thought I was talking to someone else."
                       },
                       {
                         "type": "line",
@@ -12533,7 +12867,7 @@
                       {
                         "type": "action",
                         "text": "(Continues with Guards eviction dialogue.)",
-                        "id": "Hf9wO7"
+                        "id": "OovJ8r"
                       }
                     ]
                   }
@@ -12592,7 +12926,7 @@
                                 "steps": [
                                   {
                                     "type": "call",
-                                    "branch": "jump-28c69456ee3c399d"
+                                    "branch": "jump-cef15f3b6a4800c3"
                                   }
                                 ]
                               }
@@ -12625,8 +12959,8 @@
                       },
                       {
                         "type": "message",
-                        "text": "The Captain ponders a moment and then looks at your critically.",
-                        "id": "UgM5-N"
+                        "text": "The Captain ponders a moment and then looks at you critically.",
+                        "id": "Jqaoxl"
                       },
                       {
                         "type": "line",
@@ -12675,7 +13009,7 @@
                               {
                                 "type": "line",
                                 "speaker": "Mercenary Captain",
-                                "text": "Hmm, well yes. I did consider you might not be right for the job. Be off with you then before I turn my men loose on you.",
+                                "text": "Hmm, well yes, I did consider that you might not be right for the job. Be off with you then before I turn my men loose on you.",
                                 "speaker_ids": [
                                   4635
                                 ]
@@ -13685,67 +14019,89 @@
         "type": "end"
       }
     ],
-    "jump-db615ed74fbb3e8b": [
+    "jump-f414c56916eefce9": [
       {
         "player": "All the slaves have broken free!"
       },
       {
-        "type": "line",
-        "speaker": "Captain Siad",
-        "text": "Don't talk rubbish, the warning siren isn't sounding. Now state your business before I have you thrown out.",
-        "speaker_ids": [
-          15049
-        ]
+        "type": "condition",
+        "text": "If the captain is distracted:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "The captain seems distracted with what you just said. The captain looks out of the window to see if there are any prisoners escaping.",
+            "id": "RE7zsd"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "grXN-y"
       },
       {
-        "type": "choice",
-        "options": [
+        "type": "condition",
+        "text": "Otherwise:",
+        "steps": [
           {
-            "text": "I'm here to take your plans, hand them over now or I'll kill you!",
-            "steps": [
-              {
-                "type": "jump",
-                "id": "RAfGe8",
-                "steps": [
-                  {
-                    "type": "call",
-                    "branch": "jump-f0ebd9ce13567679"
-                  }
-                ]
-              }
+            "type": "line",
+            "speaker": "Captain Siad",
+            "text": "Don't talk rubbish, the warning siren isn't sounding. Now state your business before I have you thrown out.",
+            "speaker_ids": [
+              15049
             ]
           },
           {
-            "text": "The guard downstairs said you were lonely.",
-            "steps": [
+            "type": "choice",
+            "options": [
               {
-                "type": "jump",
-                "id": "Z59gSP",
+                "text": "I'm here to take your plans, hand them over now or I'll kill you!",
                 "steps": [
                   {
-                    "type": "call",
-                    "branch": "jump-fb5f9d065e6123b3"
+                    "type": "jump",
+                    "id": "65ZZrW",
+                    "steps": [
+                      {
+                        "type": "call",
+                        "branch": "jump-f0ebd9ce13567679"
+                      }
+                    ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "text": "I need to service your chest.",
-            "steps": [
+              },
               {
-                "type": "jump",
-                "id": "2AH4nU",
+                "text": "The guard downstairs said you were lonely.",
                 "steps": [
                   {
-                    "type": "call",
-                    "branch": "jump-3400bba4686c582e"
+                    "type": "jump",
+                    "id": "TJzq1-",
+                    "steps": [
+                      {
+                        "type": "call",
+                        "branch": "jump-fb5f9d065e6123b3"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "I need to service your chest.",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "id": "t4NzWc",
+                    "steps": [
+                      {
+                        "type": "call",
+                        "branch": "jump-3400bba4686c582e"
+                      }
+                    ]
                   }
                 ]
               }
             ]
           }
-        ]
+        ],
+        "id": "Ah3m9d"
       }
     ],
     "jump-12af812cbeaa4da6": [
@@ -13895,7 +14251,7 @@
                                 "steps": [
                                   {
                                     "type": "call",
-                                    "branch": "jump-16c49a27e6e2dcb2"
+                                    "branch": "jump-386af56e1be2a0a9"
                                   }
                                 ]
                               }
@@ -13928,7 +14284,7 @@
         ]
       }
     ],
-    "jump-16c49a27e6e2dcb2": [
+    "jump-386af56e1be2a0a9": [
       {
         "player": "Oh my, a dragon just flew straight past your window!"
       },
@@ -13950,7 +14306,7 @@
       {
         "type": "line",
         "speaker": "Captain Siad",
-        "text": "Really! Where? I don't see any dragons young [man/lady]? Now, please get out of my office, I have work to do.",
+        "text": "Really! Where? I don't see any dragons? Now, please get out of my office, I have work to do.",
         "speaker_ids": [
           15049
         ]

@@ -1,0 +1,51 @@
+{
+  "default": null,
+  "variants": {
+    "commune": [
+      {
+        "type": "message",
+        "text": "A dark power emanates from the relic. You sense that this power can be directed.",
+        "id": "nXZFrD"
+      },
+      {
+        "type": "action",
+        "text": "How would you like to direct the relic's power? (lamp interface opens)",
+        "action": "open_interface",
+        "action_source": "text",
+        "target": "How would you like to direct the relic's power? (lamp",
+        "id": "QPxs1v"
+      },
+      {
+        "type": "message",
+        "text": "The relic offers you [X] XP in [Skill].",
+        "id": "7JEsug"
+      },
+      {
+        "type": "choice",
+        "prompt": "[Skill]: [X] XP",
+        "options": [
+          {
+            "text": "Accept",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You harness the power within the artefact and gain [X] XP in [Skill]... but at what cost?",
+                "id": "LXsYrO"
+              }
+            ]
+          },
+          {
+            "text": "Choose again",
+            "steps": [
+              {
+                "type": "action",
+                "text": "Starts from the beginning",
+                "id": "g-XyI5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

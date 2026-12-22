@@ -1,0 +1,2693 @@
+{
+  "default": null,
+  "variants": {
+    "before-starting-the-event-warmhandz": [
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Me not interested in talking."
+      }
+    ],
+    "before-starting-the-event-party-pete": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Oh it's very exciting, the Cake Off, but you should try talking to Patty Seer in Lumbridge to get involved!",
+                "speaker_ids": [
+                  5792
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Something else."
+          }
+        ]
+      }
+    ],
+    "before-starting-the-event-trying-to-take-the-gnome-cake-varrock-cake-goblin-cake-or-dwarf-cake-before-starting-the-event": [
+      {
+        "player": "I probably shouldn't touch this for now."
+      }
+    ],
+    "baking-troubles-talking-to-patty-seer": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Oh no... what do I do?"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "It's all gone wrong..."
+      },
+      {
+        "player": "What's wrong?"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "I'm supposed to be cooking a cake for the Cake Off but my prized tin has broken!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What's the Cake Off?",
+            "steps": [
+              {
+                "player": "What's the Cake Off?"
+              },
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "Oh, you don't know about the Great Gielinor Cake Off? It's Party Pete's newest idea!"
+              },
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "He's invited representatives from across the world to have their baking skills judged."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "qTz1gQ"
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "player": "Who are you?"
+              },
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "Oh! I'm Patty Seer, a wandering cook! I'm traveling the world learning everything I can about food."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "2xCSgU"
+              }
+            ]
+          },
+          {
+            "text": "Your prized tin?",
+            "steps": [
+              {
+                "player": "Your prized tin?"
+              },
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "Yes, I use it for every cake I bake. It brings me luck."
+              },
+              {
+                "player": "What's happened to it?"
+              },
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "I'm not sure how, but it's broken in two... Do you think you might be able to help me?"
+              },
+              {
+                "type": "choice",
+                "prompt": "Start the 2023 Birthday Event?",
+                "options": [
+                  {
+                    "text": "Yes",
+                    "steps": [
+                      {
+                        "player": "I'm sure I can find someone to fix it!"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player does not have inventory space:",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "You don't have enough inventory space to start this event. Please free up at least 2 slots.",
+                            "id": "nhApft"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "FGbVSm"
+                      },
+                      {
+                        "type": "message",
+                        "text": "Patty hands you the broken cake tin.",
+                        "id": "a3PfzV"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Cook",
+                        "text": "What about Bob?",
+                        "speaker_ids": [
+                          4626
+                        ]
+                      },
+                      {
+                        "player": "Do you think he can fix it?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Cook",
+                        "text": "Yes, I'd imagine he can! Not to mention, he owes me one!",
+                        "speaker_ids": [
+                          4626
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Cook",
+                        "text": "Take this to him, it should cover the cost of the repair. You should be able to find him in his shop to the south.",
+                        "speaker_ids": [
+                          4626
+                        ]
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has no inventory space:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Cook",
+                            "text": "Oh! You can't hold this right now, I'll give it to Patty for safekeeping!",
+                            "speaker_ids": [
+                              4626
+                            ]
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "RsiWFt"
+                      },
+                      {
+                        "type": "message",
+                        "text": "The cook hands you a promissory note.",
+                        "id": "LWPtSW"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No",
+                    "steps": [
+                      {
+                        "player": "I don't think I can help right now."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I don't think I can help right now...",
+            "steps": [
+              {
+                "player": "I don't think I can help right now."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-declining-to-start": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What's the Cake Off?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "yyEdJp"
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "JlpiPR"
+              }
+            ]
+          },
+          {
+            "text": "Your prized tin?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "E2Hrlz"
+              }
+            ]
+          },
+          {
+            "text": "I don't think I can help right now...",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "J99h4a"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-getting-the-cracked-cake-tin-before-getting-the-promissory-note": [
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "What about Bob?",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "jump",
+        "id": "kXif9e",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-2d0505455b4405fc"
+          }
+        ]
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-the-chef-fails-to-give-the-promissory-note": [
+      {
+        "type": "condition",
+        "text": "If the player does not have the Cracked cake tin:",
+        "steps": [
+          {
+            "type": "action",
+            "text": "(Same as reclaiming dialogue below.)",
+            "id": "2KGsUO"
+          }
+        ],
+        "id": "T3vPol"
+      },
+      {
+        "player": "Could I have that note the cook mentioned?"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Of course!"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "end"
+          }
+        ],
+        "id": "CbvxUV"
+      },
+      {
+        "type": "message",
+        "text": "Patty hands you the promissory note.",
+        "id": "OamCZr"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "There you go! Try not to lose it!"
+      }
+    ],
+    "baking-troubles-using-any-item-on-patty-including-chef-s-hat": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Oh... thank you for the offer but I'm not interested in that."
+      }
+    ],
+    "baking-troubles-reclaiming-lost-items-from-patty": [
+      {
+        "type": "condition",
+        "text": "If the player lost both the cake tin and promissory note:",
+        "steps": [
+          {
+            "player": "I've managed to lose both the cake tin and the note you gave me."
+          },
+          {
+            "type": "line",
+            "speaker": "Patty Seer",
+            "text": "No worries, I managed to recover both of them. Try not to lose them again."
+          },
+          {
+            "type": "condition",
+            "text": "If the player has no inventory space:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "Oh, you don't have enough space to hold them both right now. Come talk to me when you've got more space in your inventory."
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "XQJqtt"
+          },
+          {
+            "player": "Thanks, I'll try my best to keep a hold on them."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "ILjQd4"
+      },
+      {
+        "type": "condition",
+        "text": "If the player lost the promissory note:",
+        "action_source": "text",
+        "steps": [
+          {
+            "player": "I've lost the promissory note the cook gave me."
+          },
+          {
+            "type": "line",
+            "speaker": "Patty Seer",
+            "text": "No worries, I found it floating in the wind."
+          },
+          {
+            "type": "condition",
+            "text": "If the player has no inventory space:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "Oh, you don't have enough space to hold it right now. I'll keep it here for you when you're ready."
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "hBMZa0"
+          },
+          {
+            "type": "line",
+            "speaker": "Patty Seer",
+            "text": "Please try not to lose it again."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "O8OuGg"
+      },
+      {
+        "type": "condition",
+        "text": "If the player lost the cake tin:",
+        "action_source": "text",
+        "steps": [
+          {
+            "player": "I've lost your cake tin."
+          },
+          {
+            "type": "line",
+            "speaker": "Patty Seer",
+            "text": "Oh! This cake tin? I found it lying on the ground."
+          },
+          {
+            "type": "condition",
+            "text": "If the player has no inventory space:",
+            "steps": [
+              {
+                "type": "end"
+              }
+            ],
+            "id": "BKwvMl"
+          },
+          {
+            "type": "line",
+            "speaker": "Patty Seer",
+            "text": "Please don't lose it again!"
+          }
+        ],
+        "id": "m2S95N"
+      }
+    ],
+    "baking-troubles-talking-to-cook": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "player": "Can we talk about the current event?"
+              },
+              {
+                "type": "line",
+                "speaker": "Cook",
+                "text": "Patty is likely to know more than me, try chatting to her!",
+                "speaker_ids": [
+                  4626
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Something else."
+          }
+        ]
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-getting-the-promissory-note": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Have you spoken to Bob yet?"
+      },
+      {
+        "player": "No, not yet."
+      }
+    ],
+    "baking-troubles-using-cracked-cake-tin-or-promissory-note-on-patty": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "I can't do much with these, try taking them to Bob."
+      }
+    ],
+    "baking-troubles-talking-to-bob": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "The Birthday Event 2023",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player lost the cracked cake tin:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Bob",
+                    "text": "I'm not sure we have anything to discuss on that, can I help with anything else?",
+                    "speaker_ids": [
+                      10619
+                    ]
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Give me a quest!"
+                      },
+                      {
+                        "text": "Have you anything to sell?"
+                      },
+                      {
+                        "text": "Can you repair my items for me?"
+                      }
+                    ]
+                  }
+                ],
+                "id": "Ru6Yd6"
+              },
+              {
+                "player": "Could you fix this tin for me?"
+              },
+              {
+                "type": "message",
+                "text": "You show the tin to Bob.",
+                "id": "SJVq-f"
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "I could. It will be expensive though.",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player lost the promissory note:",
+                "steps": [
+                  {
+                    "player": "I did have an IOU from the Cook... Where did I put it?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Bob",
+                    "text": "I can't help you out without seeing it first unfortunately.",
+                    "speaker_ids": [
+                      10619
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "tm-CY2"
+              },
+              {
+                "player": "The cook mentioned that you owe him a favour."
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "I'd hoped he'd have forgotten that by now...",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "player": "He gave me this note and said it would cover the cost."
+              },
+              {
+                "type": "message",
+                "text": "You show the note to Bob.",
+                "id": "I8JE7t"
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "Yes, that should do it... Hand that tin over here then.",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Bob takes the tin and begins to hammer it back into shape...",
+                "id": "A6-O01"
+              },
+              {
+                "type": "message",
+                "text": "And offers you a completed cake tin!",
+                "id": "GR9i3p"
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "There you go, as good as new. There's just something great about Lumbridge tin.",
+                "speaker_ids": [
+                  10619
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Something else."
+          }
+        ]
+      }
+    ],
+    "baking-troubles-using-promissory-note-on-bob-without-the-cracked-cake-tin": [
+      {
+        "type": "line",
+        "speaker": "Bob",
+        "text": "I'm not sure we have anything to discuss on that, can I help with anything else?",
+        "speaker_ids": [
+          10619
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Bob",
+        "text": "Sorry friend, but I can't do anything with that.",
+        "speaker_ids": [
+          10619
+        ]
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-giving-bob-the-cracked-cake-tin": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Any luck with Bob?"
+      },
+      {
+        "player": "Yes, I've left the tin with him for finishing!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Great! He'll probably be done by now though, so you might want to pick it up!"
+      }
+    ],
+    "baking-troubles-talking-to-bob-after-giving-him-the-cracked-cake-tin-before-getting-the-fixed-cake-tin": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "The Birthday Event 2023",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "I finished repairing that cake tin for you!",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has no inventory space:",
+                "steps": [
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "2rFPHd"
+              },
+              {
+                "type": "message",
+                "text": "Bob hands you back a repaired cake tin.",
+                "id": "dnoeYD"
+              }
+            ]
+          },
+          {
+            "text": "Something else."
+          }
+        ]
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-losing-the-prized-cake-tin": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Was Bob able to repair the tin?"
+      },
+      {
+        "player": "He said he would be able to."
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Did you remember to bring it back with you?"
+      },
+      {
+        "player": "Ah."
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-losing-the-prized-cake-tin-reclaiming-a-lost-prized-cake-tin": [
+      {
+        "player": "I've lost Patty's cake tin."
+      },
+      {
+        "type": "line",
+        "speaker": "Bob",
+        "text": "Luckily for you I have another tin you can give her.",
+        "speaker_ids": [
+          10619
+        ]
+      },
+      {
+        "player": "But won't she notice that this isn't her lucky one?"
+      },
+      {
+        "type": "line",
+        "speaker": "Bob",
+        "text": "She won't if you don't tell her. The original wasn't anything particularly special.",
+        "speaker_ids": [
+          10619
+        ]
+      },
+      {
+        "player": "So, why wouldn't she just replace it?"
+      },
+      {
+        "type": "line",
+        "speaker": "Bob",
+        "text": "You'd have to ask her that yourself.",
+        "speaker_ids": [
+          10619
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Bob",
+            "text": "I'm not sure we have anything to discuss on that, can I help with anything else?",
+            "speaker_ids": [
+              10619
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Give me a quest!"
+              },
+              {
+                "text": "Have you anything to sell?"
+              },
+              {
+                "text": "Can you repair my items for me?"
+              }
+            ]
+          }
+        ],
+        "id": "WoutvP"
+      },
+      {
+        "type": "message",
+        "text": "Bob hands you the new cake tin.",
+        "id": "5jpP4d"
+      }
+    ],
+    "baking-troubles-returning-the-tin": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Was Bob able to repair the tin?"
+      },
+      {
+        "player": "Yes! He did it without too much trouble!"
+      },
+      {
+        "type": "message",
+        "text": "You hand the repaired tin over to Patty.",
+        "id": "BE8h8x"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Oh it looks brand new! Now, is there a chance you may be able to help find my hat?"
+      },
+      {
+        "player": "Your hat?"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Yes, my lucky hat... it was stolen by a goblin. It can't have gotten very far by now!"
+      },
+      {
+        "player": "Why would a goblin want to steal your hat?"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "I'm not sure... could you chase it down to find out?"
+      },
+      {
+        "player": "Of course!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Try near the general store, I heard there was a goblin lurking there."
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-giving-her-the-prized-cake-tin": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Any luck finding the goblin that stole my hat yet?"
+      },
+      {
+        "player": "Not yet!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "They can't have gone far, they'll probably be wearing the hat!"
+      }
+    ],
+    "baking-troubles-talking-to-warmhandz": [
+      {
+        "player": "Hello there, that's a nice hat you've got."
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Yes, it my cooking hat."
+      },
+      {
+        "player": "Where did you get it?"
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Found it in the castle. Fit my head perfectly!"
+      },
+      {
+        "player": "It may do, but I need to return it to its owner."
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Without hat, I not chef. Watch for ten years how to cook in castle, now my turn."
+      },
+      {
+        "player": "I may have an idea... Why don't you go and talk to Patty Seer in the castle. She could help you be a chef."
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "You think she help?"
+      },
+      {
+        "player": "Of course! She would probably love to learn about goblin cuisine from you."
+      },
+      {
+        "type": "message",
+        "text": "The goblin stares at you, trying to process your words.",
+        "id": "pRFPYd"
+      },
+      {
+        "player": "Things like food and drinks."
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "She learn... from me."
+      },
+      {
+        "type": "message",
+        "text": "The goblin starts to move quickly towards the castle.",
+        "id": "oHvEBN"
+      }
+    ],
+    "baking-troubles-talking-to-patty-or-warmhandz-in-the-castle": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "So you're the one that took my hat, are you?"
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Yes, need it to be chef."
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "You... need it? To be a chef? That's absurd. Anyone can be a chef if they want to be!"
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "No... chef hat, always!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Well, I suppose I can let you keep that! It's always brought me luck!"
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "I keep. Lucky Warmhandz!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Of course, you know what every chef does need to do?"
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Wear hat."
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Well, yes, but what else?"
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Cook. Warmhandz can cook!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Warmhandz can indeed cook."
+      },
+      {
+        "type": "message",
+        "text": "The two begin to talk about baking a cake for the Cake Off.",
+        "id": "QcsBGB"
+      },
+      {
+        "type": "message",
+        "text": "A significant amount of mess and noise later...",
+        "id": "VV7t4k"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Wow, that looks incredible!"
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "I learn ten years from watching cook, and have lucky hat."
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "You've clearly learned a lot in that time."
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Watching not good like doing."
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "So [player name], what do you think?"
+      },
+      {
+        "type": "message",
+        "text": "Patty shows you the cake the two baked.",
+        "id": "FQ48mD"
+      },
+      {
+        "player": "That is a good looking cake! Is it ready to go to the Cake Off?"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "I think so! It needs to be delivered to Party Pete in Falador. Would you mind taking it to him?"
+      },
+      {
+        "player": "I'd be happy to!"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "end"
+          }
+        ],
+        "id": "gNltLD"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is on a normal world:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Patty Seer",
+            "text": "I can offer you a one time teleport to the Party Room if you would like?"
+          },
+          {
+            "type": "choice",
+            "prompt": "Would you like to teleport to the Party Room?",
+            "options": [
+              {
+                "text": "Yes",
+                "steps": [
+                  {
+                    "player": "That would be useful, thanks."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Patty Seer",
+                    "text": "Remember, this needs to get to Party Pete. I'll get you as close as possible, but this is an imprecise art."
+                  },
+                  {
+                    "player": "Imprecise?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Patty Seer",
+                    "text": "Don't worry! I've done this before... Once or twice."
+                  },
+                  {
+                    "type": "action",
+                    "text": "(The player is teleported to the Falador Party Room.)",
+                    "action": "teleport",
+                    "action_source": "text",
+                    "id": "rN9u2M"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
+              },
+              {
+                "text": "No",
+                "steps": [
+                  {
+                    "player": "I'm okay for the moment, thank you."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Patty Seer",
+                    "text": "Okay, feel free to come back to me when you're ready to head to Falador!"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "RKn57H"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is on a Quest Speedrunning world:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Patty Seer",
+            "text": "Best of luck in the judging!"
+          },
+          {
+            "type": "message",
+            "text": "Patty would offer you a teleport to Falador on a regular world. It is not available on this type of world.",
+            "id": "C4LpOV"
+          }
+        ],
+        "id": "N2CcYs"
+      }
+    ],
+    "baking-troubles-talking-to-patty-before-getting-the-special-cake": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Right, have you got the space to take this cake to Pete?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "player": "No, I don't think I do."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "AGBQzC"
+      },
+      {
+        "player": "Yes I do!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "I can offer you a one time teleport to the Party Room if you would like?"
+      },
+      {
+        "type": "jump",
+        "id": "pLRuGp",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-4268cfc55bed5ea4"
+          }
+        ]
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-not-accepting-the-teleport-before-starting-the-cake-off": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "I can offer you a one time teleport to the Party Room if you would like?"
+      },
+      {
+        "type": "jump",
+        "id": "uB8ct5",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-4268cfc55bed5ea4"
+          }
+        ]
+      }
+    ],
+    "baking-troubles-talking-to-patty-after-losing-the-special-cake": [
+      {
+        "player": "I seem to have lost track of that cake you baked."
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Well, thankfully it's a fairly simple recipe!"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Patty Seer",
+            "text": "Oh, you don't have enough space to hold one right now, I'll make it when you have room."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "3qlmwK"
+      },
+      {
+        "type": "message",
+        "text": "Patty hands you a near perfect replica of the cake.",
+        "id": "imlFr9"
+      }
+    ],
+    "baking-troubles-talking-to-warmhandz-before-going-to-falador": [
+      {
+        "type": "message",
+        "text": "Warmhandz is happily talking to themselves about baking a cake.",
+        "id": "toE6r7"
+      }
+    ],
+    "visiting-the-falador-party-room-talking-to-patty-after-using-the-one-time-teleport": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "I'm afraid I can't teleport you to Falador again, so you'll have to deliver that cake by yourself."
+      }
+    ],
+    "visiting-the-falador-party-room-talking-to-archmage-sedridor-before-delivering-the-cake": [
+      {
+        "type": "line",
+        "speaker": "Archmage Sedridor",
+        "text": "I'm very glad Pete didn't ask us to bake a cake... Mixing wizards and baking is a recipe for disaster!",
+        "speaker_ids": [
+          11432,
+          11433,
+          11450,
+          16904,
+          16905
+        ]
+      }
+    ],
+    "visiting-the-falador-party-room-gnome-child": [
+      {
+        "type": "line",
+        "speaker": "Gnome child",
+        "text": "I have reinvented the meaning of a cake. Observe the exceptional textures of the crunchy."
+      },
+      {
+        "player": "Oh. Okay... I think I can see them?"
+      },
+      {
+        "type": "line",
+        "speaker": "Gnome child",
+        "text": "Excellent."
+      }
+    ],
+    "visiting-the-falador-party-room-gnome-child-checking-the-gnome-cake": [
+      {
+        "type": "message",
+        "text": "It's the Gnome Child's entry to the Cake Off. It's not really a cake.",
+        "id": "sjH7BT"
+      }
+    ],
+    "visiting-the-falador-party-room-king-roald": [
+      {
+        "type": "line",
+        "speaker": "King Roald",
+        "text": "I'm very proud of this cake... Even if it accidentally rolled back into the oven!"
+      },
+      {
+        "player": "It looks entirely burnt! Was there no time to make another one?"
+      },
+      {
+        "type": "line",
+        "speaker": "King Roald",
+        "text": "I've no idea what you mean! It seems perfectly edible."
+      }
+    ],
+    "visiting-the-falador-party-room-king-roald-checking-the-varrock-cake": [
+      {
+        "type": "message",
+        "text": "It's Varrock's entry to the Cake Off. It's been burned.",
+        "id": "UHggMn"
+      }
+    ],
+    "visiting-the-falador-party-room-general-wartface": [
+      {
+        "type": "line",
+        "speaker": "General Wartface",
+        "text": "Cake should be green! Green good!"
+      }
+    ],
+    "visiting-the-falador-party-room-general-bentnoze": [
+      {
+        "type": "line",
+        "speaker": "General Bentnoze",
+        "text": "Cake should be red! Big High War God say so!",
+        "speaker_ids": [
+          669,
+          3392,
+          5149
+        ]
+      }
+    ],
+    "visiting-the-falador-party-room-general-bentnoze-checking-the-goblin-cake": [
+      {
+        "type": "message",
+        "text": "It's the Goblin entry to the Cake Off. It looks like it's made from chocolate. It probably isn't.",
+        "id": "TMcIzq"
+      }
+    ],
+    "visiting-the-falador-party-room-thurgo": [
+      {
+        "type": "line",
+        "speaker": "Thurgo",
+        "text": "This is an Imcando favourite, cooked to perfection.",
+        "speaker_ids": [
+          4733
+        ]
+      },
+      {
+        "player": "It looks like a pie?"
+      },
+      {
+        "type": "line",
+        "speaker": "Thurgo",
+        "text": "Yes! It's a redberry pie! Have you ever eaten one before?",
+        "speaker_ids": [
+          4733
+        ]
+      },
+      {
+        "player": "Oh I can't remember! I'm sure it's delicious!"
+      }
+    ],
+    "visiting-the-falador-party-room-thurgo-checking-the-dwarf-cake": [
+      {
+        "type": "message",
+        "text": "It's the Dwarf entry to the Cake Off. It looks a lot more like a pie than anything. Perhaps it's an illusion cake.",
+        "id": "a6ynVo"
+      }
+    ],
+    "delivering-the-cake-talking-to-party-pete": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "player": "Pete! I have Lumbridge's entry to the Cake Off here."
+              },
+              {
+                "type": "condition",
+                "text": "If the player lost the cake:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "Oh good, that's the last one I was waiting on! Hand it over.",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  },
+                  {
+                    "type": "message",
+                    "text": "You search all of your available pockets, finding no trace of the Lumbridge cake.",
+                    "id": "2ibQOS"
+                  },
+                  {
+                    "player": "Oh, I'm sure I had it just a second ago. I'll track it down!"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "1MYy34"
+              },
+              {
+                "type": "message",
+                "text": "You show Pete the cake.",
+                "id": "ly_zOm"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Oh, that's perfect! Just in time for the judging too.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Great, and don't mind the goblin, they're one of the chefs."
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Oh lovely! Now there's a couple of things I need to know about this cake.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Such as?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Firstly, was anything inedible baked into it?",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "I don't believe so, no."
+              },
+              {
+                "type": "message",
+                "text": "Pete notes down information about the cake on a small card.",
+                "id": "WPLSVI"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Secondly, may I hold onto it until the judging is over?",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Of course."
+              },
+              {
+                "type": "message",
+                "text": "You hand the cake over to Pete.",
+                "id": "PNAifo"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Now then, I could use your help with sorting out a slight problem.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Oh?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Sedridor over there has had some trouble with the everlasting candle. He can't get it to light.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Well, that's certainly one way to make it last forever."
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Unfortunately, an unlit candle is not entirely... celebratory.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Do you want me to ask him what the problem is?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "If you wouldn't mind?",
+                "speaker_ids": [
+                  5792
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Something Else"
+          }
+        ]
+      }
+    ],
+    "delivering-the-cake-talking-to-party-pete-after-giving-him-the-cake": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "player": "Pete! I have Lumbridge's entry to the Cake Off here."
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Now then, I could use your help with sorting out a slight problem.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "jump",
+                "id": "2sXwzV",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-31b60ce5bb2f9782"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Something Else"
+          }
+        ]
+      }
+    ],
+    "delivering-the-cake-talking-to-patty-after-giving-party-pete-the-cake": [
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "So, did we win the Cake Off?"
+      },
+      {
+        "player": "Oh, I'm not sure actually! I'll have to check with Pete."
+      }
+    ],
+    "delivering-the-cake-talking-to-party-pete-again": [
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Have you got anywhere with Sedridor yet?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "player": "No, not yet. I'll talk to him again."
+      }
+    ],
+    "delivering-the-cake-talking-to-warmhandz-after-handing-in-the-cake": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Warmhandz",
+                "text": "Do you think we can win?"
+              },
+              {
+                "player": "I'd reckon we have a good shot at it!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Warmhandz",
+                "text": "This very exciting! So many strange chefs!"
+              },
+              {
+                "player": "It looks like Pete has invited absolutely everyone he could think of!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "player": "How are you feeling, Warmhandz?"
+              },
+              {
+                "type": "line",
+                "speaker": "Warmhandz",
+                "text": "Like goblin that catch the spear! A chef!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "delivering-the-cake-talking-to-archmage-sedridor": [
+      {
+        "player": "Pete said you were having trouble getting the candle to light?"
+      },
+      {
+        "type": "line",
+        "speaker": "Archmage Sedridor",
+        "text": "Hmmm. Just a little trouble. Nothing to worry yourself with.",
+        "speaker_ids": [
+          11432,
+          11433,
+          11450,
+          16904,
+          16905
+        ]
+      },
+      {
+        "player": "Are you sure? The candle is quite important to the celebrations, according to Pete."
+      },
+      {
+        "type": "line",
+        "speaker": "Archmage Sedridor",
+        "text": "I've tried just about everything and it just won't light.",
+        "speaker_ids": [
+          11432,
+          11433,
+          11450,
+          16904,
+          16905
+        ]
+      },
+      {
+        "player": "Even magic?"
+      },
+      {
+        "type": "line",
+        "speaker": "Archmage Sedridor",
+        "text": "...",
+        "speaker_ids": [
+          11432,
+          11433,
+          11450,
+          16904,
+          16905
+        ]
+      },
+      {
+        "player": "Just checking! What haven't you tried? Is there something I could find for you?"
+      },
+      {
+        "type": "line",
+        "speaker": "Archmage Sedridor",
+        "text": "Dragonfire is just about the only thing left to try. I'm not sure we have time to find a dragon though.",
+        "speaker_ids": [
+          11432,
+          11433,
+          11450,
+          16904,
+          16905
+        ]
+      },
+      {
+        "player": "Okay then, I'll let Pete know we may be at a loss with the candle."
+      }
+    ],
+    "delivering-the-cake-talking-to-party-pete-about-the-candle": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Any update on the candle?",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Sedridor said that it may need dragonfire to be lit."
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Dragonfire, eh?",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "I don't like where this is going..."
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "I did send out an invitation to the dragon Elvarg...",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Though I haven't yet heard back.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has not yet completed Dragon Slayer I:",
+                "steps": [
+                  {
+                    "player": "That's a shame, keep hope though. I've heard dragons aren't the best communicators. Lots of fire involved."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "Well, my fingers are crossed! Especially if we need one to light the candle.",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  }
+                ],
+                "id": "YD7ex3"
+              },
+              {
+                "type": "condition",
+                "text": "If the player completed Dragon Slayer I:",
+                "steps": [
+                  {
+                    "player": "I'm not sure you'll get one from her any more."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "Oh, why's that?",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  },
+                  {
+                    "player": "She had an unfortunate incident a while back..."
+                  }
+                ],
+                "id": "cXS-pV"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Well, at least that's that as sorted as it can be.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Absolutely. Is there anything else I can help you with?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Oh, there is actually!",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has not checked all the contestants' cakes:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "BNJOLx"
+                  }
+                ],
+                "id": "O95hMA"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has checked all the contestants' cakes:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "Are all the cakes ready for judging?",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  },
+                  {
+                    "player": "Yes, they are."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "Great! Are you ready to get underway?",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  },
+                  {
+                    "type": "choice",
+                    "prompt": "Begin the Cake Off Judging cutscene?",
+                    "options": [
+                      {
+                        "text": "Yes",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "reference": "below",
+                            "id": "nagk4z"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Party Pete",
+                            "text": "Come and talk to me when you're ready to begin the judging.",
+                            "speaker_ids": [
+                              5792
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "opoY3h"
+              }
+            ]
+          },
+          {
+            "text": "Something Else"
+          }
+        ]
+      }
+    ],
+    "delivering-the-cake-talking-to-party-pete-again-before-checking-all-the-cakes": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player has not checked all the contestants' cakes:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "BNJOLx"
+                  }
+                ],
+                "id": "dYu1fE"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has checked all the contestants' cakes:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "Are all the cakes ready for judging?",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "above",
+                    "id": "cPJG51"
+                  }
+                ],
+                "id": "soKJKZ"
+              }
+            ]
+          },
+          {
+            "text": "Something Else"
+          }
+        ]
+      }
+    ],
+    "delivering-the-cake-talking-to-party-pete-after-declining-to-start-the-cutscene": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "type": "choice",
+                "prompt": "Begin the Cake Off Judging cutscene?",
+                "options": [
+                  {
+                    "text": "Yes",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "gwyEdT"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "puwkpC"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Something Else"
+          }
+        ]
+      }
+    ],
+    "the-great-gielinor-cake-off": [
+      {
+        "type": "action",
+        "text": "As the cutscene begins, The Trade Parade plays.",
+        "id": "3DA7s2"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Welcome everyone to the inaugural Great Gielinor Cake Off! The cakes are ready, and I hope you are too ScryNet viewers!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "We've got five cakes to judge today, so let's get right into it!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "First up, we have Thurgo and his Imcando Dwarf Cake! Or... Is it more of a pie?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Pete takes a bite of the Dwarf Cake, before taking a moment to think.",
+        "id": "sjsKlp"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "It's definitely a pie, but it is delicious!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Thurgo",
+        "text": "I'm glad you like it, I can give you the recipe if you want?",
+        "speaker_ids": [
+          4733
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "That's very kind, but... Could it not have been a cake?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Thurgo",
+        "text": "No, it's important that it remains as a pie.",
+        "speaker_ids": [
+          4733
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Next up, the Goblin cake from Bentnoze and Wartface! On first appearances, it looks good. Rich and chocolatey.",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Hmm. That doesn't taste like chocolate... What is it?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "General Bentnoze",
+        "text": "Is mud.",
+        "speaker_ids": [
+          669,
+          3392,
+          5149
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Mud?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "General Bentnoze",
+        "text": "Mud.",
+        "speaker_ids": [
+          669,
+          3392,
+          5149
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Pete performs the panic emote.",
+        "action": "emote",
+        "action_source": "text",
+        "id": "_SF8VX"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Okay. Moving on swiftly to...",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "message",
+        "text": "The loud beating of wings can be heard over Pete's voice.",
+        "id": "2VldKo"
+      },
+      {
+        "type": "action",
+        "text": "The camera pans to Elvarg at the entrance, or Alvarg if the player completed Dragon Slayer I. The camera then pans back to Pete.",
+        "id": "yWdTqf"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "A dragon? Look out!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Quick, cut the feed.",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "message",
+        "text": "The scrying orb is quickly covered up, leaving just an audio feed of the event.",
+        "id": "IKVWJF"
+      },
+      {
+        "type": "message",
+        "text": "Everyone get down!",
+        "id": "cfZtCL"
+      },
+      {
+        "type": "message",
+        "text": "The sounds of dragonfire can be heard over Pete's microphone.",
+        "id": "07YrI_"
+      },
+      {
+        "type": "message",
+        "text": "I think it's over... Can we get that orb back up?",
+        "id": "lu3TZs"
+      },
+      {
+        "type": "action",
+        "text": "Regal Pomp plays as the screen displays, though it is not unlocked.",
+        "id": "2GQ5NE"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "I think we're back?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Well folks, that was an unexpected interruption to our show today. Unfortunately we're going to have to cut things short to clean up!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Before we go though, I'd like to give a massive thanks to everyone who helped to get us here today.",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Pete performs the cheer emote.",
+        "action": "emote",
+        "action_source": "text",
+        "id": "nZhJsw"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Until next time, this has been the Great Gielinor Cake Off!",
+        "speaker_ids": [
+          5792
+        ]
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-warmhandz-after-the-cake-off-judging-cutscene": [
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "So, how we do?"
+      },
+      {
+        "player": "You know, I'm not sure! I'll have to ask Pete."
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "unavailable",
+        "id": "rLO0gS"
+      },
+      {
+        "type": "line",
+        "speaker": "General Bentnoze",
+        "text": "His fault we lose! No style!",
+        "speaker_ids": [
+          669,
+          3392,
+          5149
+        ]
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-general-wartface-after-the-cake-off": [
+      {
+        "type": "line",
+        "speaker": "General Wartface",
+        "text": "His fault we lose! No taste!"
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-gnome-child-after-the-cake-off": [
+      {
+        "type": "line",
+        "speaker": "Gnome child",
+        "text": "Very good. I have achieved everything that I set out to achieve."
+      },
+      {
+        "player": "But you didn't win?"
+      },
+      {
+        "type": "line",
+        "speaker": "Gnome child",
+        "text": "No, I did not."
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-king-roald-after-the-cake-off": [
+      {
+        "type": "line",
+        "speaker": "King Roald",
+        "text": "I can't believe I lost! I explicitly told Pete I didn't want to lose!"
+      },
+      {
+        "player": "I'm not sure a competition works like that."
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-thurgo-before-after-the-cake-off": [
+      {
+        "type": "line",
+        "speaker": "Thurgo",
+        "text": "I can't say I'm surprised. I was taking a risk making a pie.",
+        "speaker_ids": [
+          4733
+        ]
+      },
+      {
+        "player": "Did you consider cooking something more... appropriate?"
+      },
+      {
+        "type": "line",
+        "speaker": "Thurgo",
+        "text": "And disrespect fine dwarven cuisine? I would never!",
+        "speaker_ids": [
+          4733
+        ]
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-party-pete": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "I can't believe that the dragons' invitation reached them.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "I didn't think you were serious about inviting them?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Of course I was serious! I wanted them to bring a cake...",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Well I don't think anybody was hurt at least... and the candle - it's lit."
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "So it is.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has not yet completed Dragon Slayer I:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "It was nice Elvarg came, although she could have been a little less dangerous about announcing her presence.",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  }
+                ],
+                "id": "hgEB2r"
+              },
+              {
+                "type": "condition",
+                "text": "If the player already completed Dragon Slayer I:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "It was nice of Alvarg to come in Elvarg's place.",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  },
+                  {
+                    "player": "I did wonder which of them would turn up considering Elvarg's... condition."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Party Pete",
+                    "text": "Hm?",
+                    "speaker_ids": [
+                      5792
+                    ]
+                  },
+                  {
+                    "player": "Oh? Don't worry."
+                  }
+                ],
+                "id": "4-9TWq"
+              },
+              {
+                "player": "Where does this leave the competition?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Hmm... Roald's cake was already burned, and the Gnome Child's cookies are, well, cookies.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "And the Lumbridge cake?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Well, I had that held safely away from the others! I'll give it a try now...",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Pete carefully tries part of the Lumbridge cake.",
+                "id": "35M-YE"
+              },
+              {
+                "player": "What do you think?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "It's not made of mud, it's not burned, and it is a good cake!",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "So does this mean it's the winner?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "It does indeed! Congratulations!",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Warmhandz will be pleased to hear that!"
+              }
+            ]
+          },
+          {
+            "text": "Something Else"
+          }
+        ]
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-party-pete-talking-to-party-pete-again": [
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Have you spoken to Warmhandz yet?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "player": "Not yet, I should go and talk to them."
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-warmhandz": [
+      {
+        "player": "So, I have good news!"
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Good... news?"
+      },
+      {
+        "player": "You won! Your cake was the best of the ones Pete was able to taste."
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "This mean I am chef now?"
+      },
+      {
+        "player": "Absolutely! One of the best."
+      },
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "Is reward?"
+      },
+      {
+        "player": "I'm not sure, I'll go and ask Pete."
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-patty-after-winning-the-cake-off": [
+      {
+        "player": "Patty!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Yes, [player name]?"
+      },
+      {
+        "player": "I have great news! The Lumbridge cake won the Cake Off!"
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Wonderful! Was Warmhandz happy with the win?"
+      },
+      {
+        "player": "Yes, they were."
+      },
+      {
+        "type": "line",
+        "speaker": "Patty Seer",
+        "text": "Do you think they would be interested in travelling and learning with me?"
+      },
+      {
+        "player": "You'd have to ask them yourself."
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-party-pete-after-talking-to-warmhandz": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "player": "Warmhandz is very happy with the outcome, especially after so many years of wanting to be a chef."
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "I'm glad to hear that, do you know if they've baked anything before?",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "No, I'd have to ask them."
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Well, after that cake it probably doesn't matter. As long as they keep baking from now on.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "And of course, as part of the winning team, you should be rewarded!",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 10 empty inventory slots:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You need (number of slots needed) free inventory slots to receive your Birthday event rewards.",
+                    "styled": "You need <col=ff0000>(number of slots needed)</col> free inventory slots to receive your Birthday event rewards.",
+                    "id": "9J8FYj"
+                  }
+                ],
+                "id": "fwBDXd"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 10 empty inventory slots:",
+                "steps": [
+                  {
+                    "type": "action",
+                    "text": "The player receives the Birthday event rewards.",
+                    "action": "receive",
+                    "action_source": "text",
+                    "id": "b0G3tM"
+                  }
+                ],
+                "id": "nF2Wnc"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Well, that was a lot of fun, I'll have to thank My Arm for the idea!",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Whilst you're here, why not go downstairs to check out the museum? We're in the process of expanding and could use your help.",
+                "speaker_ids": [
+                  5792
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Something Else"
+          }
+        ]
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-party-pete-again-after-claiming-the-rewards": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to talk about?",
+        "options": [
+          {
+            "text": "Birthday Event 2023",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Well, that was a lot of fun, I'll have to thank My Arm for the idea!",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Whilst you're here, why not go downstairs to check out the museum? We're in the process of expanding and could use your help.",
+                "speaker_ids": [
+                  5792
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Something Else"
+          }
+        ]
+      }
+    ],
+    "the-great-gielinor-cake-off-talking-to-warmhandz-again": [
+      {
+        "type": "line",
+        "speaker": "Warmhandz",
+        "text": "I am chef!"
+      },
+      {
+        "player": "Yes chef!"
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-2d0505455b4405fc": [
+      {
+        "player": "Do you think he can fix it?"
+      },
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "Yes, I'd imagine he can! Not to mention, he owes me one!",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "Take this to him, it should cover the cost of the repair. You should be able to find him in his shop to the south.",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Oh! You can't hold this right now, I'll give it to Patty for safekeeping!",
+            "speaker_ids": [
+              4626
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "RsiWFt"
+      },
+      {
+        "type": "message",
+        "text": "The cook hands you a promissory note.",
+        "id": "LWPtSW"
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-4268cfc55bed5ea4": [
+      {
+        "type": "choice",
+        "prompt": "Would you like to teleport to the Party Room?",
+        "options": [
+          {
+            "text": "Yes",
+            "steps": [
+              {
+                "player": "That would be useful, thanks."
+              },
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "Remember, this needs to get to Party Pete. I'll get you as close as possible, but this is an imprecise art."
+              },
+              {
+                "player": "Imprecise?"
+              },
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "Don't worry! I've done this before... Once or twice."
+              },
+              {
+                "type": "action",
+                "text": "(The player is teleported to the Falador Party Room.)",
+                "action": "teleport",
+                "action_source": "text",
+                "id": "rN9u2M"
+              },
+              {
+                "type": "end"
+              }
+            ]
+          },
+          {
+            "text": "No",
+            "steps": [
+              {
+                "player": "I'm okay for the moment, thank you."
+              },
+              {
+                "type": "line",
+                "speaker": "Patty Seer",
+                "text": "Okay, feel free to come back to me when you're ready to head to Falador!"
+              },
+              {
+                "type": "end"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-31b60ce5bb2f9782": [
+      {
+        "player": "Oh?"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Sedridor over there has had some trouble with the everlasting candle. He can't get it to light.",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "player": "Well, that's certainly one way to make it last forever."
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Unfortunately, an unlit candle is not entirely... celebratory.",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "player": "Do you want me to ask him what the problem is?"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "If you wouldn't mind?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "BNJOLx": [
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Could you check that all the cakes are ready for judging?",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "player": "Of course!"
+      },
+      {
+        "type": "end"
+      }
+    ]
+  }
+}

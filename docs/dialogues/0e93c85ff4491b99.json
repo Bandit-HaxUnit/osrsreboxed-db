@@ -37,46 +37,79 @@
                 "player": "Looking for any help?"
               },
               {
-                "npc": "Yeah, you look like you might be able to help me out. If you think you've got what it takes, I might have a job for you."
+                "type": "condition",
+                "text": "If the player does not have 49 Thieving:",
+                "steps": [
+                  {
+                    "npc": "Sorry, you'll need to improve your Thieving skills before you can get involved with me or my crew."
+                  },
+                  {
+                    "type": "message",
+                    "text": "You need a Thieving level of 49 to assist Captain Khaled.",
+                    "id": "Fd3paa"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "Uaq7D2"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 49 Thieving:",
+                "steps": [
+                  {
+                    "npc": "Yeah, you look like you might be able to help me out. If you think you've got what it takes, I might have a job for you."
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "I have what it takes.",
+                        "steps": [
+                          {
+                            "player": "I have what it takes."
+                          },
+                          {
+                            "npc": "We'll see about that."
+                          },
+                          {
+                            "type": "missing",
+                            "id": "U7CpW_"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I'm not sure I have the time right now.",
+                        "steps": [
+                          {
+                            "player": "I'm not sure I have the time right now."
+                          },
+                          {
+                            "npc": "Perhaps some other time."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "EQj3rh"
               },
               {
                 "type": "choice",
                 "options": [
                   {
-                    "text": "I have what it takes.",
+                    "text": "I'll be on my way.",
                     "steps": [
                       {
-                        "player": "I have what it takes."
-                      },
-                      {
-                        "npc": "We'll see about that."
-                      },
-                      {
-                        "type": "missing",
-                        "id": "RK5KyB"
-                      }
-                    ]
-                  },
-                  {
-                    "text": "I'm not sure I have the time right now.",
-                    "steps": [
-                      {
-                        "player": "I'm not sure I have the time right now."
-                      },
-                      {
-                        "npc": "Perhaps some other time."
+                        "player": "I'll be on my way."
                       }
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "text": "I'll be on my way.",
-            "steps": [
-              {
-                "player": "I'll be on my way."
               }
             ]
           }

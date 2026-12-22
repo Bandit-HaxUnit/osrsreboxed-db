@@ -3,59 +3,86 @@
   "variants": {
     "parents-anguish-reading-the-noticeboard": [
       {
-        "type": "message",
-        "text": "The notice board is covered in missing person posters.",
-        "id": "MxRzlX"
+        "type": "condition",
+        "text": "If the player does not have the requirements to start the quest:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You take a look at the notice board, but find nothing of interest.",
+            "id": "gY63IG"
+          },
+          {
+            "type": "message",
+            "text": "You do not meet all of the requirements to start the Shadows of Custodia quest.",
+            "id": "V_1efg"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "Qmb7BI"
       },
       {
         "type": "condition",
-        "text": "The player has not started the quest:",
+        "text": "If the player has the requirements to start the quest:",
         "steps": [
           {
-            "player": "Hmm... That's quite a few missing people... Looks like some of these have been here for a while."
+            "type": "message",
+            "text": "The notice board is covered in missing person posters.",
+            "id": "Wu2PLA"
           },
           {
-            "type": "choice",
-            "prompt": "Start the Shadows of Custodia quest?",
-            "options": [
+            "type": "condition",
+            "text": "The player has not started the quest:",
+            "steps": [
               {
-                "text": "Yes.",
-                "steps": [
-                  {
-                    "player": "I wonder if anyone around here knows more about this..."
-                  },
-                  {
-                    "type": "end"
-                  }
-                ],
-                "hook": "quest:shadows-of-custodia:start",
-                "quest": "Shadows of Custodia"
+                "player": "Hmm... That's quite a few missing people... Looks like some of these have been here for a while."
               },
               {
-                "text": "No.",
-                "steps": [
+                "type": "choice",
+                "prompt": "Start the Shadows of Custodia quest?",
+                "options": [
                   {
-                    "player": "Probably too much for me to take on right now though, but hopefully someone can find them."
+                    "text": "Yes.",
+                    "steps": [
+                      {
+                        "player": "I wonder if anyone around here knows more about this..."
+                      },
+                      {
+                        "type": "end"
+                      }
+                    ],
+                    "hook": "quest:shadows-of-custodia:start",
+                    "quest": "Shadows of Custodia"
                   },
                   {
-                    "type": "end"
+                    "text": "No.",
+                    "steps": [
+                      {
+                        "player": "Probably too much for me to take on right now though, but hopefully someone can find them."
+                      },
+                      {
+                        "type": "end"
+                      }
+                    ]
                   }
                 ]
               }
-            ]
-          }
-        ],
-        "id": "Mh6NHP"
-      },
-      {
-        "type": "condition",
-        "text": "The player has started the quest:",
-        "steps": [
+            ],
+            "id": "a5opgm"
+          },
           {
-            "player": "I should keep looking for these people..."
+            "type": "condition",
+            "text": "The player has started the quest:",
+            "steps": [
+              {
+                "player": "I should keep looking for these people..."
+              }
+            ],
+            "id": "9sWiFG"
           }
         ],
-        "id": "XMeGOU"
+        "id": "QqjGmd"
       }
     ],
     "parents-anguish-talking-to-marcus": [

@@ -69,15 +69,40 @@
               "player": "Do you have any quests?"
             },
             {
-              "npc": "Let me think for a moment..."
+              "type": "condition",
+              "text": "If the player is partway through The Giant Dwarf:",
+              "steps": [
+                {
+                  "npc": "Weren't you on a quest yourself right now? Something to do with... knocking over a statue?"
+                },
+                {
+                  "player": "Oh yes, you're right..."
+                },
+                {
+                  "type": "jump",
+                  "reference": "initial",
+                  "id": "OyMkHN"
+                }
+              ],
+              "id": "rw1oCs"
             },
             {
-              "npc": "No, I have nothing that I could possible want doing. Try the shops or the market instead."
-            },
-            {
-              "type": "jump",
-              "reference": "initial",
-              "id": "GhQI6Q"
+              "type": "condition",
+              "text": "Otherwise:",
+              "steps": [
+                {
+                  "npc": "Let me think for a moment..."
+                },
+                {
+                  "npc": "No, I have nothing that I could possible want doing. Try the shops or the market instead."
+                },
+                {
+                  "type": "jump",
+                  "reference": "initial",
+                  "id": "Uhk-_i"
+                }
+              ],
+              "id": "XY4BDM"
             }
           ]
         },
