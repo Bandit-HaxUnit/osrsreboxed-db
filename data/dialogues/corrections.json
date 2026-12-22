@@ -8684,5 +8684,94 @@
         "value": "without"
       }
     ]
+  },
+  "Sheep Herder": {
+    "reason": "Live sends the feed box as 'poisoned sheep-food', and answers a Prod made without the cattleprod wielded with two player lines the Wiki transcript does not have.",
+    "sources": [
+      "RSProx capture of live OSRS, revision 243, 2026-12-19 (SheepHerder.bin, sha256 33e51798017667dc0e406f9c7c5c1421c1a9c04b493f2af4f1d24ce6dbe17ad7), ticks 560 and 634 (Prod with no cattleprod), 1128, 1167, 1177 and 1187 (feeding)"
+    ],
+    "base_sha256": "e92a82abcae35228cb3b893931e7519250dc84938778501f5281da638b3c6cd5",
+    "audited_sha256": "3f4d229307ea420ade1f323e599fe75c6a09213b4137251dc6c343a70c46ca48",
+    "changes": [
+      {
+        "path": [
+          "records",
+          "Sheep Herder",
+          "variants",
+          "herding-the-sheep-using-sheep-feed-on-sheep-inside-enclosure",
+          0,
+          "text"
+        ],
+        "expected": "3fdf589243bde9a8304b7388f557baaa97fefcf797402fd6f6028f8cc1f7bc8d",
+        "value": "You feed some poisoned sheep-food to the sheep. It happily eats it."
+      },
+      {
+        "path": [
+          "records",
+          "Sheep Herder",
+          "variants",
+          "herding-the-sheep-prod-sheep-without-the-cattleprod"
+        ],
+        "expected": null,
+        "value": [
+          {
+            "player": "I'm not prodding a sickly-looking sheep with my hands!"
+          },
+          {
+            "player": "I'll need to wield an appropriate tool."
+          }
+        ]
+      },
+      {
+        "path": [
+          "authoring",
+          "Transcript:Sheep Herder",
+          "sections",
+          "herding-the-sheep-prod-sheep-without-the-cattleprod"
+        ],
+        "expected": null,
+        "value": [
+          "Herding the sheep",
+          "Capture: prod sheep without the cattleprod"
+        ]
+      }
+    ]
+  },
+  "Doctor Orbon": {
+    "reason": "After Sheep Herder, before Song of the Elves, Doctor Orbon has a line of his own that the Wiki transcript does not have.",
+    "sources": [
+      "RSProx capture of live OSRS, revision 243, 2026-12-19 (SheepHerder.bin, sha256 33e51798017667dc0e406f9c7c5c1421c1a9c04b493f2af4f1d24ce6dbe17ad7), ticks 1317-1319"
+    ],
+    "base_sha256": "bad09d0cf72298ebdd3f34a14ab02bda9def80451615eb8db2ca8f4f076b922b",
+    "audited_sha256": "d7d653cf3825cb3f27c823a2cdb596637b2d17f62f5d0fca8143dd1cb70f1a79",
+    "changes": [
+      {
+        "path": [
+          "records",
+          "Doctor Orbon",
+          "variants",
+          "standard-dialogue-after-sheep-herder"
+        ],
+        "expected": null,
+        "value": [
+          {
+            "npc": "Well hello again. I hear you managed to dispose of those sheep. Good work."
+          }
+        ]
+      },
+      {
+        "path": [
+          "authoring",
+          "Transcript:Doctor Orbon",
+          "sections",
+          "standard-dialogue-after-sheep-herder"
+        ],
+        "expected": null,
+        "value": [
+          "Standard dialogue",
+          "Capture: after Sheep Herder"
+        ]
+      }
+    ]
   }
 }
