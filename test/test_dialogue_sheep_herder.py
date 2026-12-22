@@ -44,3 +44,11 @@ def test_doctor_orbon_thanks_the_player_after_the_quest():
         }
     ]
     assert "standard-dialogue-before-song-of-the-elves" in records
+
+
+def test_a_second_suit_is_accepted_once():
+    again = "starting-out-talking-to-doctor-orbon-talking-to-doctor-orbon-again"
+    offer = variants("Sheep Herder")[again][-1]["steps"][1]["options"][0]
+    assert offer["text"] == "Okay, I'll take it."
+    # The branch both conditions jump to starts with the player's line.
+    assert [step["type"] for step in offer["steps"]] == ["condition", "condition"]
