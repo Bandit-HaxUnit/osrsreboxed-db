@@ -147,9 +147,27 @@
                     "text": "The Northern Allotment Patch",
                     "steps": [
                       {
-                        "type": "jump",
-                        "reference": "above",
-                        "id": "2GJazs"
+                        "type": "condition",
+                        "text": "If the player has completed A New Leaf:",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "wRJhWv"
+                          }
+                        ],
+                        "id": "vlXHBw"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has not completed A New Leaf:",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "reference": "above",
+                            "id": "avJ2oJ"
+                          }
+                        ],
+                        "id": "6pJjw7"
                       }
                     ]
                   },
@@ -157,9 +175,27 @@
                     "text": "The Southern Allotment Patch",
                     "steps": [
                       {
-                        "type": "jump",
-                        "reference": "above",
-                        "id": "5zPu6y"
+                        "type": "condition",
+                        "text": "If the player has completed A New Leaf:",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "wRJhWv"
+                          }
+                        ],
+                        "id": "u4ao58"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has not completed A New Leaf:",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "reference": "above",
+                            "id": "LUOy1P"
+                          }
+                        ],
+                        "id": "EmKqBM"
                       }
                     ]
                   },
@@ -645,8 +681,13 @@
             "steps": [
               {
                 "type": "jump",
-                "reference": "above",
-                "id": "QApV0Y"
+                "id": "QApV0Y",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-9e1bee828ec4abb2"
+                  }
+                ]
               }
             ]
           },
@@ -655,8 +696,13 @@
             "steps": [
               {
                 "type": "jump",
-                "reference": "above",
-                "id": "-0V3Km"
+                "id": "-0V3Km",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-4d9e87aa0fa6bb2d"
+                  }
+                ]
               }
             ]
           },
@@ -812,6 +858,60 @@
         ]
       }
     ],
+    "jump-9e1bee828ec4abb2": [
+      {
+        "type": "condition",
+        "text": "If the player has completed A New Leaf:",
+        "steps": [
+          {
+            "npc": "That patch seems to have some sort of divine blessing on it protecting any crops there!"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "vlXHBw"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has not completed A New Leaf:",
+        "steps": [
+          {
+            "type": "jump",
+            "reference": "above",
+            "id": "avJ2oJ"
+          }
+        ],
+        "id": "6pJjw7"
+      }
+    ],
+    "jump-4d9e87aa0fa6bb2d": [
+      {
+        "type": "condition",
+        "text": "If the player has completed A New Leaf:",
+        "steps": [
+          {
+            "npc": "That patch seems to have some sort of divine blessing on it protecting any crops there!"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "u4ao58"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has not completed A New Leaf:",
+        "steps": [
+          {
+            "type": "jump",
+            "reference": "above",
+            "id": "LUOy1P"
+          }
+        ],
+        "id": "EmKqBM"
+      }
+    ],
     "jump-a6c5dee1b5f71410": [
       {
         "type": "condition",
@@ -830,6 +930,14 @@
         "type": "jump",
         "reference": "above",
         "id": "x9EXhc"
+      }
+    ],
+    "wRJhWv": [
+      {
+        "npc": "That patch seems to have some sort of divine blessing on it protecting any crops there!"
+      },
+      {
+        "type": "end"
       }
     ]
   }

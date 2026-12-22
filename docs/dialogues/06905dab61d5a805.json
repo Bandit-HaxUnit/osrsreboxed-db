@@ -1,0 +1,63 @@
+{
+  "default": null,
+  "variants": {
+    "standard-dialogue-at-rellekka": [
+      {
+        "npc": "Hail [Fremennik name], I am here to take you to Weissmere. Are you ready to go now?"
+      },
+      {
+        "type": "choice",
+        "prompt": "Travel to Weissmere?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The player is transported to the Graveyard.",
+                "action": "teleport",
+                "action_source": "text",
+                "id": "dLCiV1"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "player": "Not just yet."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-at-the-graveyard": [
+      {
+        "npc": "Hail [Fremennik name]. Are you ready to return to Rellekka?"
+      },
+      {
+        "type": "choice",
+        "prompt": "Travel to Weissmere?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The player is transported to Rellekka.",
+                "action": "teleport",
+                "action_source": "text",
+                "id": "kt0JxV"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": []
+          }
+        ]
+      }
+    ]
+  }
+}

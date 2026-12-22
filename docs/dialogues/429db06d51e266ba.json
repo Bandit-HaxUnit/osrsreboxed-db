@@ -1,0 +1,2370 @@
+{
+  "default": "starting-out-talking-to-abigale",
+  "variants": {
+    "starting-out-talking-to-abigale": [
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Help! Help!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What has happened here?",
+            "steps": [
+              {
+                "player": "What has happened here?"
+              },
+              {
+                "type": "line",
+                "speaker": "Abigale",
+                "text": "We were invited to a house party on an island not far from here... Something felt wrong about the whole thing but we went anyway...",
+                "speaker_ids": [
+                  7623,
+                  7633,
+                  7635
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Abigale",
+                "text": "The house seemed pretty creepy, but everything was going fine, we were all having a good time...",
+                "speaker_ids": [
+                  7623,
+                  7633,
+                  7635
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Abigale",
+                "text": "...and that's when we got attacked...",
+                "speaker_ids": [
+                  7623,
+                  7633,
+                  7635
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Hewey",
+                "text": "I... I tried to save her...",
+                "speaker_ids": [
+                  7624,
+                  7637
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Abigale",
+                "text": "Hewey bought me enough time to find an old boat. I went back to get him but it was too late. I'm scared that he won't make it.",
+                "speaker_ids": [
+                  7623,
+                  7633,
+                  7635
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Abigale",
+                "text": "You have to do something... they can't get away with this!",
+                "speaker_ids": [
+                  7623,
+                  7633,
+                  7635
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "What do you want me to do?",
+                    "steps": [
+                      {
+                        "player": "What do you want me to do?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Abigale",
+                        "text": "That psycho is still out there, you have to bring them to justice.",
+                        "speaker_ids": [
+                          7623,
+                          7633,
+                          7635
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Abigale",
+                        "text": "The boat we escaped on is just over there, you can use it to get to the island.",
+                        "speaker_ids": [
+                          7623,
+                          7633,
+                          7635
+                        ]
+                      },
+                      {
+                        "player": "Okay, I'll see what I can do."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'm not getting involved.",
+                    "steps": [
+                      {
+                        "player": "I'm not getting involved in this!"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm not getting involved.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "f652mW",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-df5a43365ff8552b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-talking-to-abigale-talking-to-abigale-again": [
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Please, you need to make sure they don't get away with this! You can use the boat over there to get to the island we escaped from.",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      }
+    ],
+    "starting-out-board-rowboat-to-the-island": [
+      {
+        "type": "message",
+        "text": "You row through the fog to the nearby island.",
+        "id": "ghMEnL"
+      }
+    ],
+    "starting-out-board-rowboat-to-lumbridge-swamp": [
+      {
+        "type": "message",
+        "text": "You row through the fog back to Lumbridge Swamp.",
+        "id": "hLg5WG"
+      }
+    ],
+    "arriving-to-the-manor-taking-the-bucket": [
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need space in your inventory to take the bucket.",
+            "id": "-CGYcd"
+          }
+        ],
+        "id": "dzL3FD"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has space but already has a bucket:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You already have a bucket.",
+            "id": "1bz6j6"
+          }
+        ],
+        "id": "n5YFJg"
+      }
+    ],
+    "arriving-to-the-manor-entering-the-manor": [
+      {
+        "type": "condition",
+        "text": "If the player does not have the manor key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "The door is securely locked.",
+            "id": "5sF_sW"
+          },
+          {
+            "player": "I'll have to find the key..."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "-BPBMG"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has the manor key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You use the manor key to unlock the door.",
+            "id": "QbXm8c"
+          }
+        ],
+        "id": "g1TwoJ"
+      }
+    ],
+    "arriving-to-the-manor-sid-s-demise": [
+      {
+        "type": "action",
+        "text": "The killer approaches Sid behind his back.",
+        "id": "GqfvG8"
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "Woah, that wind totally just felt like someone breathing on my neck!",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The killer stabs Sid.",
+        "id": "zvFYt5"
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "Whoah, not cool bro...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...urgh...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...I'm feeling woozy...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...gargh...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...I see the light...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...urrggghhh...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...it's not my time...glurgh",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...gargle...urgh...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "...",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "player": "..."
+      },
+      {
+        "type": "action",
+        "text": "Sid stumbles forward, drowning in the water barrel.",
+        "id": "Uvlh7X"
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...glargh...help...me...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...urgh...hergle...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...flergh.",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Sid collapses to the ground in a crumpled mess. As he falls down you spot something shiny fall out of his shirt pocket and into the barrel of water.",
+        "id": "NU6e1T"
+      },
+      {
+        "player": "Gosh, that was horrible and so drawn out!"
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...urgh...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "player": "Oh wow, he's still going..."
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Sid",
+        "text": "...",
+        "speaker_ids": [
+          7625,
+          7626
+        ]
+      },
+      {
+        "player": "I think he is actually dead this time."
+      },
+      {
+        "player": "Who are you? Why are you doing this!?"
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "...",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The killer walks away.",
+        "id": "GV7I2L"
+      },
+      {
+        "player": "Gah! I've got to find a way into that house and stop this maniac!"
+      },
+      {
+        "player": "I wonder what it was that I saw fall into that barrel?"
+      }
+    ],
+    "arriving-to-the-manor-searching-the-barrel-of-rainwater-search-the-barrel-without-emptying-it": [
+      {
+        "player": "The barrel is full of rainwater, I can't see what's in there."
+      }
+    ],
+    "arriving-to-the-manor-searching-the-barrel-of-rainwater-use-bucket-with-the-barrel": [
+      {
+        "type": "message",
+        "text": "You fill the bucket from the barrel.",
+        "id": "P6CVoE"
+      }
+    ],
+    "arriving-to-the-manor-searching-the-barrel-of-rainwater-searching-the-drained-barrel": [
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space in your inventory.",
+            "id": "G3IqLY"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "ZLU1_o"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You find a key at the bottom of the barrel.",
+            "id": "c1QJbQ"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "vOmhTg"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has the key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already found the manor key.",
+            "id": "2O-UrY"
+          }
+        ],
+        "id": "cL0gyR"
+      }
+    ],
+    "arriving-to-the-manor-tayten-s-demise": [
+      {
+        "type": "action",
+        "text": "The killer appears from a closet, stabbing Tayten, who is reading a book.",
+        "id": "2nBPVK"
+      },
+      {
+        "type": "line",
+        "speaker": "Tayten",
+        "text": "Gurgle...",
+        "speaker_ids": [
+          7627
+        ]
+      },
+      {
+        "player": "Nooooo!"
+      },
+      {
+        "type": "action",
+        "text": "The killer slips a note under the door, and escapes using the closet.",
+        "id": "oH0i_T"
+      },
+      {
+        "player": "What's this? A note? I guess I should read it."
+      }
+    ],
+    "arriving-to-the-manor-taking-the-note": [
+      {
+        "type": "condition",
+        "text": "If the player already has the note:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already taken a copy of the note.",
+            "id": "Hy_rU0"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "DGdCUv"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need space in your inventory to take the note.",
+            "id": "Fr57jv"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "275cjF"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You take a copy of the note.",
+            "id": "SnSpdA"
+          }
+        ],
+        "id": "RQWr3F"
+      }
+    ],
+    "arriving-to-the-manor-taking-the-knife-from-the-table": [
+      {
+        "type": "condition",
+        "text": "If the player does not have inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need space in your inventory to take the knife.",
+            "id": "W6RUhz"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "tEcV-N"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has a knife:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You already have a knife.",
+            "id": "EkEPsI"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "qg1m5M"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You take the knife from the table.",
+            "id": "H9y0dt"
+          }
+        ],
+        "id": "D1PMpt"
+      }
+    ],
+    "arriving-to-the-manor-climbing-the-stairs": [
+      {
+        "type": "message",
+        "text": "Those stairs don't look so safe...",
+        "id": "m-U4nU"
+      }
+    ],
+    "the-first-riddle-slashing-the-wrong-painting": [
+      {
+        "type": "message",
+        "text": "Nope, nothing here...",
+        "id": "aXSYjR"
+      }
+    ],
+    "the-first-riddle-slashing-the-painting": [
+      {
+        "type": "message",
+        "text": "You slash open the painting, revealing a hidden storage compartment.",
+        "id": "Ynzda9"
+      }
+    ],
+    "the-first-riddle-searching-the-slashed-painting": [
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space in your inventory.",
+            "id": "pPmBZG"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "8-zksu"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has the ruby key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already found the ruby key.",
+            "id": "1egE__"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "xxVvlD"
+      },
+      {
+        "type": "message",
+        "text": "You find a key hidden inside the slashed painting.",
+        "id": "Wlokzm"
+      }
+    ],
+    "the-first-riddle-opening-colourful-handle-doors": [
+      {
+        "type": "condition",
+        "text": "If the player does not have the necessary key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "The door is securely locked.",
+            "id": "fGmCcD"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "dJUC5u"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has the necessary key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You use the [ruby/emerald/sapphire] key to unlock the door.",
+            "id": "1YELxe"
+          }
+        ],
+        "id": "Bx-8YQ"
+      }
+    ],
+    "the-first-riddle-opening-colourful-handle-doors-using-the-wrong-key-on-a-coloured-handle-door": [
+      {
+        "type": "message",
+        "text": "The key doesn't fit.",
+        "id": "4knvLH"
+      }
+    ],
+    "the-first-riddle-taking-a-tinderbox-from-the-shelves": [
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need space in your inventory to take a tinderbox.",
+            "id": "5-5Ft1"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "DP_xWe"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has a tinderbox:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You already have a tinderbox.",
+            "id": "dzYlM7"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "z5yCgn"
+      },
+      {
+        "type": "message",
+        "text": "You take a tinderbox from the shelves.",
+        "id": "ntwx4A"
+      }
+    ],
+    "the-first-riddle-attempting-to-light-the-fuse-while-the-candles-are-unlit": [
+      {
+        "player": "The fuse is too damp to light..."
+      }
+    ],
+    "the-first-riddle-lighting-a-candle": [
+      {
+        "type": "message",
+        "text": "You light the candle.",
+        "id": "ReJ1vv"
+      }
+    ],
+    "the-first-riddle-lighting-the-last-candle": [
+      {
+        "type": "message",
+        "text": "You light the candle. The room is sufficiently warmed, the fuse should now have dried out.",
+        "id": "yL8qCI"
+      }
+    ],
+    "the-first-riddle-attempting-to-light-the-fuse-once-the-candles-are-lit": [
+      {
+        "type": "message",
+        "text": "You attempt to light the fuse...",
+        "id": "qMMZiq"
+      },
+      {
+        "player": "The fuse is lit, I should get out of here before it blows!"
+      }
+    ],
+    "the-first-riddle-attempting-to-light-the-fuse-after-it-has-been-lit": [
+      {
+        "player": "The fuse is already lit! I need to get out of here before it blows!"
+      }
+    ],
+    "the-second-riddle-run-in-with-lacey": [
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "Please, stop this, just let me go!",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "We're going to play a game. Do you like to play games?",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "No...yes....whatever you say, just don't hurt me!",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Whether you get hurt or not is entirely up to you. Your fate is in your own hands.",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "What!? What do you mean!?",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "player": "Leave her alone you monster!"
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Ah, [player name], how kind of you to join us. Now if you say another word, I will end her right now!",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Sorry, where were we? Ah yes, of course! The game!",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Do you like quests, Lacey?",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "Ummm, sure, I like quests.",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Do you like scary quests?",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "Uh-huh.",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "What's your favourite scary quest?",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "I don't know.",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "You have to have a favourite.",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "Umm.....the one with that vampyre in it who lives in a big house.",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Good, good. And now for that game I spoke about.",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "I am going to ask you one question. Get it wrong and you die, but get it right and you live.",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "Oh Guthix please no, please don't, I don't want to die!",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Then think hard about your answer. You like vampyres so this should be easy for you. The question is this...",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Who is the Vampyre that resides in South Misthalin?",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "Urm...",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "Interrupt with answer?",
+        "options": [
+          {
+            "text": "Count Draynor",
+            "steps": [
+              {
+                "player": "Count Draynor!"
+              },
+              {
+                "type": "jump",
+                "id": "z8Pu-X",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-e574b82f769e5196"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Count Check",
+            "steps": [
+              {
+                "player": "Count Check!"
+              },
+              {
+                "type": "jump",
+                "id": "mK4XmK",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-e574b82f769e5196"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Lord Drakan",
+            "steps": [
+              {
+                "player": "Lord Drakan!"
+              },
+              {
+                "type": "line",
+                "speaker": "Killer",
+                "text": "This game didn't involve you [player name]! Now her death is on you! Her blood is on your hands you fool!",
+                "speaker_ids": [
+                  7632,
+                  7636,
+                  7638
+                ]
+              },
+              {
+                "type": "action",
+                "text": "The killer stabs Lacey.",
+                "id": "ktjTS4"
+              },
+              {
+                "type": "line",
+                "speaker": "Lacey",
+                "text": "Gargle...urgh...",
+                "speaker_ids": [
+                  7628
+                ]
+              },
+              {
+                "type": "jump",
+                "id": "EV9R-8",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-3c461df9214f0e7c"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Say nothing",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Lacey",
+                "text": "Oh yes, yes, I know it! Count Draynor!",
+                "speaker_ids": [
+                  7628
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Lacey",
+                "text": "Ha, in your face you masked freak!",
+                "speaker_ids": [
+                  7628
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Killer",
+                "text": "Oh Lacey, Lacey, Lacey. I did tell you to think hard about your answer.",
+                "speaker_ids": [
+                  7632,
+                  7636,
+                  7638
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Killer",
+                "text": "Count Draynor is in fact a vampyre, and he does reside in his manor in Misthalin.",
+                "speaker_ids": [
+                  7632,
+                  7636,
+                  7638
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Killer",
+                "text": "But that manor is in WEST Misthalin! I was talking about Count Check! Thanks for playing!",
+                "speaker_ids": [
+                  7632,
+                  7636,
+                  7638
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Lacey",
+                "text": "No, no you tricked me! This isn't fair, ask me another...",
+                "speaker_ids": [
+                  7628
+                ]
+              },
+              {
+                "type": "action",
+                "text": "The killer stabs Lacey.",
+                "id": "8o5wgU"
+              },
+              {
+                "type": "line",
+                "speaker": "Lacey",
+                "text": "Gargle...urgh...",
+                "speaker_ids": [
+                  7628
+                ]
+              },
+              {
+                "type": "action",
+                "text": "Lacey dies.",
+                "id": "f4gYUZ"
+              },
+              {
+                "type": "action",
+                "text": "The killer slips a note through the fence, and walks away.",
+                "id": "1pb_aZ"
+              },
+              {
+                "player": "That monster! I have to stop them! Let's see what that new note says."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-second-riddle-taking-the-note": [
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need space in your inventory to take the note.",
+            "id": "iS4g94"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "zqzidS"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has the note:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already taken a copy of the note.",
+            "id": "xQq1h6"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "8W6Ie3"
+      },
+      {
+        "type": "message",
+        "text": "You take a copy of the note.",
+        "id": "cwLMhX"
+      }
+    ],
+    "the-second-riddle-observing-tree-after-lacey-is-killed": [
+      {
+        "type": "message",
+        "text": "There doesn't seem to be anything to observe past the trees.",
+        "id": "ct2dUt"
+      }
+    ],
+    "the-second-riddle-playing-the-piano": [
+      {
+        "type": "condition",
+        "text": "Before getting the note:",
+        "steps": [
+          {
+            "player": "There is no time to be playing around!"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "tgBUXi"
+      },
+      {
+        "type": "condition",
+        "text": "Before reading the note:",
+        "steps": [
+          {
+            "player": "I don't think that's right... Perhaps the clue the killer left behind could help?"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "sjKi0f"
+      },
+      {
+        "type": "message",
+        "text": "You play [a/an] [A-G].",
+        "id": "K0knsz"
+      }
+    ],
+    "the-second-riddle-playing-the-piano-after-playing-the-correct-sequence": [
+      {
+        "type": "message",
+        "text": "There is a clicking sound as the compartment on the piano unlocks.",
+        "id": "YfWmWw"
+      }
+    ],
+    "the-second-riddle-playing-the-piano-searching-the-piano-after-unlocking-it": [
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space in your inventory.",
+            "id": "hOwP_a"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "RxwsLk"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already found the key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already found the emerald key.",
+            "id": "7oHd8H"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "ocVn3o"
+      },
+      {
+        "type": "message",
+        "text": "You find a key hidden inside the piano's compartment.",
+        "id": "H8Gxcm"
+      }
+    ],
+    "the-third-riddle-mandy-in-the-kitchen": [
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Why am I the one who is always left clearing up after everyone?",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "unavailable",
+        "id": "opy356"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Hello? Anyone there?",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "unavailable",
+        "id": "eFoKWz"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Hello? Lacey? Sid?",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "unavailable",
+        "id": "K8jsRr"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Hmm, well I guess I should go check it out. No point staying in this nice, locked room when I could go outside into the creepy darkness.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "Seriously!?"
+      },
+      {
+        "type": "message",
+        "text": "The walls and door seem too thick for Mandy to be able to hear you.",
+        "id": "6NXHNR"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Oh, and I don't think there is any need to take this big, shiny weapon with me in order to defend myself. Nothing bad ever happens when people go check out noises in the dark outside of houses!",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "You have got to be kidding..."
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Ok, well, here I go!",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mandy goes outside to investigate the noises.",
+        "id": "ZccfcZ"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Hello, anyone out here?",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mandy looks around.",
+        "id": "SRmZxs"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "See, I knew nothing would happen! Must have just been a squirrel or something running about.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mandy goes back into the kitchen.",
+        "id": "S3A5aN"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Oh well, back to the dishes.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "Phew, that was lucky!"
+      },
+      {
+        "type": "action",
+        "text": "The killer comes out of the closet near the exit and stabs Mandy.",
+        "id": "lOewGQ"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "No...why...me...",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mandy dies.",
+        "id": "WpiUNO"
+      },
+      {
+        "player": "That psycho! He was just toying with her!"
+      },
+      {
+        "type": "action",
+        "text": "The killer slips a note under the door, and escapes using the closet.",
+        "id": "bYX1U0"
+      },
+      {
+        "player": "Another note. This guy really likes playing games, but this is going to be a game he won't win!"
+      }
+    ],
+    "the-third-riddle-taking-the-note": [
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need space in your inventory to take the note.",
+            "id": "-lmdFI"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "hUMxhJ"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has the note:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already taken a copy of the note.",
+            "id": "k6ZzY4"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "5Tmnc5"
+      },
+      {
+        "type": "message",
+        "text": "You take a copy of the note.",
+        "id": "u8HtJh"
+      }
+    ],
+    "the-third-riddle-using-a-knife-on-the-fireplace": [
+      {
+        "type": "message",
+        "text": "You use your knife to pry open a loose brick in the fireplace, revealing a secret panel.",
+        "id": "g1uxOv"
+      }
+    ],
+    "the-third-riddle-searching-the-fireplace": [
+      {
+        "type": "message",
+        "text": "You find a panel of switches inside the hidden compartment. Each switch is crafted from a different gemstone.",
+        "id": "hJ79yI"
+      }
+    ],
+    "the-third-riddle-flipping-each-switch": [
+      {
+        "type": "message",
+        "text": "You flip the [gemstone] switch.",
+        "id": "GPVUol"
+      }
+    ],
+    "the-third-riddle-entering-a-code": [
+      {
+        "type": "condition",
+        "text": "If the code was incorrect:",
+        "steps": [
+          {
+            "player": "I don't think that's the right order.. Perhaps the clue the killer left behind could help?"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "eVH1nN"
+      },
+      {
+        "type": "condition",
+        "text": "If the code was correct:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "There is a clicking sound as the compartment in the fireplace unlocks.",
+            "id": "VZvvV-"
+          }
+        ],
+        "id": "JCUCAU"
+      }
+    ],
+    "the-third-riddle-searching-the-fireplace-after-solving-the-riddle": [
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space in your inventory.",
+            "id": "7LbrQ0"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "iZxPMw"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has the key:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already found the sapphire key.",
+            "id": "j8qur3"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "w40Imv"
+      },
+      {
+        "type": "message",
+        "text": "You find a key hidden inside the fireplace.",
+        "id": "pzluOD"
+      }
+    ],
+    "showdown-confronting-the-killer": [
+      {
+        "player": "Show yourself you coward!"
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "So we meet at last. I have to say, I'm impressed you worked out my riddles.",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "player": "Well maybe you aren't as smart as you think you are."
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Oh really? All the dead bodies suggest otherwise. And what did you do to stop them?",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "NOTHING!",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "People think you are some big hero but you're not. All you adventurers are the same. Nothing but opportunists!",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "player": "What are you going on about?"
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Well, I did have this big speech planned out but quite frankly I don't think you are worth the effort it would take to deliver it.",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "So, this is the end of the line for you. It is time for the final act. The showdown. The finale. Let's see if you are up to the challenge!",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      }
+    ],
+    "showdown-when-the-killer-takes-damage": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Killer",
+                "text": "ouch*",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  7632,
+                  7636,
+                  7638
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Killer",
+                "text": "Ouch!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  7632,
+                  7636,
+                  7638
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "showdown-defeating-the-killer": [
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Urgh...I think I may have underestimated you.",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "player": "You've lost at your own game. And now it is time to see who you really are under that mask!"
+      },
+      {
+        "type": "action",
+        "text": "The player unmasks the killer, revealing Abigale as the culprit.",
+        "id": "sfF3fL"
+      },
+      {
+        "player": "No! You!? But why!? Why on earth would you kill all your friends!? Why beg me to come here to help them!?"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "You just don't get it do you?",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "So big headed. So used to it all being about you. About you saving the day.",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Well I'm sick of it!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "player": "What do you mean?"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Adventurers! You're all the same. Everything always has to be about you.",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "player": "I don't understand?"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Of course you wouldn't! Because you can't see past yourself!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Believe it or not... I used to be like you.",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "I'd hear about some damsel in distress and go to help. To have my moment. For me to be the hero, just for once.",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "But YOU! You and every other darned adventurer! Every time I get there to help, it's too late. Crisis solved. Disaster averted. Reward claimed. Every time you and those other adventurers steal my moment!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "But not this time!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "This time, it is all about me! I'm the star of the show! ME ME ME ME ME!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "player": "Well not any longer. The show is over, and there will be no curtain call."
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Oh, but there is always a curtain call.",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Another killer comes out of the closest near the door.",
+        "id": "J-V-2S"
+      },
+      {
+        "player": "What!? How!? There was another killer!?"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Of course. Every good show needs a good supporting actor. Now, take off your mask darling. Take a bow. You have earned it.",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "Of course, my love.",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The killer unmasks himself, revealing Hewey as the culprit.",
+        "id": "arL9b0"
+      },
+      {
+        "player": "You!? But how!? You were almost dead when I saw you! I saw your wounds!"
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "No, what you watched was what we wanted you to watch. A masterful performance if I do say myself.",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "player": "But what is in this for you?"
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "Everyone loves the limelight, and who better to share it with than my beloved Abigale.",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "player": "But your friends?"
+      },
+      {
+        "player": "They didn't deserve to die!"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Perhaps not, but neither did I deserve to be cast back into the shadows when I deserve the spotlight!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "Yes, while we deserve the spotlight.",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "And now I have my starring role!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "OUR starring role.",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Gielinor will forever remember this night and what I have done here.",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "No, what WE have done!",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Quiet Hewey! This is my moment!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "No, this is supposed to be our moment! It isn't just all about you either! We were in this together!",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Stop ruining this Hewey! I have worked so hard for this and I'm not going to let you take it away from me!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "Well I'm not going to be pushed aside either, we were both in this as equals!",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "We were never equals! How could you possibly compare to me!?",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "You egotistical, selfish...",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Abigale stabs Hewey.",
+        "id": "joNv1v"
+      },
+      {
+        "type": "line",
+        "speaker": "Hewey",
+        "text": "No...my love...",
+        "speaker_ids": [
+          7624,
+          7637
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Hewey dies.",
+        "id": "LsbRXv"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "No....no...what have I done!?",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "It wasn't supposed to be like this...but you just couldn't let me have my moment. WHY HEWEY WHY!? I loved you...",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "player": "This could be my chance to take advantage of the situation..."
+      }
+    ],
+    "showdown-defeating-the-killer-taking-the-killer-s-knife-with-a-full-inventory": [
+      {
+        "type": "message",
+        "text": "You don't have enough inventory space to hold that item.",
+        "id": "hPLYIY"
+      }
+    ],
+    "showdown-fighting-abigale-attempt-to-talk-to-hewey": [
+      {
+        "player": "I don't think he's in a very talkative mood."
+      }
+    ],
+    "showdown-fighting-abigale-attempt-to-fight-abigale-without-wielding-a-weapon": [
+      {
+        "player": "I'm not going at her empty-handed!"
+      }
+    ],
+    "showdown-fighting-abigale-attempt-to-fight-abigale-while-wielding-other-weapons": [
+      {
+        "player": "It would be wiser to use the killer's knife rather than my own weapon..."
+      }
+    ],
+    "showdown-fighting-abigale-fight-abigale-while-wielding-the-killer-s-knife": [
+      {
+        "type": "action",
+        "text": "The player stabs Abigale.",
+        "id": "0w7cte"
+      },
+      {
+        "player": "Well thank Saradomin that's over! I should get out of here."
+      }
+    ],
+    "showdown-fighting-abigale-attempt-to-talk-to-abigale-after-stabbing-her": [
+      {
+        "player": "I don't think she wants to talk to me right now."
+      }
+    ],
+    "showdown-leaving-the-manor": [
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "You'll never escape me!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "action",
+        "text": "In the background, Mandy gets up.",
+        "id": "i8Te2j"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "You dare try and ruin my moment!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mandy walks toward the Bandos godsword on the table.",
+        "id": "s9VBzd"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Hewey is dead because of you!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mandy picks up the Bandos godsword and enters the closet.",
+        "id": "nEnMC5"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "Now it is time for you to join him!",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mandy comes out of the closet behind Mandy.",
+        "id": "l2ty4r"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "You're not killing anyone else!",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Mandy uses the sword's special attack on Abigale.",
+        "id": "DOo_pA"
+      },
+      {
+        "type": "line",
+        "speaker": "Abigale",
+        "text": "No....this can't be it....",
+        "speaker_ids": [
+          7623,
+          7633,
+          7635
+        ]
+      },
+      {
+        "type": "action",
+        "text": "Abigale dies.",
+        "id": "rvasdc"
+      },
+      {
+        "player": "Wow, that was close!"
+      },
+      {
+        "player": "Mandy, how are you alive!? I watched you get stabbed through the heart!"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "I did get stabbed, but I was born with a rare condition called Dextrocardia.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "Dextrowhat?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Dextrocardia. It means that my heart is on the right side of my chest, not the left like most people.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "So when the killer thought they stabbed you in the heart, they actually missed?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Well, missed the heart yes.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "I did still get stabbed though, and am actually feeling pretty woozy...",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "Oh, yes, right! You should go sort yourself out!"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "I will wait outside the house after seeing to this stab wound. You should come talk to me there.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "type": "message",
+        "text": "You decide it's wise to leave the murder weapon behind.",
+        "id": "ze-RJv"
+      }
+    ],
+    "finishing-up": [
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Oh hi, [player name].",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "Hi Mandy. How are you feeling now?"
+      },
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Much better thanks, and lucky to be alive, thanks to you in no small part.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "Well we saved the day as a team, so thank you too."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has insufficient inventory space:",
+        "steps": [
+          {
+            "type": "missing",
+            "id": "l00Svp"
+          }
+        ],
+        "id": "gqWdFM"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has enough inventory spaces:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mandy",
+            "text": "Here, I found these in the wardrobe when I was seeing to my wound. I don't want them so please, take them.",
+            "speaker_ids": [
+              7629,
+              7630,
+              7631
+            ]
+          },
+          {
+            "type": "message",
+            "text": "You are rewarded you with a selection of Halloween-themed goodies.",
+            "id": "dY-UjS"
+          }
+        ],
+        "id": "4IvleZ"
+      }
+    ],
+    "finishing-up-talking-to-mandy-again": [
+      {
+        "type": "line",
+        "speaker": "Mandy",
+        "text": "Thanks again for your help, [player name]. Stay safe.",
+        "speaker_ids": [
+          7629,
+          7630,
+          7631
+        ]
+      },
+      {
+        "player": "You too, Mandy."
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-df5a43365ff8552b": [
+      {
+        "player": "I'm not getting involved in this!"
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-e574b82f769e5196": [
+      {
+        "type": "line",
+        "speaker": "Killer",
+        "text": "This game didn't involve you [player name]! Now her death is on you! Her blood is on your hands you fool!",
+        "speaker_ids": [
+          7632,
+          7636,
+          7638
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The killer stabs Lacey.",
+        "id": "ktjTS4"
+      },
+      {
+        "type": "line",
+        "speaker": "Lacey",
+        "text": "Gargle...urgh...",
+        "speaker_ids": [
+          7628
+        ]
+      },
+      {
+        "type": "jump",
+        "id": "EV9R-8",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-3c461df9214f0e7c"
+          }
+        ]
+      }
+    ],
+    "jump-3c461df9214f0e7c": [
+      {
+        "type": "action",
+        "text": "Lacey dies.",
+        "id": "f4gYUZ"
+      },
+      {
+        "type": "action",
+        "text": "The killer slips a note through the fence, and walks away.",
+        "id": "1pb_aZ"
+      },
+      {
+        "player": "That monster! I have to stop them! Let's see what that new note says."
+      },
+      {
+        "type": "end"
+      }
+    ]
+  }
+}

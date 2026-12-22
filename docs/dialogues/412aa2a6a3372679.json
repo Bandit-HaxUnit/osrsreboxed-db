@@ -1074,8 +1074,15 @@
         "npc": "You're not done yet! Do this for me!"
       },
       {
-        "type": "unavailable",
-        "id": "07DszX"
+        "type": "message",
+        "text": "The guardian mummy has given you a puzzle box!",
+        "id": "fr0tc7"
+      },
+      {
+        "type": "action",
+        "action": "receive",
+        "text": "a puzzle box",
+        "id": "FCYrhq"
       }
     ],
     "treasure-trails-hard-while-holding-the-puzzle-box": [
@@ -1100,15 +1107,43 @@
             "npc": "Excellent work!"
           },
           {
-            "type": "action",
-            "action": "receive",
-            "text": "[another clue scroll/a casket]",
-            "id": "AOHBxI"
+            "type": "condition",
+            "text": "When given another clue scroll:",
+            "steps": [
+              {
+                "type": "message",
+                "text": "The guardian mummy has given you another clue scroll!",
+                "id": "aHyEzw"
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "another clue scroll",
+                "id": "BqgCEr"
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "_cgcmX"
           },
           {
-            "type": "message",
-            "text": "The guardian mummy has given you another clue scroll!/You've obtained a casket!",
-            "id": "ZAA9Xs"
+            "type": "condition",
+            "text": "When given a reward casket:",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You've obtained a casket!",
+                "id": "R_pM-a"
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "a reward casket",
+                "id": "sOtA82"
+              }
+            ],
+            "id": "zcR0UV"
           }
         ],
         "id": "6za-jP"

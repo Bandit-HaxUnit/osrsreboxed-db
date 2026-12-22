@@ -1,0 +1,567 @@
+{
+  "default": null,
+  "variants": {
+    "collecting-past-rewards-from-the-reward-table": [
+      {
+        "type": "condition",
+        "text": "If the player has already taken the half full wine jugs:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already unlocked everything there was to unlock. Talk to Diango or Party Pete to withdraw any of the unlocked items.",
+            "id": "-9juMP"
+          },
+          {
+            "type": "jump",
+            "reference": "continues",
+            "id": "Tt3WCx"
+          }
+        ],
+        "id": "CPBoi9"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has not taken the wine jugs and has insufficient inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need 1 free inventory slot to receive your Birthday event rewards.",
+            "styled": "You need <col=ff0000>1</col> free inventory slot to receive your Birthday event rewards.",
+            "id": "k8_sYH"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "B-2eoz"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has not taken the wine jugs and has inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You help yourself to rewards from the table. You can now retrieve these from Diango, or from Party Pete for the duration of this event. The Old School team wishes you a Happy 12th Birthday!",
+            "id": "n0IX2o"
+          },
+          {
+            "type": "condition",
+            "text": "If the account is under 24 hours old:",
+            "steps": [
+              {
+                "type": "message",
+                "text": "As you're quite new to Gielinor, you need to play for [x] more hours to be able to claim the tradeable rewards for this event.",
+                "id": "PVUelK"
+              },
+              {
+                "type": "message",
+                "text": "As you're quite new to Gielinor, you're not yet able to claim tradeable rewards. You need to play for [x] more hours to be able to claim them.",
+                "id": "lzDobb"
+              },
+              {
+                "type": "jump",
+                "reference": "below",
+                "id": "mO2PzJ"
+              }
+            ],
+            "id": "HYL8jG"
+          }
+        ],
+        "id": "qPe-io"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has not unlocked the imp costume:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Party Pete",
+            "text": "Hey! Could you go please go and find out who is that suspicious individual that is scoffing all the deviled eggs?",
+            "speaker_ids": [
+              5792
+            ]
+          },
+          {
+            "player": "Sure?"
+          }
+        ],
+        "id": "fsAtNv"
+      }
+    ],
+    "taking-a-slice-of-birthday-cake": [
+      {
+        "type": "condition",
+        "text": "If the player doesn't have enough inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You do not have enough space for a slice of cake.",
+            "id": "Hc-igj"
+          }
+        ],
+        "id": "aX3jd6"
+      },
+      {
+        "type": "action",
+        "text": "Player receives a slice of birthday cake.",
+        "action": "receive",
+        "action_source": "text",
+        "id": "IpS5k0"
+      }
+    ],
+    "talking-to-party-pete-talking-to-party-pete-before-unlocking-the-rewards": [
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Hi! I'm Party Pete. Welcome to the Party Room!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What's with all the banners?",
+            "steps": [
+              {
+                "player": "What's with all the banners?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "It's OldSchool's birthday and we're celebrating in style. We've even got nibbles! All you need to do is party with your mates!",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Nice! What if I wanted to look cool doing so?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Any spares from previous birthdays are on the tables over there. Once you've checked them out, let me know which ones you want to withdraw!",
+                "speaker_ids": [
+                  5792
+                ]
+              }
+            ]
+          },
+          {
+            "text": "So what's this room for?"
+          },
+          {
+            "text": "What's the big lever over there for?"
+          },
+          {
+            "text": "What's the gold chest for?"
+          },
+          {
+            "text": "I wanna party!"
+          }
+        ]
+      }
+    ],
+    "talking-to-party-pete-talking-to-party-pete-after-unlocking-the-rewards": [
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Hi! I'm Party Pete. Welcome to the Party Room!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Can I see my holiday items?",
+            "steps": [
+              {
+                "player": "Can I see my holiday items?"
+              },
+              {
+                "type": "action",
+                "action": "open_interface",
+                "target": "Party Pete's Holiday Item Retrieval",
+                "id": "uN5B8m"
+              }
+            ]
+          },
+          {
+            "text": "So what's this room for?"
+          },
+          {
+            "text": "What's the big lever over there for?"
+          },
+          {
+            "text": "What's the gold chest for?"
+          },
+          {
+            "text": "I wanna party!"
+          }
+        ]
+      }
+    ],
+    "eating-at-snack-table": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You take one of the chocolate biscuits. Delicious!",
+                "id": "s9bCBd"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You take of of Party Pete's famous deviled eggs. Yummy!",
+                "id": "CIryQI"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You take one of the pyramid parcels. Interesting!",
+                "id": "ksjSq3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-deviled-dave": [
+      {
+        "type": "line",
+        "speaker": "Deviled Dave",
+        "text": "Om nom nom."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Are you just scoffing all of the deviled eggs?",
+            "steps": [
+              {
+                "player": "Are you just scoffing all of the deviled eggs?"
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "Mmmfmfmm! No? Just the tasty ones. Look, they're my favourite and I don't get to eat them very often."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "4DfBLE"
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "player": "Who are you?"
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "I'm Deviled Dave, finisher of deviled eggs, demolisher of balloons and the most EVIL party guest."
+              },
+              {
+                "player": "Wait a second. Dave? Evil Dave?"
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "Shhhhhh! I'm in disguise! In EVIL disguise."
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "Not a demon-summoning level of evil disguise, just a normal, garden-variety level of evil disguise."
+              },
+              {
+                "player": "What in the world are you doing here?"
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "Eating Party Pete's famous deviled eggs of course! They're my favourite other than spicy stew. I overheard my mo- mate talking with Ger- a friend about a birthday party with deviled eggs."
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "They mentioned costumes too, so I thought I'd crash the party by putting on my most EVIL costume, because I want to be in disguise, but still EVIL."
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "I even changed my name. I was sure nobody would recognize me."
+              },
+              {
+                "player": "You almost had me fooled."
+              },
+              {
+                "type": "condition",
+                "text": "If the player has already unlocked the rewards:",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "kBpkHD"
+                  }
+                ],
+                "id": "ywpXjl"
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "I think Party Pete's onto me too and is going to stop me enjoying the nibbles soon because I stand out like a hellcat. I need to blend in so he won't be suspicious."
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "I know, how about I give YOU a costume. Then you can also be EVIL and I won't stand out so much! Yes! Perfect!"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has less than three inventory slots:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You need [x] free inventory slots to receive your Birthday event rewards.",
+                    "styled": "You need [<col=ff0000>x</col>] free inventory slots to receive your Birthday event rewards.",
+                    "id": "3iPcyR"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "RyEEuL"
+                  }
+                ],
+                "id": "OWj2jv"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has three inventory slots:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Deviled Dave gives you a Classic Imp costume!",
+                    "id": "56j2fS"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Deviled Dave",
+                    "text": "By the way, earlier I grabbed all of that free stuff from the table over there. There was a message with it: The Old School team wishes you a Happy 12th Birthday!"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Deviled Dave",
+                    "text": "I'll let Diango know you can have it too, because then you can reclaim any of it from Party Pete and distract him further!"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Deviled Dave",
+                    "text": "My plan is flawless! Ah-ha-ha-ha-ha-haa!"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "k3lb0C"
+                  }
+                ],
+                "id": "jpzqQ5"
+              }
+            ]
+          },
+          {
+            "text": "What kind of costume are you wearing?",
+            "steps": [
+              {
+                "player": "What kind of costume are you wearing?"
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "You know imps, right? Evil little critters. Tried to summon them once. Well, when I was little, in my bedtime story books, they were little guys wearing an outfit just like this one! Well, except for the legs."
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "I just wasn't ready to commit to red trousers just for a costume. I'm more of a robes kind of man, like these Zamorak monk robes. I like the freedom. Just don't ask where I got them."
+              },
+              {
+                "type": "line",
+                "speaker": "Deviled Dave",
+                "text": "But yeah, it's been my go-to costume for parties for years. Not that I get invited to many parties. After all I'm just too EVIL!"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "n4jYgD"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-deviled-dave-exiting-dave-s-dialogue-and-your-account-is-under-24-hours-old": [
+      {
+        "type": "message",
+        "text": "As you're quite new to Gielinor, you're not yet able to claim tradeable rewards. You need to play for 24 more hours to be able to claim them.",
+        "id": "hxqDZA"
+      },
+      {
+        "type": "message",
+        "text": "As you're quite new to Gielinor, you're not yet able to claim tradeable rewards. You need to play for [x] more hours to be able to claim them.",
+        "id": "I9zKFn"
+      }
+    ],
+    "talking-to-deviled-dave-talking-to-dave-again": [
+      {
+        "type": "line",
+        "speaker": "Deviled Dave",
+        "text": "Om nom nom."
+      },
+      {
+        "type": "condition",
+        "text": "If the player is not wearing both the classic imp hood and tail:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Deviled Dave",
+            "text": "What was the point of me giving you this cool, timelessly classic imp costume if you're not going to wear it to save my skin? Put it on!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "vWghed"
+          }
+        ],
+        "id": "PXesq0"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is wearing both the classic imp hood and tail:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Deviled Dave",
+            "text": "Ah-ha-ha-ha-ha-haa! Perfect! Now Party Pete will never suspect me!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "exEKjK"
+          }
+        ],
+        "id": "C5dkWJ"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Are you just scoffing all of the deviled eggs?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "0SlQ2l",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-e6c89f9f93a7632e"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "ZIipY3"
+              }
+            ]
+          },
+          {
+            "text": "What kind of costume are you wearing?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "Zj7L0J",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-7df954bd6ace1884"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "unavailable",
+        "id": "L1c_BW"
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-e6c89f9f93a7632e": [
+      {
+        "player": "Are you just scoffing all of the deviled eggs?"
+      },
+      {
+        "type": "line",
+        "speaker": "Deviled Dave",
+        "text": "Mmmfmfmm! No? Just the tasty ones. Look, they're my favourite and I don't get to eat them very often."
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "4DfBLE"
+      }
+    ],
+    "jump-7df954bd6ace1884": [
+      {
+        "player": "What kind of costume are you wearing?"
+      },
+      {
+        "type": "line",
+        "speaker": "Deviled Dave",
+        "text": "You know imps, right? Evil little critters. Tried to summon them once. Well, when I was little, in my bedtime story books, they were little guys wearing an outfit just like this one! Well, except for the legs."
+      },
+      {
+        "type": "line",
+        "speaker": "Deviled Dave",
+        "text": "I just wasn't ready to commit to red trousers just for a costume. I'm more of a robes kind of man, like these Zamorak monk robes. I like the freedom. Just don't ask where I got them."
+      },
+      {
+        "type": "line",
+        "speaker": "Deviled Dave",
+        "text": "But yeah, it's been my go-to costume for parties for years. Not that I get invited to many parties. After all I'm just too EVIL!"
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "n4jYgD"
+      }
+    ]
+  }
+}

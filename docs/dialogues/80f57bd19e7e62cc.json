@@ -1,0 +1,1107 @@
+{
+  "default": "starting-off",
+  "variants": {
+    "starting-off": [
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "What am I to do? I'm in a terrible mess!",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player hasn't completed Cook's Assistant:",
+        "steps": [
+          {
+            "type": "missing",
+            "id": "baJTbD"
+          }
+        ],
+        "id": "GrMKpr"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has completed Cook's Assistant:",
+        "steps": [
+          {
+            "player": "This reminds me of how we first met, back in your kitchen in Lumbridge Castle, when you made me fetch the ingredients for a birthday cake."
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Yes, this keeps happening to me whenever I cater birthday parties. I just don't have the supplies I need. Can you help?",
+            "speaker_ids": [
+              4626
+            ]
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Why don't you plan better?",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Cook",
+                    "text": "I had a plan. It was a great plan.",
+                    "speaker_ids": [
+                      4626
+                    ]
+                  },
+                  {
+                    "player": "So...?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Cook",
+                    "text": "I'd thought the Duke's guests might not come, so I wouldn't have to cater for them.",
+                    "speaker_ids": [
+                      4626
+                    ]
+                  },
+                  {
+                    "player": "I see the problem."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Cook",
+                    "text": "So will you help me?",
+                    "speaker_ids": [
+                      4626
+                    ]
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Okay, I'll help you.",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "id": "3hi8uh",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "jump-c25130ed318bdc67"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Nope, sort it out yourself.",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "id": "9Mdv0U",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "jump-82de2fa10b64ada2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Okay, I'll help you.",
+                "steps": [
+                  {
+                    "player": "Okay, I'll help you."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Cook",
+                    "text": "Thank you so much for offering to help me. The Duke told his guests to order whatever they wanted, and they had some odd requests for food and drink. I've written them down in a list...",
+                    "speaker_ids": [
+                      4626
+                    ]
+                  },
+                  {
+                    "type": "message",
+                    "text": "The Cook gives you a shopping list. You glance over it quickly.",
+                    "id": "4jsL7l"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player doesn't have a cabbage on them:",
+                    "steps": [
+                      {
+                        "type": "action",
+                        "text": "Cook's shopping list interface opens",
+                        "action": "open_interface",
+                        "action_source": "text",
+                        "target": "Cook's shopping list",
+                        "id": "o_a6R9"
+                      }
+                    ],
+                    "id": "HUrD45"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player has a cabbage on them:",
+                    "steps": [
+                      {
+                        "player": "I see from the list that you want a cabbage. By a remarkable coincidence, I am already carrying a cabbage."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Cook",
+                        "text": "Gosh, really? How handy.",
+                        "speaker_ids": [
+                          4626
+                        ]
+                      },
+                      {
+                        "type": "message",
+                        "text": "You show the Cook the cabbage you got for the Lumbridge Guide.",
+                        "id": "myzT7r"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Cook",
+                        "text": "Thank you, the Lumbridge Guide will be very happy with that.",
+                        "steps": [],
+                        "speaker_ids": [
+                          4626
+                        ]
+                      }
+                    ],
+                    "id": "DbjCQd"
+                  }
+                ]
+              },
+              {
+                "text": "Nope, sort it out yourself.",
+                "steps": [
+                  {
+                    "type": "missing",
+                    "id": "CKlpgi"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "fZGfE3"
+      }
+    ],
+    "starting-off-talking-to-the-cook-again": [
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "How are you getting on with that list?",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "choice",
+        "options": []
+      },
+      {
+        "type": "condition",
+        "text": "If the player hasn't gotten the letter yet:",
+        "steps": [
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "It says I need a letter from you for a squire.",
+                "steps": [
+                  {
+                    "player": "It says I need a letter from you for a squire."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Cook",
+                    "text": "That's right. Sir Vyvin would never give away his wine, but I think his squire might help us. I'll give you a letter to take to the squire, in Falador Castle.",
+                    "speaker_ids": [
+                      4626
+                    ]
+                  },
+                  {
+                    "type": "message",
+                    "text": "The Cook hands you a letter addressed to Sir Vyvin's squire, care of Falador Castle.",
+                    "id": "WX3zK0"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "z18ytx"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already gotten the letter:",
+        "steps": [
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "About the letter for the squire...",
+                "steps": [
+                  {
+                    "type": "condition",
+                    "text": "If the player lost the letter:",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "D_Jwv9"
+                      }
+                    ],
+                    "id": "dh9u8s"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player still has a copy of the letter:",
+                    "steps": [
+                      {
+                        "player": "About the letter for the squire..."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Cook",
+                        "text": "You're meant to be taking it to Sir Vyvin's squire, who's in Falador Castle. Don't tell me you lost it.",
+                        "speaker_ids": [
+                          4626
+                        ]
+                      },
+                      {
+                        "player": "No, I have it here."
+                      },
+                      {
+                        "type": "end"
+                      }
+                    ],
+                    "id": "8GvDOV"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "Qj1s4f"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Have you got another copy of the list?",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player lost the list:",
+                "steps": [
+                  {
+                    "type": "missing",
+                    "id": "oMWCLe"
+                  }
+                ],
+                "id": "eHoL5e"
+              },
+              {
+                "type": "condition",
+                "text": "If the player still has a copy of the list:",
+                "steps": [
+                  {
+                    "player": "Have you got another copy of the list?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Cook",
+                    "text": "Oh, have you lost yours?",
+                    "speaker_ids": [
+                      4626
+                    ]
+                  },
+                  {
+                    "player": "Nope, I have it with me."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Cook",
+                    "text": "Then no, I don't have another copy for you.",
+                    "speaker_ids": [
+                      4626
+                    ]
+                  }
+                ],
+                "id": "pZ2teZ"
+              }
+            ]
+          },
+          {
+            "text": "I'll keep working on it.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "1BYZlb"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-the-squire": [
+      {
+        "type": "condition",
+        "text": "Without The Knight's Sword quest completed:",
+        "id": "mOrNvl"
+      },
+      {
+        "type": "line",
+        "speaker": "Squire",
+        "text": "Hello. I am the squire to Sir Vyvin.",
+        "speaker_ids": [
+          4737
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "And how is life as a squire?"
+          },
+          {
+            "text": "A cook gave me a letter for you.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "xi2v0O",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-77ce488974fd0a52"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "With The Knight's Sword quest completed:",
+        "id": "zWZ6rf"
+      },
+      {
+        "type": "line",
+        "speaker": "Squire",
+        "text": "Hello friend! Many thanks for all of your help! Vyvin never even realised it was a different sword, and I still have my job!",
+        "speaker_ids": [
+          4737
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'm glad the new sword worked out alright."
+          },
+          {
+            "text": "A cook gave me a letter for you.",
+            "steps": [
+              {
+                "player": "A cook gave me a letter for you."
+              },
+              {
+                "type": "line",
+                "speaker": "Squire",
+                "text": "That's nice. Have you got it?",
+                "speaker_ids": [
+                  4737
+                ]
+              },
+              {
+                "type": "message",
+                "text": "You show the squire the Cook's letter. He reads it with interest.",
+                "id": "UwE9f_"
+              },
+              {
+                "type": "line",
+                "speaker": "Squire",
+                "text": "Gosh, this amazing cook is offering to bake me a birthday cake! I could never afford that sort of thing on my squire allowance.",
+                "speaker_ids": [
+                  4737
+                ]
+              },
+              {
+                "player": "Do be careful, I've seen this cook catering a party before. Also he wants something in return."
+              },
+              {
+                "type": "line",
+                "speaker": "Squire",
+                "text": "Yes, he wants some of Sir Vyvin's wine. I shouldn't really do this, but I really would like the birthday cake. Close your eyes for a moment, please...",
+                "speaker_ids": [
+                  4737
+                ]
+              },
+              {
+                "type": "action",
+                "text": "The squire fetches the wine, ensuring you didn't see where it's stored.",
+                "id": "x18Lua"
+              },
+              {
+                "player": "Thanks!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-the-cook-after-delivering-the-letter": [
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "How are you getting on with that list?",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I took the letter to the squire.",
+            "steps": [
+              {
+                "player": "I took the letter to the squire."
+              },
+              {
+                "type": "line",
+                "speaker": "Cook",
+                "text": "And he gave you some of Sir Vyvin's wine, which you brought here to me, I remember.",
+                "speaker_ids": [
+                  4626
+                ]
+              },
+              {
+                "player": "Yes, that's what happened."
+              }
+            ]
+          },
+          {
+            "text": "Have you got another copy of the list?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "cTYVkb",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-d34acb886d7db5fb"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'll keep working on it.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "yY_79v",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-e1015c32c9db075a"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-the-kaylee-emily-tina": [
+      {
+        "type": "line",
+        "speaker": "Barmaid",
+        "text": "Heya! What can I get you?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What ales are you serving?"
+          },
+          {
+            "text": "I've got this beer glass...",
+            "condition": "If the player has one empty beer glass in their inventory:",
+            "id": "FttQMS"
+          },
+          {
+            "text": "I need some Brewer's Folly for a birthday party.",
+            "steps": [
+              {
+                "player": "I need some Brewer's Folly for a birthday party."
+              },
+              {
+                "type": "line",
+                "speaker": "Barmaid",
+                "text": "I don't know why you want that. It's horrible, that's why we call it Brewer's Folly. Yes, you can have some. We don't charge for it; no-one would pay anyway."
+              },
+              {
+                "type": "message",
+                "text": "[Barmaid] serves you a Brewer's Folly. It smells of deepest folly.",
+                "id": "NE3ELv"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-bringing-the-cook-items": [
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "How are you getting on with that list?",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player has the cabbage:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You show the Cook the cabbage you got for the Lumbridge Guide.",
+            "id": "yvseMX"
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Thank you, the Lumbridge Guide will be very happy with that.",
+            "speaker_ids": [
+              4626
+            ]
+          }
+        ],
+        "id": "slPjQh"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has the brewer's folly:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You show the Cook the beer you got for Hans.",
+            "id": "kgP2t1"
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Thank you, that should keep Hans happy!",
+            "speaker_ids": [
+              4626
+            ]
+          }
+        ],
+        "id": "QTT-yV"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has Sir Vyvin's wine:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You show the Cook the wine from the squire.",
+            "id": "5jYeFE"
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Nicely done. I'll bake the squire a lovely cake for his next birthday. I'm good at baking cakes.",
+            "speaker_ids": [
+              4626
+            ]
+          }
+        ],
+        "id": "SxVTIx"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has the beer glass of water:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You show the Cook the beer glass of water.",
+            "id": "fMRy7L"
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "That should fool the silly ogre into thinking he's got alcohol!",
+            "speaker_ids": [
+              4626
+            ]
+          }
+        ],
+        "id": "TBeVE_"
+      },
+      {
+        "type": "condition",
+        "text": "After delivering all items:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "I think you've brought everything I need! Now, as a reward, I've cooked you my signature dish, using the recipe for which I'm famous...",
+            "speaker_ids": [
+              4626
+            ]
+          },
+          {
+            "type": "message",
+            "text": "The Cook presents you with a special cake. It looks inedible.",
+            "id": "oBts9v"
+          }
+        ],
+        "id": "EvI2Wq"
+      }
+    ],
+    "starting-off-talking-to-the-cook-after-the-event": [
+      {
+        "type": "missing",
+        "id": "_1xfk8"
+      }
+    ],
+    "talking-to-party-attendees-duke-horacio": [
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Excuse me, I am trying to show my moves. That senile old man is trying to copy me, so I must focus on out-dancing him.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      }
+    ],
+    "talking-to-party-attendees-wise-old-man": [
+      {
+        "type": "line",
+        "speaker": "Wise Old Man",
+        "text": "That silly duke thinks he has stylish moves, but I can do anything he can. Watch me go!",
+        "speaker_ids": [
+          2108,
+          2110,
+          2111,
+          2112,
+          2113,
+          4306,
+          4307,
+          8052,
+          8154,
+          8162,
+          8170,
+          8407,
+          8409,
+          8410
+        ]
+      }
+    ],
+    "talking-to-party-attendees-hans": [
+      {
+        "type": "line",
+        "speaker": "Hans",
+        "text": "You spent X hours, X minutes in the world since you arrived X days ago. An' the world is 6 years old, hooray!",
+        "speaker_ids": [
+          3105
+        ]
+      }
+    ],
+    "talking-to-party-attendees-king-roald": [
+      {
+        "type": "line",
+        "speaker": "King Roald",
+        "text": "Please excuse me, I'm trying to have some quality time with my wife. The therapist said it would help.",
+        "speaker_ids": [
+          1399,
+          4163,
+          5215,
+          8042,
+          11019,
+          12621,
+          16902
+        ]
+      }
+    ],
+    "talking-to-party-attendees-queen-ellamaria": [
+      {
+        "type": "line",
+        "speaker": "Ellamaria",
+        "text": "Keep out of my way, peasant! Can't you see the King and I are trying to have an intimate time?",
+        "speaker_ids": [
+          1390,
+          11025
+        ]
+      }
+    ],
+    "talking-to-party-attendees-gnome-child": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "We came to celebrate longevity yet, as time passes, the end may draw nearer, bringing the ruination of all. But let us cheer; today we are still alive, and together we can defy the perils of the future.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "We seek wisdom, but find platitudes. We seek the far north, but find latitudes. We seek leadership, but find attitudes.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "As we revere in the number six, let us recall that there are six elements to a tragedy. My favourite of these is Thought; I am pleased to stand on this dance floor indulging in it.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "As a human grows, they are taught to put childish thoughts aside. Yet the childish thoughts of a Gnome Child can far outstrip the shallow reckonings of humankind. Consider...",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "Instead of seeking to grow into a human adult, with their facile thoughts and closed minds, you should seek to remain as a child, and instead grow into a Gnome Child.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "A human party has such focus on food and drink. This is apt. Consider how we come to celebrate the passing of six years...",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "Just as food and drink passes through your bodies until it goes the way of all things, the six years have passed through your minds.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "Do those six years go to the same destination as the food and drink, when it escapes from your nethers? That depends on what experience and wisdom you retained from the years.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "If you have gained from those six years, it is as though you drew nourishment from your food and drink. But if not, it is as though your food dripped straight out of your bottom.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-party-attendees-lumbridge-guide": [
+      {
+        "type": "line",
+        "speaker": "Lumbridge Guide",
+        "text": "I've no idea how many newcomers I've welcome to the world in the six years that we've been here, but I really am most pleased!",
+        "speaker_ids": [
+          306,
+          1179,
+          1181,
+          3393
+        ]
+      }
+    ],
+    "talking-to-party-attendees-rantz": [
+      {
+        "type": "line",
+        "speaker": "Rantz",
+        "text": "Rantz is come to Duke creature's party to celebrate world being old. Duke creature sayed world is more years old than Rantz has fingers on hand. Must be good thing.",
+        "speaker_ids": [
+          1470,
+          4855,
+          4856,
+          4857
+        ]
+      }
+    ],
+    "talking-to-party-attendees-zanik": [
+      {
+        "type": "line",
+        "speaker": "Zanik",
+        "text": "It is good to see you at this gathering, [player name]. I was very touched that the Duke invited me; maybe relations between our peoples will improve.",
+        "speaker_ids": [
+          2318,
+          3908,
+          4322,
+          4323,
+          4324,
+          4326,
+          4506,
+          4508,
+          4509,
+          4510,
+          4511,
+          5140,
+          5147,
+          5148,
+          5155,
+          5159,
+          5184,
+          11262
+        ]
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-c25130ed318bdc67": [
+      {
+        "player": "Okay, I'll help you."
+      },
+      {
+        "type": "line",
+        "speaker": "Cook",
+        "text": "Thank you so much for offering to help me. The Duke told his guests to order whatever they wanted, and they had some odd requests for food and drink. I've written them down in a list...",
+        "speaker_ids": [
+          4626
+        ]
+      },
+      {
+        "type": "message",
+        "text": "The Cook gives you a shopping list. You glance over it quickly.",
+        "id": "4jsL7l"
+      },
+      {
+        "type": "condition",
+        "text": "If the player doesn't have a cabbage on them:",
+        "steps": [
+          {
+            "type": "action",
+            "text": "Cook's shopping list interface opens",
+            "action": "open_interface",
+            "action_source": "text",
+            "target": "Cook's shopping list",
+            "id": "o_a6R9"
+          }
+        ],
+        "id": "HUrD45"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has a cabbage on them:",
+        "steps": [
+          {
+            "player": "I see from the list that you want a cabbage. By a remarkable coincidence, I am already carrying a cabbage."
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Gosh, really? How handy.",
+            "speaker_ids": [
+              4626
+            ]
+          },
+          {
+            "type": "message",
+            "text": "You show the Cook the cabbage you got for the Lumbridge Guide.",
+            "id": "myzT7r"
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Thank you, the Lumbridge Guide will be very happy with that.",
+            "steps": [
+              {
+                "type": "end"
+              }
+            ],
+            "speaker_ids": [
+              4626
+            ]
+          }
+        ],
+        "id": "DbjCQd"
+      }
+    ],
+    "jump-82de2fa10b64ada2": [
+      {
+        "type": "missing",
+        "id": "CKlpgi"
+      }
+    ],
+    "jump-77ce488974fd0a52": [
+      {
+        "player": "A cook gave me a letter for you."
+      },
+      {
+        "type": "line",
+        "speaker": "Squire",
+        "text": "That's nice. Have you got it?",
+        "speaker_ids": [
+          4737
+        ]
+      },
+      {
+        "type": "message",
+        "text": "You show the squire the Cook's letter. He reads it with interest.",
+        "id": "UwE9f_"
+      },
+      {
+        "type": "line",
+        "speaker": "Squire",
+        "text": "Gosh, this amazing cook is offering to bake me a birthday cake! I could never afford that sort of thing on my squire allowance.",
+        "speaker_ids": [
+          4737
+        ]
+      },
+      {
+        "player": "Do be careful, I've seen this cook catering a party before. Also he wants something in return."
+      },
+      {
+        "type": "line",
+        "speaker": "Squire",
+        "text": "Yes, he wants some of Sir Vyvin's wine. I shouldn't really do this, but I really would like the birthday cake. Close your eyes for a moment, please...",
+        "speaker_ids": [
+          4737
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The squire fetches the wine, ensuring you didn't see where it's stored.",
+        "id": "x18Lua"
+      },
+      {
+        "player": "Thanks!"
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-d34acb886d7db5fb": [
+      {
+        "type": "condition",
+        "text": "If the player lost the list:",
+        "steps": [
+          {
+            "type": "missing",
+            "id": "oMWCLe"
+          }
+        ],
+        "id": "eHoL5e"
+      },
+      {
+        "type": "condition",
+        "text": "If the player still has a copy of the list:",
+        "steps": [
+          {
+            "player": "Have you got another copy of the list?"
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Oh, have you lost yours?",
+            "speaker_ids": [
+              4626
+            ]
+          },
+          {
+            "player": "Nope, I have it with me."
+          },
+          {
+            "type": "line",
+            "speaker": "Cook",
+            "text": "Then no, I don't have another copy for you.",
+            "speaker_ids": [
+              4626
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "pZ2teZ"
+      }
+    ],
+    "jump-e1015c32c9db075a": [
+      {
+        "type": "missing",
+        "id": "1BYZlb"
+      }
+    ]
+  }
+}

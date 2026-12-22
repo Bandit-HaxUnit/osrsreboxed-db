@@ -1,0 +1,829 @@
+{
+  "default": null,
+  "variants": {
+    "pre-event-guard-side": [
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "Sorry, not now. I'm very busy, try talking to me again in a few days. I might have more time.",
+        "speaker_ids": [
+          5511
+        ]
+      }
+    ],
+    "pre-event-goblin-side": [
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "Stop disturbing me, human. Me busy, talk soon."
+      }
+    ],
+    "stage-1-trying-to-identify-or-capture-before-picking-a-side": [
+      {
+        "type": "message",
+        "text": "Talk to either the Guard or Goblin recruiter to take part in this event.",
+        "id": "3JKwfy"
+      }
+    ],
+    "stage-1-guard-side": [
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "Another recruit looking to enlist in D.U.N.G?",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "player": "D.U.N.G?"
+      },
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "Yes, the Defences United against Nasty Goblins.",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "player": "How come I've never heard of them before?"
+      },
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "Okay, I made it up. It's my first day and I wanted to promote a united attitude.",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "We suspect there's a Goblin uprising on the horizon and the Goblins are sending spies to seek out weak spots in the city.",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "Will you join us in locating and defending Falador?",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "Do you want to enlist with the Guards?",
+        "options": [
+          {
+            "text": "Yes",
+            "steps": [
+              {
+                "player": "I'm in."
+              },
+              {
+                "type": "line",
+                "speaker": "Guard Recruiter",
+                "text": "Good. Your mission, should you one day have a choice of accepting it, is to locate and capture any Goblins you suspect of being spies.",
+                "speaker_ids": [
+                  5511
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Guard Recruiter",
+                "text": "We want to interrogate them and find out what they're up to!",
+                "speaker_ids": [
+                  5511
+                ]
+              },
+              {
+                "type": "choice",
+                "prompt": "An interface will be open during the period of this event when ever you're in the event area. Do you want to toggle this off?",
+                "options": [
+                  {
+                    "text": "Yes"
+                  },
+                  {
+                    "text": "No"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "No",
+            "steps": [
+              {
+                "player": "Not for now, thanks."
+              },
+              {
+                "type": "line",
+                "speaker": "Guard Recruiter",
+                "text": "Fine, but don't let the destruction of Falador sit on your conscience.",
+                "speaker_ids": [
+                  5511
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stage-1-guard-side-if-aligned-with-the-guards": [
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "No time to lose, recruit, identify those Goblin spies as fast as you can!",
+        "speaker_ids": [
+          5511
+        ]
+      }
+    ],
+    "stage-1-guard-side-if-aligned-with-the-goblins": [
+      {
+        "type": "call",
+        "branch": "AnCHqn"
+      }
+    ],
+    "stage-1-goblin-side": [
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "Puny human, you want to enlist in Goblin invasion?"
+      },
+      {
+        "player": "Goblin Invasion?"
+      },
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "Yes. After defeat last year, we're rising up again to defeat smaller more stupid town this time."
+      },
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "Our intelligence suggests town has spies who try to see what we Goblins are up to."
+      },
+      {
+        "player": "Goblins and intelligence; two words I'd never of put in the same sentence."
+      },
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "Shut up human, we have spies too ya'know. You joining us or what?"
+      },
+      {
+        "type": "choice",
+        "prompt": "Do you want to enlist with the Goblins?",
+        "options": [
+          {
+            "text": "Yes",
+            "steps": [
+              {
+                "player": "Yeah, I fancy myself on the rebellious side."
+              },
+              {
+                "type": "line",
+                "speaker": "Goblin Recruiter",
+                "text": "Good. Now go to stupid small town of Falador and find there stupid spies. They threaten our mission of takin' over."
+              },
+              {
+                "type": "choice",
+                "prompt": "An interface will be open during the period of this event when ever you're in the event area. Do you want to toggle this off?",
+                "options": [
+                  {
+                    "text": "Yes"
+                  },
+                  {
+                    "text": "No"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "No",
+            "steps": [
+              {
+                "player": "No thanks, I'm not one for anarchy."
+              },
+              {
+                "type": "line",
+                "speaker": "Goblin Recruiter",
+                "text": "Fine, stupid human, as long as you not join stupid Falador."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stage-1-goblin-side-if-aligned-with-the-guards": [
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "You chose wrong side, puny human!"
+      }
+    ],
+    "stage-1-goblin-side-if-aligned-with-the-goblins": [
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "Get to work then! Identify guard scum!"
+      }
+    ],
+    "stage-1-identifying-spies": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "message",
+                "text": "Why is he speaking into his wrist?",
+                "id": "Ua5rIj"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "message",
+                "text": "I thought I saw an ear piece?",
+                "id": "g1v-bc"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "message",
+                "text": "Looks quite fishy...",
+                "id": "wzQ_9p"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "message",
+                "text": "Not sure what to think of his activity.",
+                "id": "kW7H8e"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "message",
+                "text": "He blends in very well.",
+                "id": "xlG88x"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stage-1-tagging-non-spies": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "message",
+                "text": "Why is lifting his arm to his face?",
+                "id": "8nhj-e"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "message",
+                "text": "Is that an ear piece I see?",
+                "id": "yV9y_F"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "message",
+                "text": "Looks slightly fishy...",
+                "id": "v6J53N"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "message",
+                "text": "Pretty sure that's normal activity.",
+                "id": "G1sL_P"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "message",
+                "text": "He blends in fairly well.",
+                "id": "4xRhJ7"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stage-2-guard-side": [
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "The Goblins have been attacking Falador for over a week now and we need your help.",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "Will you join us in locating and defending Falador?",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "Do you want to enlist with the Guards?",
+        "options": [
+          {
+            "text": "Yes",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player has no free inventory space:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You'll need space in your invetory to be able to enlist with the Goblins.",
+                    "id": "yQsIs0"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "mB8Tx9"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has free inventory space:",
+                "steps": [
+                  {
+                    "player": "I'm in."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Guard Recruiter",
+                    "text": "Good. Your mission, should you one day have a choice of accepting it, is to locate and shoot paint at any Goblins you find.",
+                    "speaker_ids": [
+                      5511
+                    ]
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Guard Recruiter",
+                    "text": "We managed to recover this paint gun from a dead Goblin, so we're using their weaponary against them.",
+                    "speaker_ids": [
+                      5511
+                    ]
+                  },
+                  {
+                    "type": "choice",
+                    "prompt": "An interface will be open during the period of this event when ever you're in the event area. Do you want to toggle this off?",
+                    "options": [
+                      {
+                        "text": "Yes"
+                      },
+                      {
+                        "text": "No"
+                      }
+                    ]
+                  }
+                ],
+                "id": "MnMrny"
+              }
+            ]
+          },
+          {
+            "text": "No",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "h_rFyM"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stage-2-guard-side-if-aligned-with-the-guards": [
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "Keep it up, recruit!",
+        "speaker_ids": [
+          5511
+        ]
+      }
+    ],
+    "stage-2-guard-side-if-aligned-with-the-goblins": [
+      {
+        "type": "call",
+        "branch": "AnCHqn"
+      }
+    ],
+    "stage-2-goblin-side": [
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "We in second week and phase of Goblin advances."
+      },
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "We cannon them stupid guards and cover them in sticky paint."
+      },
+      {
+        "player": "Sounds like fun."
+      },
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "Shut up human, you want to join us or what?"
+      },
+      {
+        "type": "choice",
+        "prompt": "Do you want to enlist with the Goblins?",
+        "options": [
+          {
+            "text": "Yes",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player has no free inventory space:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You'll need space in your invetory to be able to enlist with the Goblins.",
+                    "id": "GEhwVT"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "LiYF2p"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has free inventory space:",
+                "steps": [
+                  {
+                    "player": "Yeah, I fancy myself on the rebellious side."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Goblin Recruiter",
+                    "text": "Good. Now go to stupid small town of Falador with this big machine thing and paint their guards!"
+                  },
+                  {
+                    "type": "choice",
+                    "prompt": "An interface will be open during the period of this event when ever you're in the event area. Do you want to toggle this off?",
+                    "options": [
+                      {
+                        "text": "Yes"
+                      },
+                      {
+                        "text": "No"
+                      }
+                    ]
+                  }
+                ],
+                "id": "Bi6qrb"
+              }
+            ]
+          },
+          {
+            "text": "No",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "AvH1_9"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stage-2-goblin-side-if-aligned-with-the-guards": [
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "You chose wrong side, puny human!"
+      }
+    ],
+    "stage-2-goblin-side-if-aligned-with-the-goblins": [
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "Stop wasting time, human. Get to work shooting them stupid guards!"
+      }
+    ],
+    "stage-2-painting-a-guard-or-goblin": [
+      {
+        "type": "line",
+        "speaker": "[Goblin/Guard]",
+        "text": "Ahhh!",
+        "presentation": "overhead"
+      }
+    ],
+    "stage-2-spawning-in-goblin": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Goblin",
+                "text": "Get them stupid guards!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Goblin",
+                "text": "Weugh!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Goblin",
+                "text": "Down with Falador!",
+                "presentation": "overhead"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stage-2-trying-to-paint-without-an-event-launcher": [
+      {
+        "type": "message",
+        "text": "You need an Event Launcher to do this. Please talk to your Recruiter to obtain one.",
+        "id": "4sCFIN"
+      }
+    ],
+    "stage-2-trying-to-paint-your-own-team": [
+      {
+        "type": "message",
+        "text": "You cannot paint your own team!",
+        "id": "zNQrwG"
+      }
+    ],
+    "stage-2-hitting-a-360-no-scope": [
+      {
+        "type": "message",
+        "text": "By some miracle you hit the target!",
+        "id": "dGhWFG"
+      }
+    ],
+    "stage-3-guard-recruiter": [
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "We've pushed the goblins back after weeks of pressure, now to finish them off!",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "Their General in command has joined the battle field and we need help bringing him down.",
+        "speaker_ids": [
+          5511
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "Do you want to enlist with the Guards?",
+        "options": [
+          {
+            "text": "Yes",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player has no free inventory space:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You'll need space in your invetory to be able to enlist with the Goblins.",
+                    "id": "qux5j2"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "hvWrvh"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has free inventory space:",
+                "steps": [
+                  {
+                    "player": "I'm in."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Guard Recruiter",
+                    "text": "Good. The general is north of Falador. Take this cannon and bring him down!",
+                    "speaker_ids": [
+                      5511
+                    ]
+                  }
+                ],
+                "id": "xAE0vY"
+              }
+            ]
+          },
+          {
+            "text": "No",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "eUVoRK"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stage-3-reclaim-rpg-from-guard": [
+      {
+        "type": "condition",
+        "text": "If you don't have an event rpg:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Guard Recruiter",
+            "text": "Don't lose this one!",
+            "speaker_ids": [
+              5511
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "bbqoxb"
+      },
+      {
+        "type": "condition",
+        "text": "If you have an event rpg:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Guard Recruiter",
+            "text": "Sorry, you appear to already have one.",
+            "speaker_ids": [
+              5511
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "JumRcF"
+      },
+      {
+        "type": "condition",
+        "text": "If your inventory is full or you haven't enlisted with the guards yet:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You either do not have enough space to claim this or haven't enlisted in this weeks event. Talk to the Head Guard again!",
+            "id": "H_VjnQ"
+          }
+        ],
+        "id": "WNZS9r"
+      }
+    ],
+    "stage-3-goblin-recruiter": [
+      {
+        "type": "line",
+        "speaker": "Goblin Recruiter",
+        "text": "We goblins lost all trust in all you stupid humans! Get away from us!"
+      }
+    ],
+    "stage-3-general-danknuck": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "General Danknuck",
+                "text": "Get dem humans!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "General Danknuck",
+                "text": "Destroy Falador!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "General Danknuck",
+                "text": "Stupid goblins, attack fasters!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "General Danknuck",
+                "text": "CHARGE!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "General Danknuck",
+                "text": "Goblins, invade!",
+                "presentation": "overhead"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "AnCHqn": [
+      {
+        "type": "line",
+        "speaker": "Guard Recruiter",
+        "text": "How could you! I hope you're serving as an informant on the inside of the Goblin front you traitor!",
+        "speaker_ids": [
+          5511
+        ]
+      }
+    ]
+  }
+}

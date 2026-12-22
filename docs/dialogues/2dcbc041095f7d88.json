@@ -13,6 +13,116 @@
         "action": "open_interface",
         "target": "Puppy adoption",
         "id": "I6TGbM"
+      },
+      {
+        "type": "condition",
+        "text": "Upon selecting a puppy to adopt:",
+        "steps": [
+          {
+            "npc": "That'll be 200 coins."
+          },
+          {
+            "type": "condition",
+            "text": "If the player has 200 coins:",
+            "steps": [
+              {
+                "type": "choice",
+                "prompt": "Pay 200 Coins?",
+                "options": [
+                  {
+                    "text": "No.",
+                    "steps": [
+                      {
+                        "type": "end"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Yes.",
+                    "steps": [
+                      {
+                        "type": "message",
+                        "text": "Chase hands you the [dog breed] puppy.",
+                        "id": "wXEsjO"
+                      },
+                      {
+                        "type": "end"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "PNAuQs"
+          },
+          {
+            "type": "condition",
+            "text": "If the player does not have 200 coins:",
+            "steps": [
+              {
+                "player": "I don't have 200 coins..."
+              },
+              {
+                "npc": "Come back when you do then."
+              }
+            ],
+            "id": "8gTHjo"
+          }
+        ],
+        "id": "QvFrOm"
+      }
+    ],
+    "using-a-puppy-or-dog-on-chase": [
+      {
+        "player": "Hello, Chase. Could you take this [puppy/dog] back, please?"
+      },
+      {
+        "npc": "Why?"
+      },
+      {
+        "player": "I... can't say."
+      },
+      {
+        "npc": "Why not?"
+      },
+      {
+        "player": "Look, can you take them back or not?"
+      },
+      {
+        "npc": "We can... but no refunds."
+      },
+      {
+        "type": "choice",
+        "prompt": "Return your [dog breed] [puppy/dog] to the shelter?",
+        "options": [
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "player": "On second thoughts, I'll keep them."
+              },
+              {
+                "npc": "Good."
+              }
+            ]
+          },
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "player": "Fine, here."
+              },
+              {
+                "type": "message",
+                "text": "Much to Chase's annoyance, you hand your [dog breed] [puppy/dog] over to him.",
+                "id": "ySCsEV"
+              },
+              {
+                "npc": "Come with me little one. We'll find you a loving owner."
+              }
+            ]
+          }
+        ]
       }
     ],
     "dialogue-if-the-player-is-wearing-cat-ears": [

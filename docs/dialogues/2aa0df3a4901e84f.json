@@ -16,7 +16,7 @@
               },
               {
                 "type": "condition",
-                "text": "If the player's Ranged level is below X {{tmissing}} :",
+                "text": "If the player's Ranged level is below 29 :",
                 "steps": [
                   {
                     "npc": "To start with you'll need a bow and arrows, you were given a Shortbow and some arrows when you arrived here from Tutorial island."
@@ -34,7 +34,7 @@
                     "type": "action",
                     "action": "open_interface",
                     "target": "Skills",
-                    "id": "3SjgBH"
+                    "id": "8TrME-"
                   },
                   {
                     "npc": "Not all bows can use every type of arrow, most bows have a limit. You can find out your bows limit by checking the Ranged skill guide."
@@ -49,7 +49,7 @@
                     "type": "action",
                     "action": "open_interface",
                     "target": "Combat options",
-                    "id": "LgSzxB"
+                    "id": "c65QUy"
                   },
                   {
                     "npc": "You can change the way you attack by going to the combat options tab. There are three attack styles for bows. Those styles are Accurate, Rapid and Longrange."
@@ -67,22 +67,78 @@
                       {
                         "type": "jump",
                         "reference": "continue",
-                        "id": "KTFh4R"
+                        "id": "D_CBcA"
                       }
                     ],
-                    "id": "I3aml_"
+                    "id": "v_-6Ie"
                   },
                   {
                     "type": "jump",
                     "reference": "continue",
-                    "id": "Yju4YW"
+                    "id": "A6-YTG"
                   }
                 ],
-                "id": "M9QDD3"
+                "id": "9ZhnTi"
               },
               {
                 "type": "condition",
-                "text": "If the player's Ranged level is above Y {{tmissing}}:",
+                "text": "If the player's Ranged level is 29 to 43:",
+                "steps": [
+                  {
+                    "npc": "Use the best bow and arrows you can get your hands on and practically use, for your level. This will ensure maximum damage."
+                  },
+                  {
+                    "npc": "Choose carefully where you shoot from. If you can, use fences and other things to help protect you whilst you fight."
+                  },
+                  {
+                    "npc": "You may also find that the better the ranged armour you use, the more accurate you will be with your bow."
+                  },
+                  {
+                    "npc": "If you are ever in the market for a new bow or some arrows, you should head on over to Lowe's Archery Emporium in Varrock. I can show you where the shop is if you like."
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Yes please.",
+                        "steps": [
+                          {
+                            "player": "Yes please."
+                          },
+                          {
+                            "type": "action",
+                            "text": "The world map opens and pans to the location of Lowe's Archery Emporium.",
+                            "action": "open_interface",
+                            "action_source": "text",
+                            "target": "The world map",
+                            "id": "uETurT"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No thanks.",
+                        "steps": [
+                          {
+                            "player": "No thanks"
+                          },
+                          {
+                            "npc": "Is there anything else you want to know?"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "other",
+                            "id": "V87A_S"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "9pEp09"
+              },
+              {
+                "type": "condition",
+                "text": "If the player's Ranged level is 44 or above:",
                 "steps": [
                   {
                     "type": "unavailable",
@@ -93,10 +149,10 @@
                       {
                         "type": "jump",
                         "reference": "continue",
-                        "id": "I2pwqz"
+                        "id": "BC7E4y"
                       }
                     ],
-                    "id": "YOddRp"
+                    "id": "p5qy3i"
                   },
                   {
                     "npc": "You should know the basics of ranged combat by now, but if you are looking for somewhere to test your skills and make some money, you should try hunting Moss giants in Varrock sewers."
@@ -116,10 +172,10 @@
                   {
                     "type": "jump",
                     "reference": "continue",
-                    "id": "TQIkvu"
+                    "id": "z7Pygm"
                   }
                 ],
-                "id": "cgvHpz"
+                "id": "1FqWI9"
               },
               {
                 "npc": "If you are ever in the market for a new bow or some arrows, you should head on over to Lowe's Archery Emporium in Varrock. I can show you where the shop is if you like."
@@ -284,8 +340,7 @@
             "text": "Goodbye.",
             "steps": [
               {
-                "type": "missing",
-                "id": "320YXr"
+                "player": "Goodbye."
               }
             ]
           }
@@ -512,7 +567,7 @@
                         "steps": [
                           {
                             "type": "call",
-                            "branch": "jump-228a4e63c17dcc7d"
+                            "branch": "jump-a1c4a4a108e57da0"
                           }
                         ]
                       }
@@ -527,15 +582,15 @@
     ],
     "using-items-on-ranged-combat-tutor-training-arrows": [
       {
-        "player": "I no longer need my Training arrows, would you like it back?"
+        "player": "I no longer need my Training arrowss, would you like it back?"
       },
       {
         "npc": "Sure thing, I can give this to another adventurer who is in need of training."
       },
       {
         "type": "message",
-        "text": "You give back you training arrows to the Ranged combat tutor.",
-        "id": "anqIe7"
+        "text": "You give back your Training arrowss to the Ranged combat tutor.",
+        "id": "hz1vuW"
       }
     ],
     "using-items-on-ranged-combat-tutor-training-bow": [
@@ -547,8 +602,8 @@
       },
       {
         "type": "message",
-        "text": "You give back you training bow to the Ranged combat tutor.",
-        "id": "VJ5fxb"
+        "text": "You give back your Training bow to the Ranged combat tutor.",
+        "id": "WrqqRD"
       }
     ],
     "using-items-on-ranged-combat-tutor-any-other-item": [
@@ -558,10 +613,12 @@
     ]
   },
   "branches": {
-    "jump-228a4e63c17dcc7d": [
+    "jump-a1c4a4a108e57da0": [
       {
-        "type": "missing",
-        "id": "320YXr"
+        "player": "Goodbye."
+      },
+      {
+        "type": "end"
       }
     ]
   }

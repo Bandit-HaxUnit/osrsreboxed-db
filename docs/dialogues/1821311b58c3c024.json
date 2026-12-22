@@ -157,13 +157,209 @@
     ],
     "after-completion-of-the-restless-ghost": [
       {
-        "npc": "Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!"
+        "npc": "Welcome to this church of holy Saradomin."
       },
       {
-        "player": "I'm looking for a new quest."
-      },
-      {
-        "npc": "Sorry, I only had the one quest."
+        "type": "choice",
+        "options": [
+          {
+            "text": "Could you tell me more about prayers?",
+            "steps": [
+              {
+                "player": "Could you tell me about prayers?"
+              },
+              {
+                "npc": "Ah, of course. Saradomin looks kindly upon his most devout followers, and is more than willing to provide them with powerful benefits."
+              },
+              {
+                "player": "So prayers are specifically a Saradomin thing?"
+              },
+              {
+                "npc": "Well, I suppose you could pray to other gods... but I don't know why you'd want to. What could any other god possibly offer that Saradomin does not already provide?"
+              },
+              {
+                "player": "I guess I was just curious. Anyway, what are these benefits that come from prayers?"
+              },
+              {
+                "npc": "Well, an adventurer like you may find them very useful in battle. They can make you stronger, letting you defeat powerful enemies with ease."
+              },
+              {
+                "npc": "Alternatively, they can offer you protection, stopping you from suffering any harm from certain kinds of attacks."
+              },
+              {
+                "type": "message",
+                "text": "Prayers are powerful passive abilities that you can activate to give you an advantage in combat. You can activate and deactivate prayers from within the Prayer panel.",
+                "id": "KlVK9j"
+              },
+              {
+                "npc": "Now, you should know that the benefits from praying are not freely given. It requires continued focus and faith to be able to use them."
+              },
+              {
+                "type": "message",
+                "text": "Using prayers will drain your Prayer Points, with stronger ones draining Prayer Points faster than weaker ones. Your current Prayer Points are shown in the orb next to your minimap.",
+                "id": "yCT4go"
+              },
+              {
+                "player": "Is there a good way for me to make sure I don't lose my faith?"
+              },
+              {
+                "npc": "Well, that's what altars like the one in this church are for!"
+              },
+              {
+                "type": "message",
+                "text": "Once you've run out of Prayer Points, you'll need to restore them before you can use any prayers again. Prayer Points can be restored at an altar. To find an altar, just look for the relevant icon on your map.",
+                "id": "pyeNt2"
+              },
+              {
+                "player": "I see. Is there anything else I should know?"
+              },
+              {
+                "npc": "There is. The greater benefits of praying are only granted to those who show their dedication to Saradomin."
+              },
+              {
+                "player": "And how do I do that?"
+              },
+              {
+                "npc": "If you pay your respects to the dead by burying their bones, you will very much gain his favour."
+              },
+              {
+                "type": "message",
+                "text": "Prayer XP is gained by burying bones. The higher your Prayer level, the more Prayer Points you will have available, and the more prayers you'll be able to use.",
+                "id": "H_G6Ft"
+              },
+              {
+                "npc": "And I think that covers pretty much everything. I'm sure you'll still learn an extra thing or two while out on your adventures though."
+              },
+              {
+                "type": "message",
+                "text": "To learn more about Prayer, see the guide for it in the Skills panel.",
+                "id": "Ge0alC"
+              },
+              {
+                "player": "Thanks!"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "N4a35I"
+              }
+            ]
+          },
+          {
+            "text": "Could you tell me more about Saradomin?",
+            "steps": [
+              {
+                "player": "Could you tell me more about Saradomin?"
+              },
+              {
+                "npc": "Surely you must know of Saradomin? He is the god of all that is good in this world! A bastion of order and peace against Zamorak and other gods of evil!"
+              },
+              {
+                "npc": "There's a reason why the Church of Saradomin is by far the largest religion in all these lands!"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "I see. Thanks for the information.",
+                    "steps": [
+                      {
+                        "player": "I see. Thanks for the information."
+                      },
+                      {
+                        "npc": "It's not a problem... though I really am surprised you didn't already know about Saradomin...",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "reference": "other",
+                            "id": "klQzDN"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Oh, sorry. I'm not from this world.",
+                    "steps": [
+                      {
+                        "player": "Oh, sorry. I'm not from this world."
+                      },
+                      {
+                        "npc": "Not from this world? You very much look like you are... You don't have any slime... or tentacles... What are you on about?"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "You don't understand. This is an online game!",
+                    "steps": [
+                      {
+                        "player": "You don't understand. This is an online game!"
+                      },
+                      {
+                        "npc": "I... beg your pardon?"
+                      },
+                      {
+                        "player": "Never mind..."
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "cAdk1R"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Sorry, I was just joking.",
+                    "steps": [
+                      {
+                        "player": "Sorry, I was just joking."
+                      },
+                      {
+                        "npc": "I see..."
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "5-5uA-"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Thank you, but I'd better be going.",
+            "condition": "If another option hasn't been selected yet:",
+            "steps": [
+              {
+                "player": "Thank you, but I'd better be going."
+              },
+              {
+                "npc": "May Saradomin guide you."
+              }
+            ],
+            "id": "BMkvmv"
+          },
+          {
+            "text": "I'd better be going.",
+            "condition": "If another option has been selected:",
+            "steps": [
+              {
+                "player": "I'd better be going."
+              },
+              {
+                "npc": "May Saradomin guide you."
+              }
+            ],
+            "id": "lHju5O"
+          }
+        ]
       }
     ],
     "delivering-a-letter-from-the-wise-old-man": [
@@ -469,6 +665,17 @@
           }
         ],
         "id": "JVmesG"
+      }
+    ],
+    "historical-after-completion-of-the-restless-ghost": [
+      {
+        "npc": "Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!"
+      },
+      {
+        "player": "I'm looking for a new quest."
+      },
+      {
+        "npc": "Sorry, I only had the one quest."
       }
     ]
   }

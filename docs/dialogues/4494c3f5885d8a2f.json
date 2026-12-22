@@ -125,6 +125,30 @@
                     "id": "4IugD5"
                   },
                   {
+                    "type": "condition",
+                    "text": "If the player has completed While Guthix Sleeps:",
+                    "steps": [
+                      {
+                        "player": "I don't know if it will be much help, but I found out the artifact. It's called the Stone of Jas."
+                      },
+                      {
+                        "npc": "You found it?"
+                      },
+                      {
+                        "player": "Yes, but it was then stolen by a Mahjarrat called Lucien."
+                      },
+                      {
+                        "npc": "That's unfortunate. Having the artifact to study would have been very useful. Still, knowing its name might help. I'll have a dig around and see if we can any mention of it."
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "continue",
+                        "id": "YwEo4O"
+                      }
+                    ],
+                    "id": "ZdU8rj"
+                  },
+                  {
                     "npc": "Anyway, if you wish to help defend the temple, just head through the portal."
                   },
                   {
@@ -204,6 +228,38 @@
               }
             ],
             "id": "_hblvR"
+          },
+          {
+            "text": "I found this rather odd gem in my travels.",
+            "condition": "If the player has any of the elemental gems in their inventory:",
+            "steps": [
+              {
+                "player": "I found this rather odd gem in my travels. Do you have an idea of what it might be?"
+              },
+              {
+                "npc": "I can take a look for you, please give it to me."
+              },
+              {
+                "type": "unavailable",
+                "id": "E5HmBD"
+              },
+              {
+                "npc": "Remarkable! I feel a faint magical energy coming from the gem, but it feels like it could store much more energy than it currently has."
+              },
+              {
+                "player": "You can tell all that just from holding the gem?"
+              },
+              {
+                "npc": "When you have been a wizard as long as I have, you tend to learn a thing or two about magic."
+              },
+              {
+                "npc": "I wonder what would happen if you took this to a runic altar with some kind of magical amulet to bind it to."
+              },
+              {
+                "npc": "Maybe there are any other gems out there, perhaps you could combine all of them in some way at an altar as well."
+              }
+            ],
+            "id": "CJyQc-"
           },
           {
             "text": "Who else knows the teleport to the Rune Essence Mine?",
@@ -351,6 +407,12 @@
       {
         "type": "unavailable",
         "id": "DINY8t"
+      }
+    ],
+    "references": [
+      {
+        "type": "unavailable",
+        "id": "Gxgktt"
       }
     ]
   },

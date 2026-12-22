@@ -1,0 +1,657 @@
+{
+  "default": "before-the-event-started",
+  "variants": {
+    "before-the-event-started": [
+      {
+        "type": "line",
+        "speaker": "Hotpheex",
+        "text": "Good day, adventurer."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Do you need any help?",
+            "steps": [
+              {
+                "player": "Do you need any help?"
+              },
+              {
+                "type": "line",
+                "speaker": "Hotpheex",
+                "text": "Not today, but thank you for asking."
+              }
+            ]
+          },
+          {
+            "text": "Good day, druid.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "5I0txm"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-the-event": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Hello!",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "JRQFV2"
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "player": "Who are you?"
+              },
+              {
+                "type": "line",
+                "speaker": "Hotpheex",
+                "text": "My name is Hotpheex, I am but a humble druid."
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "What's going on here?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "below",
+                        "id": "tSgWeT"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Goodbye.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "below",
+                        "id": "lhjRxV"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "What's going on here?",
+            "steps": [
+              {
+                "player": "What's going on here?"
+              },
+              {
+                "type": "line",
+                "speaker": "Hotpheex",
+                "text": "We are performing our annual summer ritual to Guthix."
+              },
+              {
+                "type": "line",
+                "speaker": "Hotpheex",
+                "text": "Well... we are trying to at least... we can't quite seem to get it right."
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Can you tell me about the ritual?",
+                    "steps": [
+                      {
+                        "player": "Can you tell me about the ritual?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Hotpheex",
+                        "text": "Of course, every year us druids get together to thank Guthix for creating our world."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Hotpheex",
+                        "text": "We do this in order to keep Gielinor in balance, as Guthix requests."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Hotpheex",
+                        "text": "However, we seem to be missing something... and I don't know what to do."
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Can I help?",
+                            "steps": [
+                              {
+                                "player": "Can I help?"
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Hotpheex",
+                                "text": "That is most generous of you, [player name]!"
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Hotpheex",
+                                "text": "I know of a dwarf who is quite familiar with our ritual, Thurdor, but as I can not leave the ritual site could you speak to him on our behalf?"
+                              },
+                              {
+                                "type": "choice",
+                                "options": [
+                                  {
+                                    "text": "I will help you with your ritual.",
+                                    "steps": [
+                                      {
+                                        "player": "I will help you with your ritual."
+                                      },
+                                      {
+                                        "type": "line",
+                                        "speaker": "Hotpheex",
+                                        "text": "Thank you, [player name]!"
+                                      },
+                                      {
+                                        "type": "line",
+                                        "speaker": "Hotpheex",
+                                        "text": "Thordur resides in a distant plane. To reach him you'll need to activate this from the mines beneath Falador."
+                                      },
+                                      {
+                                        "type": "message",
+                                        "text": "Hotpheex hands you a disk of returning.",
+                                        "id": "-StiY5"
+                                      },
+                                      {
+                                        "type": "line",
+                                        "speaker": "Hotpheex",
+                                        "text": "Would you like me to teleport you to the mines beneath Falador?"
+                                      },
+                                      {
+                                        "type": "choice",
+                                        "prompt": "Teleport to the mines beneath Falador?",
+                                        "options": [
+                                          {
+                                            "text": "Yes please!",
+                                            "steps": [
+                                              {
+                                                "type": "action",
+                                                "text": "The player is teleported.",
+                                                "action": "teleport",
+                                                "action_source": "text",
+                                                "id": "C1Dr4Z"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "text": "No thanks.",
+                                            "steps": [
+                                              {
+                                                "type": "missing",
+                                                "id": "BKToiY"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "What's in it for me?",
+                                    "steps": [
+                                      {
+                                        "type": "missing",
+                                        "id": "l2ulrR"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Goodbye.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "Da0E8e"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Can I help?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "uGOlIA"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Goodbye.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "OPgN57"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Goodbye.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "XEw0c5"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-the-event-talking-to-thordur": [
+      {
+        "type": "line",
+        "speaker": "Thordur",
+        "text": "Welcome to Blackhole, human. Can I help you?",
+        "speaker_ids": [
+          297,
+          298
+        ]
+      },
+      {
+        "type": "choice",
+        "prompt": "What would you like to say?",
+        "options": [
+          {
+            "text": "Hotpheex sent me",
+            "steps": [
+              {
+                "player": "Hotpheex sent me. He and the druids are having trouble with their ritual. The altar isn't responding to their chants."
+              },
+              {
+                "type": "line",
+                "speaker": "Thordur",
+                "text": "Sigh...",
+                "speaker_ids": [
+                  297,
+                  298
+                ]
+              },
+              {
+                "player": "What?"
+              },
+              {
+                "type": "line",
+                "speaker": "Thordur",
+                "text": "Were any offerings made to the altar?",
+                "speaker_ids": [
+                  297,
+                  298
+                ]
+              },
+              {
+                "player": "Not that I'm aware of."
+              },
+              {
+                "type": "line",
+                "speaker": "Thordur",
+                "text": "This happens every year....",
+                "speaker_ids": [
+                  297,
+                  298
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Thordur",
+                "text": ".........hear that?",
+                "speaker_ids": [
+                  297,
+                  298
+                ]
+              },
+              {
+                "player": "I hear something, it sounds very faint."
+              },
+              {
+                "type": "line",
+                "speaker": "Thordur",
+                "text": "Those are voices; a spoken riddle. Solving the riddle will tell you what you need to offer to the altar in order for the ritual to work.",
+                "speaker_ids": [
+                  297,
+                  298
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Thordur",
+                "text": "Listen carefully...",
+                "speaker_ids": [
+                  297,
+                  298
+                ]
+              },
+              {
+                "type": "unavailable",
+                "id": "AaEyEY"
+              },
+              {
+                "player": "I shall let Hotpheex know. Thank you, Thordur."
+              }
+            ]
+          },
+          {
+            "text": "Who are you?"
+          },
+          {
+            "text": "What is this place?"
+          },
+          {
+            "text": "How can I leave?"
+          },
+          {
+            "text": "I'm fine, thanks."
+          }
+        ]
+      }
+    ],
+    "starting-the-event-talking-to-him-after-receiving-the-riddle": [
+      {
+        "type": "line",
+        "speaker": "Thordur",
+        "text": "Welcome to Blackhole, human. Can I help you?",
+        "speaker_ids": [
+          297,
+          298
+        ]
+      },
+      {
+        "player": "Can you repeat that riddle again please?"
+      },
+      {
+        "type": "line",
+        "speaker": "Thordur",
+        "text": "....",
+        "speaker_ids": [
+          297,
+          298
+        ]
+      },
+      {
+        "type": "unavailable",
+        "id": "2SkHxD"
+      }
+    ],
+    "starting-the-event-returning-to-hotpheex": [
+      {
+        "player": "I've spoken to Thordur, what should I do now?"
+      },
+      {
+        "type": "line",
+        "speaker": "Hotpheex",
+        "text": "What did Thordur have to say, [player name]?"
+      },
+      {
+        "player": "He said we need to make an offering at the altar and gave me a riddle... A riddle is provided depending on the day, a full list can be found here."
+      },
+      {
+        "type": "line",
+        "speaker": "Hotpheex",
+        "text": "You must solve the riddle and make the offering, [player name]."
+      }
+    ],
+    "starting-the-event-performing-the-ritual": [
+      {
+        "player": "Air moves us! Fire transforms us! Water shapes us! Gielinor heals us!",
+        "presentation": "overhead"
+      },
+      {
+        "player": "The Balance of Guthix comes around!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The chant is a success.",
+        "id": "LhFkpH"
+      },
+      {
+        "type": "line",
+        "speaker": "Hotpheex",
+        "text": "Thank you, [player name]! The ritual is complete and balance is restored for today."
+      },
+      {
+        "type": "line",
+        "speaker": "Hotpheex",
+        "text": "Please accept this jug of wine as token of our appreciation. please help us complete the ritual again tomorrow."
+      },
+      {
+        "type": "condition",
+        "text": "If this is not the player's third riddle completed:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "Hotpheex hands you a half full wine jug.",
+            "id": "hwn7Ll"
+          },
+          {
+            "player": "Wait a minute... this jug is half empty!"
+          },
+          {
+            "type": "line",
+            "speaker": "Hotpheex",
+            "text": "No [player name], it is half full!"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "MGMgHH"
+      },
+      {
+        "type": "condition",
+        "text": "If this is the player's third riddle completed:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "Hotpheex hands you a half full wine jug and a Hand fan.",
+            "id": "Y6meQF"
+          },
+          {
+            "type": "missing",
+            "id": "A-jUgf"
+          },
+          {
+            "player": "Wait a minute... this jug is half empty!"
+          },
+          {
+            "type": "line",
+            "speaker": "Hotpheex",
+            "text": "No [player name], it is half full!"
+          }
+        ],
+        "id": "MTSiTh"
+      }
+    ],
+    "returning-for-more-riddles": [
+      {
+        "player": "Hello again, Hotpheex."
+      },
+      {
+        "type": "line",
+        "speaker": "Hotpheex",
+        "text": "Good day, [player name]. Are you able to help us with the ritual again today?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I will help you with your ritual.",
+            "steps": [
+              {
+                "player": "I will help you with your ritual."
+              },
+              {
+                "type": "line",
+                "speaker": "Hotpheex",
+                "text": "Thank you, [player name]!"
+              },
+              {
+                "type": "line",
+                "speaker": "Hotpheex",
+                "text": "Thordur resides in a distant plane. To reach him you'll need to activate this from the mines beneath Falador."
+              },
+              {
+                "type": "line",
+                "speaker": "Hotpheex",
+                "text": "Would you like me to teleport you to the mines beneath Falador?"
+              },
+              {
+                "type": "choice",
+                "prompt": "Teleport to the mines beneath Falador?",
+                "options": [
+                  {
+                    "text": "Yes please!",
+                    "steps": [
+                      {
+                        "type": "action",
+                        "text": "The player is teleported.",
+                        "action": "teleport",
+                        "action_source": "text",
+                        "id": "k09bvo"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No thanks.",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "JIdzSd"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Not right now.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "1c7vrM"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "returning-for-more-riddles-back-to-thordur": [
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "GGOKNI"
+      }
+    ],
+    "returning-for-more-riddles-back-to-hotpheex": [
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "t023os"
+      }
+    ],
+    "returning-for-more-riddles-performing-the-ritual-again": [
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "_34KFQ"
+      }
+    ],
+    "druids-around-at-the-altar-kaqemeex": [
+      {
+        "player": "Hello there."
+      },
+      {
+        "type": "line",
+        "speaker": "Kaqemeex",
+        "text": "What brings you to our holy monument?",
+        "speaker_ids": [
+          5045
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Who are you?"
+          },
+          {
+            "text": "I'm in search of a quest."
+          },
+          {
+            "text": "What's all this chanting going on at the altar?",
+            "steps": [
+              {
+                "player": "What's all the chanting going on at the altar?"
+              },
+              {
+                "type": "line",
+                "speaker": "Kaqemeex",
+                "text": "It's our summer ritual. You'll have to ask Hotpheex.",
+                "speaker_ids": [
+                  5045
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Did you build this?"
+          }
+        ]
+      }
+    ],
+    "druids-around-at-the-altar-chanting": [
+      {
+        "type": "random",
+        "options": []
+      }
+    ],
+    "druids-around-at-the-altar-talking-to-the-druids": [
+      {
+        "player": "Hello?"
+      },
+      {
+        "type": "line",
+        "speaker": "Druid",
+        "text": "...",
+        "speaker_ids": [
+          3258
+        ]
+      },
+      {
+        "type": "message",
+        "text": "The druid seems to be in a state of trance.",
+        "id": "p1CESt"
+      }
+    ]
+  },
+  "activation": "explicit"
+}

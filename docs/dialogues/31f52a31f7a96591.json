@@ -1,0 +1,2685 @@
+{
+  "default": "starting-out-talking-to-annie",
+  "variants": {
+    "starting-out-talking-to-annie": [
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "..."
+      },
+      {
+        "type": "message",
+        "text": "She isn't particularly interested in talking right now.",
+        "id": "s7lYMY"
+      }
+    ],
+    "starting-out-talking-to-bethan-quinton-gregory-or-tabbitha": [
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Are you going to buy anything, or just use up valuable space?",
+        "speaker_ids": [
+          1312
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Oh... Yes, of course. We're just trying to write these poems."
+      },
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "You've been trying to write for an age, what could be so difficult?",
+        "speaker_ids": [
+          1312
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "We don't have long before the pride march to get these done... the stress doesn't help."
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Poetry is not available on tap, unfortunately. It takes time to brew."
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Yeah, do you think we could have some more time? We'll buy drinks afterwards."
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Probably far too many drinks if we manage to actually pull this off!"
+      },
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Can you at least buy one drink so I can justify you taking a table?",
+        "speaker_ids": [
+          1312
+        ]
+      },
+      {
+        "player": "Sorry to intrude but it sounds like I might be able to help here."
+      },
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "It probably can't hurt.",
+        "speaker_ids": [
+          1312
+        ]
+      },
+      {
+        "player": "Well... I was thinking I could get our poets drinking, at the very least."
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Oh? Do you think you could help us out?"
+      },
+      {
+        "type": "choice",
+        "prompt": "Start the 2023 Pride Event?",
+        "options": [
+          {
+            "text": "Yes",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You've started the Pride event: The Perplexed Poets",
+                "id": "1Ef2na"
+              },
+              {
+                "type": "line",
+                "speaker": "Tabbitha",
+                "text": "Are you ready to help with my poem?"
+              },
+              {
+                "player": "I think so."
+              },
+              {
+                "type": "line",
+                "speaker": "Tabbitha",
+                "text": "Alright, this is what I have so far."
+              },
+              {
+                "type": "condition",
+                "text": "If the player has no inventory space:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+                    "id": "zpRzqp"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "0atPwH"
+              },
+              {
+                "type": "message",
+                "text": "Tabbitha hands you a copy of their poetry.",
+                "id": "aetHWi"
+              }
+            ]
+          },
+          {
+            "text": "No",
+            "steps": [
+              {
+                "player": "Sorry, I'm a bit busy right now."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-tabitha-before-getting-the-poem": [
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Are you ready to help with my poem?"
+      },
+      {
+        "type": "jump",
+        "id": "minlqC",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-816931c1a897a316"
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-tabbitha-after-losing-the-poem": [
+      {
+        "player": "I've lost that scroll you gave me, could I have a replacement copy?"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Of course, here you go."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+            "id": "oVvDV4"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "w70Ltx"
+      },
+      {
+        "type": "action",
+        "action": "receive",
+        "text": "Tabbitha's poetry scroll",
+        "id": "6Sgplg"
+      }
+    ],
+    "the-perplexed-poets-talking-to-tabbitha": [
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "What do you think fits for the first incomplete line?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Guard",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Tabbitha",
+                "text": "You know, I do stand guard a lot!"
+              },
+              {
+                "player": "Happy to be of assistance."
+              },
+              {
+                "type": "line",
+                "speaker": "Tabbitha",
+                "text": "Have you got any thoughts for the second line?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Rescue from strife",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Tabbitha",
+                        "text": "Strife... It's not very me."
+                      },
+                      {
+                        "player": "I should go and think a bit more about it."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Protect with my life",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Tabbitha",
+                        "text": "Yes yes, I would lay my life down for someone!"
+                      },
+                      {
+                        "type": "message",
+                        "text": "The amateur poet completes their poem thanks to your help.",
+                        "id": "Ib2ul7"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has helped all 4 poets:",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "text": "(Continues with Delivery dialogue.)",
+                            "id": "PLbqgm"
+                          }
+                        ],
+                        "id": "8Tc9iz"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has not yet helped all 4 poets:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Tabbitha",
+                            "text": "Thanks for all your help."
+                          }
+                        ],
+                        "id": "5_F__D"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Tall",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Tabbitha",
+                "text": "Tall? I'm probably not tall enough to throw that in there!"
+              },
+              {
+                "player": "I should go and think a bit more about it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-tabbitha-after-getting-solving-the-first-line": [
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Have you got any thoughts for the second line?"
+      },
+      {
+        "type": "jump",
+        "id": "cwqTwt",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-9b3f7152d789c6a4"
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-tabbitha-after-getting-solving-the-first-line-talking-to-tabbitha-after-helping-her": [
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "I think we're done for now."
+      }
+    ],
+    "the-perplexed-poets-talking-to-bethan": [
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Are you ready to help with my poem?"
+      },
+      {
+        "player": "I think so."
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Alright, this is what I have so far."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+            "id": "4cThaz"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "nCaom6"
+      },
+      {
+        "type": "message",
+        "text": "Bethan hands you a copy of their poetry.",
+        "id": "kCzi3g"
+      }
+    ],
+    "the-perplexed-poets-talking-to-bethan-after-losing-the-scroll": [
+      {
+        "player": "I've lost that scroll you gave me, could I have a replacement copy?"
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Of course, here you go."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+            "id": "ct9ZFJ"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "VYGMjY"
+      },
+      {
+        "type": "action",
+        "action": "receive",
+        "text": "Bethan's poetry scroll",
+        "id": "Sz2cln"
+      }
+    ],
+    "the-perplexed-poets-talking-to-bethan-after-losing-the-scroll-talking-to-bethan-again": [
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Any ideas what could fit in the first gap?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "The fly",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Bethan",
+                "text": "Ahh perfect."
+              },
+              {
+                "type": "line",
+                "speaker": "Bethan",
+                "text": "Have you got any thoughts for the second line?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Waterway",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Bethan",
+                        "text": "No that's... Not really very me."
+                      },
+                      {
+                        "player": "I should go and think a bit more about it."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Riverbank",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Bethan",
+                        "text": "Yes, that's great!"
+                      },
+                      {
+                        "type": "message",
+                        "text": "The amateur poet completes their poem thanks to your help.",
+                        "id": "rf9Ya7"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has helped all 4 poets:",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "text": "(Continues with Delivery dialogue.)",
+                            "id": "pFNmM1"
+                          }
+                        ],
+                        "id": "mDOWYg"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has not yet helped all 4 poets:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Bethan",
+                            "text": "Thanks for all your help."
+                          }
+                        ],
+                        "id": "GioQ5E"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "A worm",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Bethan",
+                "text": "I'm not sure that really matches my vibe, you know?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bethan",
+                "text": "Maybe try matching the rhyming scheme?"
+              },
+              {
+                "player": "I should go and think a bit more about it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-bethan-after-solving-the-first-line": [
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Have you got any thoughts for the second line?"
+      },
+      {
+        "type": "jump",
+        "id": "t_V77O",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-213b17604ef98157"
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-bethan-after-solving-the-first-line-talking-to-bethan-after-helping-her": [
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "I think we're done for now."
+      }
+    ],
+    "the-perplexed-poets-talking-to-gregory": [
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Are you ready to help with my poem?"
+      },
+      {
+        "player": "I think so."
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Alright, this is what I have so far."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+            "id": "ZBD58n"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "SRY_em"
+      },
+      {
+        "type": "message",
+        "text": "Gregory hands you a copy of their poetry.",
+        "id": "y6kSCv"
+      }
+    ],
+    "the-perplexed-poets-talking-to-gregory-after-losing-the-scroll": [
+      {
+        "player": "I've lost that scroll you gave me, could I have a replacement copy?"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Of course, here you go."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+            "id": "jIxnRU"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "7QmtCI"
+      },
+      {
+        "type": "action",
+        "action": "receive",
+        "text": "Gregory's poetry scroll",
+        "id": "nCjw0d"
+      }
+    ],
+    "the-perplexed-poets-talking-to-gregory-after-losing-the-scroll-talking-to-gregory-again": [
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Any thoughts on the first unfinished line?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Fall",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gregory",
+                "text": "You know, fall doesn't fell much like the flower season does it?"
+              },
+              {
+                "player": "I should go and think a bit more about it."
+              }
+            ]
+          },
+          {
+            "text": "Spring",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gregory",
+                "text": "Okay, yeah. I can work with that."
+              },
+              {
+                "player": "Hooray! Happy to help there."
+              },
+              {
+                "type": "line",
+                "speaker": "Gregory",
+                "text": "Have you got any thoughts for the second line?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Ground",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Gregory",
+                        "text": "It feels a little clunky, want to try again?"
+                      },
+                      {
+                        "player": "I should go and think a bit more about it."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Soil",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Gregory",
+                        "text": "Hmmmm... In fresh soil I sow... that's perfect."
+                      },
+                      {
+                        "type": "message",
+                        "text": "The amateur poet completes their poem thanks to your help.",
+                        "id": "1Yt98Z"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has helped all 4 poets:",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "text": "(Continues with Delivery dialogue.)",
+                            "id": "heJxfn"
+                          }
+                        ],
+                        "id": "svukFD"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has not yet helped all 4 poets:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Gregory",
+                            "text": "Thanks for all your help."
+                          }
+                        ],
+                        "id": "zHs1bM"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-gregory-after-solving-the-first-line": [
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Have you got any thoughts for the second line?"
+      },
+      {
+        "type": "jump",
+        "id": "gS5lc-",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-0c7a64642bb30376"
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-gregory-after-solving-the-first-line-talking-to-gregory-after-helping-him": [
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "I think we're done for now."
+      }
+    ],
+    "the-perplexed-poets-talking-to-quinton": [
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Are you ready to help with my poem?"
+      },
+      {
+        "player": "I think so."
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Alright, this is what I have so far."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+            "id": "_ZAdlZ"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "84E1vT"
+      },
+      {
+        "type": "message",
+        "text": "Quinton hands you a copy of their poetry.",
+        "id": "cqNDjo"
+      }
+    ],
+    "the-perplexed-poets-talking-to-quinton-after-losing-the-scroll": [
+      {
+        "player": "I've lost that scroll you gave me, could I have a replacement copy?"
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Of course, here you go."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+            "id": "quq3kU"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "5yl0J_"
+      },
+      {
+        "type": "action",
+        "action": "receive",
+        "text": "Quinton's poetry scroll",
+        "id": "E96XoB"
+      }
+    ],
+    "the-perplexed-poets-talking-to-quinton-after-losing-the-scroll-talking-to-quinton-again": [
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "What do you think fits for the first incomplete line?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Bank stand",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Quinton",
+                "text": "Hmm, that doesn't really sound like me. Perhaps something else might fit?"
+              },
+              {
+                "type": "line",
+                "speaker": "Quinton",
+                "text": "Something with a bit more... Pomp, potentially."
+              },
+              {
+                "player": "I should go and think a bit more about it."
+              }
+            ]
+          },
+          {
+            "text": "Teller's booth",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Quinton",
+                "text": "Yes! That sounds great. Very me."
+              },
+              {
+                "player": "Lovely stuff."
+              },
+              {
+                "type": "line",
+                "speaker": "Quinton",
+                "text": "Have you got any thoughts for the second line?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Shines",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Quinton",
+                        "text": "Oh I love that, let's write that in immediately."
+                      },
+                      {
+                        "type": "message",
+                        "text": "The amateur poet completes their poem thanks to your help.",
+                        "id": "YAI5f0"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has helped all 4 poets:",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "text": "(Continues with Delivery dialogue.)",
+                            "id": "pZUfrv"
+                          }
+                        ],
+                        "id": "ryct2m"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has not yet helped all 4 poets:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Quinton",
+                            "text": "Thanks for all your help."
+                          }
+                        ],
+                        "id": "J7Cy1U"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Tastes",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Quinton",
+                        "text": "No I don't think I'd say that."
+                      },
+                      {
+                        "player": "I should go and think a bit more about it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-perplexed-poets-talking-to-quinton-after-solving-the-first-line": [
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Have you got any thoughts for the second line?"
+      }
+    ],
+    "the-perplexed-poets-talking-to-quinton-after-solving-the-first-line-talking-to-quinton-after-helping-him": [
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "I think we're done for now."
+      }
+    ],
+    "the-perplexed-poets-talking-to-annie-after-agreeing-to-help-the-poets": [
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "Yes?"
+      },
+      {
+        "player": "Drinking alone?"
+      },
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "Yep, just waiting for my friends over there to finish writing their poetry."
+      },
+      {
+        "player": "Not writing your own?"
+      },
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "Love poetry? It's not really my speed."
+      }
+    ],
+    "the-perplexed-poets-delivery-dialogue": [
+      {
+        "type": "line",
+        "speaker": "Note",
+        "text": "All 4 poets can say the following dialogue."
+      },
+      {
+        "player": "Right then, I think that's everyone sorted?"
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "It seems so, and just in time for you to deliver them before the event."
+      },
+      {
+        "player": "For what now?"
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Well you were so good at helping us write them that surely you could also support us as we deliver them. Give us a moment to write some... Instructions."
+      },
+      {
+        "player": "Why do I feel like I've been roped into something here?"
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Hm?"
+      },
+      {
+        "player": "Don't mind me, I'll be happy to help."
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "That's wonderful! Could you also check on Annie for us? She's been a bit quiet whilst we've been doing this?"
+      },
+      {
+        "player": "Of course, I'll let her know you're all done too."
+      },
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Does this mean you'll finally buy some drinks?",
+        "speaker_ids": [
+          1312
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Oh, yes of course!"
+      },
+      {
+        "type": "message",
+        "text": "*clink*",
+        "id": "asre9i"
+      },
+      {
+        "type": "message",
+        "text": "*smash*",
+        "id": "zDpHnr"
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Oh no... We'll pay for that!"
+      },
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "I'd hope so.",
+        "speaker_ids": [
+          1312
+        ]
+      }
+    ],
+    "the-perplexed-poets-delivery-dialogue-talking-to-bethan-quinton-gregory-or-tabbitha-after-being-asked-to-talk-to-annie": [
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Have you spoken to Annie yet?"
+      }
+    ],
+    "the-perplexed-poets-talking-to-annie-after-being-asked-to-do-so": [
+      {
+        "player": "Hey, your friends wanted me to let you know they're done with their poetry."
+      },
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "Cool, thanks for the heads up."
+      },
+      {
+        "player": "Is there... Anything I can do to help you? I've helped them as much as I can for now."
+      },
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "I don't think so for the moment. I'm in no need of a date for the pride march."
+      },
+      {
+        "player": "Ah, already sorted one out?"
+      },
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "No, just perfectly happy by myself!"
+      },
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "What's that?"
+      },
+      {
+        "player": "What's what?"
+      },
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "Over by the door, that's what."
+      },
+      {
+        "player": "Oh... I have no idea. I'll go check it out."
+      }
+    ],
+    "the-perplexed-poets-talking-to-annie-again-before-talking-to-the-creature": [
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "You find out what that creature is yet?"
+      }
+    ],
+    "the-perplexed-poets-talking-to-bethan-quinton-gregory-or-tabbitha-before-talking-to-the-creature": [
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "We're still working on directions for you, why not chat to Annie whilst you wait?"
+      }
+    ],
+    "what-is-love-talking-to-love": [
+      {
+        "type": "line",
+        "speaker": "???",
+        "text": "Hello!"
+      },
+      {
+        "player": "Hello?"
+      },
+      {
+        "type": "line",
+        "speaker": "???",
+        "text": "You seem surprised to see me. Did you not free me yourself?"
+      },
+      {
+        "player": "I'm... Not quite sure who you are."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Why I'm the Spirit of Love, and I've been stuck in that vial for far too long."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Now, how can I help you find love?"
+      },
+      {
+        "player": "Oh, no, I'm not in search of love. In fact, I've been helping others with their search today."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "So you're stealing my job then? Whilst I'm stuck in a prison of my own creation?"
+      },
+      {
+        "player": "Your own creation? No, no, I'm just trying to make myself useful."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Look Valentine's Day was... messy. Let's move on to the here and now shall we?"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Who have you been helping find love?"
+      },
+      {
+        "player": "You see those people over there? They're trying to woo people for the pride march. Their ability to do that has been... Suspect."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Ooh, so it's our chance to meddle and bring them some success?"
+      },
+      {
+        "player": "That's certainly one way of putting it."
+      },
+      {
+        "player": "They want me to help them deliver their poems to their interests, maybe you could join me in that?"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Yes perhaps... Do you happen to know where those people are?"
+      },
+      {
+        "player": "Not yet, they wanted a moment to figure out how to tell me."
+      }
+    ],
+    "what-is-love-talking-to-love-after-being-introduced": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Now, how can I help you find love?"
+      },
+      {
+        "type": "jump",
+        "id": "vOPBM0",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-c8b607ca5623a202"
+          }
+        ]
+      }
+    ],
+    "what-is-love-talking-to-bethan-quinton-gregory-or-tabbitha-after-learning-love-s-identity": [
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Who were you talking to over there? The wall?"
+      }
+    ],
+    "what-is-love-talking-to-annie-after-learning-love-s-identity": [
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "Did you find out what that thing is?"
+      },
+      {
+        "player": "I did indeed, apparently it's the Spirit of Love."
+      },
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "It's a little unseasonal for that, isn't it? Valentine's was a while ago..."
+      },
+      {
+        "player": "Well apparently it's been stuck in a vial for some time, that might have something to do with it."
+      }
+    ],
+    "what-is-love-talking-to-annie-after-learning-love-s-identity-talking-to-love-again": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Are they ready for you yet?"
+      }
+    ],
+    "what-is-love-talking-to-bethan-quinton-gregory-or-tabbitha-after-love-asks-for-the-targets": [
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Thanks for waiting, we've all sorted out our instructions for you."
+      },
+      {
+        "player": "Are they fairly straightforward?"
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Of course they aren't, we had so much fun with our poems we wanted to give you some riddles too."
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Just hand us the scrolls you have and we'll update them for you."
+      },
+      {
+        "type": "condition",
+        "text": "If the player lost one of the scrolls:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "[NPC]",
+            "text": "Oh, you appear to be missing a scroll. Here have this replacement."
+          },
+          {
+            "type": "message",
+            "text": "You receive scrolls with directions written on the back.",
+            "id": "JdZ7l2"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "IQN_Fx"
+      },
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Solve the riddles on those scrolls to come and watch us deliver our poems!"
+      },
+      {
+        "type": "message",
+        "text": "You receive scrolls with directions written on the back.",
+        "id": "HlRi3N"
+      }
+    ],
+    "what-is-love-talking-to-bethan-quinton-gregory-or-tabbitha-after-love-asks-for-the-targets-talking-to-the-poets-after-losing-a-scroll": [
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Oh, you appear to be missing a scroll. Here have this replacement."
+      },
+      {
+        "type": "message",
+        "text": "You receive scrolls with directions written on the back.",
+        "id": "1DeIJz"
+      }
+    ],
+    "what-is-love-talking-to-bethan-quinton-gregory-or-tabbitha-after-love-asks-for-the-targets-talking-to-the-poets-again": [
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Solve the riddles on those scrolls to come and watch us deliver our poems!"
+      }
+    ],
+    "what-is-love-talking-to-annie-after-receiving-the-riddles": [
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "It's nice of you to be helping my friends out so much."
+      }
+    ],
+    "what-is-love-talking-to-love-after-receiving-the-riddles": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Got your instructions? Let's go find those targets. Let me know if you need any help."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I think I have it handled for now.",
+            "steps": [
+              {
+                "player": "I think I have it handled for now."
+              }
+            ]
+          },
+          {
+            "text": "Actually yes I could use a hand.",
+            "steps": [
+              {
+                "player": "Actually yes I could use a hand."
+              },
+              {
+                "type": "line",
+                "speaker": "Love",
+                "text": "Whose directions are you struggling to follow?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Gregory",
+                    "steps": [
+                      {
+                        "player": "I'm struggling to follow Gregory's instructions."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Love",
+                        "text": "Okay then, let me think... Yes! He's out near the mine to the South-West of Varrock."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Bethan",
+                    "steps": [
+                      {
+                        "player": "I'm struggling to follow Bethans's instructions."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Love",
+                        "text": "Try searching near the Barbarian Village. Strong aura of love in that region."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Tabbitha",
+                    "steps": [
+                      {
+                        "player": "I'm struggling to follow Tabbitha's instructions."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Love",
+                        "text": "She's keeping her love locked down near the castle."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Quinton",
+                    "steps": [
+                      {
+                        "player": "I'm struggling to follow Quinton's instructions."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Love",
+                        "text": "I think he's banking on success near the East bank here in Varrock."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "confession-talking-to-tabbitha-at-the-palace-courtyard": [
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "You made it! Not the most surprising location is it?"
+      },
+      {
+        "player": "Well, I assume you've got a job to do through all this... It did seem quite obvious."
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Yeah, just the slight job of guarding the palace."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Spec bar's full, get them talking."
+      },
+      {
+        "player": "O... Okay?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has a follower",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You must pick up your follower before witnessing this.",
+            "id": "7XEcbF"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "CZXjRA"
+      },
+      {
+        "type": "action",
+        "text": "A cutscene begins. Tabbitha is seen talking to Marissa.",
+        "id": "DRRoHg"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Hiya, I wrote this poem for you to ask you to come with me to the pride march."
+      },
+      {
+        "type": "line",
+        "speaker": "Marissa",
+        "text": "Oh that's so sweet! Can you read it for me?"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Of course."
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Tall and proud,"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Whilst standing guard"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "I saw your face"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Out in the crowd."
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Your heart I seek"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "To protect with my life"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "You are my love and"
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Someday, my wife."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Here we go!"
+      },
+      {
+        "type": "action",
+        "text": "Love shoots a cupid's arrow at Marissa. As it hits, both Tabbitha and Marissa blow each other a kiss.",
+        "id": "7kBgDE"
+      },
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Love",
+                "text": "Seeya in Lumby!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Love",
+                "text": "A max hit. Nice."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "O7m9l6"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "vfpiYe"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "UrhxtF"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The cutscene ends.",
+        "id": "ZVSBOr"
+      },
+      {
+        "type": "condition",
+        "text": "If Tabbitha is not the last person the player visits:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "h7_NQn"
+          }
+        ],
+        "id": "QowMmn"
+      },
+      {
+        "type": "condition",
+        "text": "If Tabbitha is the last person the player visits:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "2Abvdd"
+          }
+        ],
+        "id": "wi_it0"
+      }
+    ],
+    "confession-talking-to-tabbitha-at-the-palace-courtyard-talking-to-marissa": [
+      {
+        "type": "line",
+        "speaker": "Marissa",
+        "text": "Don't tell anyone, but I've got a crush on one of the guards!"
+      }
+    ],
+    "confession-talking-to-tabbitha-at-the-palace-courtyard-talking-to-tabbitha-again": [
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Thanks for being here for me, I'm so glad she liked it."
+      }
+    ],
+    "confession-talking-to-quinton-outside-varrock-s-east-bank": [
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "You made it just in time to witness greatness."
+      },
+      {
+        "player": "That's a bit bold considering you needed help to finish the poem, no?"
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Not at all. I'm a fantastic poet and I'll show it."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "I'm already getting a bad feeling about all this."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has a follower",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You must pick up your follower before witnessing this.",
+            "id": "J55rEd"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "Cm25wN"
+      },
+      {
+        "type": "action",
+        "text": "A cutscene begins. Quinton is seen talking to Klaus.",
+        "id": "_TNJ-j"
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "You there, would you like to come to the pride march with me?"
+      },
+      {
+        "type": "line",
+        "speaker": "Klaus",
+        "text": "Me? I mean, I can do but I don't really know you."
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "No worries, I've written a poem all about me that will convince you."
+      },
+      {
+        "player": "Oh no. Don't do it."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "What's he doing?"
+      },
+      {
+        "player": "He's going off script."
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Ahem."
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Like golden coins"
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Your beauty does shine."
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Your face is perfect,"
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "But not quite like mine!"
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "You're a valuable diamond,"
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Whose luster is fading."
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "My love for you seems cold,"
+      },
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Unlike my love for trading!"
+      },
+      {
+        "type": "line",
+        "speaker": "Klaus",
+        "text": "Uh. That really seemed more like a poem about you... I think I'm going to have to decline."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "What was that? The only love I saw was for himself?"
+      },
+      {
+        "player": "I'm as confused as you are..."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "My arrow's magic won't work here gah! He'll have to go without this year."
+      },
+      {
+        "type": "action",
+        "text": "The cutscene ends.",
+        "id": "hfQZj6"
+      },
+      {
+        "type": "condition",
+        "text": "If Quinton is not the last person the player visits:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "h7_NQn"
+          }
+        ],
+        "id": "NO6eGZ"
+      },
+      {
+        "type": "condition",
+        "text": "If Quinton is the last person the player visits:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "2Abvdd"
+          }
+        ],
+        "id": "NZ3QEm"
+      }
+    ],
+    "confession-talking-to-quinton-outside-varrock-s-east-bank-talking-to-klaus": [
+      {
+        "type": "line",
+        "speaker": "Klaus",
+        "text": "He was a dude, I was a guy, can I make it any more obvious?"
+      },
+      {
+        "player": "What more can I say?"
+      }
+    ],
+    "confession-talking-to-quinton-outside-varrock-s-east-bank-talking-to-quinton-again": [
+      {
+        "type": "line",
+        "speaker": "Quinton",
+        "text": "Well, he clearly just doesn't like poetry."
+      }
+    ],
+    "confession-talking-to-gregory-outside-the-champions-guild": [
+      {
+        "player": "Aha! Found you at last."
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Great, I hope the directions weren't too easy for you?"
+      },
+      {
+        "player": "Thankfully they weren't too bad, I'm here aren't I?"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "You are indeed. Now then, time for my poem."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Love to ground team, I am in position."
+      },
+      {
+        "player": "Wh... what?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has a follower",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You must pick up your follower before witnessing this.",
+            "id": "0ebF9X"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "kN8dYk"
+      },
+      {
+        "type": "action",
+        "text": "A cutscene begins. Gregory is seen talking to Thomas.",
+        "id": "XWxG3o"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Hey, I don't suppose you'd like to come to the pride march with me? I wrote a poem for you too..."
+      },
+      {
+        "type": "line",
+        "speaker": "Thomas",
+        "text": "I would be honoured. Can I hear the poem?"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "Oh... absolutely."
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "These feelings I have"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "they can't help but grow,"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "like flowers in spring"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "my colours I show."
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "In fresh soil I sow"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "the seeds of my love"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "and set it all free"
+      },
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "to fly like a dove."
+      },
+      {
+        "type": "line",
+        "speaker": "Thomas",
+        "text": "That was so lovely. Thank you for writing that for me."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Here we go!"
+      },
+      {
+        "type": "action",
+        "text": "Love shoots a cupid's arrow at Thomas. As it hits, both Gregory and Thomas blow each other a kiss.",
+        "id": "GiY7CK"
+      },
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Love",
+                "text": "Seeya in Lumby!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Love",
+                "text": "A max hit. Nice."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "O7m9l6"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "vfpiYe"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "UrhxtF"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The cutscene ends.",
+        "id": "VKg19l"
+      },
+      {
+        "type": "condition",
+        "text": "If Tabbitha is not the last person the player visits:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "h7_NQn"
+          }
+        ],
+        "id": "md5H8X"
+      },
+      {
+        "type": "condition",
+        "text": "If Tabbitha is the last person the player visits:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "2Abvdd"
+          }
+        ],
+        "id": "8MSwQD"
+      }
+    ],
+    "confession-talking-to-gregory-outside-the-champions-guild-talking-to-thomas": [
+      {
+        "type": "line",
+        "speaker": "Thomas",
+        "text": "It's nice that summer's upon us at last."
+      }
+    ],
+    "confession-talking-to-gregory-outside-the-champions-guild-talking-to-gregory-again": [
+      {
+        "type": "call",
+        "branch": "cYUfze"
+      }
+    ],
+    "confession-talking-to-bethan-south-east-of-barbarian-village": [
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Hey, you found me! Nice work."
+      },
+      {
+        "player": "Yeah, it wasn't too difficult thankfully."
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Gosh I don't think I can do this."
+      },
+      {
+        "player": "No no you've got this. Go get 'em."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "I'm in the trees, they won't see it coming."
+      },
+      {
+        "player": "They can't see you anyway why would you hide?"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Because it's entertaining that's why."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has a follower",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You must pick up your follower before witnessing this.",
+            "id": "JGdF4o"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "yxczjO"
+      },
+      {
+        "type": "action",
+        "text": "A cutscene begins. Bethan is seen talking to Mikey.",
+        "id": "WXb3JE"
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Hiya, I wrote this poem for you to ask you to come with me to the pride march."
+      },
+      {
+        "type": "line",
+        "speaker": "Mikey",
+        "text": "Oh that's so sweet! Can you read it for me?"
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Of course."
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "Your beauty draws my eye,"
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "As the fish lured by the fly."
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "And ever since I saw you"
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "You've had me on the hook."
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "So now I sit myself"
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "On the riverbank and wait,"
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "For you to notice me,"
+      },
+      {
+        "type": "line",
+        "speaker": "Bethan",
+        "text": "And bite upon my bait."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Here we go!"
+      },
+      {
+        "type": "action",
+        "text": "Love shoots a cupid's arrow at Mikey. As it hits, both Bethan and Mikey blow each other a kiss.",
+        "id": "S_EzJp"
+      },
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Love",
+                "text": "Seeya in Lumby!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Love",
+                "text": "A max hit. Nice."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "O7m9l6"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "vfpiYe"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "UrhxtF"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The cutscene ends.",
+        "id": "tjV6Li"
+      },
+      {
+        "type": "condition",
+        "text": "If Bethan is not the last person the player visits:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "h7_NQn"
+          }
+        ],
+        "id": "3B6ta_"
+      },
+      {
+        "type": "condition",
+        "text": "If Bethan is the last person the player visits:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "2Abvdd"
+          }
+        ],
+        "id": "ccG9x4"
+      }
+    ],
+    "confession-talking-to-bethan-south-east-of-barbarian-village-talking-to-mikey": [
+      {
+        "type": "line",
+        "speaker": "Mikey",
+        "text": "There's something about hanging out near a river that's so peaceful."
+      }
+    ],
+    "confession-talking-to-bethan-south-east-of-barbarian-village-talking-to-bethan-again": [
+      {
+        "type": "call",
+        "branch": "cYUfze"
+      }
+    ],
+    "confession-talking-to-the-poets-in-the-blue-moon-inn-after-presenting-all-poems": [
+      {
+        "type": "line",
+        "speaker": "[NPC]",
+        "text": "Thanks for all of your help with the poems."
+      }
+    ],
+    "confession-talking-to-annie-after-presenting-all-poems": [
+      {
+        "type": "line",
+        "speaker": "Annie",
+        "text": "Looks like you did a nice job."
+      }
+    ],
+    "confession-talking-to-love-in-the-blue-moon-inn-after-presenting-all-poems": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "We did a good job there, come and meet me over by Gilbert, west of Gertrude's house, so we can debrief."
+      }
+    ],
+    "confession-talking-to-love-next-to-gilbert": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "So. A bit of a mixed bag there."
+      },
+      {
+        "player": "It's a shame Quinton couldn't overcome his own self- importance."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Well, 75 percent is more than a passing grade so we can't be too unhappy there."
+      },
+      {
+        "player": "I'd have been happy with 70 percent!"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Do you think he'll need me again in the future?"
+      },
+      {
+        "player": "If his attitude doesn't change I'd imagine not..."
+      },
+      {
+        "type": "line",
+        "speaker": "Gilbert",
+        "text": "So [player name], I hear you've been working hard to make sure Pride's as good as it can be this year?",
+        "speaker_ids": [
+          11658
+        ]
+      },
+      {
+        "player": "Only a little bit, they weren't the world's worst poets to start with. I just gave them a nudge."
+      },
+      {
+        "type": "line",
+        "speaker": "Gilbert",
+        "text": "A nudge that's brought a bit more colour to Gielinor.",
+        "speaker_ids": [
+          11658
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Don't forget you also freed me..."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Even if it was accidentally."
+      },
+      {
+        "player": "Look I can put you back if you really want me to?"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "No, no I'm good on that front thank you very much."
+      },
+      {
+        "type": "line",
+        "speaker": "Gilbert",
+        "text": "Did you happen to keep any of those poems? I'd love to read them if you have them.",
+        "speaker_ids": [
+          11658
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player is holding any of the poems:",
+        "steps": [
+          {
+            "player": "Yes, I have some of them here."
+          },
+          {
+            "type": "message",
+            "text": "You hand all the scrolls you have to Gilbert.",
+            "id": "YrrE_h"
+          }
+        ],
+        "id": "nDMCO3"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has none of the poems:",
+        "steps": [
+          {
+            "player": "Unfortunately I don't have any of them on me, I'm sure the poets will give you a copy though if you ask them."
+          },
+          {
+            "type": "line",
+            "speaker": "Gilbert",
+            "text": "That's a shame, I'll have to chase them down myself.",
+            "speaker_ids": [
+              11658
+            ]
+          }
+        ],
+        "id": "RxobEG"
+      },
+      {
+        "player": "Was there anything else you wanted me to do?"
+      },
+      {
+        "type": "line",
+        "speaker": "Gilbert",
+        "text": "No, I think that's everything for this year's pride.",
+        "speaker_ids": [
+          11658
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "I could do with a break, so that's appreciated."
+      },
+      {
+        "type": "line",
+        "speaker": "Gilbert",
+        "text": "Give me a moment and I'll give Love some rewards for you.",
+        "speaker_ids": [
+          11658
+        ]
+      },
+      {
+        "player": "So, about those rewards..."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Yes, Gilbert gave them to me to hang onto for you!"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has insufficient inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need [1-4] free inventory [slot/slots] to recieve your Pride event rewards.",
+            "styled": "You need <col=ff0000>[1-4]</col> free inventory [slot/slots] to recieve your Pride event rewards.",
+            "id": "2E6lnz"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "V3uguE"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Well, I hope it's not too long before I see you again!"
+      },
+      {
+        "type": "message",
+        "text": "You've completed the Pride event: The Perplexed Poets",
+        "id": "Q7TDGP"
+      }
+    ],
+    "confession-talking-to-love-before-getting-the-rewards": [
+      {
+        "player": "So, about those rewards..."
+      },
+      {
+        "type": "jump",
+        "id": "nu8wnh",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-4b4212ba88d2ae97"
+          }
+        ]
+      }
+    ],
+    "confession-talking-to-love-after-getting-the-rewards": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Well, I hope it's not too long before I see you again!"
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-816931c1a897a316": [
+      {
+        "player": "I think so."
+      },
+      {
+        "type": "line",
+        "speaker": "Tabbitha",
+        "text": "Alright, this is what I have so far."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You don't have enough space for this item, please free up at least one inventory slot.",
+            "id": "zpRzqp"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "0atPwH"
+      },
+      {
+        "type": "message",
+        "text": "Tabbitha hands you a copy of their poetry.",
+        "id": "aetHWi"
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-9b3f7152d789c6a4": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Rescue from strife",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Tabbitha",
+                "text": "Strife... It's not very me."
+              },
+              {
+                "player": "I should go and think a bit more about it."
+              },
+              {
+                "type": "end"
+              }
+            ]
+          },
+          {
+            "text": "Protect with my life",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Tabbitha",
+                "text": "Yes yes, I would lay my life down for someone!"
+              },
+              {
+                "type": "message",
+                "text": "The amateur poet completes their poem thanks to your help.",
+                "id": "Ib2ul7"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has helped all 4 poets:",
+                "steps": [
+                  {
+                    "type": "action",
+                    "text": "(Continues with Delivery dialogue.)",
+                    "id": "PLbqgm"
+                  }
+                ],
+                "id": "8Tc9iz"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has not yet helped all 4 poets:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Tabbitha",
+                    "text": "Thanks for all your help."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "5_F__D"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-213b17604ef98157": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Waterway",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Bethan",
+                "text": "No that's... Not really very me."
+              },
+              {
+                "player": "I should go and think a bit more about it."
+              },
+              {
+                "type": "end"
+              }
+            ]
+          },
+          {
+            "text": "Riverbank",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Bethan",
+                "text": "Yes, that's great!"
+              },
+              {
+                "type": "message",
+                "text": "The amateur poet completes their poem thanks to your help.",
+                "id": "rf9Ya7"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has helped all 4 poets:",
+                "steps": [
+                  {
+                    "type": "action",
+                    "text": "(Continues with Delivery dialogue.)",
+                    "id": "pFNmM1"
+                  }
+                ],
+                "id": "mDOWYg"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has not yet helped all 4 poets:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Bethan",
+                    "text": "Thanks for all your help."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "GioQ5E"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-0c7a64642bb30376": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Ground",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gregory",
+                "text": "It feels a little clunky, want to try again?"
+              },
+              {
+                "player": "I should go and think a bit more about it."
+              },
+              {
+                "type": "end"
+              }
+            ]
+          },
+          {
+            "text": "Soil",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gregory",
+                "text": "Hmmmm... In fresh soil I sow... that's perfect."
+              },
+              {
+                "type": "message",
+                "text": "The amateur poet completes their poem thanks to your help.",
+                "id": "1Yt98Z"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has helped all 4 poets:",
+                "steps": [
+                  {
+                    "type": "action",
+                    "text": "(Continues with Delivery dialogue.)",
+                    "id": "heJxfn"
+                  }
+                ],
+                "id": "svukFD"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has not yet helped all 4 poets:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Gregory",
+                    "text": "Thanks for all your help."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "zHs1bM"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-c8b607ca5623a202": [
+      {
+        "player": "Oh, no, I'm not in search of love. In fact, I've been helping others with their search today."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "So you're stealing my job then? Whilst I'm stuck in a prison of my own creation?"
+      },
+      {
+        "player": "Your own creation? No, no, I'm just trying to make myself useful."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Look Valentine's Day was... messy. Let's move on to the here and now shall we?"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Who have you been helping find love?"
+      },
+      {
+        "player": "You see those people over there? They're trying to woo people for the pride march. Their ability to do that has been... Suspect."
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Ooh, so it's our chance to meddle and bring them some success?"
+      },
+      {
+        "player": "That's certainly one way of putting it."
+      },
+      {
+        "player": "They want me to help them deliver their poems to their interests, maybe you could join me in that?"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Yes perhaps... Do you happen to know where those people are?"
+      },
+      {
+        "player": "Not yet, they wanted a moment to figure out how to tell me."
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-4b4212ba88d2ae97": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Yes, Gilbert gave them to me to hang onto for you!"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has insufficient inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need [1-4] free inventory [slot/slots] to recieve your Pride event rewards.",
+            "styled": "You need <col=ff0000>[1-4]</col> free inventory [slot/slots] to recieve your Pride event rewards.",
+            "id": "2E6lnz"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "V3uguE"
+      },
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Well, I hope it's not too long before I see you again!"
+      },
+      {
+        "type": "message",
+        "text": "You've completed the Pride event: The Perplexed Poets",
+        "id": "Q7TDGP"
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "O7m9l6": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Haha, good fight nerds."
+      }
+    ],
+    "vfpiYe": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "I hope they've got a big loot key."
+      }
+    ],
+    "UrhxtF": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "Welcome to the wilderness of Love."
+      }
+    ],
+    "h7_NQn": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "We've got more work to do, let's get a move on!"
+      }
+    ],
+    "2Abvdd": [
+      {
+        "type": "line",
+        "speaker": "Love",
+        "text": "I think that's everyone sorted, come see me over by Gilbert west of Gertrude's house to debrief."
+      }
+    ],
+    "cYUfze": [
+      {
+        "type": "line",
+        "speaker": "Gregory",
+        "text": "I'm very glad he wants to go to the march with me... I even think he liked my poem!"
+      }
+    ]
+  }
+}

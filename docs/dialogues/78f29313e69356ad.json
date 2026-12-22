@@ -153,7 +153,7 @@
                               {
                                 "type": "line",
                                 "speaker": "Timfraku",
-                                "text": "You ask too many questions. Now begone!",
+                                "text": "You ask too many questions! Now begone!",
                                 "speaker_ids": [
                                   4698
                                 ]
@@ -1603,6 +1603,13 @@
         "id": "-A0I8i"
       }
     ],
+    "talking-to-tiadeche-fishing-at-the-karambwan-fishing-spot-without-a-karambwan-vessel": [
+      {
+        "type": "message",
+        "text": "You need a Karambwan vessel to fish here.",
+        "id": "yZnW5T"
+      }
+    ],
     "talking-to-tamayu": [
       {
         "player": "Tamayu, first son of Timfraku!"
@@ -1823,6 +1830,7 @@
           },
           {
             "text": "I could slay the Shaikahan for you.",
+            "condition": "If the player hasn't slain the Shaikahan:",
             "steps": [
               {
                 "player": "I could slay the Shaikahan for you."
@@ -1838,7 +1846,29 @@
                   4706
                 ]
               }
-            ]
+            ],
+            "id": "2ljjJX"
+          },
+          {
+            "text": "I have already slain the Shaikahan!",
+            "condition": "If the player has slain the Shaikahan",
+            "steps": [
+              {
+                "player": "I have already slain the Shaikahan!"
+              },
+              {
+                "type": "line",
+                "speaker": "Tamayu",
+                "text": "That is but an illusion. I still feel his evil in the wind. I must kill the Shaikahan myself.",
+                "speaker_ids": [
+                  4703,
+                  4704,
+                  4705,
+                  4706
+                ]
+              }
+            ],
+            "id": "-Ltq_O"
           }
         ]
       }
@@ -1903,18 +1933,37 @@
           },
           {
             "text": "I could slay the Shaikahan for you.",
+            "condition": "If the player hasn't slain the Shaikahan:",
             "steps": [
               {
                 "type": "jump",
-                "id": "NwMKM4",
+                "id": "0r6BI6",
                 "steps": [
                   {
                     "type": "call",
-                    "branch": "jump-0279881a2ef77217"
+                    "branch": "jump-bba9944888b7223a"
                   }
                 ]
               }
-            ]
+            ],
+            "id": "6UrR9L"
+          },
+          {
+            "text": "I have already slain the Shaikahan!",
+            "condition": "If the player has slain the Shaikahan:",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "IC58_W",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-41cad187922fe3d6"
+                  }
+                ]
+              }
+            ],
+            "id": "iQ3lO7"
           }
         ]
       }
@@ -1922,7 +1971,7 @@
     "talking-to-tamayu-using-several-items-on-tamayu": [
       {
         "type": "condition",
-        "text": "If the player uses the stuffed monkey or monkey corpse on Tamayu before he kills the Shaikahan:",
+        "text": "If the player uses the stuffed monkey or monkey corpse on Tamayu before helping him with his hunt:",
         "steps": [
           {
             "type": "line",
@@ -1936,7 +1985,112 @@
             ]
           }
         ],
-        "id": "VCVA5S"
+        "id": "k3nu17"
+      },
+      {
+        "type": "condition",
+        "text": "If the player uses the monkey corpse on Tamayu after helping him (e.g. having given him a spear and an agility potion), even before he kills the Shaikahan:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Tamayu",
+            "text": "Let me guess - you want me to skin that monkey. Very well: I shall, since you have assisted me.",
+            "speaker_ids": [
+              4703,
+              4704,
+              4705,
+              4706
+            ]
+          },
+          {
+            "type": "message",
+            "text": "You hand over the monkey corpse to Tamayu.",
+            "id": "IovZxH"
+          },
+          {
+            "type": "action",
+            "text": "Tamayu skins the monkey.",
+            "id": "VR4cnH"
+          },
+          {
+            "type": "message",
+            "text": "Tamayu hands you some monkey skin and bones.",
+            "id": "6urGU4"
+          },
+          {
+            "type": "action",
+            "action": "receive",
+            "text": "Monkey skin and monkey bones",
+            "id": "Asufke"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "Nlbvib"
+      },
+      {
+        "type": "condition",
+        "text": "If the player uses the stuffed monkey on Tamayu after helping him:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Tamayu",
+            "text": "Let me guess - you want me to skin that monkey. Very well: I shall, since you have assisted me.",
+            "speaker_ids": [
+              4703,
+              4704,
+              4705,
+              4706
+            ]
+          },
+          {
+            "type": "message",
+            "text": "You hand over the stuffed monkey corpse to Tamayu.",
+            "id": "CU4-_l"
+          },
+          {
+            "type": "action",
+            "text": "Tamayu skins the monkey.",
+            "id": "6FTqNu"
+          },
+          {
+            "type": "message",
+            "text": "Tamayu hands you some monkey skin, seaweed and bones.",
+            "id": "ByvKXL"
+          },
+          {
+            "type": "action",
+            "action": "receive",
+            "text": "Monkey skin, seaweed and bones",
+            "id": "Zdvxr0"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "wse2Me"
+      },
+      {
+        "type": "condition",
+        "text": "If the player uses the monkey skin on Tamayu:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Tamayu",
+            "text": "It's monkey skin.",
+            "speaker_ids": [
+              4703,
+              4704,
+              4705,
+              4706
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "HwAiQh"
       },
       {
         "type": "condition",
@@ -2914,17 +3068,44 @@
                                 "player": "Which other young people come by here?"
                               },
                               {
-                                "type": "line",
-                                "speaker": "Lubufu",
-                                "text": "Hmm ... nobody I can recall right now.",
-                                "speaker_ids": [
-                                  4707
-                                ]
+                                "type": "condition",
+                                "text": "Unknown condition:",
+                                "steps": [
+                                  {
+                                    "type": "line",
+                                    "speaker": "Lubufu",
+                                    "text": "Hmm ... nobody I can recall right now.",
+                                    "speaker_ids": [
+                                      4707
+                                    ]
+                                  },
+                                  {
+                                    "type": "jump",
+                                    "reference": "previous",
+                                    "id": "B_FSj_"
+                                  }
+                                ],
+                                "id": "YLWR1-"
                               },
                               {
-                                "type": "jump",
-                                "reference": "previous",
-                                "id": "FGRrYn"
+                                "type": "condition",
+                                "text": "Unknown condition:",
+                                "steps": [
+                                  {
+                                    "type": "line",
+                                    "speaker": "Lubufu",
+                                    "text": "I remember talking to a [lad/lass] by the name of [other player name] a while ago...",
+                                    "speaker_ids": [
+                                      4707
+                                    ]
+                                  },
+                                  {
+                                    "type": "jump",
+                                    "reference": "previous",
+                                    "id": "zBqbKy"
+                                  }
+                                ],
+                                "id": "PbTQfX"
                               }
                             ]
                           },
@@ -4599,6 +4780,433 @@
         "id": "VXRd1B"
       }
     ],
+    "reaching-tinsay-attacking-monkeys-with-melee-attacks": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Oook! Oook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "dfkOnm"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook! Oook! Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "FKdt7C"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Oook! Oook! Oook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "tP8Tli"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Oook! Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "bDlaVH"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook! Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "83Zack"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 6",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook! Ah Ah Ah!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "uJktFy"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 7",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "Cii5gI"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 8",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "I won't say!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "LEYzq5"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 9",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ah Ah Ah! Ook! Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "dl8lYt"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 10",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Oook! Ook! Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "K1X6dl"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 11",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook! Oook! Oook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "MWuO62"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 12",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Joooogre bones! Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "JSkWyX"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 13",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "You can't catch me!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "y5h-qe"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 14",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook! Ah Ah Ah! Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "UUHdq4"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 15",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ah Ah Ah! Ah Ah Ah!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "l9_SBc"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 16",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook! Ook! Ah Ah AH!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "hlvrXe"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 17",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Oook! Ook! Oook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "BBrHrj"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 18",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Can't hit! Can't hit!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "iYe9SW"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 19",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook! Oook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "QPdh6T"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 20",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ah Ah Ah! Ook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "-uUJjK"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 21",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Monkey",
+                "text": "Ook! Ook! Oook!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  1038,
+                  2848
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The monkey deftly avoids your melee attack! You aren't going to score a hit in hand-to-hand combat.",
+                "id": "Yvfv1O"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "reaching-tinsay-talking-to-tinsay-again-with-his-second-request": [
       {
         "type": "line",
@@ -4843,9 +5451,68 @@
                     "player": "Uh ... I think I left it in my other trousers."
                   },
                   {
-                    "type": "jump",
-                    "reference": "previous",
-                    "id": "1gGV78"
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "How do I ...",
+                        "steps": [
+                          {
+                            "type": "choice",
+                            "options": [
+                              {
+                                "text": "... find seaweed?"
+                              },
+                              {
+                                "text": "... skin a monkey?",
+                                "steps": [
+                                  {
+                                    "player": "How do I skin a monkey?"
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Tinsay",
+                                    "text": "Look for the zip.",
+                                    "speaker_ids": [
+                                      4701,
+                                      4702
+                                    ]
+                                  },
+                                  {
+                                    "player": "I'm serious!"
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Tinsay",
+                                    "text": "Well find somebody who knows how. I certainly don't.",
+                                    "speaker_ids": [
+                                      4701,
+                                      4702
+                                    ]
+                                  },
+                                  {
+                                    "type": "jump",
+                                    "reference": "initial",
+                                    "id": "sPBZNh"
+                                  }
+                                ]
+                              },
+                              {
+                                "text": "... stuff a monkey with seaweed?"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Just how insane are you?"
+                      },
+                      {
+                        "text": "I've heard something about an accident."
+                      },
+                      {
+                        "text": "I'll be back later."
+                      }
+                    ]
                   }
                 ],
                 "id": "i6dLag"
@@ -5395,9 +6062,52 @@
             "type": "message",
             "text": "You heat the bones, but they don't look any different.",
             "id": "9lkLo-"
+          },
+          {
+            "type": "end"
           }
         ],
         "id": "DeyjKU"
+      },
+      {
+        "type": "condition",
+        "text": "If the player uses marinated Jogre bones on a fire:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "The jogre bones are already marinated!They don't need any more cooking.",
+            "id": "-s16gR"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "j_VOIX"
+      },
+      {
+        "type": "condition",
+        "text": "If the player uses raw Karambwanji paste on a fire:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You can't cook that.",
+            "id": "Tbu-6y"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "wralRM"
+      },
+      {
+        "type": "condition",
+        "text": "If the player uses a raw or poorly cooked Karambwan on a spear:",
+        "steps": [
+          {
+            "player": "This blasted Karambwan just falls off the spear! My life is becoming such a grind..."
+          }
+        ],
+        "id": "GwNyuP"
       }
     ],
     "making-the-burnt-marinated-jogre-bones-cooked-karambwanji": [
@@ -6081,28 +6791,7 @@
       {
         "type": "line",
         "speaker": "Tiadeche",
-        "text": "I wish to reward you in return for helping me.",
-        "speaker_ids": [
-          4699,
-          4700
-        ]
-      },
-      {
-        "type": "line",
-        "speaker": "Tiadeche",
-        "text": "I have been attempting to cook the Karambwan. As we all know, they are poisonous if not cooked properly.",
-        "speaker_ids": [
-          4699,
-          4700
-        ]
-      },
-      {
-        "player": "Yes. It's how I, or rather Tamayu, killed the Shaikahan."
-      },
-      {
-        "type": "line",
-        "speaker": "Tiadeche",
-        "text": "Indeed. I have determined precisely how long to cook them for so that they are edible.",
+        "text": "I wish to reward you for helping me. Thanks to you, Lubufu's Karambwan monopoly is over. If you ever need some, come to me, not the store in Brimhaven.",
         "speaker_ids": [
           4699,
           4700
@@ -6114,23 +6803,9 @@
         "id": "B1PNYN"
       },
       {
-        "type": "message",
-        "text": "You gain knowledge of how to properly cook Karambwan.",
-        "id": "OGt54i"
-      },
-      {
         "type": "action",
         "text": "The player gains 5,000 Fishing experience.",
         "id": "C5UYJa"
-      },
-      {
-        "type": "line",
-        "speaker": "Tiadeche",
-        "text": "Thanks to you, Lubufu's Karambwan monopoly is over. If you ever need some, then come to me and not the store in Brimhaven.",
-        "speaker_ids": [
-          4699,
-          4700
-        ]
       },
       {
         "player": "Thanks."
@@ -6190,7 +6865,7 @@
       {
         "type": "line",
         "speaker": "Tinsay",
-        "text": "Braaar! Your meals are truly excellent, Bwana ...",
+        "text": "Braaar! Your meals are truly excellent, Bwana...",
         "speaker_ids": [
           4701,
           4702
@@ -6202,19 +6877,19 @@
       {
         "type": "line",
         "speaker": "Tinsay",
-        "text": "... but there are some areas which could use some ... improvement.",
+        "text": "... but as a cook, you clearly have much to learn! Now, I have been attempting to cook the Karambwan. As we all know, they are poisonous if not cooked properly.",
         "speaker_ids": [
           4701,
           4702
         ]
       },
       {
-        "player": "Such as?"
+        "player": "Yes. It's how I, or rather Tamayu, killed the Shaikahan."
       },
       {
         "type": "line",
         "speaker": "Tinsay",
-        "text": "Let me show you.",
+        "text": "Indeed. I have determined precisely how to cook them for so that they become edible. I finally got around to repairing that statue too!",
         "speaker_ids": [
           4701,
           4702
@@ -6222,8 +6897,8 @@
       },
       {
         "type": "message",
-        "text": "Tinsay trains you in cooking technique.",
-        "id": "D8g07Z"
+        "text": "Tinsay trains you in cooking technique.You learn how to cook Karambwan properly.",
+        "id": "sARRpi"
       },
       {
         "type": "action",
@@ -6231,19 +6906,16 @@
         "id": "7ImFQ8"
       },
       {
-        "player": "Thanks."
-      },
-      {
         "type": "line",
         "speaker": "Tinsay",
-        "text": "Oh, and before you go: I finally got around to repairing that statue. You might want to take a look. ... Jogre bones!",
+        "text": "Oh, and before you go... Jogre bones!",
         "speaker_ids": [
           4701,
           4702
         ]
       },
       {
-        "player": "Ok..."
+        "player": "Okay..."
       }
     ],
     "post-quest-dialogue-with-the-brothers-subsequent-dialogue-with-tinsay": [
@@ -6471,7 +7143,7 @@
                       {
                         "type": "line",
                         "speaker": "Timfraku",
-                        "text": "You ask too many questions. Now begone!",
+                        "text": "You ask too many questions! Now begone!",
                         "speaker_ids": [
                           4698
                         ]
@@ -7057,7 +7729,7 @@
         ]
       }
     ],
-    "jump-0279881a2ef77217": [
+    "jump-bba9944888b7223a": [
       {
         "player": "I could slay the Shaikahan for you."
       },
@@ -7065,6 +7737,25 @@
         "type": "line",
         "speaker": "Tamayu",
         "text": "You offer to kill the beast for me? Stop this nonsense, lest I kill you first. It is I who must avenge the death of my kin.",
+        "speaker_ids": [
+          4703,
+          4704,
+          4705,
+          4706
+        ]
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-41cad187922fe3d6": [
+      {
+        "player": "I have already slain the Shaikahan!"
+      },
+      {
+        "type": "line",
+        "speaker": "Tamayu",
+        "text": "That is but an illusion. I still feel his evil in the wind. I must kill the Shaikahan myself.",
         "speaker_ids": [
           4703,
           4704,

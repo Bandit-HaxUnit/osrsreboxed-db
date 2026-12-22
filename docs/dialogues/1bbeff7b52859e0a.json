@@ -1,0 +1,173 @@
+{
+  "branches": {
+    "jump-bf9e7322f4a6f2dd": [
+      {
+        "player": "Do you know how many lizardmen I've killed?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player hasn't killed any lizardmen",
+        "steps": [
+          {
+            "npc": "We haven't seen you kill any lizardmen yet."
+          }
+        ],
+        "id": "6qm7TL"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has killed lizardmen",
+        "steps": [
+          {
+            "npc": "The Shayzien records say you've killed [number] lizardmen since they began tracking your kills. [number] were lizardman shamans."
+          }
+        ],
+        "id": "gj4Iai"
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-e9d6f5a1b5af45db": [
+      {
+        "player": "I'll leave you to it."
+      },
+      {
+        "type": "end"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "random",
+      "options": [
+        {
+          "text": "Dialogue 1",
+          "steps": [
+            {
+              "npc": "I don't understand why the Captain is always happy."
+            },
+            {
+              "type": "jump",
+              "reference": "continue",
+              "id": "wWVDHC"
+            }
+          ]
+        },
+        {
+          "text": "Dialogue 2",
+          "steps": [
+            {
+              "npc": "I hope we get to leave this place soon."
+            },
+            {
+              "type": "jump",
+              "reference": "continue",
+              "id": "KXMXOR"
+            }
+          ]
+        },
+        {
+          "text": "Dialogue 3",
+          "steps": [
+            {
+              "npc": "I'm hungry..."
+            },
+            {
+              "type": "jump",
+              "reference": "continue",
+              "id": "W80Phv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Why are you here?",
+          "steps": [
+            {
+              "player": "Why are you here?"
+            },
+            {
+              "npc": "The Captain led us here to wipe out the lizardmen. He knows we haven't got the forces to finish them off, but he's too proud to retreat without finishing the mission."
+            },
+            {
+              "type": "choice",
+              "options": [
+                {
+                  "text": "Do you know how many lizardmen I've killed?",
+                  "steps": [
+                    {
+                      "type": "jump",
+                      "id": "a7m4Ud",
+                      "steps": [
+                        {
+                          "type": "call",
+                          "branch": "jump-bf9e7322f4a6f2dd"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "text": "I'll leave you to it.",
+                  "steps": [
+                    {
+                      "type": "jump",
+                      "id": "V_-L71",
+                      "steps": [
+                        {
+                          "type": "call",
+                          "branch": "jump-e9d6f5a1b5af45db"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Do you know how many lizardmen I've killed?",
+          "steps": [
+            {
+              "player": "Do you know how many lizardmen I've killed?"
+            },
+            {
+              "type": "condition",
+              "text": "If the player hasn't killed any lizardmen",
+              "steps": [
+                {
+                  "npc": "We haven't seen you kill any lizardmen yet."
+                }
+              ],
+              "id": "6qm7TL"
+            },
+            {
+              "type": "condition",
+              "text": "If the player has killed lizardmen",
+              "steps": [
+                {
+                  "npc": "The Shayzien records say you've killed [number] lizardmen since they began tracking your kills. [number] were lizardman shamans."
+                }
+              ],
+              "id": "gj4Iai"
+            }
+          ]
+        },
+        {
+          "text": "I'll leave you to it.",
+          "steps": [
+            {
+              "player": "I'll leave you to it."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -86,75 +86,201 @@
         "id": "K0J5R_"
       }
     ],
-    "historical-standard-dialogue": [
+    "historical-initial-dialogue-standard": [
       {
-        "npc": "Ah so you are there master. I'm so glad you summoned me. Please take this lamp, and make your wish!"
+        "npc": "Greetings, [Master/Mistress] [player name]!",
+        "presentation": "overhead"
       },
       {
         "type": "action",
-        "text": "Player receives a lamp.",
-        "action": "receive",
-        "action_source": "text",
-        "id": "TRzamJ"
-      }
-    ],
-    "historical-if-the-genie-is-summoned-by-another-player": [
-      {
-        "npc": "Sorry, but I'm trying to talk to [player name]. However he appears to be ignoring me..."
-      }
-    ],
-    "historical-overhead-dialogue": [
-      {
-        "type": "condition",
-        "text": "Upon spawning in for the player:",
-        "steps": [
-          {
-            "npc": "Greetings, Master [player name]!",
-            "presentation": "overhead"
-          }
-        ],
-        "id": "1NyHsS"
+        "text": "The Genie performs a wave emote.",
+        "id": "eEewWP"
       },
       {
-        "type": "condition",
-        "text": "While waiting for a response by the player:",
-        "steps": [
-          {
-            "npc": "Ehem... Master [player name]?",
-            "presentation": "overhead"
-          },
-          {
-            "npc": "Are you there, Master [player name]?",
-            "presentation": "overhead"
-          },
-          {
-            "npc": "You shouldn't ignore a Genie master [player name]?",
-            "presentation": "overhead"
-          },
-          {
-            "npc": "No one ignores me!",
-            "presentation": "overhead"
-          }
-        ],
-        "id": "7GESZy"
+        "npc": "Ehem... [Master/Mistress] [player name]?",
+        "presentation": "overhead"
       },
       {
         "type": "action",
-        "text": "The Genie teleports the player.",
+        "text": "The Genie performs a think emote.",
+        "id": "Wgwh7l"
+      },
+      {
+        "npc": "Are you there, [Master/Mistress] [player name]?",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The Genie performs an angry emote.",
+        "id": "bnBVmF"
+      },
+      {
+        "npc": "You shouldn't ignore a genie, [Master/Mistress] [player name]?",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The Genie casts a teleporting animation.",
+        "id": "PvmVeN"
+      },
+      {
+        "npc": "No one ignores me!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The player is teleported to one of the failure locations.",
         "action": "teleport",
         "action_source": "text",
-        "id": "tY7lSZ"
+        "id": "7tpm6w"
+      }
+    ],
+    "historical-initial-dialogue-underwater-and-standard-before-2006": [
+      {
+        "npc": "Greetings [master/mistress] [player name]!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The Genie performs a wave emote.",
+        "id": "QCSrGX"
+      },
+      {
+        "npc": "ehem... [master/mistress] [player name]?",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The Genie performs a think emote.",
+        "id": "S43jGS"
+      },
+      {
+        "npc": "Are you there [master/mistress] [player name]?",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The Genie performs an angry emote.",
+        "id": "NBeoZq"
+      },
+      {
+        "npc": "You shouldn't ignore a Genie [master/mistress] [player name]?",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The Genie casts a teleporting animation.",
+        "id": "495Qes"
+      },
+      {
+        "npc": "No-one ignores me!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The player is teleported to one of the failure locations.",
+        "action": "teleport",
+        "action_source": "text",
+        "id": "HJOOGB"
+      }
+    ],
+    "historical-standard-dialogue": [
+      {
+        "npc": "Ah, so you are there [master/mistress]. I'm so glad you summoned me. Please take this lamp and make your wish!"
+      },
+      {
+        "type": "action",
+        "text": "The player receives a lamp.",
+        "action": "receive",
+        "action_source": "text",
+        "id": "naCv6i"
+      },
+      {
+        "type": "action",
+        "text": "The Genie performs a wave emote and disappears.",
+        "id": "CDY5f2"
+      }
+    ],
+    "historical-talking-to-him-again-after-receiving-a-gift": [
+      {
+        "type": "condition",
+        "text": "Standard:",
+        "steps": [
+          {
+            "npc": "I hope you're happy with your wish. I must be leaving now, though."
+          }
+        ],
+        "id": "cPCbU-"
       },
       {
         "type": "condition",
-        "text": "If the player has disappeared:",
+        "text": "Underwater and standard before 2006:",
         "steps": [
           {
-            "npc": "I lose more masters that way.",
-            "presentation": "overhead"
+            "npc": "I hope you're happy with your wish. I must be leaving now though."
           }
         ],
-        "id": "uhmWwo"
+        "id": "2qe4p_"
+      },
+      {
+        "type": "action",
+        "text": "The Genie performs a wave emote and disappears.",
+        "id": "Yl7Ifb"
+      }
+    ],
+    "historical-talking-to-another-player-s-genie": [
+      {
+        "type": "condition",
+        "text": "Standard:",
+        "steps": [
+          {
+            "npc": "Sorry, but I'm trying to talk to [player name]. However, [he/she] appears to be ignoring me..."
+          }
+        ],
+        "id": "mIEwyW"
+      },
+      {
+        "type": "condition",
+        "text": "Underwater and standard before 2006:",
+        "steps": [
+          {
+            "npc": "Sorry, but I'm trying to talk to [player name]. However [he/she] appears to be ignoring me..."
+          }
+        ],
+        "id": "hxCwLD"
+      }
+    ],
+    "historical-talking-to-another-player-s-genie-player-has-logged-out": [
+      {
+        "type": "condition",
+        "text": "Standard:",
+        "steps": [
+          {
+            "npc": "Sorry, but I'm trying to talk to another player. However, they appear to be ignoring me..."
+          }
+        ],
+        "id": "f0OMZZ"
+      },
+      {
+        "type": "condition",
+        "text": "Underwater and standard before 2006:",
+        "steps": [
+          {
+            "npc": "Sorry, but I'm trying to talk to another player. However they appear to be ignoring me..."
+          }
+        ],
+        "id": "jQrVUy"
+      }
+    ],
+    "historical-player-has-disappeared": [
+      {
+        "type": "action",
+        "text": "The Genie performs a cry emote.",
+        "id": "9bxfIH"
+      },
+      {
+        "npc": "I lose more masters that way.",
+        "presentation": "overhead"
       }
     ]
   }

@@ -3,429 +3,162 @@
   "variants": {
     "standard-dialogue": [
       {
-        "npc": "Ahahahaha! I am Count Check, the renowned security expert. Would you like me to check your account to see if it is secure?"
+        "npc": "Ahahahaha! I am Count Check, the renowned expert on checking! Tell me... do you wish to be... checked?"
       },
       {
         "type": "choice",
         "options": [
           {
-            "text": "Check my account, Count Check!",
+            "text": "Yes please.",
             "steps": [
               {
-                "player": "Check my account, Count Check!"
+                "player": "Yes please."
               },
               {
-                "type": "condition",
-                "text": "If the player's account has a Bank PIN and is attached to a Jagex Account:",
-                "steps": [
-                  {
-                    "npc": "You have a Jagex Account, and you have set a Bank PIN, so you pass my checks! As you've passed my check for the first time, I award you a prize."
-                  },
-                  {
-                    "type": "action",
-                    "action": "receive",
-                    "text": "lamp",
-                    "id": "7ZjkFt"
-                  },
-                  {
-                    "type": "jump",
-                    "reference": "previous",
-                    "id": "DnPNl4"
-                  }
-                ],
-                "id": "5sFIt3"
+                "npc": "Then let us begin..."
               },
               {
-                "type": "condition",
-                "text": "If the player's account has a Bank PIN and is attached to a Jagex Account, but has already received the lamp:",
-                "steps": [
-                  {
-                    "npc": "You have a Jagex Account, and you have set a Bank PIN, so you pass my checks! As you've passed my check before, there's no prize now."
-                  },
-                  {
-                    "type": "jump",
-                    "reference": "previous",
-                    "id": "8767CH"
-                  }
-                ],
-                "id": "t9qsoX"
+                "npc": "Wonderful! You have passed my checks!"
               },
               {
-                "type": "condition",
-                "text": "If the player's account has a Bank PIN, but is not attached to a Jagex Account:",
-                "steps": [
-                  {
-                    "npc": "You do not have a Jagex Account, so you fail my checks! You should upgrade before we meet again."
-                  },
-                  {
-                    "type": "end"
-                  }
-                ],
-                "id": "HsOZhj"
-              },
-              {
-                "type": "condition",
-                "text": "If the player's account does not have a Bank PIN and is not attached to a Jagex Account:",
-                "steps": [
-                  {
-                    "npc": "You do not have a Jagex Account, nor a Bank PIN, so so you fail my checks! Please upgrade before we meet again."
-                  }
-                ],
-                "id": "bjPnM0"
-              }
-            ]
-          },
-          {
-            "text": "Can you give me any advice?",
-            "steps": [
-              {
-                "player": "Can you give me any advice?"
-              },
-              {
-                "npc": "I can! Count with the Count as I count the steps to securing your account:"
-              },
-              {
-                "npc": "ONE... unique password!"
-              },
-              {
-                "npc": "Never use the same password for different accounts, or on different websites. If it got leaked, all of your accounts would become vulnerable at once!"
-              },
-              {
-                "npc": "TWO... step verification for your email account!"
-              },
-              {
-                "npc": "Good email providers let you set up two-step verification, maybe by generating security codes on a second device, or by sending codes to your phone. Make sure you've enabled this."
-              },
-              {
-                "type": "condition",
-                "text": "If the player's account is attached to a Jagex Account:",
-                "steps": [
-                  {
-                    "npc": "THREE... Um... Use a Jagex Account. I can see you already do this."
-                  },
-                  {
-                    "type": "choice",
-                    "options": [
-                      {
-                        "text": "Carry on.",
-                        "steps": [
-                          {
-                            "player": "Carry on."
-                          },
-                          {
-                            "type": "jump",
-                            "reference": "continue",
-                            "id": "cgYhKI"
-                          }
-                        ]
-                      },
-                      {
-                        "text": "What's that got to do with THREE?",
-                        "steps": [
-                          {
-                            "player": "What's that got to do with THREE?"
-                          },
-                          {
-                            "npc": "Look, I'd got something for ONE, TWO and FOUR, and I like counting, okay? Don't interrupt my flow!"
-                          },
-                          {
-                            "player": "..."
-                          },
-                          {
-                            "type": "jump",
-                            "reference": "continue",
-                            "id": "vw6g83"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "id": "cuyiDC"
-              },
-              {
-                "type": "condition",
-                "text": "If the player's account is not attached to a Jagex Account:",
-                "steps": [
-                  {
-                    "npc": "THREE... Um... Use a Jagex Account."
-                  },
-                  {
-                    "npc": "Visit the RuneScape website and log in to update your Account settings."
-                  },
-                  {
-                    "type": "choice",
-                    "options": [
-                      {
-                        "text": "Carry on.",
-                        "steps": [
-                          {
-                            "type": "jump",
-                            "id": "BldZU-",
-                            "steps": [
-                              {
-                                "type": "call",
-                                "branch": "jump-a8ea9582181a3867"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "text": "What's that got to do with THREE?",
-                        "steps": [
-                          {
-                            "type": "jump",
-                            "id": "jiQPFj",
-                            "steps": [
-                              {
-                                "type": "call",
-                                "branch": "jump-d2b854fdc539944c"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "id": "ula2z3"
-              },
-              {
-                "type": "condition",
-                "text": "If the player has set up a bank PIN:",
-                "steps": [
-                  {
-                    "npc": "FOUR... digit Bank PIN! I can see you have set one."
-                  },
-                  {
-                    "type": "jump",
-                    "reference": "continue",
-                    "id": "zNOJ6e"
-                  }
-                ],
-                "id": "lpZ5HM"
-              },
-              {
-                "type": "condition",
-                "text": "If the player has not set up a bank PIN:",
-                "steps": [
-                  {
-                    "npc": "FOUR... digit Bank PIN!"
-                  },
-                  {
-                    "npc": "Next time you visit a bank, talk to a banker and ask to check your PIN settings."
-                  },
-                  {
-                    "type": "jump",
-                    "reference": "continue",
-                    "id": "4ww2HV"
-                  }
-                ],
-                "id": "cxAK5F"
-              },
-              {
-                "type": "condition",
-                "text": "If the player is an Ultimate Ironman:",
-                "steps": [
-                  {
-                    "npc": "FOUR... digit Bank PIN! I can see you do not use banks, by the way."
-                  },
-                  {
-                    "type": "unavailable",
-                    "id": "g_8UFy"
-                  }
-                ],
-                "id": "7M6q42"
-              },
-              {
-                "npc": "Muhahahahhaa! Such fun it is to count!"
-              },
-              {
-                "type": "action",
-                "text": "Lightning strikes the Count's square.",
-                "id": "scwB1y"
-              },
-              {
-                "type": "jump",
-                "reference": "previous",
-                "id": "FqN-Ou"
-              }
-            ]
-          },
-          {
-            "text": "Where can I learn more about security?",
-            "steps": [
-              {
-                "player": "Where can I learn more about security?"
-              },
-              {
-                "type": "condition",
-                "text": "If the player has not visited the Stronghold of Security:",
-                "steps": [
-                  {
-                    "npc": "The Stronghold of Security, in Barbarian Village. I see you have not visited it. Would you like to? I can send you straight there - but only once."
-                  },
-                  {
-                    "type": "choice",
-                    "prompt": "Teleport to the Stronghold of Security?",
-                    "options": [
-                      {
-                        "text": "Yes",
-                        "steps": [
-                          {
-                            "type": "action",
-                            "text": "The player is teleported to the entrance of the Stronghold of Security.",
-                            "action": "teleport",
-                            "action_source": "text",
-                            "id": "OkOwlH"
-                          },
-                          {
-                            "type": "end"
-                          }
-                        ]
-                      },
-                      {
-                        "text": "No",
-                        "steps": [
-                          {
-                            "npc": "So may I check your account for you?"
-                          },
-                          {
-                            "type": "jump",
-                            "reference": "initial",
-                            "id": "BNxHWI"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "id": "0rc7mi"
-              },
-              {
-                "type": "condition",
-                "text": "If the player has visited the Stronghold of Security:",
-                "steps": [
-                  {
-                    "npc": "The Stronghold of Security, in Barbarian Village. There is much to learn there. But while you are here, may I check your account for you?"
-                  },
-                  {
-                    "type": "jump",
-                    "reference": "previous",
-                    "id": "Ywuc8B"
-                  }
-                ],
-                "id": "R40Jh7"
-              }
-            ]
-          },
-          {
-            "text": "Who are you?",
-            "steps": [
-              {
-                "player": "Who are you?"
-              },
-              {
-                "npc": "As you may see, I am a vampyre, from Morytania. I left there when I heard the terrible news and now I choose to spend my days warning others of the perils that lay in wait for them."
-              },
-              {
-                "player": "The perils?"
-              },
-              {
-                "npc": "Yes, be warned! The travellers of these lands face danger from outside. Accounts can be stolen, and when that happens one can lose everything one has worked for."
-              },
-              {
-                "npc": "I've left my vampyric ways behind me, and now I spend my days letting everyone know of this terrible danger."
-              },
-              {
-                "npc": "In return for my dedication, I have been blessed with the ability to check if adventurers are ready to defend themselves against these account thieves."
+                "type": "message",
+                "text": "You have a Jagex Account, and you have set a Bank PIN, so you pass Count Check's checks!",
+                "id": "hT0zJ8"
               },
               {
                 "type": "choice",
                 "options": [
                   {
+                    "text": "Sorry, but who are you?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "B56Bef",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-5cbebc79d1054979"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Do you do anything else apart from checking?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "3-myEJ",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-8801e0dac79b4270"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'd best be off.",
+                    "steps": [
+                      {
+                        "player": "I'd best be off."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Sorry, but who are you?",
+            "steps": [
+              {
+                "player": "Sorry, but who are you?"
+              },
+              {
+                "npc": "Like I said, I am Count Check. I am a vampyre, from Morytania. I left there when I heard the terrible news and now I choose to spend my days warning others of the perils that lay in wait for them."
+              },
+              {
+                "player": "The perils?"
+              },
+              {
+                "npc": "Yes, be warned! The travellers of these lands face danger! I've left my vampyric ways behind me, and now I spend my days letting everyone know of this!"
+              },
+              {
+                "player": "Okay..."
+              },
+              {
+                "npc": "Now, would you like to be checked?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Yes please.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "3Swyoh",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-43506cc235a53618"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
                     "text": "If you're a vampyre, how did you cross the Salve?",
-                    "condition": "If the player has completed Priest in Peril:",
                     "steps": [
                       {
                         "player": "If you're a vampyre, how did you cross the Salve?"
                       },
                       {
-                        "npc": "What do you mean? 'If' I am a vampyre? Of course I am a vampyre! See my pale complexion, my teeth, my outfit - how could anyone doubt I am a true vampyre?"
+                        "npc": "What do you mean? 'If' I am a vampyre? Of course I am a vampyre! See my pale complexion, my teeth, my outfit... How could anyone doubt I am a true vampyre?"
                       },
                       {
                         "npc": "I used to stalk the night drinking blood like vampyres do, and I am certainly not just a role-playing enthusiast in a costume! Never question that!"
                       },
                       {
-                        "player": "Right."
+                        "player": "Right..."
                       },
                       {
-                        "npc": "So may I check your account for you?"
+                        "npc": "So, would you like to be checked?"
                       },
                       {
                         "type": "jump",
-                        "reference": "previous",
-                        "id": "e6djSi"
+                        "reference": "other",
+                        "id": "U9vb5M"
                       }
-                    ],
-                    "id": "feZf0u"
+                    ]
                   },
                   {
-                    "text": "Check my account, Count Check!",
+                    "text": "Do you do anything else apart from checking?",
                     "steps": [
                       {
                         "type": "jump",
-                        "id": "ARcYi3",
+                        "id": "MkqELw",
                         "steps": [
                           {
                             "type": "call",
-                            "branch": "jump-0eea5ea1eddc9ef2"
+                            "branch": "jump-8801e0dac79b4270"
                           }
                         ]
                       }
                     ]
                   },
                   {
-                    "text": "Can you give me any advice?",
+                    "text": "Maybe another time.",
                     "steps": [
                       {
                         "type": "jump",
-                        "id": "ns38su",
+                        "id": "OSvv0J",
                         "steps": [
                           {
                             "type": "call",
-                            "branch": "jump-5f37500894d69cf4"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Where can I learn more about security?",
-                    "steps": [
-                      {
-                        "type": "jump",
-                        "id": "z0KdoD",
-                        "steps": [
-                          {
-                            "type": "call",
-                            "branch": "jump-fb70986973d56046"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "I'll see you another time.",
-                    "steps": [
-                      {
-                        "type": "jump",
-                        "id": "QXtKwy",
-                        "steps": [
-                          {
-                            "type": "call",
-                            "branch": "jump-0f0737af133331cf"
+                            "branch": "jump-69ea7f713b3e9ca7"
                           }
                         ]
                       }
@@ -436,10 +169,80 @@
             ]
           },
           {
-            "text": "I'll see you another time.",
+            "text": "Do you do anything else apart from checking?",
             "steps": [
               {
-                "player": "I'll see you another time."
+                "player": "Do you do anything else apart from checking?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player hasn't been teleported to Barbarian Village by him before:",
+                "steps": [
+                  {
+                    "npc": "Well, I can offer you a teleport to Barbarian Village. It is a fine place to be checked! However, I can only do this once!"
+                  },
+                  {
+                    "type": "choice",
+                    "prompt": "Teleport to Barbarian Village?",
+                    "options": [
+                      {
+                        "text": "Yes.",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "text": "The player is teleported.",
+                            "action": "teleport",
+                            "action_source": "text",
+                            "id": "4cY9XO"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No.",
+                        "steps": [
+                          {
+                            "player": "No thanks."
+                          },
+                          {
+                            "npc": "Oh... Well, would you like to be checked instead?"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "other",
+                            "id": "dTkogk"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "9zdtPE"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a main game world or has already been teleported by him:",
+                "steps": [
+                  {
+                    "npc": "No!"
+                  },
+                  {
+                    "npc": "Now, would you like to be checked?"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "XRedAD"
+                  }
+                ],
+                "id": "KHMyIO"
+              }
+            ]
+          },
+          {
+            "text": "I'd best be off.",
+            "steps": [
+              {
+                "player": "Maybe another time."
               }
             ]
           }
@@ -452,7 +255,12 @@
         "text": "If the player has a Jagex Account and a bank PIN:",
         "steps": [
           {
-            "npc": "Ahahahaha! I, Count Check, have checked your account. You have a Jagex Account, and you have set a Bank PIN, so you pass my checks! Enjoy your prize."
+            "npc": "Ahahahaha! I, Count Check, have checked you! Enjoy your prize!"
+          },
+          {
+            "type": "message",
+            "text": "You have a Jagex Account, and you have set a Bank PIN, so you pass Count Check's checks!",
+            "id": "6mMmkS"
           },
           {
             "type": "end"
@@ -579,7 +387,453 @@
         "id": "Q1FeGq"
       }
     ],
-    "historical-dialogue": [
+    "historical-post-jagex-account-dialogue": [
+      {
+        "npc": "Ahahahaha! I am Count Check, the renowned security expert. Would you like me to check your account to see if it is secure?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Check my account, Count Check!",
+            "steps": [
+              {
+                "player": "Check my account, Count Check!"
+              },
+              {
+                "type": "condition",
+                "text": "If the player's account has a Bank PIN and is attached to a Jagex Account:",
+                "steps": [
+                  {
+                    "npc": "You have a Jagex Account, and you have set a Bank PIN, so you pass my checks! As you've passed my check for the first time, I award you a prize."
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "lamp",
+                    "id": "57CiRo"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "previous",
+                    "id": "EnvIID"
+                  }
+                ],
+                "id": "xKE6SI"
+              },
+              {
+                "type": "condition",
+                "text": "If the player's account has a Bank PIN and is attached to a Jagex Account, but has already received the lamp:",
+                "steps": [
+                  {
+                    "npc": "You have a Jagex Account, and you have set a Bank PIN, so you pass my checks! As you've passed my check before, there's no prize now."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "previous",
+                    "id": "GJXW2d"
+                  }
+                ],
+                "id": "nmd9NB"
+              },
+              {
+                "type": "condition",
+                "text": "If the player's account has a Bank PIN, but is not attached to a Jagex Account:",
+                "steps": [
+                  {
+                    "npc": "You do not have a Jagex Account, so you fail my checks! You should upgrade before we meet again."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "RVICf-"
+              },
+              {
+                "type": "condition",
+                "text": "If the player's account does not have a Bank PIN and is not attached to a Jagex Account:",
+                "steps": [
+                  {
+                    "npc": "You do not have a Jagex Account, nor a Bank PIN, so so you fail my checks! Please upgrade before we meet again."
+                  }
+                ],
+                "id": "m1FbUi"
+              }
+            ]
+          },
+          {
+            "text": "Can you give me any advice?",
+            "steps": [
+              {
+                "player": "Can you give me any advice?"
+              },
+              {
+                "npc": "I can! Count with the Count as I count the steps to securing your account:"
+              },
+              {
+                "npc": "ONE... unique password!"
+              },
+              {
+                "npc": "Never use the same password for different accounts, or on different websites. If it got leaked, all of your accounts would become vulnerable at once!"
+              },
+              {
+                "npc": "TWO... step verification for your email account!"
+              },
+              {
+                "npc": "Good email providers let you set up two-step verification, maybe by generating security codes on a second device, or by sending codes to your phone. Make sure you've enabled this."
+              },
+              {
+                "type": "condition",
+                "text": "If the player's account is attached to a Jagex Account:",
+                "steps": [
+                  {
+                    "npc": "THREE... Um... Use a Jagex Account. I can see you already do this."
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Carry on.",
+                        "steps": [
+                          {
+                            "player": "Carry on."
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "continue",
+                            "id": "WmapH8"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "What's that got to do with THREE?",
+                        "steps": [
+                          {
+                            "player": "What's that got to do with THREE?"
+                          },
+                          {
+                            "npc": "Look, I'd got something for ONE, TWO and FOUR, and I like counting, okay? Don't interrupt my flow!"
+                          },
+                          {
+                            "player": "..."
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "continue",
+                            "id": "nfQaW5"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "CdEmC1"
+              },
+              {
+                "type": "condition",
+                "text": "If the player's account is not attached to a Jagex Account:",
+                "steps": [
+                  {
+                    "npc": "THREE... Um... Use a Jagex Account."
+                  },
+                  {
+                    "npc": "Visit the RuneScape website and log in to update your Account settings."
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Carry on.",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "id": "mhqAzi",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "jump-163918ef270343e1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "text": "What's that got to do with THREE?",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "id": "WNi4JK",
+                            "steps": [
+                              {
+                                "type": "call",
+                                "branch": "jump-f74774b49162a15c"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "S5gTxl"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has set up a bank PIN:",
+                "steps": [
+                  {
+                    "npc": "FOUR... digit Bank PIN! I can see you have set one."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "VHH2_z"
+                  }
+                ],
+                "id": "1O3CtU"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has not set up a bank PIN:",
+                "steps": [
+                  {
+                    "npc": "FOUR... digit Bank PIN!"
+                  },
+                  {
+                    "npc": "Next time you visit a bank, talk to a banker and ask to check your PIN settings."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "Bd-GbK"
+                  }
+                ],
+                "id": "uSC-VT"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is an Ultimate Ironman:",
+                "steps": [
+                  {
+                    "npc": "FOUR... digit Bank PIN! I can see you do not use banks, by the way."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continue",
+                    "id": "yRk1BW"
+                  }
+                ],
+                "id": "1Ulh5J"
+              },
+              {
+                "npc": "Muhahahahhaa! Such fun it is to count!"
+              },
+              {
+                "type": "action",
+                "text": "Lightning strikes the Count's square.",
+                "id": "-GUTf1"
+              },
+              {
+                "type": "jump",
+                "reference": "previous",
+                "id": "9Uc475"
+              }
+            ]
+          },
+          {
+            "text": "Where can I learn more about security?",
+            "steps": [
+              {
+                "player": "Where can I learn more about security?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has not visited the Stronghold of Security:",
+                "steps": [
+                  {
+                    "npc": "The Stronghold of Security, in Barbarian Village. I see you have not visited it. Would you like to? I can send you straight there - but only once."
+                  },
+                  {
+                    "type": "choice",
+                    "prompt": "Teleport to the Stronghold of Security?",
+                    "options": [
+                      {
+                        "text": "Yes",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "text": "The player is teleported to the entrance of the Stronghold of Security.",
+                            "action": "teleport",
+                            "action_source": "text",
+                            "id": "dn2PZo"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No",
+                        "steps": [
+                          {
+                            "npc": "So may I check your account for you?"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "initial",
+                            "id": "oNHrZT"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "tGE95m"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has visited the Stronghold of Security:",
+                "steps": [
+                  {
+                    "npc": "The Stronghold of Security, in Barbarian Village. There is much to learn there. But while you are here, may I check your account for you?"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "previous",
+                    "id": "xuwpGg"
+                  }
+                ],
+                "id": "KSOcIj"
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "player": "Who are you?"
+              },
+              {
+                "npc": "As you may see, I am a vampyre, from Morytania. I left there when I heard the terrible news and now I choose to spend my days warning others of the perils that lay in wait for them."
+              },
+              {
+                "player": "The perils?"
+              },
+              {
+                "npc": "Yes, be warned! The travellers of these lands face danger from outside. Accounts can be stolen, and when that happens one can lose everything one has worked for."
+              },
+              {
+                "npc": "I've left my vampyric ways behind me, and now I spend my days letting everyone know of this terrible danger."
+              },
+              {
+                "npc": "In return for my dedication, I have been blessed with the ability to check if adventurers are ready to defend themselves against these account thieves."
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "If you're a vampyre, how did you cross the Salve?",
+                    "condition": "If the player has completed Priest in Peril:",
+                    "steps": [
+                      {
+                        "player": "If you're a vampyre, how did you cross the Salve?"
+                      },
+                      {
+                        "npc": "What do you mean? 'If' I am a vampyre? Of course I am a vampyre! See my pale complexion, my teeth, my outfit - how could anyone doubt I am a true vampyre?"
+                      },
+                      {
+                        "npc": "I used to stalk the night drinking blood like vampyres do, and I am certainly not just a role-playing enthusiast in a costume! Never question that!"
+                      },
+                      {
+                        "player": "Right."
+                      },
+                      {
+                        "npc": "So may I check your account for you?"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "vesvAD"
+                      }
+                    ],
+                    "id": "IPekYY"
+                  },
+                  {
+                    "text": "Check my account, Count Check!",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "It4rfH",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-871e318536907ea6"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Can you give me any advice?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "FCXj7z",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-6c811f22a9b2ac65"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Where can I learn more about security?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "YeHgWh",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-2641995bc462e257"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'll see you another time.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "Q5HVL5",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-56df81c10e6bd8ac"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'll see you another time.",
+            "steps": [
+              {
+                "player": "I'll see you another time."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "original-historical-dialogue": [
       {
         "type": "choice",
         "options": [
@@ -610,7 +864,7 @@
               {
                 "type": "jump",
                 "reference": "previous",
-                "id": "_xTxmF"
+                "id": "G-sXsw"
               }
             ]
           },
@@ -642,10 +896,10 @@
                   {
                     "type": "jump",
                     "reference": "continue",
-                    "id": "7ED2C_"
+                    "id": "l0Ww4E"
                   }
                 ],
-                "id": "uTkY9c"
+                "id": "5mZbRK"
               },
               {
                 "type": "condition",
@@ -655,7 +909,7 @@
                     "npc": "You aren't using the authenticator! This is a disaster. You should enable this to keep your account secure. Simply visit the support link on the oldschool.runescape.com website."
                   }
                 ],
-                "id": "ybFJUl"
+                "id": "9KI3iX"
               },
               {
                 "type": "condition",
@@ -667,10 +921,10 @@
                   {
                     "type": "jump",
                     "reference": "continue",
-                    "id": "ncrgVd"
+                    "id": "4LTGP5"
                   }
                 ],
-                "id": "gNUROq"
+                "id": "juDPB0"
               },
               {
                 "type": "condition",
@@ -680,12 +934,12 @@
                     "npc": "You really should set a bank PIN. If your account does get stolen, your items in the bank and other places like the GE will be safe."
                   }
                 ],
-                "id": "TVZFd6"
+                "id": "S2CLQd"
               },
               {
                 "type": "jump",
                 "reference": "previous",
-                "id": "K36kfg"
+                "id": "SBcdQD"
               }
             ]
           },
@@ -722,12 +976,12 @@
               {
                 "type": "action",
                 "text": "Lightning strikes the Count's square.",
-                "id": "5E04JP"
+                "id": "jkuhI-"
               },
               {
                 "type": "jump",
                 "reference": "previous",
-                "id": "09fAnK"
+                "id": "8szozf"
               }
             ]
           },
@@ -743,7 +997,7 @@
               {
                 "type": "jump",
                 "reference": "previous",
-                "id": "-cNyR5"
+                "id": "-83xtL"
               }
             ]
           }
@@ -752,17 +1006,249 @@
     ]
   },
   "branches": {
-    "jump-a8ea9582181a3867": [
+    "jump-5cbebc79d1054979": [
+      {
+        "player": "Sorry, but who are you?"
+      },
+      {
+        "npc": "Like I said, I am Count Check. I am a vampyre, from Morytania. I left there when I heard the terrible news and now I choose to spend my days warning others of the perils that lay in wait for them."
+      },
+      {
+        "player": "The perils?"
+      },
+      {
+        "npc": "Yes, be warned! The travellers of these lands face danger! I've left my vampyric ways behind me, and now I spend my days letting everyone know of this!"
+      },
+      {
+        "player": "Okay..."
+      },
+      {
+        "npc": "Now, would you like to be checked?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes please.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "3Swyoh",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-43506cc235a53618"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "If you're a vampyre, how did you cross the Salve?",
+            "steps": [
+              {
+                "player": "If you're a vampyre, how did you cross the Salve?"
+              },
+              {
+                "npc": "What do you mean? 'If' I am a vampyre? Of course I am a vampyre! See my pale complexion, my teeth, my outfit... How could anyone doubt I am a true vampyre?"
+              },
+              {
+                "npc": "I used to stalk the night drinking blood like vampyres do, and I am certainly not just a role-playing enthusiast in a costume! Never question that!"
+              },
+              {
+                "player": "Right..."
+              },
+              {
+                "npc": "So, would you like to be checked?"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "U9vb5M"
+              }
+            ]
+          },
+          {
+            "text": "Do you do anything else apart from checking?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "MkqELw",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-8801e0dac79b4270"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Maybe another time.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "OSvv0J",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-69ea7f713b3e9ca7"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-8801e0dac79b4270": [
+      {
+        "player": "Do you do anything else apart from checking?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player hasn't been teleported to Barbarian Village by him before:",
+        "steps": [
+          {
+            "npc": "Well, I can offer you a teleport to Barbarian Village. It is a fine place to be checked! However, I can only do this once!"
+          },
+          {
+            "type": "choice",
+            "prompt": "Teleport to Barbarian Village?",
+            "options": [
+              {
+                "text": "Yes.",
+                "steps": [
+                  {
+                    "type": "action",
+                    "text": "The player is teleported.",
+                    "action": "teleport",
+                    "action_source": "text",
+                    "id": "4cY9XO"
+                  }
+                ]
+              },
+              {
+                "text": "No.",
+                "steps": [
+                  {
+                    "player": "No thanks."
+                  },
+                  {
+                    "npc": "Oh... Well, would you like to be checked instead?"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "dTkogk"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "9zdtPE"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is on a main game world or has already been teleported by him:",
+        "steps": [
+          {
+            "npc": "No!"
+          },
+          {
+            "npc": "Now, would you like to be checked?"
+          },
+          {
+            "type": "jump",
+            "reference": "other",
+            "id": "XRedAD"
+          }
+        ],
+        "id": "KHMyIO"
+      }
+    ],
+    "jump-43506cc235a53618": [
+      {
+        "player": "Yes please."
+      },
+      {
+        "npc": "Then let us begin..."
+      },
+      {
+        "npc": "Wonderful! You have passed my checks!"
+      },
+      {
+        "type": "message",
+        "text": "You have a Jagex Account, and you have set a Bank PIN, so you pass Count Check's checks!",
+        "id": "hT0zJ8"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Sorry, but who are you?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "B56Bef",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-5cbebc79d1054979"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Do you do anything else apart from checking?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "3-myEJ",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-8801e0dac79b4270"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd best be off.",
+            "steps": [
+              {
+                "player": "I'd best be off."
+              },
+              {
+                "type": "end"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-69ea7f713b3e9ca7": [
+      {
+        "player": "Maybe another time."
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-163918ef270343e1": [
       {
         "player": "Carry on."
       },
       {
         "type": "jump",
         "reference": "continue",
-        "id": "cgYhKI"
+        "id": "WmapH8"
       }
     ],
-    "jump-d2b854fdc539944c": [
+    "jump-f74774b49162a15c": [
       {
         "player": "What's that got to do with THREE?"
       },
@@ -775,10 +1261,10 @@
       {
         "type": "jump",
         "reference": "continue",
-        "id": "vw6g83"
+        "id": "nfQaW5"
       }
     ],
-    "jump-0eea5ea1eddc9ef2": [
+    "jump-871e318536907ea6": [
       {
         "player": "Check my account, Count Check!"
       },
@@ -793,15 +1279,15 @@
             "type": "action",
             "action": "receive",
             "text": "lamp",
-            "id": "7ZjkFt"
+            "id": "57CiRo"
           },
           {
             "type": "jump",
             "reference": "previous",
-            "id": "DnPNl4"
+            "id": "EnvIID"
           }
         ],
-        "id": "5sFIt3"
+        "id": "xKE6SI"
       },
       {
         "type": "condition",
@@ -813,10 +1299,10 @@
           {
             "type": "jump",
             "reference": "previous",
-            "id": "8767CH"
+            "id": "GJXW2d"
           }
         ],
-        "id": "t9qsoX"
+        "id": "nmd9NB"
       },
       {
         "type": "condition",
@@ -829,7 +1315,7 @@
             "type": "end"
           }
         ],
-        "id": "HsOZhj"
+        "id": "RVICf-"
       },
       {
         "type": "condition",
@@ -842,10 +1328,10 @@
             "type": "end"
           }
         ],
-        "id": "bjPnM0"
+        "id": "m1FbUi"
       }
     ],
-    "jump-5f37500894d69cf4": [
+    "jump-6c811f22a9b2ac65": [
       {
         "player": "Can you give me any advice?"
       },
@@ -883,7 +1369,7 @@
                   {
                     "type": "jump",
                     "reference": "continue",
-                    "id": "cgYhKI"
+                    "id": "WmapH8"
                   }
                 ]
               },
@@ -902,14 +1388,14 @@
                   {
                     "type": "jump",
                     "reference": "continue",
-                    "id": "vw6g83"
+                    "id": "nfQaW5"
                   }
                 ]
               }
             ]
           }
         ],
-        "id": "cuyiDC"
+        "id": "CdEmC1"
       },
       {
         "type": "condition",
@@ -929,11 +1415,11 @@
                 "steps": [
                   {
                     "type": "jump",
-                    "id": "BldZU-",
+                    "id": "mhqAzi",
                     "steps": [
                       {
                         "type": "call",
-                        "branch": "jump-a8ea9582181a3867"
+                        "branch": "jump-163918ef270343e1"
                       }
                     ]
                   }
@@ -944,11 +1430,11 @@
                 "steps": [
                   {
                     "type": "jump",
-                    "id": "jiQPFj",
+                    "id": "WNi4JK",
                     "steps": [
                       {
                         "type": "call",
-                        "branch": "jump-d2b854fdc539944c"
+                        "branch": "jump-f74774b49162a15c"
                       }
                     ]
                   }
@@ -957,7 +1443,7 @@
             ]
           }
         ],
-        "id": "ula2z3"
+        "id": "S5gTxl"
       },
       {
         "type": "condition",
@@ -969,10 +1455,10 @@
           {
             "type": "jump",
             "reference": "continue",
-            "id": "zNOJ6e"
+            "id": "VHH2_z"
           }
         ],
-        "id": "lpZ5HM"
+        "id": "1O3CtU"
       },
       {
         "type": "condition",
@@ -987,10 +1473,10 @@
           {
             "type": "jump",
             "reference": "continue",
-            "id": "4ww2HV"
+            "id": "Bd-GbK"
           }
         ],
-        "id": "cxAK5F"
+        "id": "uSC-VT"
       },
       {
         "type": "condition",
@@ -1000,11 +1486,12 @@
             "npc": "FOUR... digit Bank PIN! I can see you do not use banks, by the way."
           },
           {
-            "type": "unavailable",
-            "id": "g_8UFy"
+            "type": "jump",
+            "reference": "continue",
+            "id": "yRk1BW"
           }
         ],
-        "id": "7M6q42"
+        "id": "1Ulh5J"
       },
       {
         "npc": "Muhahahahhaa! Such fun it is to count!"
@@ -1012,15 +1499,15 @@
       {
         "type": "action",
         "text": "Lightning strikes the Count's square.",
-        "id": "scwB1y"
+        "id": "-GUTf1"
       },
       {
         "type": "jump",
         "reference": "previous",
-        "id": "FqN-Ou"
+        "id": "9Uc475"
       }
     ],
-    "jump-fb70986973d56046": [
+    "jump-2641995bc462e257": [
       {
         "player": "Where can I learn more about security?"
       },
@@ -1043,7 +1530,7 @@
                     "text": "The player is teleported to the entrance of the Stronghold of Security.",
                     "action": "teleport",
                     "action_source": "text",
-                    "id": "OkOwlH"
+                    "id": "dn2PZo"
                   },
                   {
                     "type": "end"
@@ -1059,14 +1546,14 @@
                   {
                     "type": "jump",
                     "reference": "initial",
-                    "id": "BNxHWI"
+                    "id": "oNHrZT"
                   }
                 ]
               }
             ]
           }
         ],
-        "id": "0rc7mi"
+        "id": "tGE95m"
       },
       {
         "type": "condition",
@@ -1078,13 +1565,13 @@
           {
             "type": "jump",
             "reference": "previous",
-            "id": "Ywuc8B"
+            "id": "xuwpGg"
           }
         ],
-        "id": "R40Jh7"
+        "id": "KSOcIj"
       }
     ],
-    "jump-0f0737af133331cf": [
+    "jump-56df81c10e6bd8ac": [
       {
         "player": "I'll see you another time."
       },

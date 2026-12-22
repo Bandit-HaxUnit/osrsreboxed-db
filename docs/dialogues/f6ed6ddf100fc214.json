@@ -1,0 +1,295 @@
+{
+  "default": null,
+  "variants": {
+    "historical-dialogue": [
+      {
+        "player": "Hello."
+      },
+      {
+        "type": "line",
+        "speaker": "Master smithing tutor",
+        "text": "Well met! Are you interested in hearing about the art of smithing?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "How can I train my smithing?",
+            "steps": [
+              {
+                "player": "How can I train my smithing?"
+              },
+              {
+                "type": "condition",
+                "text": "With a full inventory and no hammer in it:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "To be able to smith anything, you're going to need a hammer."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "Hammers can be purchased in most general stores, or picked up for free in the Dwarven Mine."
+                  }
+                ],
+                "id": "B56Pro"
+              },
+              {
+                "type": "condition",
+                "text": "Without a hammer in the player's inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "To be able to smith anything, you're going to need one of these beauties."
+                  },
+                  {
+                    "type": "message",
+                    "text": "The Master Smithing tutor gives you a hammer.",
+                    "id": "StkEsQ"
+                  }
+                ],
+                "id": "ubCFZy"
+              },
+              {
+                "type": "condition",
+                "text": "With a hammer in inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "I see you already have a hammer. Nice one."
+                  }
+                ],
+                "id": "wTC1-O"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has level 1-20 Smithing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "You're going to need to get your hand on some metal bars. You could do this by mining your own ores and smelting them at a furnace."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "There is a furnace located in Lumbridge, just north of the castle opposite the general store."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "If you are looking for some ore, there is a mine east of Varrock. There you can find some copper and tin ore. Don't forget to bring a pickaxe."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "When you have your bars, bring them to an anvil to open the smithing interface. If the item name is in black, this means you do not have the level to smith the item."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "If the item name is in white, this means you do have the level to smith the item. You will see the bars required to smith the item underneath the name of the item."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "If the number of bars is in orange, this means you do not have enough bars to smith the item. If it is in green, this means you have enough bars for the item."
+                  },
+                  {
+                    "player": "Thanks for the advice."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "Is there anything else you would like to know?"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "zIfSNM"
+                  }
+                ],
+                "id": "529LNK"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 21-37 Smithing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "You might find it beneficial to keep a nice stack of bars in your bank before you start smithing. Unless you like to jump from task to task of course."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "If you want to smith something that you may not have the level for, you could try gaining some temporary knowledge in smithing from a boost."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "You can buy a Dwarven stout at the Rising Sun Inn in Falador."
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player has not started The Knight's Sword",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Master smithing tutor",
+                        "text": "If you are looking for a quest, you should talk to the squire in the courtyard of the white knight's castle. He is looking for a bit of help with something. I would recommend you be a little experienced with combat"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Master smithing tutor",
+                        "text": "though."
+                      }
+                    ],
+                    "id": "cMVwGQ"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "Is there anything else you would like to know?"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "KfQRnF"
+                  }
+                ],
+                "id": "OPpWbv"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has level 38-99 Smithing:",
+                "steps": [
+                  {
+                    "type": "condition",
+                    "text": "If the player has level 99 Smithing:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Master smithing tutor",
+                        "text": "Cor blimey, I don't think there is anything I can teach you, but I'll do my best."
+                      }
+                    ],
+                    "id": "HQEszn"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "As you get better you'll find you will be able to smith Mithril and eventually Adamantite and even Runite. This can be very lucrative but very expensive on the coal front."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "It may be worth you stockpiling coal for a while before attempting these difficult metals or even sticking to good old reliable iron by the bucket load."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "If you want to stop yourself from failing to smith iron, I suggest purchasing some rings of forging. Be aware that they will break after a certain number of bars are smelted."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "If you want to save on coal, you could try smithing your bars over at the Blast Furnace in Keldagrim."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "If you are looking for something more interesting to smith, you could talk to Otto Godblessed about smithing hastae."
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player has completed the smithing portion of Barbarian Smithing:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Master smithing tutor",
+                        "text": "Though he may ask you to complete some tasks for him. You can find him south of the barbarian outpost and west of the whirlpool."
+                      }
+                    ],
+                    "id": "zoaW-v"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Master smithing tutor",
+                    "text": "Is there anything else you would like to know?"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "DJ--7Q"
+                  }
+                ],
+                "id": "MsIIm_"
+              }
+            ]
+          },
+          {
+            "text": "What kind of things can I smith?",
+            "steps": [
+              {
+                "player": "What kind of things can I smith?"
+              },
+              {
+                "type": "line",
+                "speaker": "Master smithing tutor",
+                "text": "There are many things you can make, from weapons to your good old fashioned armour."
+              },
+              {
+                "type": "line",
+                "speaker": "Master smithing tutor",
+                "text": "Weapons are the cheapest to smith. They range from a measly one bar, all the way to three bars."
+              },
+              {
+                "type": "line",
+                "speaker": "Master smithing tutor",
+                "text": "Armour can be the costliest item to smith, the cost of each item ranges from a measly one bar all the way up to a whopping five bars."
+              },
+              {
+                "type": "line",
+                "speaker": "Master smithing tutor",
+                "text": "Some weapons and armour, such as darts, will require you to have gained knowledge on how to smith them. This is due to the complex nature of the weapon."
+              },
+              {
+                "type": "line",
+                "speaker": "Master smithing tutor",
+                "text": "You might find that other items don't require conventional bars you would gather. Some may require you to piece blades back together or even infuse a crystal into a piece of armour."
+              },
+              {
+                "type": "line",
+                "speaker": "Master smithing tutor",
+                "text": "Is there anything else you want to know?"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "uQ_WeO"
+              }
+            ]
+          },
+          {
+            "text": "Not right now, thank you.",
+            "steps": [
+              {
+                "player": "Not right now, thank you."
+              },
+              {
+                "type": "line",
+                "speaker": "Master smithing tutor",
+                "text": "Well, just come back any time you want to know anything!"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

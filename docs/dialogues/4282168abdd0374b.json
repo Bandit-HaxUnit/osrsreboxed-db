@@ -1,0 +1,3083 @@
+{
+  "default": null,
+  "variants": {
+    "starting-out-speaking-to-duke-horacio-initial-conversation": [
+      {
+        "type": "condition",
+        "text": "If this is the first time talking to Duke Horacio:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Duke Horacio",
+            "text": "Hello there, welcome to Lumbridge.",
+            "speaker_ids": [
+              815,
+              5327,
+              8051,
+              11024
+            ]
+          }
+        ],
+        "id": "xyM-xG"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has talked to Duke Horacio before:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Duke Horacio",
+            "text": "Greetings. Welcome to my castle.",
+            "speaker_ids": [
+              815,
+              5327,
+              8051,
+              11024
+            ]
+          }
+        ],
+        "id": "Th8-eo"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Talk about Lumbridge holiday event.",
+            "steps": [
+              {
+                "player": "What's with all the snow?"
+              },
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "A particularly harsh winter for Lumbridge this year. Still, we make the best of it. I hope all our new visitors aren't getting too cold.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has spent more than 1 hour in the game:",
+                "steps": [
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "I'm not new!",
+                        "steps": [
+                          {
+                            "player": "I'm not new!"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Duke Horacio",
+                            "text": "Oh yes, I know that.",
+                            "speaker_ids": [
+                              815,
+                              5327,
+                              8051,
+                              11024
+                            ]
+                          },
+                          {
+                            "type": "missing",
+                            "id": "jQXbz7"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Who cares about them?",
+                        "steps": [
+                          {
+                            "player": "Who cares about them?"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Duke Horacio",
+                            "text": "Well... I do.",
+                            "speaker_ids": [
+                              815,
+                              5327,
+                              8051,
+                              11024
+                            ]
+                          },
+                          {
+                            "type": "missing",
+                            "id": "qHdi9p"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "What do you need?",
+                        "steps": [
+                          {
+                            "player": "What do you need?"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Duke Horacio",
+                            "text": "Ah...",
+                            "speaker_ids": [
+                              815,
+                              5327,
+                              8051,
+                              11024
+                            ]
+                          },
+                          {
+                            "type": "missing",
+                            "id": "ONToPL"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "S02o79"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has spent less than 1 hour in the game:",
+                "steps": [
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "I'm ok, though I am new around town.",
+                        "steps": [
+                          {
+                            "player": "I'm ok, though I am new around town."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Duke Horacio",
+                            "text": "Then doubly welcome you are to Lumbridge.",
+                            "speaker_ids": [
+                              815,
+                              5327,
+                              8051,
+                              11024
+                            ]
+                          },
+                          {
+                            "type": "choice",
+                            "options": [
+                              {
+                                "text": "Sure I can.",
+                                "steps": [
+                                  {
+                                    "player": "Yes, I can help."
+                                  },
+                                  {
+                                    "type": "jump",
+                                    "id": "SucjAK",
+                                    "steps": [
+                                      {
+                                        "type": "call",
+                                        "branch": "jump-52396d11be857890"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "text": "If I must.",
+                                "steps": [
+                                  {
+                                    "type": "jump",
+                                    "reference": "below",
+                                    "id": "Hg_NCz"
+                                  }
+                                ]
+                              },
+                              {
+                                "text": "No thanks, not this year.",
+                                "steps": [
+                                  {
+                                    "type": "jump",
+                                    "id": "re1xER",
+                                    "steps": [
+                                      {
+                                        "type": "call",
+                                        "branch": "jump-985b1bff814ac3ec"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Actually yes, I am rather cold.",
+                        "steps": [
+                          {
+                            "player": "Actually yes, I am rather cold."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Duke Horacio",
+                            "text": "Well... I may be able to help there.",
+                            "speaker_ids": [
+                              815,
+                              5327,
+                              8051,
+                              11024
+                            ]
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Duke Horacio",
+                            "text": "I wonder if you might help me with a little project of mine?",
+                            "speaker_ids": [
+                              815,
+                              5327,
+                              8051,
+                              11024
+                            ]
+                          },
+                          {
+                            "type": "choice",
+                            "options": [
+                              {
+                                "text": "Sure I can.",
+                                "steps": [
+                                  {
+                                    "type": "jump",
+                                    "id": "P59mOU",
+                                    "steps": [
+                                      {
+                                        "type": "call",
+                                        "branch": "jump-f52e79d44255374e"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "text": "If I must.",
+                                "steps": [
+                                  {
+                                    "type": "missing",
+                                    "id": "z92_z2"
+                                  }
+                                ]
+                              },
+                              {
+                                "text": "No thanks, not this year.",
+                                "steps": [
+                                  {
+                                    "type": "missing",
+                                    "id": "wgKdd2"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Who are you calling new?",
+                        "steps": [
+                          {
+                            "player": "Who are you calling new?"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Duke Horacio",
+                            "text": "I haven't seen you around much before, that's all.",
+                            "speaker_ids": [
+                              815,
+                              5327,
+                              8051,
+                              11024
+                            ]
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Duke Horacio",
+                            "text": "I wonder if you might help me with a little project of mine?",
+                            "speaker_ids": [
+                              815,
+                              5327,
+                              8051,
+                              11024
+                            ]
+                          },
+                          {
+                            "type": "choice",
+                            "options": [
+                              {
+                                "text": "Yes, I can help.",
+                                "steps": [
+                                  {
+                                    "player": "Yes, I can help."
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "Great! Thank you!",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "So, I have seen how much extra work the Lumbridge citizens are putting in recently, what with so many new adventurers in town. I'd like to give them something back.",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "player": "And here comes the but..."
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "How did you know? But... I have to stay here in my room as I have so much paperwork to do.",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "player": "So I'm delivering the presents? I get to be Santa?"
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "Um. Not quite, but nearly!",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "player": "What do you mean... not quite?"
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "Well, I don't want them to see you deliver it.",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "player": "What? Why? How?"
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "Well it kind of looks lazy on my part doesn't it. I'd like you to disguise yourself... as a tree.",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "player": "A TREE?"
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "Yes, a festive tree, as if I'd planted the tree near them and it's holding a present for them... isn't that a wonderful idea?",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "player": "If by wonderful you mean awful... I suppose you want me to cut bits off trees and stick them to myself and decorate it with something shiny?"
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "How did you know?",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "player": "I'm leaving now."
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "Oh very good... leaving... well done.",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "The snowy trees out there look so treemendously festive, you should use some of their branches to decorate them.",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "player": "What about a decoration on top, I don't want to be involved with creepy dolls again."
+                                  },
+                                  {
+                                    "type": "line",
+                                    "speaker": "Duke Horacio",
+                                    "text": "Oh no, no, no. I think you'll be able to find something star like to put on your head, maybe from the church?",
+                                    "speaker_ids": [
+                                      815,
+                                      5327,
+                                      8051,
+                                      11024
+                                    ]
+                                  },
+                                  {
+                                    "type": "choice",
+                                    "options": [
+                                      {
+                                        "text": "Where do I get the tree branches from?",
+                                        "steps": [
+                                          {
+                                            "type": "jump",
+                                            "id": "r0o-o5",
+                                            "steps": [
+                                              {
+                                                "type": "call",
+                                                "branch": "jump-34ea207b3d9cd8fe"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "text": "Where do I get the decoration?",
+                                        "steps": [
+                                          {
+                                            "type": "jump",
+                                            "id": "i3CMgX",
+                                            "steps": [
+                                              {
+                                                "type": "call",
+                                                "branch": "jump-8b9955bba23e545c"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "text": "How do I put it all together?",
+                                        "steps": [
+                                          {
+                                            "type": "jump",
+                                            "id": "prW05T",
+                                            "steps": [
+                                              {
+                                                "type": "call",
+                                                "branch": "jump-e7da4e785a025f81"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "text": "Why do I need it again?",
+                                        "steps": [
+                                          {
+                                            "type": "jump",
+                                            "id": "QPaiYX",
+                                            "steps": [
+                                              {
+                                                "type": "call",
+                                                "branch": "jump-c4ab7b2cc99adf1e"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "text": "No thanks, bye.",
+                                        "steps": [
+                                          {
+                                            "type": "jump",
+                                            "reference": "below",
+                                            "id": "OxYhCi"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "zoHxZR"
+              }
+            ]
+          },
+          {
+            "text": "Talk about something else."
+          }
+        ]
+      }
+    ],
+    "starting-out-speaking-to-duke-horacio-subsequent-conversations": [
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Greetings. Welcome to my castle.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Talk about Lumbridge holiday event.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "The snowy trees out there look so treemendously festive, you should use some of their branches to decorate them.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "player": "What about a decoration on top, I don't want to be involved with creepy dolls again."
+              },
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "Oh no, no, no. I think you'll be able to find something star like to put on your head, maybe from the church?",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Where do I get the tree branches from?",
+                    "steps": [
+                      {
+                        "player": "Where do I get the tree branches from?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Duke Horacio",
+                        "text": "The snowy trees out there look so treemendously festive, you should just use some of their branches, but leave the big one alone. Just take something sharp to them. A knife or some shears should do the job.",
+                        "speaker_ids": [
+                          815,
+                          5327,
+                          8051,
+                          11024
+                        ]
+                      },
+                      {
+                        "player": "I don't think I can take anymore puns."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Duke Horacio",
+                        "text": "Stick with it, it'll soon be over.",
+                        "speaker_ids": [
+                          815,
+                          5327,
+                          8051,
+                          11024
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "c9_OC9"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Where do I get the decoration?",
+                    "steps": [
+                      {
+                        "player": "Where do I get the decoration?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Duke Horacio",
+                        "text": "Well, not out of my crown! Get it? Crown?",
+                        "speaker_ids": [
+                          815,
+                          5327,
+                          8051,
+                          11024
+                        ]
+                      },
+                      {
+                        "player": "Must not react to pun..."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Duke Horacio",
+                        "text": "OH ok, have it your way. I noticed a barrel of old waste material near the furnace. You should be able to find some there. Oh, and don't forget you can probably borrow a star from the church.",
+                        "speaker_ids": [
+                          815,
+                          5327,
+                          8051,
+                          11024
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "-t-a5W"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "How do I put it all together?",
+                    "steps": [
+                      {
+                        "player": "How do I put it all together?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Duke Horacio",
+                        "text": "Well, thread is too light and rope is too heavy for this job... You could try some wool?",
+                        "speaker_ids": [
+                          815,
+                          5327,
+                          8051,
+                          11024
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "l2cGBP"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Why do I need it again?",
+                    "steps": [
+                      {
+                        "player": "Why do I need it again?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Duke Horacio",
+                        "text": "To deliver my presents of course!",
+                        "speaker_ids": [
+                          815,
+                          5327,
+                          8051,
+                          11024
+                        ]
+                      },
+                      {
+                        "player": "Oh yeah... you're too busy to do it yourself and don't want them to know that I did it. Pretty poor excuse."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Duke Horacio",
+                        "text": "Hey, I have a town to run, it's not all it's cracked up to be you know.",
+                        "speaker_ids": [
+                          815,
+                          5327,
+                          8051,
+                          11024
+                        ]
+                      },
+                      {
+                        "player": "That was an egg pun, wrong holiday."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Duke Horacio",
+                        "text": "How very pithy of you. It wasn't meant to be a pun!",
+                        "speaker_ids": [
+                          815,
+                          5327,
+                          8051,
+                          11024
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "lVsG5d"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No thanks, bye.",
+                    "steps": [
+                      {
+                        "player": "No thanks, bye."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Talk about something else."
+          }
+        ]
+      }
+    ],
+    "starting-out-chopping-off-the-tree-branches-using-a-knife-on-a-snowy-tree": [
+      {
+        "type": "condition",
+        "text": "If the player has less than 5 branches:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the player has 5 or more open inventory slots:",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You chop off some of the tree's snow-covered branches to fashion your outfit.",
+                "id": "i-ADyO"
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "_8WENu"
+          },
+          {
+            "type": "condition",
+            "text": "If the player has less than 5 open inventory slots:",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You chop off some of the tree's snow-covered branches, dropping some to the floor.",
+                "id": "wLXFZT"
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "N43Bg2"
+          }
+        ],
+        "id": "b2UHU8"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has 5 or more branches:",
+        "steps": [
+          {
+            "player": "I've probably got enough of these by now."
+          }
+        ],
+        "id": "2AJQ2G"
+      }
+    ],
+    "starting-out-chopping-off-the-tree-branches-if-the-player-tries-to-chop-down-a-snowy-tree": [
+      {
+        "type": "condition",
+        "text": "If the player has not started the event:",
+        "steps": [
+          {
+            "player": "What a festive-looking tree, it'd be a shame to cut it down."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "obrfb8"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has started the event:",
+        "steps": [
+          {
+            "player": "It seems a shame to destroy such a festive-looking tree when all I need is to sever a branch or two for my costume. Maybe I should try using a knife?"
+          }
+        ],
+        "id": "hf9vgt"
+      }
+    ],
+    "starting-out-taking-the-chipped-gems": [
+      {
+        "type": "condition",
+        "text": "If the player has not started the event:",
+        "steps": [
+          {
+            "player": "I should probably leave these alone."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "hQ97ar"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has started the event:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the player does not already have some:",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You take some of the chipped gems to decorate your outfit.",
+                "id": "WLI9yd"
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "FHVO01"
+          },
+          {
+            "type": "condition",
+            "text": "If the player already has some:",
+            "steps": [
+              {
+                "player": "I should probably leave the rest of these to anyone else who needs them."
+              }
+            ],
+            "id": "2XzoQo"
+          }
+        ],
+        "id": "0TLM3n"
+      }
+    ],
+    "starting-out-taking-the-church-decoration": [
+      {
+        "type": "condition",
+        "text": "If the player has full Prayer points:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "While nobody's watching, you steal a decorative star from the altar to top off your costume.",
+            "id": "hJUzem"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "mYlhSn"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has Prayer points to recharge:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "While nobody's watching, you steal a decorative star from the altar to top off your costume... And pray for forgiveness, while you're here.",
+            "id": "rmsOXI"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "Qi9jYs"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already took the star:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You decide you better not steal anything else from the church... But instead pray for forgiveness, while you're here.",
+            "id": "Da5et4"
+          }
+        ],
+        "id": "T7dk2p"
+      }
+    ],
+    "starting-out-putting-the-costume-together": [
+      {
+        "type": "condition",
+        "text": "If the player has less than 5 festive tree branches:",
+        "steps": [
+          {
+            "player": "I should probably try and make this costume actually look like a tree..."
+          },
+          {
+            "type": "message",
+            "text": "You need at least 5 festive tree branches to make your costume.",
+            "id": "kczZmp"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "h4fbLN"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no chipped gems:",
+        "steps": [
+          {
+            "player": "What kind of a tree's complete without some sparkly decorations?"
+          },
+          {
+            "type": "message",
+            "text": "You need some gems to decorate your costume.",
+            "id": "PKLPFF"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "h30YBx"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no church decoration:",
+        "steps": [
+          {
+            "player": "Every tree needs something to top it off!"
+          },
+          {
+            "type": "message",
+            "text": "You need some kind of decoration to top off your costume.",
+            "id": "L-BUcD"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "ql5Ybt"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no ball of wool:",
+        "steps": [
+          {
+            "player": "Now if I just had something to tie it all together..."
+          },
+          {
+            "type": "message",
+            "text": "You need a ball of wool to make your costume.",
+            "id": "CG3j_G"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "DVX--u"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has all of the required items:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "Through some careful handywork, you manage to put together a Christmas tree costume.",
+            "id": "4_Ncg4"
+          },
+          {
+            "player": "Perfect! I'll fit right in with this costume... Now to go and show the Duke."
+          }
+        ],
+        "id": "hTw4G5"
+      }
+    ],
+    "after-making-the-costume-speaking-to-duke-horacio-if-not-wearing-the-costume": [
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Greetings. Welcome to my castle.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Talk about Lumbridge holiday event.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "I see you've got your disguise sorted out, you really should wear it for it to be effective though.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Talk about something else."
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-speaking-to-duke-horacio-if-wearing-the-costume": [
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Greetings. Welcome to my castle.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Talk about Lumbridge holiday event.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "Is that tree talking to me? I must be ill.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "player": "It's me, [player name]!"
+              },
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "And there was me thinking that yew wouldn't have made something that convincing.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "player": "So what do I have to do?"
+              },
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "Here, I've written it all down for you.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Duke Horacio hands you a neatly written list.",
+                "id": "TU_z58"
+              },
+              {
+                "type": "reference",
+                "target": "Transcript:2018 Christmas event",
+                "section": "Questions about the list",
+                "text": "(Lumbridge task list shows.)",
+                "id": "PfoTvm",
+                "variant": "after-making-the-costume-speaking-to-duke-horacio-questions-about-the-list",
+                "resolved": true,
+                "page_available": true
+              }
+            ]
+          },
+          {
+            "text": "Talk about something else."
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-speaking-to-duke-horacio-subsequent-conversations": [
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Greetings. Welcome to my castle.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Talk about Lumbridge holiday event.",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If no progress has been made:",
+                "steps": [
+                  {
+                    "player": "So what do I have to do?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Duke Horacio",
+                    "text": "Here, I've written it all down for you.",
+                    "speaker_ids": [
+                      815,
+                      5327,
+                      8051,
+                      11024
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "target": "Transcript:2018 Christmas event",
+                    "section": "Questions about the list",
+                    "text": "(Lumbridge task list shows.)",
+                    "id": "wjGT45",
+                    "variant": "after-making-the-costume-speaking-to-duke-horacio-questions-about-the-list",
+                    "resolved": true,
+                    "page_available": true
+                  }
+                ],
+                "id": "y-IX-O"
+              },
+              {
+                "type": "condition",
+                "text": "If some progress has been made:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Duke Horacio",
+                    "text": "How goes the job of Santa?",
+                    "speaker_ids": [
+                      815,
+                      5327,
+                      8051,
+                      11024
+                    ]
+                  },
+                  {
+                    "player": "I've made some progress. But I have some questions."
+                  },
+                  {
+                    "type": "reference",
+                    "target": "Transcript:2018 Christmas event",
+                    "section": "Questions about the list",
+                    "text": "(Lumbridge task list shows.)",
+                    "id": "Kdxvay",
+                    "variant": "after-making-the-costume-speaking-to-duke-horacio-questions-about-the-list",
+                    "resolved": true,
+                    "page_available": true
+                  }
+                ],
+                "id": "h8XN1c"
+              }
+            ]
+          },
+          {
+            "text": "Talk about something else."
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-speaking-to-duke-horacio-questions-about-the-list": [
+      {
+        "type": "action",
+        "text": "(Options are presented in a scroll interface instead of the chatbox.)",
+        "id": "gjzAag"
+      },
+      {
+        "type": "choice",
+        "prompt": "I have questions about:",
+        "options": [
+          {
+            "text": "1: Present for Hans.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "Ah Hans, loyal to a fault. He walks the castle grounds all day, everyday. He really could do with a sit down, don't you think? Take my chair, just over there.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "action",
+                "text": "(Lumbridge task list interface opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Lumbridge task list",
+                "id": "YmxuUz"
+              }
+            ]
+          },
+          {
+            "text": "2: Present for Count Check.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "Count Check... he's a bit of an odd one isn't he? He's obsesed with counting. He loves counting, especially shiny things. The other day I was chatting to him and he was completely unable to take his eyes off the golden",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "rings on my fingers. Perhaps he'd like some of those. However, they're not normal gold rings, like you would make. These I get specially from the apprentice near the furnace.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "action",
+                "text": "(Lumbridge task list interface opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Lumbridge task list",
+                "id": "2zchu9"
+              }
+            ]
+          },
+          {
+            "text": "3: Present for Gillie.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "The lovely Gillie. Such pure white milk she brings us daily. But she is so run off her feet. She often suggests that we should find a magic spell to duplicate her! What a notion. I'm surprised we don't hear the same",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "complaints from Bob.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "action",
+                "text": "(Lumbridge task list interface opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Lumbridge task list",
+                "id": "A639lt"
+              }
+            ]
+          },
+          {
+            "text": "4: Present for Farmer Fred.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "Fred? Such a wholesome farmer. He does his job with the chickens and cows well. However, it wasn't his first choice of profession. He wanted to grow fruit trees you know. The one planted in the castle grounds sure did",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "catch his eye.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "action",
+                "text": "(Lumbridge task list interface opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Lumbridge task list",
+                "id": "hSBNRz"
+              }
+            ]
+          },
+          {
+            "text": "5: Present for Doom Sayer.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Duke Horacio",
+                "text": "He's so gloomy, everything is doom doom doom. He needs some light entertainment. I heard he used to be a friend of Party Pete, in Falador, maybe ask him.",
+                "speaker_ids": [
+                  815,
+                  5327,
+                  8051,
+                  11024
+                ]
+              },
+              {
+                "type": "action",
+                "text": "(Lumbridge task list interface opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Lumbridge task list",
+                "id": "Aqf97g"
+              }
+            ]
+          },
+          {
+            "text": "6: Nothing.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-reading-the-list": [
+      {
+        "type": "action",
+        "text": "(Options are presented in a scroll interface instead of the chatbox. Options are crossed out if the present has already been delivered.)",
+        "id": "Hieilw"
+      },
+      {
+        "type": "choice",
+        "prompt": "Duke Horacio's Present List",
+        "options": [
+          {
+            "text": "1: A rest for Hans.",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player does not have the gift:",
+                "steps": [
+                  {
+                    "player": "I reckon Hans could do with a sit down as he's always on his feet. I think I saw a comfy chair in the Duke's room."
+                  }
+                ],
+                "id": "2Z4ukj"
+              },
+              {
+                "type": "condition",
+                "text": "If the player already is holding the gift:",
+                "steps": [
+                  {
+                    "player": "Let's go surprise Hans!"
+                  }
+                ],
+                "id": "ShuY93"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has given the gift:",
+                "steps": [
+                  {
+                    "player": "Hans seems happy enough with his present already!"
+                  }
+                ],
+                "id": "L6tMx1"
+              },
+              {
+                "type": "action",
+                "text": "(Duke Horacio's Present List opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Duke Horacio's Present List",
+                "id": "fMsNoX"
+              }
+            ]
+          },
+          {
+            "text": "2: Golden rings for Count Check to count.",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player does not have the gift:",
+                "steps": [
+                  {
+                    "player": "About 5 I reckon. I wonder if there are any lying around near the furnace, or if anybody there might know, they're made all the time there."
+                  }
+                ],
+                "id": "PTto3B"
+              },
+              {
+                "type": "condition",
+                "text": "If the player already is holding the gift:",
+                "steps": [
+                  {
+                    "player": "Let's go surprise Count Check!"
+                  }
+                ],
+                "id": "0Gaeyc"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has given the gift:",
+                "steps": [
+                  {
+                    "player": "The Count seems happy enough with his presents already!"
+                  }
+                ],
+                "id": "gVJdOo"
+              },
+              {
+                "type": "action",
+                "text": "(Duke Horacio's Present List opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Duke Horacio's Present List",
+                "id": "CUDDmP"
+              }
+            ]
+          },
+          {
+            "text": "3: A pretty trinket for Gillie the milk maid.",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player does not have the gift:",
+                "steps": [
+                  {
+                    "player": "Well, she does have an awful lot of cows to milk, I wonder if someone around town can help with this. Bob seems to have a lot of work cut out..."
+                  }
+                ],
+                "id": "eslFi6"
+              },
+              {
+                "type": "condition",
+                "text": "If the player already is holding the gift:",
+                "steps": [
+                  {
+                    "player": "Let's go surprise Gillie!"
+                  }
+                ],
+                "id": "tHZeSX"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has given the gift:",
+                "steps": [
+                  {
+                    "player": "Gillie seems happy enough with her present already!"
+                  }
+                ],
+                "id": "W2vyoh"
+              },
+              {
+                "type": "action",
+                "text": "(Duke Horacio's Present List opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Duke Horacio's Present List",
+                "id": "op_DwW"
+              }
+            ]
+          },
+          {
+            "text": "4: A pear sapling for Farmer Fred.",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player does not have the gift:",
+                "steps": [
+                  {
+                    "player": "The Duke seemed to imply that there was a sapling growing somewhere on the castle grounds."
+                  }
+                ],
+                "id": "fe-Fed"
+              },
+              {
+                "type": "condition",
+                "text": "If the player already is holding the gift:",
+                "steps": [
+                  {
+                    "player": "Let's go surprise Farmer Fred!"
+                  }
+                ],
+                "id": "zJNRBe"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has given the gift:",
+                "steps": [
+                  {
+                    "player": "Fred seems happy enough with his present already!"
+                  }
+                ],
+                "id": "AP_iNM"
+              },
+              {
+                "type": "action",
+                "text": "(Duke Horacio's Present List opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Duke Horacio's Present List",
+                "id": "dEwlze"
+              }
+            ]
+          },
+          {
+            "text": "5: Entertainment to cheer up the Doom Sayer.",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player does not have the gift:",
+                "steps": [
+                  {
+                    "player": "I should probably have a chat with the Doom Sayer and find out what entertains him."
+                  }
+                ],
+                "id": "DYGM-I"
+              },
+              {
+                "type": "condition",
+                "text": "If the player already is holding the gift:",
+                "steps": [
+                  {
+                    "player": "Let's go surprise the Doom Sayer!"
+                  }
+                ],
+                "id": "v69D3x"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has given the gift:",
+                "steps": [
+                  {
+                    "player": "The Doom Sayer seems happy enough with his present already!"
+                  }
+                ],
+                "id": "RGNVp5"
+              },
+              {
+                "type": "action",
+                "text": "(Duke Horacio's Present List opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Duke Horacio's Present List",
+                "id": "zaNwMv"
+              }
+            ]
+          },
+          {
+            "text": "6: Cancel.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-taking-the-chair": [
+      {
+        "type": "condition",
+        "text": "If the player has not started the event:",
+        "steps": [
+          {
+            "type": "unavailable",
+            "id": "VfNLYf"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "n_93I0"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has started the event:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pick up the chair.",
+            "id": "ESA2DR"
+          }
+        ],
+        "id": "on-5f7"
+      }
+    ],
+    "after-making-the-costume-giving-the-chair": [
+      {
+        "type": "condition",
+        "text": "If the player is not close enough to Hans:",
+        "steps": [
+          {
+            "player": "I should probably go somewhere that Hans might actually see me."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "ISmwDG"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is close enough to Hans:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You place the chair on the ground and wait for Hans to notice you...",
+            "id": "ERsnzS"
+          },
+          {
+            "type": "line",
+            "speaker": "Hans",
+            "text": "Oh my aching feet! A chair! Just what I've been needing! I'm going to go sit by the fountain, so pretty this time of year."
+          },
+          {
+            "type": "message",
+            "text": "Hans takes the chair and teleports away with it.",
+            "id": "aywPnr"
+          },
+          {
+            "player": "I think he hasn't sat down for a while!"
+          }
+        ],
+        "id": "OANRgI"
+      }
+    ],
+    "after-making-the-costume-taking-the-spade": [
+      {
+        "type": "condition",
+        "text": "If the player does not have a spade:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pick up the spade.",
+            "id": "vufR1g"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "grr86j"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has a spade:",
+        "steps": [
+          {
+            "player": "Hmm, I already have one of those."
+          }
+        ],
+        "id": "16kOFm"
+      }
+    ],
+    "after-making-the-costume-digging-up-the-pear-sapling": [
+      {
+        "type": "condition",
+        "text": "If the player has not started the event:",
+        "steps": [
+          {
+            "player": "Maybe I shouldn't go digging things up on castle grounds."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "x5ymJs"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has started the event:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the player does not have a spade:",
+            "steps": [
+              {
+                "player": "I'd be here all day if I tried digging this up by hand..."
+              },
+              {
+                "type": "message",
+                "text": "You need a spade to dig up the sapling.",
+                "id": "PoMGwY"
+              }
+            ],
+            "id": "D2h4ZB"
+          },
+          {
+            "type": "condition",
+            "text": "If the player has a spade:",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You dig up the budding pear tree sapling growing in the castle grounds, leaving a mound of snow in its place.",
+                "id": "IwJAW8"
+              }
+            ],
+            "id": "O4jMO6"
+          }
+        ],
+        "id": "4MT_6P"
+      }
+    ],
+    "after-making-the-costume-giving-the-pear-sapling": [
+      {
+        "type": "condition",
+        "text": "If the player is not close enough to Farmer Fred:",
+        "steps": [
+          {
+            "player": "I should probably go somewhere that Fred might actually see me."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "KxHsWk"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is close enough to Farmer Fred:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You put the sapling at your feet and wait for Fred to notice you...",
+            "id": "6JRuJM"
+          },
+          {
+            "type": "line",
+            "speaker": "Fred the Farmer",
+            "text": "Wait a second... Where did that Christmas tree come from?",
+            "speaker_ids": [
+              732
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Fred the Farmer",
+            "text": "What's that beneath the tree? Is it...",
+            "speaker_ids": [
+              732
+            ]
+          },
+          {
+            "type": "message",
+            "text": "Fred takes the sapling from your feet, somehow blissfully unaware of your presence.",
+            "id": "RA7Cwk"
+          },
+          {
+            "type": "line",
+            "speaker": "Fred the Farmer",
+            "text": "Oh, I've always wanted to be able to grow a tree! This is the best day of my life!",
+            "speaker_ids": [
+              732
+            ]
+          },
+          {
+            "player": "Well, that's Fred taken care of for Christmas."
+          }
+        ],
+        "id": "XierVA"
+      }
+    ],
+    "after-making-the-costume-speaking-to-the-smithing-apprentice": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Talk about Lumbridge holiday event.",
+            "steps": [
+              {
+                "player": "You don't happen to have any shiny rings laying around, do you?"
+              },
+              {
+                "type": "line",
+                "speaker": "Smithing apprentice",
+                "text": "Well, as it happens I've been practicing making rings recently! Why?",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "player": "I don't suppose you could spare a few to help share Christmas cheer?"
+              },
+              {
+                "type": "line",
+                "speaker": "Smithing apprentice",
+                "text": "You know... They were just going to be smelted back down and reforged. I guess I can spare a few.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The Smithing apprentice hands you five golden rings.",
+                "id": "WyCM1-"
+              }
+            ]
+          },
+          {
+            "text": "Talk about something else."
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-speaking-to-the-smithing-apprentice-if-the-player-loses-the-rings": [
+      {
+        "player": "About those rings..."
+      },
+      {
+        "type": "line",
+        "speaker": "Smithing apprentice",
+        "text": "You know, I just finished making another lot! Practice makes perfect.",
+        "speaker_ids": [
+          3224,
+          16806
+        ]
+      },
+      {
+        "player": "I don't suppose you could spare them?"
+      },
+      {
+        "type": "line",
+        "speaker": "Smithing apprentice",
+        "text": "I think I could do that... It is Christmas, after all!",
+        "speaker_ids": [
+          3224,
+          16806
+        ]
+      },
+      {
+        "type": "message",
+        "text": "The Smithing apprentice gives you five golden rings.",
+        "id": "nUOxge"
+      }
+    ],
+    "after-making-the-costume-giving-the-golden-rings": [
+      {
+        "type": "condition",
+        "text": "If the player is not close enough to Count Check:",
+        "steps": [
+          {
+            "player": "I should probably go somewhere that the Count might actually see me."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "XWJZuL"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is close enough to Count Check:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You put the five rings on your hand, hold it out and wait for the Count to notice you...",
+            "id": "SRAy78"
+          },
+          {
+            "type": "line",
+            "speaker": "Count Check",
+            "text": "How long has that Christmas tree been there?",
+            "speaker_ids": [
+              7414
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Count Check",
+            "text": "And what is that shining?",
+            "speaker_ids": [
+              7414
+            ]
+          },
+          {
+            "type": "message",
+            "text": "The Count takes the golden rings from your fingers one at a time as he counts them out, too distracted to notice the human hand.",
+            "id": "tROlbU"
+          },
+          {
+            "type": "line",
+            "speaker": "Count Check",
+            "text": "One golden ring! Ah, ah, ah... Two golden rings! Ah, ah, ah...",
+            "speaker_ids": [
+              7414
+            ]
+          },
+          {
+            "player": "Oh no..."
+          },
+          {
+            "type": "message",
+            "text": "After hearing a noise from the tree, the Count hurries up taking the rest of the rings from your hand.",
+            "id": "VVS5ws"
+          },
+          {
+            "player": "Well, he seems happy with that!"
+          }
+        ],
+        "id": "saXOOx"
+      }
+    ],
+    "after-making-the-costume-speaking-to-bob": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Talk about Lumbridge holiday event.",
+            "steps": [
+              {
+                "player": "Do you know much about jewellery and trinkets?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "Why? Did somebody tell you I do?!",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "player": "No, no! I was just..."
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "Fine. You heard right... I've got an amulet of duplication!",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "player": "A what? Come to think of it... That does sound pretty handy."
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "Of course it's handy! What will it take to keep you quiet about it?",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "player": "Well, I just wanted to know where I could get some kind of jewellery around here."
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "These things don't come cheap... But if it'll keep you quiet, I'll let you have it in exchange for a good word.",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "player": "A good word?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bob",
+                "text": "Just spread the word about my business! Tell all your friends how great it is.",
+                "speaker_ids": [
+                  10619
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Bob hands you an amulet of duplication, seemingly in a hurry to get rid of you.",
+                "id": "oyYg7S"
+              }
+            ]
+          },
+          {
+            "text": "Talk about something else."
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-speaking-to-bob-if-the-player-loses-the-amulet-of-duplication": [
+      {
+        "player": "About that amulet..."
+      },
+      {
+        "type": "line",
+        "speaker": "Bob",
+        "text": "You haven't lost it, have you? You're lucky I have another...",
+        "speaker_ids": [
+          10619
+        ]
+      },
+      {
+        "player": "You just have these things laying around?"
+      },
+      {
+        "type": "line",
+        "speaker": "Bob",
+        "text": "Well, it is an amulet of duplication! It would be stupid not to have duplicates.",
+        "speaker_ids": [
+          10619
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Bob hands you a duplicate of the amulet of duplication.",
+        "id": "iPkkSM"
+      }
+    ],
+    "after-making-the-costume-attempting-to-wear-the-amulet-of-duplication": [
+      {
+        "player": "I don't think this compliments my eyes very well..."
+      }
+    ],
+    "after-making-the-costume-giving-the-amulet-of-duplication": [
+      {
+        "type": "condition",
+        "text": "If the player is not close enough to Gillie:",
+        "steps": [
+          {
+            "player": "I should probably go somewhere that Gillie might actually see me."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "7udsTm"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is close enough to Gillie:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You hang the amulet on one of your branches and wait for Gillie to notice you...",
+            "id": "87pUiv"
+          },
+          {
+            "type": "line",
+            "speaker": "Gillie Groats",
+            "text": "Oh my! That Christmas tree certainly did grow quickly.",
+            "speaker_ids": [
+              4628
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Gillie Groats",
+            "text": "And that necklace hanging on it! Is that...",
+            "speaker_ids": [
+              4628
+            ]
+          },
+          {
+            "type": "message",
+            "text": "Gillie gleefully takes the amulet off of the branch and hangs it around her own neck as a clone of her appears before your very eyes.",
+            "id": "h38sYI"
+          },
+          {
+            "type": "line",
+            "speaker": "Gillie Groats",
+            "text": "Hey... You look just like me!",
+            "speaker_ids": [
+              4628
+            ]
+          },
+          {
+            "type": "line",
+            "speaker": "Gillie Groats",
+            "text": "You are me! This is perfect!",
+            "speaker_ids": [
+              4628
+            ]
+          },
+          {
+            "player": "Well, Gillie seems happy with that!"
+          }
+        ],
+        "id": "tJxxCU"
+      }
+    ],
+    "after-making-the-costume-speaking-to-doomsayer": [
+      {
+        "type": "line",
+        "speaker": "Doomsayer",
+        "text": "Dooooom!",
+        "speaker_ids": [
+          6773,
+          6774
+        ]
+      },
+      {
+        "player": "Where?"
+      },
+      {
+        "type": "line",
+        "speaker": "Doomsayer",
+        "text": "All around us! I can feel it in the air, hear it on the wind, smell it... also in the air!",
+        "speaker_ids": [
+          6773,
+          6774
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Ask about entertainment for the Doomsayer.",
+            "steps": [
+              {
+                "player": "So... when you're not smelling doom... what do you do for entertainment?"
+              },
+              {
+                "type": "line",
+                "speaker": "Doomsayer",
+                "text": "I've smelt doom for YEARS, I tell you, years.",
+                "speaker_ids": [
+                  6773,
+                  6774
+                ]
+              },
+              {
+                "player": "Yes, but before that, what did you do to have fun?"
+              },
+              {
+                "type": "line",
+                "speaker": "Doomsayer",
+                "text": "I... uh... I used to watch musicals and plays, funny ones. Party Pete used to host a little event quite regularly in the party room in Falador. But... that was before.",
+                "speaker_ids": [
+                  6773,
+                  6774
+                ]
+              },
+              {
+                "player": "I'll leave before you get sta-"
+              },
+              {
+                "type": "line",
+                "speaker": "Doomsayer",
+                "text": "Now it's all Doom! Doom everywhere!",
+                "speaker_ids": [
+                  6773,
+                  6774
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Ask about something else."
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-speaking-to-party-pete": [
+      {
+        "player": "Hi!"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Hi! I'm Party Pete. Welcome to the Party Room and happy birthday!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Ask about entertainment for the Doomsayer.",
+            "steps": [
+              {
+                "player": "Thanks! The Duke of Lumbridge tells me that you may be able to organise some appropriate entertainment for the Doomsayer in Lumbridge?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Why yes I can! We go way back, used to be party buddies till he got a bad case of Doom. I've been writing to him and I've managed to get my hands on this summoning whistle that I think will do just the trick.",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Pete hands you a small whistle.",
+                "id": "xx1i8L"
+              },
+              {
+                "player": "What does it do?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Summons entertainment amusing enough to make a Doomsayer happy!",
+                "speaker_ids": [
+                  5792
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Ask about something else."
+          }
+        ]
+      }
+    ],
+    "after-making-the-costume-speaking-to-party-pete-if-the-player-loses-the-whistle": [
+      {
+        "player": "I've lost the whistle you gave me..."
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "You really should be more careful with it! But I guess I can understand, it is pretty small.",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "player": "Is there any chance I could get another?"
+      },
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Well... Go on, then!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Pete hands you a small whistle.",
+        "id": "9arp0P"
+      }
+    ],
+    "after-making-the-costume-giving-the-whistle": [
+      {
+        "type": "condition",
+        "text": "If the player is not close enough to the Doomsayer:",
+        "steps": [
+          {
+            "player": "I should probably go somewhere that the Doomsayer might actually see me."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "9em1aI"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is close enough to the Doomsayer:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You place the whistle on the ground at your feet and wait for the Doomsayer to notice you...",
+            "id": "_560t3"
+          },
+          {
+            "type": "line",
+            "speaker": "Doomsayer",
+            "text": "Hello there, what's this? It can only be something bad, perhaps it summons the end of the world.",
+            "speaker_ids": [
+              6773,
+              6774
+            ]
+          },
+          {
+            "type": "message",
+            "text": "The Doomsayer blows the whistle...",
+            "id": "W__tj5"
+          },
+          {
+            "type": "action",
+            "text": "Nine Falador Knights appear around the Doomsayer and dance.",
+            "id": "An8VdT"
+          },
+          {
+            "type": "line",
+            "speaker": "Doomsayer",
+            "text": "Well! Did I get the wrong end of the stick about that whistle... this is wonderous! This is... magical!",
+            "speaker_ids": [
+              6773,
+              6774
+            ]
+          },
+          {
+            "player": "That's a bit less full of doom, job done I'd say."
+          }
+        ],
+        "id": "uC58TE"
+      }
+    ],
+    "after-giving-all-the-presents": [
+      {
+        "player": "I think that's everybody covered! I should probably go and see the Duke again."
+      }
+    ],
+    "after-giving-all-the-presents-speaking-to-duke-horacio": [
+      {
+        "player": "All done!"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Excellent, excellent! Thank you so much.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player does not have enough inventory space:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Duke Horacio",
+            "text": "I would reward you but you need [number] more free spaces in your pack.",
+            "speaker_ids": [
+              815,
+              5327,
+              8051,
+              11024
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "AczFpL"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "As a reward, not only may you keep your disguise, but also, this giant candy cane, and a few other things.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "message",
+        "text": "The Duke loads you up with presents.",
+        "id": "l4n1qi"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Thank you so much for helping me! I couldn't have done it without you.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "You're welcome. You work too hard, you should take a break."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "This is true, I'm sycamore paperwork.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "That was a rotten pun."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Well, next year I can turn over a new leaf, spruce this room up and if I can think of something else funny to say I would...",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "What's the matter, are you stumped?"
+      },
+      {
+        "player": "Did I just say that? I should leave before this gets out of hand."
+      }
+    ],
+    "bonus-event-speaking-to-the-cowboy": [
+      {
+        "player": "Hello!"
+      },
+      {
+        "type": "line",
+        "speaker": "Cowboy",
+        "text": "I'm in so much trouble, can you help?"
+      },
+      {
+        "player": "What with?"
+      },
+      {
+        "type": "line",
+        "speaker": "Cowboy",
+        "text": "I was bad and opened my present early and now the cows tails are falling off!"
+      },
+      {
+        "player": "I'm not quite sure how those two things are linked... but ok."
+      },
+      {
+        "type": "line",
+        "speaker": "Cowboy",
+        "text": "Jack Frost saw me, and cursed me. Why else do you think my hair is green?? Oh please help! Find tails and put them back on the cows."
+      },
+      {
+        "player": "Where do I find the tails?"
+      },
+      {
+        "type": "line",
+        "speaker": "Cowboy",
+        "text": "They sometimes drop off if you kill them."
+      },
+      {
+        "player": "Um... ok! This is possibly the weirdest thing I've ever been asked to do... But why not?"
+      }
+    ],
+    "bonus-event-pinning-the-tail-on-the-cow": [
+      {
+        "type": "condition",
+        "text": "On PvP or seasonal Deadman worlds:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "The holiday event is not available on PvP worlds or Deadman worlds other than permanent.",
+            "id": "erY567"
+          }
+        ],
+        "id": "zxMu6a"
+      },
+      {
+        "type": "condition",
+        "text": "If another player is already doing it:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "Someone else is already repairing this cow.",
+            "id": "S8noOd"
+          }
+        ],
+        "id": "H1z_zY"
+      },
+      {
+        "type": "condition",
+        "text": "Without a tail:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need a tail to pin on the cow first.",
+            "id": "iHZGoJ"
+          }
+        ],
+        "id": "QB-Ev4"
+      },
+      {
+        "type": "condition",
+        "text": "Correct spot:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pinned the tail to the cow's rear end.",
+            "id": "Rp9Qu4"
+          },
+          {
+            "type": "line",
+            "speaker": "Cowboy",
+            "text": "That's it! You got it right where it should be. Thanks!"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "ISeWXv"
+      },
+      {
+        "type": "condition",
+        "text": "Face:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pinned the tail to the cow's nose.",
+            "id": "maitbI"
+          },
+          {
+            "type": "line",
+            "speaker": "Cowboy",
+            "text": "Isn't it usually snakes that eat their own tails? I don't think the cow is amoosed."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "PbbGns"
+      },
+      {
+        "type": "condition",
+        "text": "Left ear:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pinned the tail to the cow's left ear.",
+            "id": "oXyoYt"
+          },
+          {
+            "type": "line",
+            "speaker": "Cowboy",
+            "text": "I said grab her by the ear not put the tail there..."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "tspOot"
+      },
+      {
+        "type": "condition",
+        "text": "Right ear:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pinned the tail to the cow's right ear.",
+            "id": "6tdk16"
+          },
+          {
+            "type": "line",
+            "speaker": "Cowboy",
+            "text": "The tail goes on her REAR, not her ear..."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "ctc93T"
+      },
+      {
+        "type": "condition",
+        "text": "Right hind quarters:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pinned the tail to the cow's hind quarters.",
+            "id": "2Daetb"
+          },
+          {
+            "type": "line",
+            "speaker": "Cowboy",
+            "text": "Oh dear... that looks like an uncomfortable cow."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "8c_mSz"
+      },
+      {
+        "type": "condition",
+        "text": "Left hind quarters:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pinned the tail to the cow's hind quarters.",
+            "id": "Ofoxr7"
+          },
+          {
+            "type": "line",
+            "speaker": "Cowboy",
+            "text": "I think you're pasture prime at this."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "xjvg7w"
+      },
+      {
+        "type": "condition",
+        "text": "Right body:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pinned the tail to the cow's body.",
+            "id": "n-CgYC"
+          },
+          {
+            "type": "line",
+            "speaker": "Cowboy",
+            "text": "Um... not the prime place for a tail."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "X0nj8u"
+      },
+      {
+        "type": "condition",
+        "text": "Left body:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You pinned the tail to the cow's body.",
+            "id": "AYHXlv"
+          },
+          {
+            "type": "line",
+            "speaker": "Cowboy",
+            "text": "BULLSEYE! Ahem... I mean, missed."
+          }
+        ],
+        "id": "yvmrq8"
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-52396d11be857890": [
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Great! Thank you!",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "So, I have seen how much extra work the Lumbridge citizens are putting in recently, what with so many new adventurers in town. I'd like to give them something back.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "And here comes the but..."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "How did you know? But... I have to stay here in my room as I have so much paperwork to do.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "So I'm delivering the presents? I get to be Santa?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Um. Not quite, but nearly!",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "What do you mean... not quite?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Well, I don't want them to see you deliver it.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "What? Why? How?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Well it kind of looks lazy on my part doesn't it. I'd like you to disguise yourself... as a tree.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "A TREE?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Yes, a festive tree, as if I'd planted the tree near them and it's holding a present for them... isn't that a wonderful idea?",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "If by wonderful you mean awful... I suppose you want me to cut bits off trees and stick them to myself and decorate it with something shiny?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "How did you know?",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "I'm leaving now."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Oh very good... leaving... well done.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "The snowy trees out there look so treemendously festive, you should use some of their branches to decorate them.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "What about a decoration on top, I don't want to be involved with creepy dolls again."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Oh no, no, no. I think you'll be able to find something star like to put on your head, maybe from the church?",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Where do I get the tree branches from?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "r0o-o5",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-34ea207b3d9cd8fe"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Where do I get the decoration?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "i3CMgX",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-8b9955bba23e545c"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "How do I put it all together?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "prW05T",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-e7da4e785a025f81"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Why do I need it again?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "QPaiYX",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-c4ab7b2cc99adf1e"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "No thanks, bye.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "below",
+                "id": "OxYhCi"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-985b1bff814ac3ec": [
+      {
+        "type": "missing",
+        "id": "wgKdd2"
+      }
+    ],
+    "jump-f52e79d44255374e": [
+      {
+        "type": "missing",
+        "id": "z92_z2"
+      }
+    ],
+    "jump-34ea207b3d9cd8fe": [
+      {
+        "player": "Where do I get the tree branches from?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "The snowy trees out there look so treemendously festive, you should just use some of their branches, but leave the big one alone. Just take something sharp to them. A knife or some shears should do the job.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "I don't think I can take anymore puns."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Stick with it, it'll soon be over.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "c9_OC9"
+      }
+    ],
+    "jump-8b9955bba23e545c": [
+      {
+        "player": "Where do I get the decoration?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Well, not out of my crown! Get it? Crown?",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "Must not react to pun..."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "OH ok, have it your way. I noticed a barrel of old waste material near the furnace. You should be able to find some there. Oh, and don't forget you can probably borrow a star from the church.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "-t-a5W"
+      }
+    ],
+    "jump-e7da4e785a025f81": [
+      {
+        "player": "How do I put it all together?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Well, thread is too light and rope is too heavy for this job... You could try some wool?",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "l2cGBP"
+      }
+    ],
+    "jump-c4ab7b2cc99adf1e": [
+      {
+        "player": "Why do I need it again?"
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "To deliver my presents of course!",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "Oh yeah... you're too busy to do it yourself and don't want them to know that I did it. Pretty poor excuse."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "Hey, I have a town to run, it's not all it's cracked up to be you know.",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "player": "That was an egg pun, wrong holiday."
+      },
+      {
+        "type": "line",
+        "speaker": "Duke Horacio",
+        "text": "How very pithy of you. It wasn't meant to be a pun!",
+        "speaker_ids": [
+          815,
+          5327,
+          8051,
+          11024
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "lVsG5d"
+      }
+    ]
+  }
+}
