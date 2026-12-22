@@ -229,45 +229,61 @@ def download(names, path, session, refresh=False, with_categories=False):
     missing = sorted(set(names) if refresh else set(names) - pages.keys())
     for offset in range(0, len(missing), 50):
         batch = missing[offset : offset + 50]
-        response = session.get(
-            API,
-            headers=config.custom_agent,
-            params={
-                "action": "query",
-                "format": "json",
-                "formatversion": 2,
-                "prop": "revisions|categories" if with_categories else "revisions",
-                "rvprop": "ids|content",
-                "rvslots": "main",
-                "redirects": 1,
-                "titles": "|".join(batch),
-            },
-            timeout=60,
-        )
-        response.raise_for_status()
-        result = response.json()
-        if "error" in result:
-            raise ValueError(result["error"])
-        query = result["query"]
-        fetched = {}
-        for page in query["pages"]:
-            if "missing" in page or "invalid" in page:
-                fetched[page["title"]] = {"missing": True}
-                continue
-            revision = page["revisions"][0]
-            fetched[page["title"]] = {
-                "revision": revision["revid"],
-                "wikitext": revision["slots"]["main"]["content"],
-            }
-            if with_categories:
-                fetched[page["title"]]["categories"] = [
-                    category["title"] for category in page.get("categories", [])
-                ]
-        aliases = {
-            item["from"]: item["to"]
-            for kind in ("normalized", "redirects")
-            for item in query.get(kind, [])
+        params = {
+            "action": "query",
+            "format": "json",
+            "formatversion": 2,
+            "prop": "revisions|categories" if with_categories else "revisions",
+            "rvprop": "ids|content",
+            "rvslots": "main",
+            "redirects": 1,
+            "titles": "|".join(batch),
         }
+        if with_categories:
+            # Without cllimit the API returns only 10 categories for the whole batch
+            # and the rest behind clcontinue; follow it so every page keeps its list.
+            params["cllimit"] = "max"
+        fetched, aliases, continuation = {}, {}, {}
+        while True:
+            response = session.get(
+                API,
+                headers=config.custom_agent,
+                params={**params, **continuation},
+                timeout=60,
+            )
+            response.raise_for_status()
+            result = response.json()
+            if "error" in result:
+                raise ValueError(result["error"])
+            query = result["query"]
+            for page in query["pages"]:
+                if "missing" in page or "invalid" in page:
+                    fetched[page["title"]] = {"missing": True}
+                    continue
+                entry = fetched.setdefault(page["title"], {})
+                if page.get("revisions"):
+                    revision = page["revisions"][0]
+                    entry["revision"] = revision["revid"]
+                    entry["wikitext"] = revision["slots"]["main"]["content"]
+                if with_categories:
+                    entry.setdefault("categories", []).extend(
+                        category["title"] for category in page.get("categories", [])
+                    )
+            aliases.update(
+                (item["from"], item["to"])
+                for kind in ("normalized", "redirects")
+                for item in query.get(kind, [])
+            )
+            continuation = result.get("continue")
+            if not continuation:
+                break
+        incomplete = [
+            title
+            for title, page in fetched.items()
+            if not page.get("missing") and "wikitext" not in page
+        ]
+        if incomplete:
+            raise ValueError(f"No revision returned: {incomplete[0]}")
         for title in batch:
             target, seen = title, set()
             while target in aliases and target not in seen:
