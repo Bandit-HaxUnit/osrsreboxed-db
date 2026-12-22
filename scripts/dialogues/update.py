@@ -71,9 +71,12 @@ def clean(raw, colours=False):
         if name in ("colour", "color") and template.has(2):
             inner = clean(template.get(2).value, colours)
             tag = colour_tag(template) if colours else None
-            code.replace(template, f"{tag}{inner}</col>" if tag and inner else inner)
+            # Replacing parses again: "{{Colour|blue|*sob*}}" would lose its first asterisk as a list marker.
+            code.replace(
+                template, f"{tag}{inner}</col>" if tag and inner else TEXT_START + inner
+            )
         elif name == "overhead" and template.has(1):
-            # Replacing parses again: "{{overhead|*Whistles*}}" would lose its first asterisk as a list marker.
+            # As for a colour: "{{overhead|*Whistles*}}".
             code.replace(template, TEXT_START + clean(template.get(1).value, colours))
         elif name in ("sic", "^", "fact", "citation needed"):
             code.replace(template, "")

@@ -25,6 +25,14 @@ def test_an_overhead_line_keeps_its_leading_asterisk():
     assert clean("{{overhead|*Snort*}} Go away.") == "*Snort* Go away."
 
 
+def test_a_coloured_text_keeps_its_leading_asterisk():
+    assert clean("{{Colour|blue|*sob*}}") == "*sob*"
+    assert clean("No. {{Colour|#0000ff|*sob*}}") == "No. *sob*"
+    assert clean("{{Colour|#0000ff|*sob*}}", True) == "<col=0000ff>*sob*</col>"
+    assert clean("{{overhead|{{Colour|blue|*sob*}}}}") == "*sob*"
+    assert clean("{{Colour|blue|{{Colour|red|*sob*}}}}", True) == "*sob*"
+
+
 def test_citation_templates_are_not_spoken():
     assert clean("Ice Mountain.{{fact}}") == "Ice Mountain."
     assert clean("Level 42{{Fact|Confirm this}} Magic:") == "Level 42 Magic:"
