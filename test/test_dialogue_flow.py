@@ -666,6 +666,50 @@ def test_continues_at_the_end_of_an_option_can_reuse_a_shared_followup_menu():
     assert continued[-1]["options"][0]["text"] == "A shared follow-up."
 
 
+def test_continues_reuses_the_conversation_nested_under_a_later_replys_continue():
+    value = record(
+        "X",
+        """==Standard dialogue==
+* {{tselect}}
+* {{topt|First reply.}}
+** '''Player:''' First answer.
+** {{tact|continue}}
+* {{topt|Second reply.}}
+** '''Player:''' Second answer.
+** {{tact|continue}}
+*** '''X:''' What both replies lead to.
+*** {{tact|end}}
+""",
+    )
+    enrich_records({"X": value}, {}, {}, update.clean)
+    options = value["variants"]["standard-dialogue"][0]["options"]
+    for option, answer in zip(options, ("First answer.", "Second answer.")):
+        said = follow(value, option["steps"])
+        assert said[0]["player"] == answer
+        assert said[1]["npc"] == "What both replies lead to."
+        assert len(said) == 3
+
+
+def test_another_cooks_quest_goes_on_after_either_feeling():
+    pages = json.loads((config.DATA_PATH / "dialogues" / "quest-pages.json").read_text())
+    name = "Recipe for Disaster/Another Cook's Quest"
+    page = pages["Transcript:" + name]
+    value = record(name, page["wikitext"])
+    value["source"]["revision"] = page["revision"]
+    enrich_records({}, {name: value}, {}, update.clean)
+    menu = next(
+        node for node in walk(value["variants"]["starting-out"])
+        if node.get("prompt") == "How does that make you feel?"
+    )
+    angry, indifferent = (follow(value, option["steps"]) for option in menu["options"])
+    # Live: "GRRRR! ..." then "I needed to test you ..." (RFD-Start, revision 243.1).
+    assert angry[0]["player"].startswith("GRRRR!")
+    assert angry[1:] == indifferent[2:]
+    assert angry[1]["text"] == "I needed to test you and see if I could trust you..."
+    prompts = [node["prompt"] for node in walk(angry) if node.get("prompt")]
+    assert "Start the Recipe for Disaster quest?" in prompts
+
+
 def test_fairytale_start_continues_reach_the_source_start_prompt():
     pages = json.loads((config.DATA_PATH / "dialogues" / "quest-pages.json").read_text())
     name = "Fairytale I - Growing Pains"
