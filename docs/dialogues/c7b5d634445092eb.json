@@ -3,13 +3,8 @@
   "variants": {
     "standard-dialogue-before-the-knight-s-sword": [
       {
-        "player": "What is that cape you're wearing?"
-      },
-      {
-        "npc": "It's a Skillcape of Smithing. It shows that I'm a master blacksmith, but that's only to be expected - after all, my ancestors were the greatest blacksmiths in dwarven history."
-      },
-      {
-        "npc": "If you ever achieve level 99 Smithing you'll be able to wear a cape like this, and receive more experience when smelting gold ore."
+        "type": "call",
+        "branch": "H171LS"
       }
     ],
     "standard-dialogue-after-the-knight-s-sword": [
@@ -52,9 +47,6 @@
                 "steps": [
                   {
                     "player": "Okay, I'll go and find that."
-                  },
-                  {
-                    "type": "end"
                   }
                 ],
                 "id": "9KLZO4"
@@ -110,9 +102,6 @@
                   {
                     "npc": "BUUUUUUUUUUUUUURP Mmmmm... I could eat redberry pies all day!",
                     "styled": "<col=0000ff>BUUUUUUUUUUUUUURP</col> Mmmmm... I could eat redberry pies all day!"
-                  },
-                  {
-                    "type": "end"
                   }
                 ],
                 "id": "YtsiqS"
@@ -124,16 +113,8 @@
             "condition": "If the player does not have 99 Smithing:",
             "steps": [
               {
-                "player": "What is that cape you're wearing?"
-              },
-              {
-                "npc": "It's a Skillcape of Smithing. It shows that I'm a master blacksmith, but that's only to be expected - after all, my ancestors were the greatest blacksmiths in dwarven history."
-              },
-              {
-                "npc": "If you ever achieve level 99 Smithing you'll be able to wear a cape like this, and receive more experience when smelting gold ore."
-              },
-              {
-                "type": "end"
+                "type": "call",
+                "branch": "H171LS"
               }
             ],
             "id": "1_9n1V"
@@ -165,9 +146,6 @@
                       },
                       {
                         "npc": "Too much money? A smith of your calibre should be able to make that amount in an hour!"
-                      },
-                      {
-                        "type": "end"
                       }
                     ]
                   },
@@ -213,9 +191,6 @@
                           },
                           {
                             "npc": "Excellent! Wear that cape with pride my friend."
-                          },
-                          {
-                            "type": "end"
                           }
                         ],
                         "id": "H9EpBb"
@@ -263,35 +238,30 @@
               },
               {
                 "npc": "Thank you for bringing me this news [player name]. I'll need to make some time to see the city with my own eyes."
-              },
-              {
-                "type": "end"
               }
             ],
             "id": "F1FA4v"
+          },
+          {
+            "text": "Can you help me make another crowbar?",
+            "condition": "If Prying Times has been completed:",
+            "steps": [
+              {
+                "player": "Can you help me make another crowbar?"
+              },
+              {
+                "npc": "I can indeed. We'll need a hammer, a steel bar, and of course, a redberry pie."
+              },
+              {
+                "player": "I don't have all of that I'm afraid..."
+              },
+              {
+                "npc": "Well, come back when you do."
+              }
+            ],
+            "id": "XDbDwl"
           }
         ]
-      },
-      {
-        "type": "unavailable",
-        "steps": [
-          {
-            "player": "Can you help me make another crowbar?"
-          },
-          {
-            "npc": "I can indeed. We'll need a hammer, a steel bar, and of course, a redberry pie."
-          },
-          {
-            "player": "I don't have all of that I'm afraid..."
-          },
-          {
-            "npc": "Well, come back when you do."
-          },
-          {
-            "type": "end"
-          }
-        ],
-        "id": "9wYw5I"
       }
     ],
     "standard-dialogue-using-imcandoria-s-fall-on-thurgo": [
@@ -468,6 +438,19 @@
           }
         ],
         "id": "fwQmwJ"
+      }
+    ]
+  },
+  "branches": {
+    "H171LS": [
+      {
+        "player": "What is that cape you're wearing?"
+      },
+      {
+        "npc": "It's a Skillcape of Smithing. It shows that I'm a master blacksmith, but that's only to be expected - after all, my ancestors were the greatest blacksmiths in dwarven history."
+      },
+      {
+        "npc": "If you ever achieve level 99 Smithing you'll be able to wear a cape like this, and receive more experience when smelting gold ore."
       }
     ]
   }

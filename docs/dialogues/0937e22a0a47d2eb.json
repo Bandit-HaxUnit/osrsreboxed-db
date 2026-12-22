@@ -1,14 +1,4 @@
 {
-  "branches": {
-    "1cWe40": [
-      {
-        "player": "Actually... I don't think I've got any crystal seeds to trade, right now."
-      },
-      {
-        "type": "end"
-      }
-    ]
-  },
   "steps": [
     {
       "player": "Hello."
@@ -48,25 +38,82 @@
                     },
                     {
                       "type": "condition",
-                      "text": "If the player does not have a suitable crystal seed in their inventory",
+                      "text": "If the player does not have a suitable crystal seed in their inventory:",
                       "steps": [
                         {
-                          "type": "call",
-                          "branch": "1cWe40"
+                          "player": "Actually... I don't think I've got any crystal seeds to trade, right now."
+                        },
+                        {
+                          "type": "end"
                         }
                       ],
-                      "id": "ALgg5h"
+                      "id": "6KNGTm"
                     },
                     {
                       "type": "condition",
-                      "text": "If the player has a suitable crystal seed in their inventory",
+                      "text": "If the player has a suitable crystal seed in their inventory:",
                       "steps": [
                         {
-                          "type": "missing",
-                          "id": "-N8YQe"
+                          "type": "choice",
+                          "options": [
+                            {
+                              "text": "Offer Crystal weapon seed.",
+                              "steps": [
+                                {
+                                  "type": "message",
+                                  "text": "You are about to trade 1 x Crystal weapon seed for 1 x Crystal acorn.",
+                                  "steps": [
+                                    {
+                                      "type": "choice",
+                                      "prompt": "Are you sure you wish to continue?",
+                                      "options": [
+                                        {
+                                          "text": "Yes.",
+                                          "steps": [
+                                            {
+                                              "type": "action",
+                                              "text": "Player receives a crystal acorn.",
+                                              "action": "receive",
+                                              "action_source": "text",
+                                              "id": "4xj1rV"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "text": "Yes, and don't ask again.",
+                                          "steps": [
+                                            {
+                                              "type": "action",
+                                              "text": "Player receives a crystal acorn.",
+                                              "action": "receive",
+                                              "action_source": "text",
+                                              "id": "Tg8jDm"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "text": "No.",
+                                          "steps": [
+                                            {
+                                              "type": "end"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "id": "SnveCs"
+                                }
+                              ]
+                            },
+                            {
+                              "text": "Cancel.",
+                              "steps": []
+                            }
+                          ]
                         }
                       ],
-                      "id": "seWDU3"
+                      "id": "pU5nt9"
                     }
                   ]
                 },
@@ -90,29 +137,14 @@
               "player": "Can I trade you for some crystal acorns?"
             },
             {
-              "npc": "What kind of crystal seeds do you have to offer?"
-            },
-            {
-              "type": "condition",
-              "text": "If the player does not have a suitable crystal seed in their inventory",
+              "npc": "What kind of crystal seeds do you have to offer?",
               "steps": [
                 {
-                  "type": "call",
-                  "branch": "1cWe40"
+                  "type": "jump",
+                  "reference": "above",
+                  "id": "EoHNUJ"
                 }
-              ],
-              "id": "-X_0_Y"
-            },
-            {
-              "type": "condition",
-              "text": "If the player has a suitable crystal seed in their inventory",
-              "steps": [
-                {
-                  "type": "missing",
-                  "id": "jmiq6v"
-                }
-              ],
-              "id": "Yg10Dx"
+              ]
             }
           ],
           "id": "VzdDIW"

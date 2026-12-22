@@ -1,0 +1,1310 @@
+{
+  "default": null,
+  "variants": {
+    "talking-to-marlo": [
+      {
+        "type": "line",
+        "speaker": "Marlo",
+        "text": "Hello - it's lovely to see a Mahogany Homes contractor on their rounds! Now, can I help you with something? Or might you be able to do me a little favour?",
+        "speaker_ids": [
+          10408,
+          10409
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What does this Mahogany Homes company do?",
+            "condition": "If the player has not joined Mahogany Home yet:",
+            "steps": [
+              {
+                "player": "What does this Mahogany Homes company do?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "Oh, we redecorate people's houses, fixing things and building new furniture. Mending cabinets, building new chairs and tables - things like that.",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "When a client hires us to redecorate their house, we send a builder round to do the job, and we ensure the builder's paid for their work.",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "We can't hire you for that kind of work now, but perhaps you could do me a little favour instead, if you're willing. I can pay!",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "A4Xzq0"
+              }
+            ],
+            "id": "8X7SAt"
+          },
+          {
+            "text": "What's my current construction contract?"
+          },
+          {
+            "text": "What kind of favour do you want me to do?",
+            "steps": [
+              {
+                "player": "What kind of favour do you want me to do?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "Well, you see, it's about my dad. His house is really decrepit. I need someone to rip out the broken furniture and build him some better stuff. I'll pay you if you do it.",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Aren't you in a construction company yourself though?",
+                    "steps": [
+                      {
+                        "player": "Aren't you in a construction company yourself though?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marlo",
+                        "text": "See, my dad just - um - found the house. No-one was using it, so he just settled in. It's all perfectly harmless, and he's a sick old man anyway, so...",
+                        "speaker_ids": [
+                          10408,
+                          10409
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marlo",
+                        "text": "Basically, he's not really meant to be there. And we'd prefer that the landlord not find out, so we're keeping this job off the record. I'll pay you myself.",
+                        "speaker_ids": [
+                          10408,
+                          10409
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "gP_XuQ"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Why has he got such a bad house?",
+                    "steps": [
+                      {
+                        "player": "Why has he got such a bad house?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marlo",
+                        "text": "Some kind of economic downturn wiped out his pension plans. It happens more often than you'd think. But I'd rather not talk about it. Can you help him, though?",
+                        "speaker_ids": [
+                          10408,
+                          10409
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "wnBqM0"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Tell me more about the job.",
+                    "steps": [
+                      {
+                        "player": "Tell me more about the job."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marlo",
+                        "text": "Nothing too hard. You'll have to rip out the broken furniture, then build replacements. Dad will talk you through it - he's a retired carpenter himself. He loves talking about construction.",
+                        "speaker_ids": [
+                          10408,
+                          10409
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Aren't you in a construction company yourself though?",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "id": "nOUBzH",
+                                "steps": [
+                                  {
+                                    "type": "call",
+                                    "branch": "jump-e27700f7532ec68c"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Why has he got such a bad house?",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "id": "SOz9lF",
+                                "steps": [
+                                  {
+                                    "type": "call",
+                                    "branch": "jump-6e0e830c70da3cd1"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Tell me where he lives, and I'll do the job.",
+                            "steps": [
+                              {
+                                "player": "Tell me where he lives, and I'll do the job."
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Marlo",
+                                "text": "Fabulous! Dad lives in the south-east of Varrock, west of Aubury's Rune Shop. His name's Yarlo. Old Man Yarlo, they call him.",
+                                "speaker_ids": [
+                                  10408,
+                                  10409
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "I'd rather not.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "below",
+                                "id": "0mbDBD"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'd rather not.",
+                    "steps": [
+                      {
+                        "player": "I'd rather not."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marlo",
+                        "text": "Okay, suit yourself.",
+                        "speaker_ids": [
+                          10408,
+                          10409
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Maybe another time."
+          }
+        ]
+      }
+    ],
+    "talking-to-marlo-talking-to-marlo-again": [
+      {
+        "type": "line",
+        "speaker": "Marlo",
+        "text": "How are you getting on with helping my dad?",
+        "speaker_ids": [
+          10408,
+          10409
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Where did you say he lived?",
+            "steps": [
+              {
+                "player": "Where did you say he lived?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "Dad lives in the south-east of Varrock, west of Aubury's Rune Shop. His name's Yarlo. Old Man Yarlo, they call him. He's sure to be at home, so keep looking around.",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              }
+            ]
+          },
+          {
+            "text": "What's my current construction contract?"
+          }
+        ]
+      }
+    ],
+    "talking-to-old-man-yarlo": [
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "What brings you here, young man?",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "player": "Marlo sent me to fix your furniture."
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "My boy Marlo sent you? Oh yes, you've come to help with my furniture. It's in a terrible state. You'll want to start by removing all the tatty old furniture.",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "There are two stools, two tables, a chair and a rotten carpet to replace. I need a better bed too. Let me know when you've removed all the old furniture.",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      }
+    ],
+    "talking-to-old-man-yarlo-talking-to-old-man-yarlo-again-if-none-of-the-old-furniture-was-removed": [
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "Ah, young man, how's the redecoration coming on?",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "player": "What am I supposed to be doing again?"
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "You'll want to start by removing all the tatty old furniture. There are two stools, two tables, a chair and a rotten carpet to remove, as well as the campbed. Let me know when you've done that.",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      }
+    ],
+    "talking-to-old-man-yarlo-talking-to-old-man-yarlo-again-if-some-of-the-old-furniture-was-removed": [
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "Ah, young man, how's the redecoration coming on?",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "player": "I've been removing the old furniture."
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "You still need to remove: - A broken stool in the kitchen - A broken stool in the bedroom - A broken chair in the bedroom",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "- A broken table in the kitchen - A broken table in the bedroom - The old campbed - The rotten carpet",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      }
+    ],
+    "talking-to-old-man-yarlo-talking-to-old-man-yarlo-again-if-all-the-old-furniture-was-removed": [
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "Ah, young man, how's the redecoration coming on?",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "player": "I've finished removing all the old furniture."
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "Jolly good, young man. Now, we'll need to have a talk about what you'll build for me to replace it.",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "You see, I used to be a carpenter myself, before the arthritis got me. Such wonderful things I could build. Let me tell you about the things Construction can do for you...",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has a player-owned house:",
+        "steps": [
+          {
+            "player": "Is this necessary? I've got a house of my own, in [city], and I've been learning about Construction for a while."
+          }
+        ],
+        "id": "aA5lfm"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Listen to Yarlo.",
+            "steps": [
+              {
+                "type": "action",
+                "text": "A cutscene plays in which Old Man Yarlo is in a newly purchased player-owned house.",
+                "id": "WplUfe"
+              },
+              {
+                "type": "message",
+                "text": "As a builder, in your own house, you can create your own rooms full of furniture. A house may start out very basic...",
+                "id": "6sDZh_"
+              },
+              {
+                "type": "message",
+                "text": "... but in Building Mode, you'll see what you can add to it...",
+                "id": "qDU_1G"
+              },
+              {
+                "type": "action",
+                "text": "Old Man Yarlo builds a fully furnished parlour.",
+                "id": "n9H8s1"
+              },
+              {
+                "type": "message",
+                "text": "... with fancier options available as your Construction level rises.",
+                "id": "EfAWyl"
+              },
+              {
+                "type": "action",
+                "text": "Old Man Yarlo removes several furniture and builds fancier ones.",
+                "id": "KG4Zwe"
+              },
+              {
+                "type": "message",
+                "text": "You can add lots more rooms, and build their furniture too, unlocking really handy features.",
+                "id": "sQB4CO"
+              },
+              {
+                "type": "action",
+                "text": "The camera shifts and Old Man Yarlo is now seen in a fully furnished home fitted with the highest-level furniture.",
+                "id": "9i4gKk"
+              },
+              {
+                "type": "message",
+                "text": "For example, in a study, you could build a lectern for creating spell tablets, powerful items that can cast spells without runes. You could sell your tablets to other people too.",
+                "id": "OIv-OK"
+              },
+              {
+                "type": "message",
+                "text": "A Teleport Nexus can take you to a huge range of destinations, making your home a powerful travel hub.",
+                "id": "06OGb7"
+              },
+              {
+                "type": "message",
+                "text": "Show your dedication to the gods by building an altar, where you can sacrifice bones for bonus Prayer XP.",
+                "id": "d6JEOp"
+              },
+              {
+                "type": "message",
+                "text": "With a regeneration pool, you can get healed quickly, before you teleport back to the action.",
+                "id": "7dVOIj"
+              },
+              {
+                "type": "message",
+                "text": "The Estate Agents can redecorate your house in different styles, if you want something a bit more impressive.",
+                "id": "ifsHW0"
+              },
+              {
+                "type": "message",
+                "text": "And, of course, to make your house feel truly like a home, you can fill it with adorable critters...",
+                "id": "cWdUyQ"
+              },
+              {
+                "type": "message",
+                "text": "... and drop your guests into the monster pit beneath your throne room.",
+                "id": "x8MAGX"
+              },
+              {
+                "type": "message",
+                "text": "All this could be yours, if you train Construction!",
+                "id": "5bR-NQ"
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "Now, I was just getting round to telling you about the furniture I want you to build for me. For a start, I'd like two new stools, two new tables and a new chair.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Some basic wooden planks and some nails should do, for those. I won't ask for anything more fancy - it'd only get stolen anyway, in this neighbourhood.",
+                "id": "ZkMD7J"
+              },
+              {
+                "type": "message",
+                "text": "I'll want a new carpet too. They can really change the atmosphere of a room, you know! You can buy cloth at the sawmill to make one.",
+                "id": "VktsC4"
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "Now, for the bed, I've got something special in mind. This town's quite damp, and I don't want the moisture rising up the bed into my blankets. But I've found some wood that resists water.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Those abandoned crates in the kitchen were here when I moved in, and I found they contain waxwood logs. Waxwood isn't much used in carpentry, but it resists water, so I want a bed made from that.",
+                "id": "hAi9L1"
+              },
+              {
+                "type": "message",
+                "text": "You'll have to take three logs from the crate to the sawmill. The chap there will turn them into planks if you mention my name - I've known his family for years.",
+                "id": "KgNDXq"
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "I think that's everything - two stools, two tables, a chair, a bed and a carpet. Off you trot, young man. I'll be here if you have any questions.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Skip Yarlo's lecture. He'll offer it later if you like.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "You young people are always rushing around trying to optimise the fun out of life. There are other ways to enjoy the world, you know! But I'm sure you know best.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "Now, I was just getting round to telling you about the furniture I want you to build for me. For a start, I'd like two new stools, two new tables and a new chair.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "jump",
+                "id": "knx8gC",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-6c68f59a461a2ff8"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-old-man-yarlo-again": [
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "Do you need some help with the building work, young man?",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "How do I build furniture?",
+            "steps": [
+              {
+                "player": "How do I build furniture?"
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "Ah. Look in the place where the new furniture will go...",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "message",
+                "text": "A talented builder will see a vision there of the furniture they could build. Interact with that, and you should find you can build furniture.",
+                "id": "wogn8m"
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "You'll need a hammer and saw. I can supply those if you need them.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "fN5yZd"
+              }
+            ]
+          },
+          {
+            "text": "Where do I get planks, nails and cloth?",
+            "steps": [
+              {
+                "player": "Where do I get planks, nails and cloth?"
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "From the sawmill! They sell nails and cloth at reasonable prices. You'd have to take your own logs there, though, to get planks, but there are plenty of trees to chop nearby.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "Watch out, though - nails can bend, if you're not careful. You should probably get some spares, just in case.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Look on your World Map to find the sawmill.",
+                "id": "Oh0H0n"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "fLjN8u"
+              }
+            ]
+          },
+          {
+            "text": "I need some tools.",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player already has a saw and hammer:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Old Man Yarlo",
+                    "text": "You've got a hammer and a saw. I wouldn't be able to offer you anything else.",
+                    "speaker_ids": [
+                      10425,
+                      10426,
+                      10427
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "hsTHRl"
+                  }
+                ],
+                "id": "1U5mnx"
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have a saw or hammer:",
+                "steps": [
+                  {
+                    "player": "I need some tools."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Old Man Yarlo",
+                    "text": "Would you like a [hammer/saw]? I can spare one.",
+                    "speaker_ids": [
+                      10425,
+                      10426,
+                      10427
+                    ]
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Yes please.",
+                        "steps": [
+                          {
+                            "player": "Yes please."
+                          },
+                          {
+                            "type": "message",
+                            "text": "Yarlo gives you a [hammer/saw.]",
+                            "id": "dEijSB"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "other",
+                            "id": "1XxEjN"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No thanks.",
+                        "steps": [
+                          {
+                            "player": "No thanks."
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "other",
+                            "id": "NAza_P"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "z8AXBa"
+              }
+            ]
+          },
+          {
+            "text": "Tell me about the waxwood for the bed.",
+            "steps": [
+              {
+                "player": "Tell me about the waxwood for the bed."
+              },
+              {
+                "type": "line",
+                "speaker": "Old Man Yarlo",
+                "text": "This town's quite damp, and I don't want the moisture rising up the bed into my blankets. But I've found some wood that resists water.",
+                "speaker_ids": [
+                  10425,
+                  10426,
+                  10427
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Those abandoned crates in the kitchen were here when I moved in, and I found they contain waxwood logs. Waxwood isn't much used in carpentry, but it resists water, so I want a bed made from that.",
+                "id": "o1M4SP"
+              },
+              {
+                "type": "message",
+                "text": "You'll have to take three logs from the crate to the sawmill. The chap there will turn them into planks if you mention my name.",
+                "id": "XE97Qx"
+              },
+              {
+                "type": "message",
+                "text": "Look on your World Map to find the sawmill.",
+                "id": "0gNYYs"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "itMZC_"
+              }
+            ]
+          },
+          {
+            "text": "I'll get on with it.",
+            "steps": [
+              {
+                "player": "I'll get on with it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "searching-the-crate-of-waxwood": [
+      {
+        "type": "message",
+        "text": "The crate contains that water-repellant waxwood Old Man Yarlo described. You take some.",
+        "id": "Q8Q1_S"
+      }
+    ],
+    "talking-to-the-sawmill-operator-at-the-lumberyard": [
+      {
+        "type": "line",
+        "speaker": "Sawmill operator",
+        "text": "Do you want me to make some planks for you? I can make planks from wood, oak, teak and mahogany logs. Or would you like to buy some other housing supplies?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I need some waxwood planks for Old Man Yarlo.",
+            "steps": [
+              {
+                "player": "I need some waxwood planks for Old Man Yarlo."
+              },
+              {
+                "type": "line",
+                "speaker": "Sawmill operator",
+                "text": "That old geezer? Oh, alright. I won't charge for this, since it's for him."
+              }
+            ]
+          },
+          {
+            "text": "Yes, please make me some planks.",
+            "steps": [
+              {
+                "player": "Yes, please make me some planks."
+              },
+              {
+                "type": "action",
+                "action": "open_interface",
+                "target": "Plank-making",
+                "id": "Tc6di4"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have the chosen log in their inventory:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "IR3Mih"
+                  }
+                ],
+                "id": "DoGd3u"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have enough coins:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "KDMd5e"
+                  }
+                ],
+                "id": "zGPz7n"
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "chosen planks",
+                "id": "EEZriJ"
+              }
+            ]
+          },
+          {
+            "text": "Can I buy some housing supplies?",
+            "steps": [
+              {
+                "player": "Can I buy some housing supplies?"
+              },
+              {
+                "type": "line",
+                "speaker": "Sawmill operator",
+                "text": "Of course!"
+              },
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Construction supplies",
+                "id": "HEPebK"
+              }
+            ]
+          },
+          {
+            "text": "Nothing, thanks"
+          }
+        ]
+      }
+    ],
+    "talking-to-the-sawmill-operator-at-the-lumberyard-talking-to-any-other-sawmill-operator": [
+      {
+        "type": "line",
+        "speaker": "Sawmill Operator",
+        "text": "Hello there. Do you want me to make some planks for you? I can make planks from wood, oak, teak and mahogany logs. Or would you like to buy some other housing supplies?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes, please make me some planks.",
+            "steps": [
+              {
+                "player": "Yes, please make me some planks."
+              },
+              {
+                "type": "action",
+                "action": "open_interface",
+                "target": "Plank-making",
+                "id": "cw4z-o"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have the chosen log in their inventory:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "IR3Mih"
+                  }
+                ],
+                "id": "puXqAR"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have enough coins:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "KDMd5e"
+                  }
+                ],
+                "id": "cHCfKJ"
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "chosen planks",
+                "id": "uAIkHe"
+              }
+            ]
+          },
+          {
+            "text": "Can I buy some housing supplies?"
+          },
+          {
+            "text": "I need some waxwood planks for Old Man Yarlo.",
+            "steps": [
+              {
+                "player": "I need some waxwood planks for Old Man Yarlo."
+              },
+              {
+                "type": "line",
+                "speaker": "Sawmill Operator",
+                "text": "I don't know any Old Man Yarlo, and I'd rather not work with that horrible material."
+              },
+              {
+                "player": "But he said he knew the chap at the sawmill, and you'd make waxwood planks for him."
+              },
+              {
+                "type": "line",
+                "speaker": "Sawmill Operator",
+                "text": "Perhaps he was thinking of some other sawmill operator."
+              }
+            ]
+          },
+          {
+            "text": "I'm good, thanks.",
+            "steps": [
+              {
+                "player": "I'm good, thanks."
+              },
+              {
+                "type": "line",
+                "speaker": "Sawmill Operator (Auburnvale)",
+                "text": "Well come back when you want some. You'll struggle to find quality planks anywhere but here!",
+                "speaker_ids": [
+                  14659
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-old-man-yarlo-after-building-everything": [
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "That's everything! Thank you so much, young man. Trot off back to my boy Marlo, now. He'll have something for you.",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "player": "Okay, I'll head back to Marlo."
+      }
+    ],
+    "talking-to-old-man-yarlo-after-building-everything-talking-to-old-man-yarlo-before-claiming-reward-from-marlo": [
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "Hello again, young man. Has my boy Marlo rewarded you yet?",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "player": "Not yet. I'll get round to visiting him soon."
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "Yes, you should do that. You've earned it.",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      }
+    ],
+    "talking-to-marlo-after-building-everything-for-his-dad": [
+      {
+        "player": "I've finished building the new furniture for your dad."
+      },
+      {
+        "type": "line",
+        "speaker": "Marlo",
+        "text": "That's wonderful news! Dad's going to be so much happier. I'm very grateful! Now, I promised to pay you for your work...",
+        "speaker_ids": [
+          10408,
+          10409
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yeah, what have you got for me?",
+            "steps": [
+              {
+                "player": "Yeah, what have you got for me?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "Now, I can't spare very much money, but I've got some supplies in this crate that might help with your own Construction work.",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "I've included some handy spell tablets that'll take you to your house, to cut down on the walking a bit, as well as one for visiting my boss in Falador. Now, let me tell you some tricks of the trade too...",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Marlo rewards you with a crate of supplies, some money, and 400 Construction XP.",
+                "id": "CIck3s"
+              }
+            ]
+          },
+          {
+            "text": "What's my current construction contract?"
+          },
+          {
+            "text": "Can I do some other kind of building work for you?",
+            "steps": [
+              {
+                "player": "Can I do some other kind of building work for you?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "I'm so sorry, but you're not qualified to do contracts for Mahogany Homes yet. Just keep helping my dad, for now, and perhaps I can sort that out for you.",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-marlo-again-but-not-receiving-the-reward-and-not-having-a-house": [
+      {
+        "type": "line",
+        "speaker": "Marlo",
+        "text": "I haven't forgotten that I promised to pay you for your help. Is this a good time for that?",
+        "speaker_ids": [
+          10408,
+          10409
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yeah, what have you got for me?",
+            "steps": [
+              {
+                "player": "Yeah, what have you got for me?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "Now, I can't spare very much money, but I've persuaded the Estate Agent to let me give you a house of your own. You'll be able to decorate it, like you did for my dad's house.",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "Normally a new house costs 1,000 coins, so that's a bit of a saving. Also, I've got a crate of supplies to help you decorate it.",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Marlo",
+                "text": "I've included some handy spell tablets that'll take you to your house, to cut down on the walking a bit, as well as one for visiting my boss in Falador. Let me tell you some tricks of the trade too...",
+                "speaker_ids": [
+                  10408,
+                  10409
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Can I do some other kind of building work for you?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "sbLvuq",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-6ea0c96f1eba7d0d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "jump-e27700f7532ec68c": [
+      {
+        "player": "Aren't you in a construction company yourself though?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marlo",
+        "text": "See, my dad just - um - found the house. No-one was using it, so he just settled in. It's all perfectly harmless, and he's a sick old man anyway, so...",
+        "speaker_ids": [
+          10408,
+          10409
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Marlo",
+        "text": "Basically, he's not really meant to be there. And we'd prefer that the landlord not find out, so we're keeping this job off the record. I'll pay you myself.",
+        "speaker_ids": [
+          10408,
+          10409
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "gP_XuQ"
+      }
+    ],
+    "jump-6e0e830c70da3cd1": [
+      {
+        "player": "Why has he got such a bad house?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marlo",
+        "text": "Some kind of economic downturn wiped out his pension plans. It happens more often than you'd think. But I'd rather not talk about it. Can you help him, though?",
+        "speaker_ids": [
+          10408,
+          10409
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "wnBqM0"
+      }
+    ],
+    "jump-6c68f59a461a2ff8": [
+      {
+        "type": "message",
+        "text": "Some basic wooden planks and some nails should do, for those. I won't ask for anything more fancy - it'd only get stolen anyway, in this neighbourhood.",
+        "id": "ZkMD7J"
+      },
+      {
+        "type": "message",
+        "text": "I'll want a new carpet too. They can really change the atmosphere of a room, you know! You can buy cloth at the sawmill to make one.",
+        "id": "VktsC4"
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "Now, for the bed, I've got something special in mind. This town's quite damp, and I don't want the moisture rising up the bed into my blankets. But I've found some wood that resists water.",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Those abandoned crates in the kitchen were here when I moved in, and I found they contain waxwood logs. Waxwood isn't much used in carpentry, but it resists water, so I want a bed made from that.",
+        "id": "hAi9L1"
+      },
+      {
+        "type": "message",
+        "text": "You'll have to take three logs from the crate to the sawmill. The chap there will turn them into planks if you mention my name - I've known his family for years.",
+        "id": "KgNDXq"
+      },
+      {
+        "type": "line",
+        "speaker": "Old Man Yarlo",
+        "text": "I think that's everything - two stools, two tables, a chair, a bed and a carpet. Off you trot, young man. I'll be here if you have any questions.",
+        "speaker_ids": [
+          10425,
+          10426,
+          10427
+        ]
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-6ea0c96f1eba7d0d": [
+      {
+        "player": "Can I do some other kind of building work for you?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marlo",
+        "text": "I'm so sorry, but you're not qualified to do contracts for Mahogany Homes yet. Just keep helping my dad, for now, and perhaps I can sort that out for you.",
+        "speaker_ids": [
+          10408,
+          10409
+        ]
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "IR3Mih": [
+      {
+        "type": "line",
+        "speaker": "Sawmill operator",
+        "text": "You'll need to bring me some more logs."
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "KDMd5e": [
+      {
+        "type": "line",
+        "speaker": "Sawmill operator",
+        "text": "Those planks cost [X] coins. You don't have enough money for all of them."
+      },
+      {
+        "type": "end"
+      }
+    ]
+  }
+}

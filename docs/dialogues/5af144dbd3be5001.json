@@ -1,0 +1,792 @@
+{
+  "default": "starting-off",
+  "variants": {
+    "starting-off": [
+      {
+        "type": "line",
+        "speaker": "Juvenile Snail",
+        "text": "!",
+        "presentation": "overhead",
+        "speaker_ids": [
+          16882
+        ]
+      },
+      {
+        "player": "What are you doing out here, li'l snail?"
+      },
+      {
+        "type": "message",
+        "text": "The snail stares at you cautiously. It seems afraid.",
+        "id": "nJwX4F"
+      },
+      {
+        "type": "choice",
+        "prompt": "Start the A Shell of a Friend quest?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "player": "Have you become separated from your family?"
+              },
+              {
+                "type": "message",
+                "text": "The snail looks down. You assume you are correct.",
+                "id": "D9fwjX"
+              },
+              {
+                "player": "Hmm... That's not good... This place is pretty hostile. Maybe I can get you some food?"
+              },
+              {
+                "type": "message",
+                "text": "The snail looks up at you with hopeful eyes.",
+                "id": "wE7k61"
+              },
+              {
+                "player": "Okay, li'l snail. I'm sure I can find you something tasty nearby. Maybe some nice leaves..."
+              }
+            ],
+            "hook": "quest:a-shell-of-a-friend:start",
+            "quest": "A Shell of a Friend"
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "player": "I guess I'll leave you alone."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-the-snail-again-without-food": [
+      {
+        "player": "I've not managed to find you any food yet, li'l snail, but I'm sure there's something tasty nearby. Maybe some nice leaves..."
+      },
+      {
+        "type": "message",
+        "text": "The snail gives you a look of affirmation.",
+        "id": "OwlDK4"
+      }
+    ],
+    "finding-snail-food-returning-to-the-snail-with-less-than-5-fresh-leaves": [
+      {
+        "player": "I've managed to find you some leaves. What do you think?"
+      },
+      {
+        "type": "message",
+        "text": "You show the leaves to the snail. It gives you a look of affirmation in response, but it doesn't seem fully convinced.",
+        "id": "F3k5rZ"
+      },
+      {
+        "player": "Hmm... I think you're right. It's not quite enough, is it? I'll be back with more soon."
+      },
+      {
+        "type": "message",
+        "text": "The snail wiggles excitedly.",
+        "id": "TNjpR4"
+      }
+    ],
+    "finding-snail-food-after-picking-up-5-fresh-leaves": [
+      {
+        "player": "There. I reckon that should be enough."
+      }
+    ],
+    "finding-snail-food-trying-to-pick-up-more-than-5-leaves": [
+      {
+        "player": "Hmm... I don't think I need any more leaves."
+      }
+    ],
+    "finding-snail-food-trying-to-talk-to-the-snail-while-a-leech-is-attacking-it": [
+      {
+        "type": "message",
+        "text": "The snail seems a bit preoccupied right now.",
+        "id": "W77Sz2"
+      }
+    ],
+    "finding-snail-food-talking-to-the-snail-after-killing-the-leech": [
+      {
+        "player": "Are you okay, li'l snail? That leech ambushed you!"
+      },
+      {
+        "type": "message",
+        "text": "The snail is shaking. It's in shock.",
+        "id": "VV-sXf"
+      },
+      {
+        "player": "Here, have some of this food I gathered for you."
+      },
+      {
+        "type": "message",
+        "text": "You lay down the leaves in front of the snail. It cautiously starts nibbling on them, but it noticeably winces as it does so.",
+        "id": "SO33qk"
+      },
+      {
+        "player": "Oh no! You're injured, you poor thing. I wonder if there's anything nearby that I can make a balm with..."
+      },
+      {
+        "type": "message",
+        "text": "The snail continues to slowly nibble on the food.",
+        "id": "OA-Swb"
+      }
+    ],
+    "finding-snail-food-talking-to-the-snail-again-without-the-balm": [
+      {
+        "player": "How are you holding up?"
+      },
+      {
+        "type": "message",
+        "text": "The snail looks uncomfortable. It's hurt.",
+        "id": "yHuz96"
+      },
+      {
+        "player": "Hmm... Let me see if there's anything nearby that I can make a balm with..."
+      },
+      {
+        "type": "message",
+        "text": "The snail continues to shake.",
+        "id": "ASnHUx"
+      }
+    ],
+    "finding-snail-medicine-returning-to-the-snail-with-dew-covered-branches": [
+      {
+        "player": "How are you holding up?"
+      },
+      {
+        "type": "message",
+        "text": "The snail looks uncomfortable. It's hurt.",
+        "id": "Es4EB5"
+      },
+      {
+        "player": "Hmm... I have some sticks here. Perhaps I can strip the dew off them to use as a balm..."
+      },
+      {
+        "type": "message",
+        "text": "The snail continues to shake.",
+        "id": "IvXcax"
+      }
+    ],
+    "finding-snail-medicine-after-picking-up-5-dew-covered-branches": [
+      {
+        "player": "There. I reckon that should be enough."
+      }
+    ],
+    "finding-snail-medicine-trying-to-pick-up-more-than-5-branches": [
+      {
+        "player": "Hmm... I don't think I need any more of these branches."
+      }
+    ],
+    "finding-snail-medicine-talking-to-the-snail-without-enough-restorative-dew": [
+      {
+        "player": "How are you holding up?"
+      },
+      {
+        "type": "message",
+        "text": "The snail looks uncomfortable. It's hurt.",
+        "id": "Hl4ebP"
+      },
+      {
+        "player": "I think this dew I've gathered might help, but it looks like I'll need some more."
+      },
+      {
+        "type": "message",
+        "text": "The snail continues to shake.",
+        "id": "XBwqQo"
+      }
+    ],
+    "finding-snail-medicine-talking-to-the-snail-with-enough-dew": [
+      {
+        "player": "How are you holding up?"
+      },
+      {
+        "type": "message",
+        "text": "The snail looks uncomfortable. It's hurt.",
+        "id": "_JPdpl"
+      },
+      {
+        "type": "message",
+        "text": "You carefully rub the restorative dew onto the snail's wounds.",
+        "id": "ZA1_qA"
+      },
+      {
+        "player": "There you go. That should feel better soon."
+      },
+      {
+        "type": "message",
+        "text": "The snail starts to look more comfortable.",
+        "id": "g4NQCT"
+      },
+      {
+        "player": "Hmm... I can't keep calling you li'l snail. We should think of a name for you."
+      },
+      {
+        "type": "message",
+        "text": "The snail looks up at you with its wide and round eyes.",
+        "id": "YUgDEm"
+      },
+      {
+        "player": "I wonder what would fit you best..."
+      },
+      {
+        "type": "choice",
+        "prompt": "Pick a name for the snail.",
+        "options": [
+          {
+            "text": "Sprout.",
+            "steps": [
+              {
+                "player": "How about [snail name]?"
+              },
+              {
+                "type": "message",
+                "text": "The snail wobbles excitedly. You think it's happy.",
+                "id": "dFV7j2"
+              },
+              {
+                "type": "line",
+                "speaker": "Juvenile Snail",
+                "text": "Squee!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  16882
+                ]
+              },
+              {
+                "player": "Haha, [snail name] it is then. I think it suits you!"
+              },
+              {
+                "type": "jump",
+                "reference": "continue",
+                "id": "0fiMbB",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-6ef6c087347f8060"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Sunny.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "YqGaRw"
+              }
+            ]
+          },
+          {
+            "text": "Sadie.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "SRzwJK"
+              }
+            ]
+          },
+          {
+            "text": "Scout.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "R-JS4D"
+              }
+            ]
+          },
+          {
+            "text": "More options...",
+            "steps": [
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Sasha.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "l7WGyl"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Sushi.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "SZtTIG"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Sophie.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "WvxTUo"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Previous options...",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "sRcjwo"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "More options...",
+                    "steps": [
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Samantha.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "kcKvzC"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Sebastian.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "nkf95W"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Snowball.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "wjBqqi"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Previous options...",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "previous",
+                                "id": "MM1Ihb"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "More options...",
+                            "steps": [
+                              {
+                                "type": "choice",
+                                "options": [
+                                  {
+                                    "text": "Squishy.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "above",
+                                        "id": "0UqNYF"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Orlando.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "above",
+                                        "id": "jdOLmF"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Smudge.",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "above",
+                                        "id": "odE7YF"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Previous options...",
+                                    "steps": [
+                                      {
+                                        "type": "jump",
+                                        "reference": "previous",
+                                        "id": "0o03QA"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "text": "[snail name] wobbles excitedly again. You feel like you're properly starting to understand each other.",
+        "id": "JBI_X4"
+      },
+      {
+        "player": "I think after that attack, you need a shelter to hide from those leeches in."
+      },
+      {
+        "type": "message",
+        "text": "[snail name] playfully goes in and out of their shell.",
+        "id": "-0q2h-"
+      },
+      {
+        "player": "Haha, I know you have your shell, but I don't think it's quite enough."
+      },
+      {
+        "player": "I'll go have a look for some materials to build a nice home for you."
+      },
+      {
+        "type": "message",
+        "text": "[snail name] gives you a concerned look. You can tell they're anxious about being left alone.",
+        "id": "Qs29Fr"
+      },
+      {
+        "player": "I'll be quick!"
+      }
+    ],
+    "building-a-snail-shelter-talking-to-the-snail-again-without-any-sticks": [
+      {
+        "player": "Hey, [snail name]!"
+      },
+      {
+        "type": "message",
+        "text": "[snail name] looks happy to see you.",
+        "id": "sqC7e9"
+      },
+      {
+        "player": "I haven't found any suitable materials for a home yet. I'll keep looking."
+      },
+      {
+        "type": "message",
+        "text": "[snail name] looks sad at the thought of you leaving again.",
+        "id": "UQrzlM"
+      }
+    ],
+    "building-a-snail-shelter-talking-to-the-snail-without-enough-sticks": [
+      {
+        "player": "Hey, [snail name]!"
+      },
+      {
+        "type": "message",
+        "text": "[snail name] looks happy to see you.",
+        "id": "tEiFWG"
+      },
+      {
+        "player": "I've managed to find some strong sticks to build you a home with, but I need a few more. I'll keep looking."
+      },
+      {
+        "type": "message",
+        "text": "[snail name] looks sad at the thought of you leaving again.",
+        "id": "781-vq"
+      }
+    ],
+    "building-a-snail-shelter-after-collecting-5-strong-sticks": [
+      {
+        "player": "There. I reckon that should be enough."
+      }
+    ],
+    "building-a-snail-shelter-trying-to-pick-up-more-than-5-sticks": [
+      {
+        "player": "Hmm... I reckon I have enough sticks for a shelter."
+      }
+    ],
+    "building-a-snail-shelter-talking-to-the-snail-with-the-sticks": [
+      {
+        "player": "Hey, [snail name]!"
+      },
+      {
+        "type": "message",
+        "text": "[snail name] looks happy to see you.",
+        "id": "ncbTib"
+      },
+      {
+        "player": "I've managed to find some strong sticks to make you a home with. I think I'll build it into this tree here."
+      },
+      {
+        "type": "message",
+        "text": "[snail name] wiggles in anticipation.",
+        "id": "p4Ua0u"
+      }
+    ],
+    "building-a-snail-shelter-trying-to-build-the-shelter-without-an-axe": [
+      {
+        "type": "message",
+        "text": "To carve out this tree, you'll need an axe that you have the Woodcutting level to use.",
+        "id": "X19SOf"
+      }
+    ],
+    "building-a-snail-shelter-trying-to-build-the-shelter-without-any-sticks": [
+      {
+        "player": "I need to find some strong materials to build a shelter here."
+      }
+    ],
+    "building-a-snail-shelter-trying-to-build-the-shelter-without-enough-sticks": [
+      {
+        "player": "I have some good sticks for a shelter, but I think I'll need some more."
+      }
+    ],
+    "building-a-snail-shelter-after-building-the-shelter": [
+      {
+        "player": "I'm happy with that! What do you think, [snail name]?"
+      },
+      {
+        "type": "message",
+        "text": "[snail name] sways in agreement.",
+        "id": "CVeOeB"
+      },
+      {
+        "player": "That should keep you protected from those leeches! Make sure you get in here as soon as you see them coming!"
+      },
+      {
+        "type": "message",
+        "text": "[snail name] gives you a look of confirmation.",
+        "id": "anSPiQ"
+      },
+      {
+        "player": "I think you're mostly set. It might be time for me to go now, [snail name]."
+      },
+      {
+        "type": "message",
+        "text": "[snail name] gives you a sad look.",
+        "id": "64m7AC"
+      },
+      {
+        "player": "I know, but I can't stay with you forever. I'll make sure to visit you all the time!"
+      },
+      {
+        "type": "message",
+        "text": "[snail name] looks morose, but accepts reality.",
+        "id": "16x1aR"
+      },
+      {
+        "player": "As a last farewell, I'll gather you some more food before I go."
+      },
+      {
+        "type": "message",
+        "text": "[snail name] looks a bit happier.",
+        "id": "0OvKKQ"
+      },
+      {
+        "player": "I'll be right back! Don't forget to use your shelter if the leeches come!"
+      }
+    ],
+    "building-a-snail-shelter-talking-to-the-snail-again-without-food": [
+      {
+        "player": "I'm going to go fetch you some more food. I'll be back once I've got enough."
+      },
+      {
+        "type": "message",
+        "text": "[snail name] gives you a happy look.",
+        "id": "vhEnRC"
+      }
+    ],
+    "finishing-up-after-picking-up-5-fresh-leaves": [
+      {
+        "player": "There. I reckon that should be enough."
+      }
+    ],
+    "finishing-up-returning-to-the-island-with-the-food": [
+      {
+        "player": "[snail name]?"
+      },
+      {
+        "player": "What have you done?!"
+      },
+      {
+        "type": "action",
+        "text": "SnelmLover500 attacks the player.",
+        "id": "dia1DJ"
+      }
+    ],
+    "finishing-up-upon-killing-snelmlover500": [
+      {
+        "type": "action",
+        "text": "Quest complete!",
+        "id": "1vPVgg"
+      }
+    ]
+  },
+  "branches": {
+    "jump-6ef6c087347f8060": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Sasha.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "l7WGyl"
+              }
+            ]
+          },
+          {
+            "text": "Sushi.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "SZtTIG"
+              }
+            ]
+          },
+          {
+            "text": "Sophie.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "WvxTUo"
+              }
+            ]
+          },
+          {
+            "text": "Previous options...",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "previous",
+                "id": "sRcjwo"
+              }
+            ]
+          },
+          {
+            "text": "More options...",
+            "steps": [
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Samantha.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "kcKvzC"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Sebastian.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "nkf95W"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Snowball.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "wjBqqi"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Previous options...",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "MM1Ihb"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "More options...",
+                    "steps": [
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Squishy.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "0UqNYF"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Orlando.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "jdOLmF"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Smudge.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "odE7YF"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Previous options...",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "previous",
+                                "id": "0o03QA"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

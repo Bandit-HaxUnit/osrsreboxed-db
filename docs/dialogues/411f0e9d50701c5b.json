@@ -1,7 +1,7 @@
 {
-  "default": "standard-dialogue",
+  "default": "subsequent-dialogue",
   "variants": {
-    "standard-dialogue": [
+    "initial-dialogue": [
       {
         "player": "Hello."
       },
@@ -77,15 +77,719 @@
         "options": [
           {
             "text": "Yes.",
-            "steps": [],
-            "id": "tfa-record-keeper-view-stats"
+            "steps": [
+              {
+                "type": "action",
+                "text": "Opens statistics interface.",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "statistics",
+                "id": "3bqXwY"
+              }
+            ]
           },
           {
             "text": "No.",
-            "steps": [],
-            "id": "tfa-record-keeper-no"
+            "steps": [
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "What are you doing?",
+                    "steps": [
+                      {
+                        "player": "What are you doing?"
+                      },
+                      {
+                        "npc": "I... am... the Keeper of the Records!"
+                      },
+                      {
+                        "player": "..."
+                      },
+                      {
+                        "npc": "..."
+                      },
+                      {
+                        "player": "You're a record keeper?"
+                      },
+                      {
+                        "npc": "THE Record Keeper!"
+                      },
+                      {
+                        "npc": "These sensitive records are under my precise curation!"
+                      },
+                      {
+                        "player": "Can I have a loo-"
+                      },
+                      {
+                        "npc": "No!"
+                      },
+                      {
+                        "player": "Sorry, I was just interested."
+                      },
+                      {
+                        "npc": "Hmm... I suppose you may view some of the records, should your curiosity need satisfying."
+                      },
+                      {
+                        "type": "choice",
+                        "prompt": "View Stats?",
+                        "options": [
+                          {
+                            "text": "Yes.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "9OERlP"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "No.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "XxelZl"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "How are things?",
+                    "steps": [
+                      {
+                        "player": "How are things?"
+                      },
+                      {
+                        "npc": "The Alliance is struggling to hold off the threats to the Archive. And the records are eager to chronicle your deeds in this matter, if you are so inclined."
+                      },
+                      {
+                        "npc": "You may view some of the records, should your curiosity need satisfying."
+                      },
+                      {
+                        "type": "choice",
+                        "prompt": "View Stats?",
+                        "options": [
+                          {
+                            "text": "Yes.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "MRnxJG"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "No.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "t9qZkl"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Goodbye.",
+                    "steps": [
+                      {
+                        "player": "Goodbye."
+                      },
+                      {
+                        "npc": "Fare-thee-well, Aspirant, we watch you with great interest."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
+      }
+    ],
+    "subsequent-dialogue": [
+      {
+        "player": "Hello."
+      },
+      {
+        "npc": "The Aspirant approaches! What will the records tell of you, I wonder?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What are you doing?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "BuyMB-",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-0c46f412a2140822"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "How are things?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "Zug9b0",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-54e45b5973ed827c"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Goodbye.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "wajh9j",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-cfa0b478840ea125"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subsequent-dialogue-after-completing-the-fractured-archive": [
+      {
+        "player": "Hello."
+      },
+      {
+        "npc": "The Defender returns! What can I do for you?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What are you doing?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "sAarg9",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-0c46f412a2140822"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "How are things?",
+            "steps": [
+              {
+                "player": "How are things?"
+              },
+              {
+                "npc": "With your help, the Alliance is successfully holding the Archive... for now."
+              },
+              {
+                "npc": "As the records chronicle more of your deeds here, you may find the Archive itself looks upon you favourably, Defender."
+              },
+              {
+                "player": "That sounds interesting, I think."
+              },
+              {
+                "npc": "Interesting indeed."
+              },
+              {
+                "npc": "You may view some of the records, should your curiosity need satisfying."
+              },
+              {
+                "type": "choice",
+                "prompt": "View Stats?",
+                "options": [
+                  {
+                    "text": "Yes.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "AXqzb7"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "vX27OM"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Goodbye.",
+            "steps": [
+              {
+                "player": "Goodbye."
+              },
+              {
+                "npc": "Fare-thee-well, Defender, we watch you with great interest."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subsequent-dialogue-after-unlocking-the-records-room": [
+      {
+        "player": "Hello."
+      },
+      {
+        "npc": "The Guardian of the Archive returns! The records speak highly of your deeds here, my friend."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What are you doing?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "OSIltt",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-0c46f412a2140822"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "How are things?",
+            "steps": [
+              {
+                "player": "How are things?"
+              },
+              {
+                "npc": "With your help, the Alliance is successfully holding the Archive... for now."
+              },
+              {
+                "npc": "It is worth noting that the records speak highly of you, Guardian."
+              },
+              {
+                "npc": "But it seems you already knew that."
+              },
+              {
+                "player": "I found a room with capes in it, if that's what you mean."
+              },
+              {
+                "npc": "Found capes?! My boy, you have witnessed the Living Records of the Archive itself! A privilege reserved to only the most esteemed protectors of this legendary site."
+              },
+              {
+                "player": "Oh? Well, I am very grateful."
+              },
+              {
+                "npc": "You are?"
+              },
+              {
+                "npc": "Yes, you are."
+              },
+              {
+                "npc": "Display your record with pride, Guardian, for you have earned it."
+              },
+              {
+                "player": "What else do the records show?"
+              },
+              {
+                "npc": "You may view some of the records, should your curiosity need satisfying."
+              },
+              {
+                "type": "choice",
+                "prompt": "View Stats?",
+                "options": [
+                  {
+                    "text": "Yes.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "EZI_ES"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "4U_OuF"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Goodbye.",
+            "steps": [
+              {
+                "player": "Goodbye."
+              },
+              {
+                "npc": "Fare-thee-well, Guardian, we watch you with great interest."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "using-items-on-the-record-keeper-archivist-s-folio": [
+      {
+        "type": "message",
+        "text": "You show the book to the Record Keeper.",
+        "id": "itpt2r"
+      },
+      {
+        "player": "Check out this book."
+      },
+      {
+        "npc": "How extraordinary! We found remnants of similar manuscripts but nothing as well preserved as this!"
+      },
+      {
+        "player": "What is it?"
+      },
+      {
+        "npc": "Well we weren't really sure, but perhaps now we can piece it together."
+      },
+      {
+        "type": "message",
+        "text": "The Record Keeper looks through the book.",
+        "id": "c6MLpb"
+      },
+      {
+        "npc": "It seems to be a collection of notes or instructions relating to the original archivists."
+      },
+      {
+        "npc": "The Records certainly whisper to a similar rhythm."
+      },
+      {
+        "player": "That sounds useful to the Alliance."
+      },
+      {
+        "npc": "I fear its usefulness may be limited, as it appears to be more of a tool than a record."
+      },
+      {
+        "npc": "We shall learn what we can, but feel free to find some use for it."
+      },
+      {
+        "player": "Thanks."
+      }
+    ],
+    "using-items-on-the-record-keeper-obligator-ascension-crossbows-zorya-s-tome-rondache-elemental-fragments": [
+      {
+        "type": "message",
+        "text": "You show the [Item] to the Record Keeper.",
+        "id": "_QaWEf"
+      },
+      {
+        "npc": "Oh my."
+      },
+      {
+        "player": "Cool, isn't it?"
+      },
+      {
+        "npc": "What a sight to behold!"
+      },
+      {
+        "player": "I found it in a portal in the Archive... or something like that. I'm not really sure what, or where, it was."
+      },
+      {
+        "npc": "The Records quiver in anticipation for this knowledge."
+      },
+      {
+        "npc": "Will you stay a while so we can study it?"
+      },
+      {
+        "type": "choice",
+        "prompt": "Allow the Record Keeper to study the [item]?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "player": "I'd be happy to contribute to the records!"
+              },
+              {
+                "type": "action",
+                "text": "The screen fades to black.",
+                "id": "9Va56J"
+              },
+              {
+                "type": "message",
+                "text": "You spend some time helping the Record Keeper study the [item].",
+                "id": "4CLswm"
+              },
+              {
+                "npc": "Incredible! There is so much to learn from this Archive! Thank you for assisting us."
+              },
+              {
+                "player": "Happy to help!"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "player": "Uh, I'm kind of busy. Maybe another time."
+              },
+              {
+                "npc": "As you wish."
+              },
+              {
+                "player": "Hey, what are you writing?"
+              },
+              {
+                "npc": "..."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "using-items-on-the-record-keeper-horn-of-bran": [
+      {
+        "type": "message",
+        "text": "You show the horn to the Record Keeper.",
+        "id": "-VfFFp"
+      },
+      {
+        "player": "Take a look at this."
+      },
+      {
+        "npc": "Interesting... Very interesting..."
+      },
+      {
+        "player": "What is it?"
+      },
+      {
+        "npc": "A horn, clearly. But old. Older than it first appears."
+      },
+      {
+        "player": "It has the name Bran on it. Do you know who that was?"
+      },
+      {
+        "npc": "The name appears in fragments, but never with enough certainty for my liking. What interests me more is the crest on the side. It is that of Camelot."
+      },
+      {
+        "player": "Interesting..."
+      },
+      {
+        "npc": "No doubt the Knights of the Round Table keep their own histories, although I doubt they file them as neatly as we do."
+      },
+      {
+        "player": "You think they might know something?"
+      },
+      {
+        "npc": "I think they would be very interested to see it."
+      }
+    ],
+    "using-items-on-the-record-keeper-any-living-record": [
+      {
+        "type": "message",
+        "text": "You show the cape to the Record Keeper.",
+        "id": "Ufok_o"
+      },
+      {
+        "npc": "Your Living Record! you found it!"
+      },
+      {
+        "player": "It's rather snazzy, isn't it?"
+      },
+      {
+        "npc": "A gross understatement, but yes, it is magnificent!"
+      },
+      {
+        "npc": "Display your record with pride, Guardian, for you have earned it!"
+      }
+    ],
+    "using-items-on-the-record-keeper-other-items": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1:",
+            "steps": [
+              {
+                "npc": "And what should I do with that?"
+              },
+              {
+                "player": "I just thought you'd want to see it."
+              },
+              {
+                "npc": "..."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2:",
+            "steps": [
+              {
+                "player": "Do your records say anything about this?"
+              },
+              {
+                "npc": "Nothing that concerns you."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3:",
+            "steps": [
+              {
+                "npc": "That's nice."
+              },
+              {
+                "player": "It is, isn't it?"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "jump-0c46f412a2140822": [
+      {
+        "player": "What are you doing?"
+      },
+      {
+        "npc": "I... am... the Keeper of the Records!"
+      },
+      {
+        "player": "..."
+      },
+      {
+        "npc": "..."
+      },
+      {
+        "player": "You're a record keeper?"
+      },
+      {
+        "npc": "THE Record Keeper!"
+      },
+      {
+        "npc": "These sensitive records are under my precise curation!"
+      },
+      {
+        "player": "Can I have a loo-"
+      },
+      {
+        "npc": "No!"
+      },
+      {
+        "player": "Sorry, I was just interested."
+      },
+      {
+        "npc": "Hmm... I suppose you may view some of the records, should your curiosity need satisfying."
+      },
+      {
+        "type": "choice",
+        "prompt": "View Stats?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "9OERlP"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "XxelZl"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-54e45b5973ed827c": [
+      {
+        "player": "How are things?"
+      },
+      {
+        "npc": "The Alliance is struggling to hold off the threats to the Archive. And the records are eager to chronicle your deeds in this matter, if you are so inclined."
+      },
+      {
+        "npc": "You may view some of the records, should your curiosity need satisfying."
+      },
+      {
+        "type": "choice",
+        "prompt": "View Stats?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "MRnxJG"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "t9qZkl"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-cfa0b478840ea125": [
+      {
+        "player": "Goodbye."
+      },
+      {
+        "npc": "Fare-thee-well, Aspirant, we watch you with great interest."
+      },
+      {
+        "type": "end"
       }
     ]
   }

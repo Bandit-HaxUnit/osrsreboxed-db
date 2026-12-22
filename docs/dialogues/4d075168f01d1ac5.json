@@ -38,6 +38,11 @@
         "steps": [
           {
             "npc": "Hello there, [player name]."
+          },
+          {
+            "type": "jump",
+            "reference": "continues",
+            "id": "diwP-P"
           }
         ],
         "id": "kFBpSz"
@@ -109,6 +114,7 @@
           },
           {
             "text": "The Wise Old Man of Draynor Village sent you this message.",
+            "condition": "If the player has a message for him:",
             "steps": [
               {
                 "player": "The Wise Old Man of Draynor Village sent you this message."
@@ -127,7 +133,7 @@
                     "type": "end"
                   }
                 ],
-                "id": "8-sbDP"
+                "id": "MqIqSG"
               },
               {
                 "type": "condition",
@@ -143,13 +149,13 @@
                             "type": "message",
                             "text": "Reldo gives you some coins.",
                             "styled": "<col=000080>Reldo gives you some coins</col>.",
-                            "id": "BfjLdv"
+                            "id": "lRd13G"
                           },
                           {
                             "type": "action",
                             "action": "receive",
                             "text": "some coins",
-                            "id": "f5CkYf"
+                            "id": "t8jtpJ"
                           },
                           {
                             "npc": "King Roald has been very generous with my salary, so I can spare you some coins for your trouble."
@@ -163,13 +169,13 @@
                             "type": "message",
                             "text": "Reldo gives you some seeds.",
                             "styled": "<col=000080>Reldo gives you some seeds.</col>",
-                            "id": "dUlBWy"
+                            "id": "pVqSJA"
                           },
                           {
                             "type": "action",
                             "action": "receive",
                             "text": "assorted seeds",
-                            "id": "FMeJg4"
+                            "id": "Dr0Dhb"
                           },
                           {
                             "npc": "These little things seem to be everywhere these days! Perhaps you'd like them?"
@@ -183,13 +189,13 @@
                             "type": "message",
                             "text": "Reldo gives you some runes.",
                             "styled": "<col=000080>Reldo gives you some runes.</col>",
-                            "id": "SzA69R"
+                            "id": "fME_ZP"
                           },
                           {
                             "type": "action",
                             "action": "receive",
                             "text": "assorted runes",
-                            "id": "nTuSuc"
+                            "id": "L2BMJq"
                           },
                           {
                             "npc": "My old friend Aubury sent me some runes in return for some books he wanted. Perhaps you'd like them?"
@@ -199,12 +205,10 @@
                     ]
                   }
                 ],
-                "id": "s8c04w"
+                "id": "1URr1c"
               }
             ],
-            "id": "b6-VeS",
-            "condition": "If the player has a message for him:",
-            "condition_id": "FeOKl3"
+            "id": "dpBN13"
           },
           {
             "text": "Do you have anything to trade?",
@@ -216,11 +220,13 @@
             ]
           },
           {
-            "text": "What do you do?",
+            "text": "I'd better get going.",
             "steps": [
               {
-                "type": "call",
-                "branch": "WJxZYR"
+                "player": "I'd better get going."
+              },
+              {
+                "npc": "Until next time."
               }
             ]
           }
@@ -244,11 +250,34 @@
             ]
           },
           {
-            "text": "What do you do?",
+            "text": "The Wise Old Man of Draynor Village sent you this message.",
+            "condition": "If the player has a message for him:",
             "steps": [
               {
-                "type": "call",
-                "branch": "WJxZYR"
+                "type": "jump",
+                "id": "ovrVpl",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-c6edc9608a032df9"
+                  }
+                ]
+              }
+            ],
+            "id": "AlL6DC"
+          },
+          {
+            "text": "I'd better get going.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "dN5Egh",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-60dad81a48740535"
+                  }
+                ]
               }
             ]
           }
@@ -324,15 +353,15 @@
             ]
           },
           {
-            "text": "What do you do?",
+            "text": "I'd better get going.",
             "steps": [
               {
                 "type": "jump",
-                "id": "Nd1Afe",
+                "id": "O91pT0",
                 "steps": [
                   {
                     "type": "call",
-                    "branch": "jump-8ca5d1a74d3455c7"
+                    "branch": "jump-60dad81a48740535"
                   }
                 ]
               }
@@ -393,15 +422,15 @@
                     ]
                   },
                   {
-                    "text": "What do you do?",
+                    "text": "I'd better get going.",
                     "steps": [
                       {
                         "type": "jump",
-                        "id": "sopis8",
+                        "id": "eAAuMa",
                         "steps": [
                           {
                             "type": "call",
-                            "branch": "jump-8ca5d1a74d3455c7"
+                            "branch": "jump-60dad81a48740535"
                           }
                         ]
                       }
@@ -571,8 +600,13 @@
             "steps": [
               {
                 "type": "jump",
-                "reference": "above",
-                "id": "N0tAkq"
+                "id": "N0tAkq",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-60dad81a48740535"
+                  }
+                ]
               }
             ]
           }
@@ -903,6 +937,119 @@
     ]
   },
   "branches": {
+    "jump-c6edc9608a032df9": [
+      {
+        "player": "The Wise Old Man of Draynor Village sent you this message."
+      },
+      {
+        "npc": "Ah, I am always delighted to hear from him. You would not imagine the depths of his wisdom!"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space for a reward:",
+        "steps": [
+          {
+            "npc": "I'd give you a reward, but you don't seem to have any space for it. Come back when you do."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "MqIqSG"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has at least one inventory space for a reward:",
+        "steps": [
+          {
+            "type": "random",
+            "options": [
+              {
+                "text": "If the player receives coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Reldo gives you some coins.",
+                    "styled": "<col=000080>Reldo gives you some coins</col>.",
+                    "id": "lRd13G"
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "some coins",
+                    "id": "t8jtpJ"
+                  },
+                  {
+                    "npc": "King Roald has been very generous with my salary, so I can spare you some coins for your trouble."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
+              },
+              {
+                "text": "If the player receives seeds:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Reldo gives you some seeds.",
+                    "styled": "<col=000080>Reldo gives you some seeds.</col>",
+                    "id": "pVqSJA"
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "assorted seeds",
+                    "id": "Dr0Dhb"
+                  },
+                  {
+                    "npc": "These little things seem to be everywhere these days! Perhaps you'd like them?"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
+              },
+              {
+                "text": "If the player receives runes:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Reldo gives you some runes.",
+                    "styled": "<col=000080>Reldo gives you some runes.</col>",
+                    "id": "fME_ZP"
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "assorted runes",
+                    "id": "L2BMJq"
+                  },
+                  {
+                    "npc": "My old friend Aubury sent me some runes in return for some books he wanted. Perhaps you'd like them?"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "1URr1c"
+      }
+    ],
+    "jump-60dad81a48740535": [
+      {
+        "player": "I'd better get going."
+      },
+      {
+        "npc": "Until next time."
+      },
+      {
+        "type": "end"
+      }
+    ],
     "jump-3b5c6628afe1a3bb": [
       {
         "player": "I'm in search of a quest."
@@ -988,26 +1135,6 @@
         "type": "end"
       }
     ],
-    "jump-8ca5d1a74d3455c7": [
-      {
-        "player": "What do you do?"
-      },
-      {
-        "npc": "I am the palace librarian."
-      },
-      {
-        "player": "Ah. That's why you're in the library then."
-      },
-      {
-        "npc": "Yes."
-      },
-      {
-        "npc": "Although I would probably be in here even if I didn't work here. I like reading. Someday I hope to catalogue all of the information stored in these books so all may read it."
-      },
-      {
-        "type": "end"
-      }
-    ],
     "jump-0caba651df55e9a9": [
       {
         "type": "choice",
@@ -1028,15 +1155,15 @@
             ]
           },
           {
-            "text": "What do you do?",
+            "text": "I'd better get going.",
             "steps": [
               {
                 "type": "jump",
-                "id": "sopis8",
+                "id": "eAAuMa",
                 "steps": [
                   {
                     "type": "call",
-                    "branch": "jump-8ca5d1a74d3455c7"
+                    "branch": "jump-60dad81a48740535"
                   }
                 ]
               }
@@ -1060,23 +1187,6 @@
       },
       {
         "player": "Ah well."
-      }
-    ],
-    "WJxZYR": [
-      {
-        "player": "What do you do?"
-      },
-      {
-        "npc": "I am the palace librarian."
-      },
-      {
-        "player": "Ah. That's why you're in the library then."
-      },
-      {
-        "npc": "Yes."
-      },
-      {
-        "npc": "Although I would probably be in here even if I didn't work here. I like reading. Someday I hope to catalogue all of the information stored in these books so all may read it."
       }
     ]
   }

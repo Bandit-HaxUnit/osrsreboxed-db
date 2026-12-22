@@ -4733,6 +4733,203 @@
         "player": "Hmm... If you say so."
       }
     ],
+    "praefectus-classis-perseriya-talking-to-apprentice-felix": [
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Hey, [player name]. I think that catalytic guardian wants to talk to you.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Let's see what you have.",
+            "steps": [
+              {
+                "player": "Let's see what you have."
+              },
+              {
+                "type": "line",
+                "speaker": "Apprentice Felix",
+                "text": "I have my general store, but I also have a small collection of lanterns available, if that interests you?",
+                "speaker_ids": [
+                  11404,
+                  11446,
+                  11447,
+                  11448
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Can I see your general items?",
+                    "steps": [
+                      {
+                        "type": "action",
+                        "action": "open_shop",
+                        "target": "Temple Supplies",
+                        "id": "RSNpUm"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Lanterns, you say?",
+                    "steps": [
+                      {
+                        "player": "Lanterns, you say?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Apprentice Felix",
+                        "text": "Yes, powerful artefacts of The Abyss. We have accumulated a small collection of them from all of the fighting.",
+                        "speaker_ids": [
+                          11404,
+                          11446,
+                          11447,
+                          11448
+                        ]
+                      },
+                      {
+                        "player": "Do the wizards not use them in the fight against the abyss?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Apprentice Felix",
+                        "text": "Absolutely not. We know how powerful they are, yet their magic is too unknown to us to risk using.",
+                        "speaker_ids": [
+                          11404,
+                          11446,
+                          11447,
+                          11448
+                        ]
+                      },
+                      {
+                        "player": "Could I have one to aid in the fight?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Apprentice Felix",
+                        "text": "I'm afraid I can't just give you one. We're under strict instructions to only provide lanterns to people who prove themselves as committed to the cause.",
+                        "speaker_ids": [
+                          11404,
+                          11446,
+                          11447,
+                          11448
+                        ]
+                      },
+                      {
+                        "player": "How committed does one have to be?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Apprentice Felix",
+                        "text": "If you've fought the abyss enough to amass 1,500 abyssal pearls, that would be enough.",
+                        "speaker_ids": [
+                          11404,
+                          11446,
+                          11447,
+                          11448
+                        ]
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player does not have enough abyssal pearls in their inventory:",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "A4tkHB"
+                          }
+                        ],
+                        "id": "TxWvgk"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has at least 1,500 abyssal pearls in their inventory:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Apprentice Felix",
+                            "text": "As long as you are aware of how powerful they are, and that I can trust you won't lost it.",
+                            "speaker_ids": [
+                              11404,
+                              11446,
+                              11447,
+                              11448
+                            ]
+                          },
+                          {
+                            "type": "choice",
+                            "options": [
+                              {
+                                "text": "I understand how powerful these are, I'd like to buy one.",
+                                "steps": [
+                                  {
+                                    "type": "missing",
+                                    "id": "mxgm7s"
+                                  }
+                                ]
+                              },
+                              {
+                                "text": "I'm not sure I'm ready to buy one yet.",
+                                "steps": []
+                              }
+                            ]
+                          }
+                        ],
+                        "id": "Ja_oUN"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "What's that rift guardian doing over there?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "Db-uA4"
+              }
+            ]
+          },
+          {
+            "text": "Why are you selling things here?",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "ER6NLg"
+              }
+            ]
+          },
+          {
+            "text": "Could you tell me more about this place.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "OhCSvV"
+              }
+            ]
+          },
+          {
+            "text": "I'm good, thanks.",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "AWwiIj"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "praefectus-classis-perseriya-talking-to-the-catalytic-guardian": [
       {
         "type": "line",
@@ -5945,7 +6142,7 @@
             ]
           },
           {
-            "player": "Yes, but I knew about it even before I did. Do you remember that vision I had back in the Temple of the Eye? I saw it. I've somehow known its name ever since, but I just didn't realise until now."
+            "player": "Yes, but I knew about it even before I did. Do you remember that vision I had back in the Temple of the Eye? I saw it. I've somehow known its name ever since."
           },
           {
             "type": "jump",
@@ -7001,6 +7198,23 @@
         "player": "Lovely! Thank you for your time."
       }
     ],
+    "duke-sucellus-of-the-sixth-legion-talking-to-captain-malleta-again": [
+      {
+        "type": "line",
+        "speaker": "Captain Malleta",
+        "text": "I already told you to stop bothering me. You are free to enter the prison. Now go away.",
+        "speaker_ids": [
+          12070
+        ]
+      }
+    ],
+    "duke-sucellus-of-the-sixth-legion-searching-anything-before-inspecting-the-wall": [
+      {
+        "type": "line",
+        "speaker": "Mysterious Voice",
+        "text": "Hey! Over here!"
+      }
+    ],
     "duke-sucellus-of-the-sixth-legion-inspecting-the-wall-in-the-prison-cell": [
       {
         "type": "line",
@@ -7159,6 +7373,13 @@
         "id": "_OCdQc"
       }
     ],
+    "duke-sucellus-of-the-sixth-legion-searching-the-bed": [
+      {
+        "type": "message",
+        "text": "You search the bed and find a loose slab of stone underneath it. However, you are unable to move it.",
+        "id": "fN2UxO"
+      }
+    ],
     "duke-sucellus-of-the-sixth-legion-searching-the-bed-with-a-knife": [
       {
         "type": "message",
@@ -7224,6 +7445,20 @@
         "type": "message",
         "text": "You search the bed and find a loose slab of stone underneath it. You use the chisel to pry it out of the way, but the chisel breaks in the process. Beneath the slab, you find a lockpick.",
         "id": "iIuq4R"
+      }
+    ],
+    "duke-sucellus-of-the-sixth-legion-reclaiming-the-lockpick": [
+      {
+        "type": "message",
+        "text": "You search beneath the slab you moved and find a lockpick.",
+        "id": "t2Qh_v"
+      }
+    ],
+    "duke-sucellus-of-the-sixth-legion-using-the-lockpick-on-gate": [
+      {
+        "type": "message",
+        "text": "You try to pick the lock on the gate using the lockpick, but fail to do so.",
+        "id": "_45ws1"
       }
     ],
     "duke-sucellus-of-the-sixth-legion-talking-to-the-mysterious-voice-after-getting-a-lockpick": [
@@ -7497,61 +7732,61 @@
         "player": "*sigh*"
       }
     ],
-    "duke-sucellus-of-the-sixth-legion-seaching-the-books-in-the-administration-library": [
+    "duke-sucellus-of-the-sixth-legion-searching-the-books-in-the-administration-library": [
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'The Lusty Annakarl Maid Vol 1 (Unknown Author)'.",
-        "id": "UQaKH7"
+        "id": "bVrDfA"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'A Study of Runes by Cisses Laios'.",
-        "id": "ryiK77"
+        "id": "-MgKj_"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'The Lost Rituals (Unknown Author)'.",
-        "id": "2EgpNK"
+        "id": "KQ63h7"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'Innocence by Duke Quirinius'.",
-        "id": "0bJL1o"
+        "id": "qX1odm"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'Cooking for Auspah by Seraphis'.",
-        "id": "9n_CaK"
+        "id": "WTJoiN"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'Longing by Duke Quirinius'.",
-        "id": "E0PMWN"
+        "id": "j3Da-x"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'Senntisten Secrets by Lucius Theron'.",
-        "id": "2nUzyx"
+        "id": "eS0vUX"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'Murder at Lassar by Isolde Gaius'.",
-        "id": "o9hX3J"
+        "id": "aTRZTc"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'The Almighty Mahjarrat by Zemouregal'.",
-        "id": "rwm6YL"
+        "id": "OOq8IS"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'Harmonious by Duke Quirinius'.",
-        "id": "dOD0sz"
+        "id": "CcR9LW"
       },
       {
         "type": "message",
         "text": "There are a lot of books on the bookcase, but one is noticibly larger than the others. The cover reads 'The Lost Kingdom by Lucius Theron'.",
-        "id": "3Lmnlk"
+        "id": "gpA6z1"
       }
     ],
     "duke-sucellus-of-the-sixth-legion-getting-ambushed-by-jhallan": [
@@ -8097,6 +8332,11 @@
       },
       {
         "player": "That is becoming quite tiresome."
+      }
+    ],
+    "duke-sucellus-of-the-sixth-legion-attempting-to-open-the-medallion-chest-before-talking-to-the-assassin": [
+      {
+        "player": "I should probably speak to the assassin first."
       }
     ],
     "duke-sucellus-of-the-sixth-legion-talking-to-the-assassin-after-unlocking-the-asylum-office": [
@@ -10010,16 +10250,47 @@
                     ]
                   },
                   {
-                    "player": "Something I found earlier. However, it also seemed to suggest that some sort of icon is needed to enter the church."
+                    "type": "condition",
+                    "text": "If the player has the strange icon:",
+                    "steps": [
+                      {
+                        "player": "Something I found earlier. However, it also seemed to suggest that some sort of icon is needed to enter the church. I think I have it here."
+                      },
+                      {
+                        "type": "message",
+                        "text": "You show the icon to Ketla.",
+                        "id": "f5NCSU"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Ketla",
+                        "text": "Then you have you need. You should be able to reach the cistern using the drain in the square outside. Be quick. Time is not on our side.",
+                        "speaker_ids": [
+                          12232,
+                          12233
+                        ]
+                      }
+                    ],
+                    "id": "hDy84z"
                   },
                   {
-                    "type": "line",
-                    "speaker": "Ketla",
-                    "text": "Then you must find one of these icons. Be quick. Time is not on our side.",
-                    "speaker_ids": [
-                      12232,
-                      12233
-                    ]
+                    "type": "condition",
+                    "text": "If the player doesn't have strange icon:",
+                    "steps": [
+                      {
+                        "player": "Something I found earlier. However, it also seemed to suggest that some sort of icon is needed to enter the church."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Ketla",
+                        "text": "Then you must find one of these icons. Be quick. Time is not on our side.",
+                        "speaker_ids": [
+                          12232,
+                          12233
+                        ]
+                      }
+                    ],
+                    "id": "hb5huD"
                   },
                   {
                     "type": "end"
@@ -10202,6 +10473,97 @@
               {
                 "type": "jump",
                 "id": "_iVQPG",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-3676d2a150a022fd"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-whisperer-talking-to-ketla-after-using-the-icon": [
+      {
+        "type": "line",
+        "speaker": "Ketla",
+        "text": "You must find that stolen schematic. You should be able to reach the cistern using the drain in the square outside. Hurry.",
+        "speaker_ids": [
+          12232,
+          12233
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Could you tell me more about one of these items?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "vU6DrK",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-81f27182d3c54a2d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "How did you end up down here?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "GQZAd-",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-f93a0d65764ff335"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "What do you know about this city?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "OQu9rI",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-615f2ff91e61eccf"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Can you tell me any more about this entity?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "cUB15l",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-3a1c152b9c4e1ba4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'd better get going.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "Qzao9F",
                 "steps": [
                   {
                     "type": "call",
@@ -10965,6 +11327,268 @@
         ]
       }
     ],
+    "the-desert-treasure-encountering-the-mysterious-figure-when-carrying-any-medallion": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "[player name]! Hand over the medallion!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "[player name]! You have something that I want!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "[player name]! I want that medallion!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-desert-treasure-encountering-the-mysterious-figure-when-carrying-any-medallion-while-disguised-as-the-sandwich-lady": [
+      {
+        "type": "condition",
+        "text": "Upon spawning in for the player:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mysterious Figure",
+            "text": "Sandwiches, [player name]!",
+            "presentation": "overhead",
+            "speaker_ids": [
+              12297,
+              12298,
+              12300,
+              12301
+            ]
+          }
+        ],
+        "id": "6IrLAo"
+      },
+      {
+        "type": "condition",
+        "text": "Upon talking to the \"sandwich lady\":",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mysterious Figure",
+            "text": "Not who you expected, [player name]? Give me the medallion!",
+            "presentation": "overhead",
+            "speaker_ids": [
+              12297,
+              12298,
+              12300,
+              12301
+            ]
+          }
+        ],
+        "id": "I-_nvT"
+      },
+      {
+        "type": "condition",
+        "text": "Upon attempting to dismiss the \"sandwich lady\":",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mysterious Figure",
+            "text": "You can't dismiss me, [player name]! Give me the medallion!",
+            "presentation": "overhead",
+            "speaker_ids": [
+              12297,
+              12298,
+              12300,
+              12301
+            ]
+          }
+        ],
+        "id": "lEahSW"
+      },
+      {
+        "type": "condition",
+        "text": "If the player does not interact with the \"sandwich lady\" for long enough:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Mysterious Figure",
+            "text": "Enough of this, [player name]! Give me the medallion!",
+            "presentation": "overhead",
+            "speaker_ids": [
+              12297,
+              12298,
+              12300,
+              12301
+            ]
+          }
+        ],
+        "id": "FuJst1"
+      }
+    ],
+    "the-desert-treasure-encountering-the-mysterious-figure-when-carrying-any-medallion-inside-the-player-s-player-owned-house": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Welcome home, [player name]. Now, give me the medallion!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Nice house, [player name]. Now, give me the medallion!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player leaves their house and returns:",
+        "id": "KXKQJh"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Welcome back, [player name]. Now, give me the medallion!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "I'm still here, [player name]! Now give me the medallion!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "the-desert-treasure-encountering-the-mysterious-figure-when-carrying-any-medallion-when-attempting-to-use-a-fairy-ring": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Going somewhere, [player name]? We have unfinished business!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "In a rush, [player name]? We have unfinished business!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "the-desert-treasure-entering-the-ancient-vault-with-the-last-medallion": [
       {
         "type": "action",
@@ -11079,6 +11703,389 @@
           12298,
           12300,
           12301
+        ]
+      }
+    ],
+    "the-desert-treasure-fighting-the-mysterious-figure-when-fighting-in-the-mysterious-figure-s-hideout": [
+      {
+        "type": "action",
+        "text": "Throughout this fight, the dialogue follows a set of phrases in the order shown below.",
+        "id": "Gey7eF"
+      },
+      {
+        "type": "condition",
+        "text": "First phrase spoken by the Mysterious Figure:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has above 120 hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Come on! Show me a challenge!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "Uppy4Y"
+          },
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has 120 or fewer hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "That's more like it!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "F17r0e"
+          }
+        ],
+        "id": "2mWGr4"
+      },
+      {
+        "type": "condition",
+        "text": "Second phrase spoken by the Mysterious Figure:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has above 120 hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "You can do better than that!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "pD1ES5"
+          },
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has 120 or fewer hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Now we're getting somewhere!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "6dS13w"
+          }
+        ],
+        "id": "aGBTGo"
+      },
+      {
+        "type": "condition",
+        "text": "Third phrase spoken by the Mysterious Figure:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has above 120 hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Is that all you have to give?!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "0OEiPX"
+          },
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has 120 or fewer hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Better! Much better!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "d1UWSV"
+          }
+        ],
+        "id": "yfNdf0"
+      },
+      {
+        "type": "condition",
+        "text": "Fourth phrase spoken by the Mysterious Figure:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has above 120 hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "I don't know how you lasted this long!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "J6WI_8"
+          },
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has 120 or fewer hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Yes! Show me what you've got!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "25i7Yp"
+          }
+        ],
+        "id": "fG0_gt"
+      },
+      {
+        "type": "condition",
+        "text": "Fifth phrase spoken by the Mysterious Figure:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has above 120 hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Some fighter you are!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "c0HIBQ"
+          },
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has 120 or fewer hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Finally, a proper challenger!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "Tz-6rn"
+          }
+        ],
+        "id": "pswCS1"
+      },
+      {
+        "type": "condition",
+        "text": "Sixth phrase spoken by the Mysterious Figure:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has above 120 hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Really? Is that it?",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "Cqkx-9"
+          },
+          {
+            "type": "condition",
+            "text": "If the Mysterious Figure has 120 or fewer hitpoints:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Good! Now keep it up!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ],
+            "id": "wiXXnl"
+          }
+        ],
+        "id": "ysrChC"
+      }
+    ],
+    "the-desert-treasure-fighting-the-mysterious-figure-upon-dying": [
+      {
+        "type": "line",
+        "speaker": "Mysterious Figure",
+        "text": "A worthy foe...",
+        "presentation": "overhead",
+        "speaker_ids": [
+          12297,
+          12298,
+          12300,
+          12301
+        ]
+      }
+    ],
+    "the-desert-treasure-fighting-the-mysterious-figure-upon-killing-the-player": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Pathetic!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Mediocre!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Disappointing!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Pitiful!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Mysterious Figure",
+                "text": "Sit down!",
+                "presentation": "overhead",
+                "speaker_ids": [
+                  12297,
+                  12298,
+                  12300,
+                  12301
+                ]
+              }
+            ]
+          }
         ]
       }
     ],
@@ -12582,7 +13589,9 @@
         "speaker_ids": [
           11432,
           11433,
-          11450
+          11450,
+          16904,
+          16905
         ]
       },
       {
@@ -12602,7 +13611,9 @@
                 "speaker_ids": [
                   11432,
                   11433,
-                  11450
+                  11450,
+                  16904,
+                  16905
                 ]
               },
               {
@@ -12627,7 +13638,9 @@
                 "speaker_ids": [
                   11432,
                   11433,
-                  11450
+                  11450,
+                  16904,
+                  16905
                 ]
               },
               {
@@ -12640,7 +13653,9 @@
                 "speaker_ids": [
                   11432,
                   11433,
-                  11450
+                  11450,
+                  16904,
+                  16905
                 ]
               },
               {
@@ -12653,7 +13668,9 @@
                 "speaker_ids": [
                   11432,
                   11433,
-                  11450
+                  11450,
+                  16904,
+                  16905
                 ]
               },
               {
@@ -12666,7 +13683,9 @@
                 "speaker_ids": [
                   11432,
                   11433,
-                  11450
+                  11450,
+                  16904,
+                  16905
                 ]
               },
               {
@@ -12676,7 +13695,9 @@
                 "speaker_ids": [
                   11432,
                   11433,
-                  11450
+                  11450,
+                  16904,
+                  16905
                 ]
               },
               {
@@ -12699,7 +13720,9 @@
                 "speaker_ids": [
                   11432,
                   11433,
-                  11450
+                  11450,
+                  16904,
+                  16905
                 ]
               },
               {
@@ -12709,7 +13732,9 @@
                 "speaker_ids": [
                   11432,
                   11433,
-                  11450
+                  11450,
+                  16904,
+                  16905
                 ]
               },
               {
@@ -12723,7 +13748,9 @@
                     "speaker_ids": [
                       11432,
                       11433,
-                      11450
+                      11450,
+                      16904,
+                      16905
                     ]
                   },
                   {
@@ -12733,7 +13760,9 @@
                     "speaker_ids": [
                       11432,
                       11433,
-                      11450
+                      11450,
+                      16904,
+                      16905
                     ]
                   },
                   {
@@ -12743,7 +13772,9 @@
                     "speaker_ids": [
                       11432,
                       11433,
-                      11450
+                      11450,
+                      16904,
+                      16905
                     ]
                   },
                   {
@@ -12760,7 +13791,9 @@
                         "speaker_ids": [
                           11432,
                           11433,
-                          11450
+                          11450,
+                          16904,
+                          16905
                         ]
                       },
                       {
@@ -12772,13 +13805,57 @@
                     "id": "4IugD5"
                   },
                   {
+                    "type": "condition",
+                    "text": "If the player has completed While Guthix Sleeps:",
+                    "steps": [
+                      {
+                        "player": "I don't know if it will be much help, but I found out the artifact. It's called the Stone of Jas."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Archmage Sedridor",
+                        "text": "You found it?",
+                        "speaker_ids": [
+                          11432,
+                          11433,
+                          11450,
+                          16904,
+                          16905
+                        ]
+                      },
+                      {
+                        "player": "Yes, but it was then stolen by a Mahjarrat called Lucien."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Archmage Sedridor",
+                        "text": "That's unfortunate. Having the artifact to study would have been very useful. Still, knowing its name might help. I'll have a dig around and see if we can any mention of it.",
+                        "speaker_ids": [
+                          11432,
+                          11433,
+                          11450,
+                          16904,
+                          16905
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "continue",
+                        "id": "YwEo4O"
+                      }
+                    ],
+                    "id": "ZdU8rj"
+                  },
+                  {
                     "type": "line",
                     "speaker": "Archmage Sedridor",
                     "text": "Anyway, if you wish to help defend the temple, just head through the portal.",
                     "speaker_ids": [
                       11432,
                       11433,
-                      11450
+                      11450,
+                      16904,
+                      16905
                     ]
                   },
                   {
@@ -12803,7 +13880,9 @@
                     "speaker_ids": [
                       11432,
                       11433,
-                      11450
+                      11450,
+                      16904,
+                      16905
                     ]
                   },
                   {
@@ -12813,7 +13892,9 @@
                     "speaker_ids": [
                       11432,
                       11433,
-                      11450
+                      11450,
+                      16904,
+                      16905
                     ]
                   },
                   {
@@ -12823,7 +13904,9 @@
                     "speaker_ids": [
                       11432,
                       11433,
-                      11450
+                      11450,
+                      16904,
+                      16905
                     ]
                   },
                   {
@@ -13020,21 +14103,8 @@
                         "text": "If the player does not have enough abyssal pearls in their inventory:",
                         "steps": [
                           {
-                            "player": "Ah, I don't have enough on me right now."
-                          },
-                          {
-                            "type": "line",
-                            "speaker": "Apprentice Felix",
-                            "text": "That's alright. Feel free to come back when you have more pearls on you.",
-                            "speaker_ids": [
-                              11404,
-                              11446,
-                              11447,
-                              11448
-                            ]
-                          },
-                          {
-                            "type": "end"
+                            "type": "call",
+                            "branch": "A4tkHB"
                           }
                         ],
                         "id": "TxWvgk"
@@ -13085,59 +14155,8 @@
             "text": "What's that rift guardian doing over there?",
             "steps": [
               {
-                "player": "What's that rift guardian doing over there?"
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "They're great, aren't they? I don't know their name, if they even have one, so I just call them Rifty.",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "That rift they have is a folded-space storage rift, just like the ones Traiborn uses! Small on the outside, but big on the inside!",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "player": "But what's the rift for?"
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "The guardians use it to store things. If you help hold back the Abyss, they'll let you take things from the rift in return.",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Anyway, did you want to trade?",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "jump",
-                "reference": "other",
-                "id": "OJZloC"
+                "type": "call",
+                "branch": "Db-uA4"
               }
             ]
           },
@@ -13145,37 +14164,8 @@
             "text": "Why are you selling things here?",
             "steps": [
               {
-                "player": "Why are you selling things here?"
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Sedridor told us to make sure there was plenty of incentive for people to help us. He also wants us to gather abyssal pearls for research purposes. I thought this would be a good way of doing both!",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "player": "So you sell things in exchange for abyssal pearls?"
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Exactly! I've got some interesting things from the Wizards' Tower, along with some cool stuff the Guardians of the Rift gave us. Want to take a look?",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "jump",
-                "reference": "other",
-                "id": "Y1wMUV"
+                "type": "call",
+                "branch": "ER6NLg"
               }
             ]
           },
@@ -13183,67 +14173,8 @@
             "text": "Could you tell me more about this place.",
             "steps": [
               {
-                "player": "Could you tell me more about this place."
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Well, I only really know what the Great Guardian told us. This is the Temple of the Eye, or at least, what's left of it. It was built long ago to house the Eye, a powerful Saradominist artefact.",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Apparently, servants of some 'Fallen Empire' desired this artefact. However, in their attempt to steal it, they accidently opened a rift into a deadly area of the Abyss called the Scar.",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Were it not for the Justiciar of the Lion, the rift would have endangered all of Gielinor. She used the Eye to close it and then created the Guardians of the Rift to protect this temple.",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Of course, the rift is open again now, but with our help, the Guardians of the Rift are keeping it under control.",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Anyway, did you want to trade?",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
-              },
-              {
-                "type": "jump",
-                "reference": "other",
-                "id": "XbwB2J"
+                "type": "call",
+                "branch": "OhCSvV"
               }
             ]
           },
@@ -13251,18 +14182,8 @@
             "text": "I'm good, thanks.",
             "steps": [
               {
-                "player": "I'm good, thanks."
-              },
-              {
-                "type": "line",
-                "speaker": "Apprentice Felix",
-                "text": "Alright. See you later.",
-                "speaker_ids": [
-                  11404,
-                  11446,
-                  11447,
-                  11448
-                ]
+                "type": "call",
+                "branch": "AWwiIj"
               }
             ]
           }
@@ -15113,7 +16034,9 @@
         "speaker_ids": [
           11432,
           11433,
-          11450
+          11450,
+          16904,
+          16905
         ]
       },
       {
@@ -15122,6 +16045,198 @@
         "action": "teleport",
         "action_source": "text",
         "id": "SvUvek"
+      }
+    ],
+    "A4tkHB": [
+      {
+        "player": "Ah, I don't have enough on me right now."
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "That's alright. Feel free to come back when you have more pearls on you.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "Db-uA4": [
+      {
+        "player": "What's that rift guardian doing over there?"
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "They're great, aren't they? I don't know their name, if they even have one, so I just call them Rifty.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "That rift they have is a folded-space storage rift, just like the ones Traiborn uses! Small on the outside, but big on the inside!",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "player": "But what's the rift for?"
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "The guardians use it to store things. If you help hold back the Abyss, they'll let you take things from the rift in return.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Anyway, did you want to trade?",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "OJZloC"
+      }
+    ],
+    "ER6NLg": [
+      {
+        "player": "Why are you selling things here?"
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Sedridor told us to make sure there was plenty of incentive for people to help us. He also wants us to gather abyssal pearls for research purposes. I thought this would be a good way of doing both!",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "player": "So you sell things in exchange for abyssal pearls?"
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Exactly! I've got some interesting things from the Wizards' Tower, along with some cool stuff the Guardians of the Rift gave us. Want to take a look?",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "Y1wMUV"
+      }
+    ],
+    "OhCSvV": [
+      {
+        "player": "Could you tell me more about this place."
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Well, I only really know what the Great Guardian told us. This is the Temple of the Eye, or at least, what's left of it. It was built long ago to house the Eye, a powerful Saradominist artefact.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Apparently, servants of some 'Fallen Empire' desired this artefact. However, in their attempt to steal it, they accidently opened a rift into a deadly area of the Abyss called the Scar.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Were it not for the Justiciar of the Lion, the rift would have endangered all of Gielinor. She used the Eye to close it and then created the Guardians of the Rift to protect this temple.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Of course, the rift is open again now, but with our help, the Guardians of the Rift are keeping it under control.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Anyway, did you want to trade?",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "XbwB2J"
+      }
+    ],
+    "AWwiIj": [
+      {
+        "player": "I'm good, thanks."
+      },
+      {
+        "type": "line",
+        "speaker": "Apprentice Felix",
+        "text": "Alright. See you later.",
+        "speaker_ids": [
+          11404,
+          11446,
+          11447,
+          11448
+        ]
       }
     ],
     "MC6VRF": [

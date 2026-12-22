@@ -1,0 +1,2985 @@
+{
+  "default": null,
+  "variants": {
+    "harvesting-pumpkins-before-talking-to-marika": [
+      {
+        "type": "line",
+        "speaker": "Note",
+        "text": "The pumpkins that the player would need to pick during the event will only use dialogue 3."
+      },
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Aaaaaaaah! My pumpkins!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Are you trying to nick my pumpkins?"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Excuse me, please leave those pumpkins alone!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "My pumpkiiiiiiins!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "What do you think you're doing?"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-marika": [
+      {
+        "player": "Hello!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Good day! I'm Marika. Have you come to take a look at my pumpkins?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes!",
+            "steps": [
+              {
+                "player": "Yes! This field looks so colourful! How did you do it?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "That took seven different varieties of heirloom pumpkins to achieve! Most farmers only grow one type of crop using the same seeds, but there are a few of us who like to experiment in our own gardens."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "My favourite thing to grow is tomatoes, but sadly they didn't quite fit the bill for what I was trying to achieve."
+              },
+              {
+                "player": "Oh? What's that then?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "I lost someone very dear to me this year, and I wanted to connect with them one last time."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "I thought that if I painted a big enough picture of something they liked and it was visible at the time of the year when spirits are closest to us..."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Then maybe they would see it, wherever they are, and know they are still loved. It's silly, I know."
+              },
+              {
+                "player": "No, it's not silly at all! It makes sense to me. But why the pumpkins?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Not all variety of tomatoes grow well this time of year, and the pumpkins are just bigger fruits. They're perfect for the job!"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "There's just one problem."
+              },
+              {
+                "player": "Oh no!"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "There are crows around here, and they have been pecking at some of the seeds and moving them around. I've never seen anything like it! But the outcome is that the image doesn't look right."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "It'll be tricky to fix in time unless I get some help."
+              },
+              {
+                "type": "choice",
+                "prompt": "Start the Halloween event?",
+                "options": [
+                  {
+                    "text": "Yes.",
+                    "steps": [
+                      {
+                        "player": "Count me in!"
+                      },
+                      {
+                        "type": "message",
+                        "text": "You've started the Halloween event: Pumpkin by numbers",
+                        "id": "gulSdP"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "Very good! Let's get started then."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "We'll need to harvest all the incorrect pumpkins and plant new ones. However I don't think we can fix anything without dealing with the crows first."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "If they have their ways, they will disturb the seedlings again. I've started building a scarecrow, but it's still missing a head."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "I haven't grown any watermelons this year, but maybe we can solve two problems in one go and use one of the wrong pumpkins."
+                      },
+                      {
+                        "player": "So what's next?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "I have a map here that I used to plant the original picture. If I gave it to you, would you harvest the incorrect pumpkins for me? You can throw them to me and I'll place them in this storage bin."
+                      },
+                      {
+                        "player": "Sounds like a good idea!"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has no inventory space:",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "6gPAc3"
+                          }
+                        ],
+                        "id": "WfjfOg"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "There you are!"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "Now go find those misplaced pumpkins!"
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "This field looks so colourful! How did you do it?",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "pUDokQ"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Would you like to share something about your loved one?",
+                            "steps": [
+                              {
+                                "player": "Would you like to share something about your loved one?"
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Marika",
+                                "text": "They loved travelling, poetry and pottery among other things. They also liked cats very much, that's why I picked a picture of a cat."
+                              },
+                              {
+                                "player": "It's a very nice picture. I'm sorry for your loss."
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Marika",
+                                "text": "Thank you."
+                              },
+                              {
+                                "type": "jump",
+                                "reference": "other",
+                                "id": "j0YKf4"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "I'm looking for cabbages.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "id": "PwEYdw",
+                                "steps": [
+                                  {
+                                    "type": "call",
+                                    "branch": "DBUZEP"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Cancel.",
+                            "steps": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No.",
+                    "steps": [
+                      {
+                        "player": "I'd love to help, but I'm somewhat busy right now."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "No problem! I will try to fix it on my own!"
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "This field looks so colourful! How did you do it?",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "above",
+                                "id": "UeZuol"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Would you like to share something about your loved one?",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "id": "DRVkkC",
+                                "steps": [
+                                  {
+                                    "type": "call",
+                                    "branch": "rV1rI-"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "I'm looking for cabbages.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "id": "M-cJL-",
+                                "steps": [
+                                  {
+                                    "type": "call",
+                                    "branch": "DBUZEP"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Cancel.",
+                            "steps": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Maybe?",
+            "steps": [
+              {
+                "player": "Maybe? I didn't know there were pumpkins to look at!"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Well, here we are! Lots of pumpkins to look at!"
+              },
+              {
+                "player": "This field looks so colourful! How did you do it?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "That took seven different varieties of heirloom pumpkins to achieve! Most farmers only grow one type of crop using the same seeds, but there are a few of us who like to experiment in our own gardens."
+              },
+              {
+                "type": "jump",
+                "id": "pi0hhf",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-60946399942502b6"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "player": "I'm looking for cabbages."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "There are a few cabbages left on the edges of the field. I'm afraid I have harvested the rest to make room for the pumpkins."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "There's always Melzar's patch to the west of here, although if you ask me, the Draynor Manor cabbages north-east of here are the best-tasting ones."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-marika-talking-to-marika-before-making-the-initial-decision-to-help-her-or-not": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Welcome back! While I've got you, you remember the pumpkin field? Well, there's just one problem with it."
+      },
+      {
+        "player": "Oh no!"
+      },
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "pUjo7g"
+      }
+    ],
+    "talking-to-marika-talking-to-marika-after-declining-to-help": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Have you come to help after all?"
+      },
+      {
+        "type": "choice",
+        "prompt": "Start the Halloween event?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "5r_eck"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "qHsxwo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-marika-talking-to-marika-after-starting-the-event": [
+      {
+        "player": "Hello! How will we fix the picture?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "We'll need to harvest all the incorrect pumpkins and plant new ones. However I don't think we can fix anything without dealing with the crows first."
+      },
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "25JKtb"
+      }
+    ],
+    "talking-to-marika-talking-to-marika-again": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "We need to harvest the incorrect pumpkins."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has a picture map:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "You've already got a reference map, so go find those misplaced pumpkins and throw them to me!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "R9PVqH"
+          }
+        ],
+        "id": "CKWNpL"
+      },
+      {
+        "type": "condition",
+        "text": "If the player lost their picture map:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "First, you'll need a map of the pumpkin field showing you where every colour goes."
+          },
+          {
+            "type": "condition",
+            "text": "If the player has has no inventory space:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "You'll need some space to hold it!"
+              },
+              {
+                "type": "jump",
+                "reference": "continue",
+                "id": "XwAzFs"
+              }
+            ],
+            "id": "KSdxA6"
+          },
+          {
+            "type": "condition",
+            "text": "If the player has inventory space:",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "There you are!"
+              },
+              {
+                "type": "jump",
+                "reference": "continue",
+                "id": "d1xDsp"
+              }
+            ],
+            "id": "-bjIIS"
+          }
+        ],
+        "id": "F4vwef"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Now go find those misplaced pumpkins!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "L6tuZi"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "GCG0u2",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "EZLCwr",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "picking-pumpkins-picking-the-incorrect-patches": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Hang on, that one's right!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "No no no no no, not that one!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Stop! That one's in the right place!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Woops, not that one!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Wait! That one doesn't need harvesting!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "picking-pumpkins-picking-a-correct-pumpkin": [
+      {
+        "type": "message",
+        "text": "You harvest a pumpkin. ([number]/16)",
+        "id": "I1PQnx"
+      }
+    ],
+    "picking-pumpkins-picking-all-16-patches": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Great, that's the last of them! Come and talk to me!"
+      }
+    ],
+    "picking-pumpkins-attempting-to-plant-in-an-empty-pumpkin-patch-at-the-wrong-time": [
+      {
+        "type": "message",
+        "text": "Now is not the time to try and plant anything here.",
+        "id": "RcKJQ6"
+      }
+    ],
+    "carving-pumpkin-attempting-to-withdraw-from-the-storage-bin-before-talking-to-marika": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Wait wait wait! I haven't told you what the plan is!"
+      }
+    ],
+    "carving-pumpkin-talking-to-marika": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Now we've cleared the field, we have something we can use to deal with the crow problem."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "All the spare pumpkins ended in this bin. How about you grab one of your choice and give it the most terrifying face you can think of? There's a table you can use to carve your pumpkin right there."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "As long as it keeps the crows away, most things should do!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "wua2DX"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "4j_rL4",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "q9Inmn",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "carving-pumpkin-talking-to-marika-again": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "All the spare pumpkins ended in this bin. How about you grab one of your choice and give it the most terrifying face you can think of? There's a table you can use to carve your pumpkin right there."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "KBJ-LU"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "968eFm",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "XlOP3N",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "carving-pumpkin-talking-to-marika-again-with-an-uncarved-pumpkin-the-player-s-inventory": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You've got a pumpkin, now use the carving table there to carve it, then place it on the scarecrow!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "KQgOLo"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "XmEifr",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "Wt9JoW",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "carving-pumpkin-talking-to-marika-again-with-a-carved-pumpkin-the-player-s-inventory": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "That looks great! Just place it on the scarecrow and we'll see if it does the job!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "EiAUz5"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "TdLMBI",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "tOtsZv",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "carving-pumpkin-talking-to-marika-again-after-losing-the-carved-pumpkin": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "I saw you carve a pumpkin earlier, I wonder what happened to it. I suppose you will have to make another! Those crows aren't going to scare themselves!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "Sji1w7"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "Y0xQf2",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "g2t-k4",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "carving-pumpkin-placing-head-on-scarecrow": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Brilliant! Now it's all about waiting and seeing if it does the job!"
+      },
+      {
+        "type": "action",
+        "text": "A short cutscene plays in which the crows all roost on the scarecrow.",
+        "id": "kzypSP"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "The crows are all on the scarecrow?"
+      },
+      {
+        "player": "Did we just fail the task... Successfully?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "It would appear so!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "This means we're ready for the next task. Planting new seeds! Unfortunately I've ran out of them..."
+      },
+      {
+        "player": "Could we just use the seeds from the pumpkin we just carved?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Unfortunately, no. Pumpkins are very good at cross- pollinating, and the fruits could end up being any old colour!"
+      },
+      {
+        "player": "Oh no, am I going to have to fetch seeds from some faraway place?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "What? No! I have an order in and should get them delivered straight here soon."
+      },
+      {
+        "type": "condition",
+        "text": "If the player is familiar with Gnome Restaurant:",
+        "steps": [
+          {
+            "player": "On order? To be delivered to you? I thought that was only something Gianne Aluft's Gnome restaurant offered."
+          }
+        ],
+        "id": "uvx8lt"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is not familiar with Gnome Restaurant:",
+        "steps": [
+          {
+            "player": "On order? To be delivered to you? Is that possible?"
+          }
+        ],
+        "id": "ish87q"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "My old friend Pete has very generously made an exception to his letter-only rule for my pumpkin seeds!"
+      },
+      {
+        "player": "Could he make an exception for me? I'd love to have bank notes delivered straight to me!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "I would leave that up to him... Actually, there he is now!"
+      },
+      {
+        "type": "action",
+        "text": "A cutscene plays in Postie Pete arrives and moves towards Marika. Postie Pete's jingle plays.",
+        "id": "WpI033"
+      },
+      {
+        "type": "line",
+        "speaker": "Postie Pete",
+        "text": "Marika! I have your pumpkin seed packets!",
+        "speaker_ids": [
+          3291,
+          6738
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Perfect timing! We were just about to need them."
+      },
+      {
+        "type": "action",
+        "text": "Marika takes the packets.",
+        "id": "-2VN-J"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Thank you!"
+      },
+      {
+        "type": "action",
+        "text": "Pete looks toward the pumpkin patch.",
+        "id": "zS_Sx8"
+      },
+      {
+        "type": "line",
+        "speaker": "Postie Pete",
+        "text": "I love what you've done with the place, by the way!",
+        "speaker_ids": [
+          3291,
+          6738
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You're making me blush. I couldn't have done it without you. You've been a big help."
+      },
+      {
+        "type": "line",
+        "speaker": "Postie Pete",
+        "text": "Aww, that's why I like talking to you. You're always so nice.",
+        "speaker_ids": [
+          3291,
+          6738
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Postie Pete",
+        "text": "Welp. It's been lovely catching up, but I have another place to be! Save me some pumpkins for next time I pop by!",
+        "speaker_ids": [
+          3291,
+          6738
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Postie Pete",
+        "text": "Now, how's this thing work again...?",
+        "presentation": "overhead",
+        "speaker_ids": [
+          3291,
+          6738
+        ]
+      },
+      {
+        "player": "Wait, wait! Can I also get seeds and things delivered?"
+      },
+      {
+        "player": "Oh, he's gone..."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You have to be quick with Pete, he's always off for the next delivery."
+      },
+      {
+        "type": "action",
+        "text": "The cutscene ends.",
+        "id": "fKzseV"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Now we have the seeds, we can plant them. First you'll need the map again."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has the picture map:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "Since you've kept it from earlier, I don't need to give you another one!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "JNcKxo"
+          }
+        ],
+        "id": "QaifDr"
+      },
+      {
+        "type": "condition",
+        "text": "If the player lost the map and has no inventory space:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "6gPAc3"
+          }
+        ],
+        "id": "9ICF_h"
+      },
+      {
+        "type": "condition",
+        "text": "If the player lost their picture map:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "There you are!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "x3j8Js"
+          }
+        ],
+        "id": "y9JBCa"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Second, you'll need the seeds. Thankfully, they're pointy enough that you don't need a dibber to plant them."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "WqEq81"
+          }
+        ],
+        "id": "P1iP8k"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "There you are!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Now you only need to plant the right seeds in the right place! Match the numbers on the map and the packet if you struggle with colours."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "UGBvzA"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "yUv6yZ",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "2t6xT6",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "carving-pumpkin-talking-to-marika-after-the-crows-land-on-the-scarecrow": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Now the crows have been dealt with, we're ready for the next task. Planting new seeds! Unfortunately I've ran out of them..."
+      },
+      {
+        "player": "Could we just use the seeds from the pumpkin we just carved?"
+      },
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "OXJ5K_"
+      }
+    ],
+    "carving-pumpkin-talking-to-marika-after-pete-arrives-with-the-seeds": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Now we have the seeds, we can plant them. First you'll need the map again."
+      },
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "1Q7GkG"
+      }
+    ],
+    "carving-pumpkin-talking-to-marika-before-planting-the-seeds": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "We need to plant the correct seeds."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You'll need a map of the pumpkin field showing you where every colour goes."
+      },
+      {
+        "type": "condition",
+        "text": "If the player has the map and the seeds:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "You have everything you need, so off you go! Plant those seeds!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "yQbMvD"
+          }
+        ],
+        "id": "M868RF"
+      },
+      {
+        "type": "condition",
+        "text": "If the player does not have the map:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "You'll need a map of the pumpkin field showing you where every colour goes."
+          },
+          {
+            "type": "condition",
+            "text": "If the player has no inventory space:",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "6gPAc3"
+              }
+            ],
+            "id": "MliivK"
+          },
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "There you are!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "g-b5JQ"
+          }
+        ],
+        "id": "oev3wj"
+      },
+      {
+        "type": "condition",
+        "text": "If the player does not have the seeds:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "You'll need the seed packets! No packet, no seeds to plant. Thankfully, they're pointy enough that you don't need a dibber to plant them."
+          },
+          {
+            "type": "condition",
+            "text": "If the player has no inventory space:",
+            "steps": [
+              {
+                "type": "call",
+                "branch": "WqEq81"
+              }
+            ],
+            "id": "cqH6If"
+          },
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "There you are!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "sroB2H"
+          }
+        ],
+        "id": "4cIF7r"
+      },
+      {
+        "type": "condition",
+        "text": "If the player was given the map or the seeds:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "Now that you have everything, off you go! Plant those seeds!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "V9xmlX"
+          }
+        ],
+        "id": "mYSWd4"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "QHaWyo"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "nnwU6g",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "wSIkHx",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "f4QNjo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "planting-pumpkin-placing-the-incorrect-seed": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Is that a [colour] pumpkin seed you're about to put in? That's wrong."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Not that colour, it's not right!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "That's the wrong colour! You need a number [x] seed."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "That's the wrong colour! You need a seed from the [colour] pumpkin packet."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Wait, what colour are you about to put in?"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "planting-pumpkin-attempting-to-pick-a-seedling": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Excuse me, please leave that seedling alone!"
+      }
+    ],
+    "planting-pumpkin-attempting-to-plant-a-pumpkin-without-the-seeds": [
+      {
+        "type": "message",
+        "text": "You can't plant seeds if you don't have them.",
+        "id": "_dprzf"
+      }
+    ],
+    "planting-pumpkin-placing-all-16-pumpkins": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Great, that's the last of them! Come and talk to me!"
+      },
+      {
+        "type": "action",
+        "text": "The player returns to Marika",
+        "id": "cOmSC9"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has neither the seeds nor map:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "TuwbEG"
+          }
+        ],
+        "id": "pWOYPM"
+      },
+      {
+        "type": "condition",
+        "text": "If the player still has the seeds and map:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "8Ha-HN"
+          }
+        ],
+        "id": "1UJG1d"
+      },
+      {
+        "type": "condition",
+        "text": "If the player still has the map:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "AkvJwR"
+          }
+        ],
+        "id": "hz288y"
+      },
+      {
+        "type": "condition",
+        "text": "If the player still has the seeds:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "4gQnXI"
+          }
+        ],
+        "id": "cMs7Zb"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Now we just need the pumpkins to grow. This should take a few months."
+      },
+      {
+        "player": "Months! We'll never have them grown in time!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You're not wrong. Thankfully, these are new magic- treated seeds. They grow a lot faster than you might expect."
+      },
+      {
+        "player": "Really? Can I get some of those too?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "They don't make you any better at farming as a result. It would be too good to be true, otherwise."
+      },
+      {
+        "player": "So how long do they actually take to grow?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You need to have a bit of patience. They will be ready when they are ready."
+      },
+      {
+        "player": "I'm ready. Does that count?"
+      },
+      {
+        "type": "action",
+        "text": "The planted pumpkins instantly grow.",
+        "id": "IqZgaG"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "It seems so! They look all grown! Now it's just a matter of hoping that the project achieves its purpose."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "But you shouldn't have to wait around for that. Thank you! I realise I never caught your name..."
+      },
+      {
+        "player": "I'm [player name]."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Well, [player name], you've been a great help in making my wish a reality. Let me reward you. I hope you like pumpkins, because I have a lot of those going spare."
+      },
+      {
+        "player": "Oooh, rewards? I'm listening!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Can you hear this?"
+      },
+      {
+        "type": "action",
+        "text": "A faint \"mew\" sound plays.",
+        "id": "wwdyhi"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes!",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player does not have sounds muted:",
+                "steps": [
+                  {
+                    "player": "Yes! It sounded like a cat!"
+                  },
+                  {
+                    "type": "action",
+                    "text": "A cutscene plays.",
+                    "id": "SQdpzb"
+                  }
+                ],
+                "id": "N7IM3a"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has sounds muted:",
+                "steps": [
+                  {
+                    "player": "Yes!"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Really? I have the feeling you didn't just hear that."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "It sounded just like a cat."
+                  },
+                  {
+                    "player": "Oh, maybe I didn't hear it, then."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Do you have a mute spell on?"
+                  },
+                  {
+                    "player": "Maybe, yes?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Do you want to dispell it or would you prefer not to?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Give me a second to dispell it.",
+                        "steps": [
+                          {
+                            "player": "Give me a second to dispell it."
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I need silence right now.",
+                        "steps": [
+                          {
+                            "player": "I need silence right now."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Marika",
+                            "text": "Then I will whisper."
+                          },
+                          {
+                            "type": "action",
+                            "text": "A cutscene plays.",
+                            "id": "XkNKcH"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Actually, I promise you I heard it.",
+                        "steps": [
+                          {
+                            "player": "Actually, I promise you I heard it."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Marika",
+                            "text": "Fair enough, then."
+                          },
+                          {
+                            "type": "action",
+                            "text": "A cutscene plays.",
+                            "id": "pdrS-D"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "cLcPP-"
+              }
+            ]
+          },
+          {
+            "text": "No?",
+            "steps": [
+              {
+                "player": "No?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have sounds muted:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Here it is again! Listen very carefully."
+                  },
+                  {
+                    "type": "action",
+                    "text": "A faint \"mew\" sound plays.",
+                    "id": "MKJHpQ"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "It sounds like a cat meowing."
+                  },
+                  {
+                    "type": "action",
+                    "text": "A cutscene plays.",
+                    "id": "CA6o0j"
+                  }
+                ],
+                "id": "Jh8mUK"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has sounds muted:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Did you use a spell to mute sounds?"
+                  },
+                  {
+                    "player": "Maybe, yes?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Do you want to dispell it or would you prefer not to?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Give me a second to dispell it.",
+                        "steps": [
+                          {
+                            "player": "Give me a second to dispell it."
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I need silence right now.",
+                        "steps": [
+                          {
+                            "player": "I need silence right now."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Marika",
+                            "text": "Then I will whisper. I think I heard a cat meow."
+                          },
+                          {
+                            "type": "action",
+                            "text": "A cutscene plays.",
+                            "id": "VED58i"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I don't think I can.",
+                        "steps": [
+                          {
+                            "player": "I don't think I can."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Marika",
+                            "text": "That's unfortunate. I think I heard a cat meow."
+                          },
+                          {
+                            "type": "action",
+                            "text": "A cutscene plays.",
+                            "id": "_qMZ_m"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "4_0CaZ"
+              }
+            ]
+          },
+          {
+            "text": "I am actually deaf and can't hear anything.",
+            "steps": [
+              {
+                "player": "I am actually deaf and can't hear anything."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Oh. But how have you been listening to me talking all this time?"
+              },
+              {
+                "player": "Lip reading. It was particularly hard with Postie Pete."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "You're very good, I wouldn't have known! Let me fill you in, then: I think I hear a cat meowing."
+              },
+              {
+                "player": "I have no idea what that sounds like, but I trust you."
+              },
+              {
+                "type": "action",
+                "text": "A cutscene plays.",
+                "id": "lsKD61"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "planting-pumpkin-talking-to-marika-after-planting-the-seeds": [
+      {
+        "type": "condition",
+        "text": "If the player has neither the seeds nor map:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "TuwbEG"
+          }
+        ],
+        "id": "9Jr5GD"
+      },
+      {
+        "type": "condition",
+        "text": "If the player still has the seeds and map:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "8Ha-HN"
+          }
+        ],
+        "id": "2sdqq6"
+      },
+      {
+        "type": "condition",
+        "text": "If the player still has the map:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "AkvJwR"
+          }
+        ],
+        "id": "uSxMTR"
+      },
+      {
+        "type": "condition",
+        "text": "If the player still has the seeds:",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "4gQnXI"
+          }
+        ],
+        "id": "ao5vqW"
+      },
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "OYU1BX"
+      }
+    ],
+    "planting-pumpkin-talking-to-marika-after-the-pumpkins-grow": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "The pumpkins are ready! Now it's just a matter of hoping that the project achieves its purpose."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "But you shouldn't have to wait around for that. Thank you! I realise I never caught your name..."
+      },
+      {
+        "type": "jump",
+        "id": "R8SUjz",
+        "steps": [
+          {
+            "type": "call",
+            "branch": "jump-c517dab132c2102b"
+          }
+        ]
+      }
+    ],
+    "planting-pumpkin-talking-to-marika-after-the-sound-plays": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Wait! Can you hear this?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes!",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "VcY7kJ"
+              }
+            ]
+          },
+          {
+            "text": "No?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "rZknqR"
+              }
+            ]
+          },
+          {
+            "text": "I am actually deaf and can't hear anything.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "i3Pc7M",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-060a95cf825ed9d6"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reuniting-with-a-loved-one": [
+      {
+        "type": "action",
+        "text": "A cutscene plays in which a Ghost Cat appears before Marika and the player.",
+        "id": "QzlzSS"
+      },
+      {
+        "player": "I can see something."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Is it a cat?"
+      },
+      {
+        "player": "It looks like a ghost?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Is it a ghost cat?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player cannot simultaneously understand ghosts and cats:",
+        "steps": [
+          {
+            "player": "A ghost cat? Oh no! How are we supposed to understand one of those?"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "ez8nlG"
+          }
+        ],
+        "id": "4dA8Kj"
+      },
+      {
+        "type": "condition",
+        "text": "If the player can simultaneously understand ghosts and cats:",
+        "steps": [
+          {
+            "player": "A ghost cat? Would you believe it, I can actually understand one of those!"
+          },
+          {
+            "type": "line",
+            "speaker": "Marika",
+            "text": "Impressive! I can't, but hopefully I won't need to."
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "fHaZKS"
+          }
+        ],
+        "id": "wXJFq7"
+      },
+      {
+        "type": "action",
+        "text": "The cat looks toward the scarecrow.",
+        "id": "dkix95"
+      },
+      {
+        "type": "line",
+        "speaker": "Ghost Cat",
+        "text": "Hiss!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "The crows fly away, and the cat walks towards Marika.",
+        "id": "BVrnEM"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "It's coming to us!"
+      },
+      {
+        "type": "condition",
+        "text": "If the player cannot simultaneously understand ghosts and cats:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Ghost Cat",
+            "text": "MeoOooOoOoOooooOo."
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "kbYYss"
+          }
+        ],
+        "id": "ByT9CI"
+      },
+      {
+        "type": "condition",
+        "text": "If the player can simultaneously understand ghosts and cats:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Ghost Cat",
+            "text": "Marika!"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "ytQces"
+          }
+        ],
+        "id": "T0RjP3"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Is it you?"
+      },
+      {
+        "player": "Me?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "No! Not you! The cat!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Are you the one I've been waiting for?"
+      },
+      {
+        "type": "condition",
+        "text": "If the player cannot simultaneously understand ghosts and cats:",
+        "steps": [
+          {
+            "player": "You've been waiting for a cat?"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "xLukQ4"
+          }
+        ],
+        "id": "_23bA8"
+      },
+      {
+        "type": "condition",
+        "text": "If the player can simultaneously understand ghosts and cats:",
+        "steps": [
+          {
+            "player": "It is calling your name. You've been waiting for a cat?"
+          },
+          {
+            "type": "jump",
+            "reference": "continue",
+            "id": "GX3-RV"
+          }
+        ],
+        "id": "PM-8YD"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "No... For my loved one. They were human, but maybe... Would you kindly give me a moment?"
+      },
+      {
+        "player": "Of course! I will leave you two to your reunion."
+      },
+      {
+        "type": "line",
+        "speaker": "Ghost Cat",
+        "text": "MeoooOoOoOooOoooOOOoo",
+        "presentation": "overhead"
+      },
+      {
+        "type": "action",
+        "text": "Marika and the ghost cat perform a series of gestures. Eventually, she waves goodbye as the cat fades away, ending the cutscene.",
+        "action": "emote",
+        "action_source": "text",
+        "id": "dJ1V2d"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "[player name]! It WAS them! Before they passed on we agreed on a sequence of movements in case we ever saw each other again."
+      },
+      {
+        "player": "And that worked?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "It did! It was a long shot but I'm so happy. They are happy and I know they're in a better place now."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Maybe I should take the plunge and ask Gertrude for a kitten. Who knows! But I digress! Time for your rewards!"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need [number] free inventory slots to receive your Halloween event rewards.",
+            "styled": "You need <col=ff0000>[number]</col> free inventory slots to receive your Halloween event rewards.",
+            "id": "MFC_FA"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "YN3fUS"
+      },
+      {
+        "type": "action",
+        "text": "Event completion interface opens.",
+        "action": "open_interface",
+        "action_source": "text",
+        "target": "Event completion",
+        "id": "4BXdxF"
+      },
+      {
+        "type": "message",
+        "text": "You've completed the Halloween event: Pumpkin by numbers",
+        "id": "9hwOP9"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You too can look like a scarecrow, now! But in case you need a reference point, I've also given you a scarecrow for good measure."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "If you have a house, you can use it for decoration or to repel crows, although we saw how well that worked last time."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "If you want, you can keep on taking pumpkins from the bin and carve them. Better that than them going to waste, although bear in mind they won't keep long."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You could place pumpkins on the ground to make pictures, and take photographs to send to your friends. It's up to you! Thank you again, [player name]."
+      },
+      {
+        "player": "It's been a pleasure!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "This field looks so colourful! How did you do it?",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "MlR3jT"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to share something about your loved one?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "bwX6nI",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rV1rI-"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for cabbages.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "07vw1M",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "DBUZEP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cancel.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "6In0uQ"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reuniting-with-a-loved-one-talking-to-marika-before-getting-the-rewards": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Time for your rewards!"
+      },
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "NVdCwT"
+      }
+    ],
+    "reuniting-with-a-loved-one-talking-to-marika-after-getting-the-rewards": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You too can look like a scarecrow, now! But in case you need a reference point, I've also given you a scarecrow for good measure."
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-2e12a8eecf32bde7": [
+      {
+        "player": "I'm looking for cabbages."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "There are a few cabbages left on the edges of the field. I'm afraid I have harvested the rest to make room for the pumpkins."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "There's always Melzar's patch to the west of here, although if you ask me, the Draynor Manor cabbages north-east of here are the best-tasting ones."
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-d4e05f52d72ae77a": [
+      {
+        "player": "Would you like to share something about your loved one?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "They loved travelling, poetry and pottery among other things. They also liked cats very much, that's why I picked a picture of a cat."
+      },
+      {
+        "player": "It's a very nice picture. I'm sorry for your loss."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Thank you."
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "j0YKf4"
+      }
+    ],
+    "jump-60946399942502b6": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "My favourite thing to grow is tomatoes, but sadly they didn't quite fit the bill for what I was trying to achieve."
+      },
+      {
+        "player": "Oh? What's that then?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "I lost someone very dear to me this year, and I wanted to connect with them one last time."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "I thought that if I painted a big enough picture of something they liked and it was visible at the time of the year when spirits are closest to us..."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Then maybe they would see it, wherever they are, and know they are still loved. It's silly, I know."
+      },
+      {
+        "player": "No, it's not silly at all! It makes sense to me. But why the pumpkins?"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Not all variety of tomatoes grow well this time of year, and the pumpkins are just bigger fruits. They're perfect for the job!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "There's just one problem."
+      },
+      {
+        "player": "Oh no!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "There are crows around here, and they have been pecking at some of the seeds and moving them around. I've never seen anything like it! But the outcome is that the image doesn't look right."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "It'll be tricky to fix in time unless I get some help."
+      },
+      {
+        "type": "choice",
+        "prompt": "Start the Halloween event?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "player": "Count me in!"
+              },
+              {
+                "type": "message",
+                "text": "You've started the Halloween event: Pumpkin by numbers",
+                "id": "gulSdP"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Very good! Let's get started then."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "We'll need to harvest all the incorrect pumpkins and plant new ones. However I don't think we can fix anything without dealing with the crows first."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "If they have their ways, they will disturb the seedlings again. I've started building a scarecrow, but it's still missing a head."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "I haven't grown any watermelons this year, but maybe we can solve two problems in one go and use one of the wrong pumpkins."
+              },
+              {
+                "player": "So what's next?"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "I have a map here that I used to plant the original picture. If I gave it to you, would you harvest the incorrect pumpkins for me? You can throw them to me and I'll place them in this storage bin."
+              },
+              {
+                "player": "Sounds like a good idea!"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has no inventory space:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "You'll need some space to hold it!"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "WfjfOg"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "There you are!"
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Now go find those misplaced pumpkins!"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "This field looks so colourful! How did you do it?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "pUDokQ"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Would you like to share something about your loved one?",
+                    "steps": [
+                      {
+                        "player": "Would you like to share something about your loved one?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "They loved travelling, poetry and pottery among other things. They also liked cats very much, that's why I picked a picture of a cat."
+                      },
+                      {
+                        "player": "It's a very nice picture. I'm sorry for your loss."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Marika",
+                        "text": "Thank you."
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "j0YKf4"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'm looking for cabbages.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "PwEYdw",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-2e12a8eecf32bde7"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Cancel.",
+                    "steps": [
+                      {
+                        "type": "end"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "player": "I'd love to help, but I'm somewhat busy right now."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "No problem! I will try to fix it on my own!"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "This field looks so colourful! How did you do it?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "above",
+                        "id": "UeZuol"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Would you like to share something about your loved one?",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "DRVkkC",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-d4e05f52d72ae77a"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'm looking for cabbages.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "M-cJL-",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-2e12a8eecf32bde7"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Cancel.",
+                    "steps": [
+                      {
+                        "type": "end"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-c517dab132c2102b": [
+      {
+        "player": "I'm [player name]."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Well, [player name], you've been a great help in making my wish a reality. Let me reward you. I hope you like pumpkins, because I have a lot of those going spare."
+      },
+      {
+        "player": "Oooh, rewards? I'm listening!"
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Can you hear this?"
+      },
+      {
+        "type": "action",
+        "text": "A faint \"mew\" sound plays.",
+        "id": "wwdyhi"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes!",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player does not have sounds muted:",
+                "steps": [
+                  {
+                    "player": "Yes! It sounded like a cat!"
+                  },
+                  {
+                    "type": "action",
+                    "text": "A cutscene plays.",
+                    "id": "SQdpzb"
+                  }
+                ],
+                "id": "N7IM3a"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has sounds muted:",
+                "steps": [
+                  {
+                    "player": "Yes!"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Really? I have the feeling you didn't just hear that."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "It sounded just like a cat."
+                  },
+                  {
+                    "player": "Oh, maybe I didn't hear it, then."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Do you have a mute spell on?"
+                  },
+                  {
+                    "player": "Maybe, yes?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Do you want to dispell it or would you prefer not to?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Give me a second to dispell it.",
+                        "steps": [
+                          {
+                            "player": "Give me a second to dispell it."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I need silence right now.",
+                        "steps": [
+                          {
+                            "player": "I need silence right now."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Marika",
+                            "text": "Then I will whisper."
+                          },
+                          {
+                            "type": "action",
+                            "text": "A cutscene plays.",
+                            "id": "XkNKcH"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Actually, I promise you I heard it.",
+                        "steps": [
+                          {
+                            "player": "Actually, I promise you I heard it."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Marika",
+                            "text": "Fair enough, then."
+                          },
+                          {
+                            "type": "action",
+                            "text": "A cutscene plays.",
+                            "id": "pdrS-D"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "cLcPP-"
+              }
+            ]
+          },
+          {
+            "text": "No?",
+            "steps": [
+              {
+                "player": "No?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have sounds muted:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Here it is again! Listen very carefully."
+                  },
+                  {
+                    "type": "action",
+                    "text": "A faint \"mew\" sound plays.",
+                    "id": "MKJHpQ"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "It sounds like a cat meowing."
+                  },
+                  {
+                    "type": "action",
+                    "text": "A cutscene plays.",
+                    "id": "CA6o0j"
+                  }
+                ],
+                "id": "Jh8mUK"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has sounds muted:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Did you use a spell to mute sounds?"
+                  },
+                  {
+                    "player": "Maybe, yes?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Marika",
+                    "text": "Do you want to dispell it or would you prefer not to?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Give me a second to dispell it.",
+                        "steps": [
+                          {
+                            "player": "Give me a second to dispell it."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I need silence right now.",
+                        "steps": [
+                          {
+                            "player": "I need silence right now."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Marika",
+                            "text": "Then I will whisper. I think I heard a cat meow."
+                          },
+                          {
+                            "type": "action",
+                            "text": "A cutscene plays.",
+                            "id": "VED58i"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I don't think I can.",
+                        "steps": [
+                          {
+                            "player": "I don't think I can."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Marika",
+                            "text": "That's unfortunate. I think I heard a cat meow."
+                          },
+                          {
+                            "type": "action",
+                            "text": "A cutscene plays.",
+                            "id": "_qMZ_m"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "4_0CaZ"
+              }
+            ]
+          },
+          {
+            "text": "I am actually deaf and can't hear anything.",
+            "steps": [
+              {
+                "player": "I am actually deaf and can't hear anything."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "Oh. But how have you been listening to me talking all this time?"
+              },
+              {
+                "player": "Lip reading. It was particularly hard with Postie Pete."
+              },
+              {
+                "type": "line",
+                "speaker": "Marika",
+                "text": "You're very good, I wouldn't have known! Let me fill you in, then: I think I hear a cat meowing."
+              },
+              {
+                "player": "I have no idea what that sounds like, but I trust you."
+              },
+              {
+                "type": "action",
+                "text": "A cutscene plays.",
+                "id": "lsKD61"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jump-060a95cf825ed9d6": [
+      {
+        "player": "I am actually deaf and can't hear anything."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Oh. But how have you been listening to me talking all this time?"
+      },
+      {
+        "player": "Lip reading. It was particularly hard with Postie Pete."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You're very good, I wouldn't have known! Let me fill you in, then: I think I hear a cat meowing."
+      },
+      {
+        "player": "I have no idea what that sounds like, but I trust you."
+      },
+      {
+        "type": "action",
+        "text": "A cutscene plays.",
+        "id": "lsKD61"
+      }
+    ],
+    "6gPAc3": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You'll need some space to hold it!"
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "DBUZEP": [
+      {
+        "type": "call",
+        "branch": "jump-2e12a8eecf32bde7"
+      }
+    ],
+    "rV1rI-": [
+      {
+        "type": "call",
+        "branch": "jump-d4e05f52d72ae77a"
+      }
+    ],
+    "WqEq81": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "You'll need some space to hold them!"
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "TuwbEG": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Perfect! Now we just need the pumpkins to grow. This should take a few months."
+      }
+    ],
+    "8Ha-HN": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Perfect! First, you won't need those seeds anymore. Let me take them back.."
+      },
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Nor that map."
+      }
+    ],
+    "AkvJwR": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Perfect! You won't need that map anymore, let me take it back."
+      }
+    ],
+    "4gQnXI": [
+      {
+        "type": "line",
+        "speaker": "Marika",
+        "text": "Perfect! First, you won't need those seeds anymore. Let me take them back.."
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "default": null,
+  "variants": {
+    "talking-to-party-pete": [
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Hi! I'm Party Pete. Welcome to the Party Room!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What's with all the banners?",
+            "steps": [
+              {
+                "player": "What's with all the banners?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "It's OldSchool's birthday and we're celebrating in style. I'm on top of my game with organisation this year, so all you need to do is party with your mates!",
+                "speaker_ids": [
+                  5792
+                ]
+              },
+              {
+                "player": "Nice! What if I wanted to look cool doing so?"
+              },
+              {
+                "type": "line",
+                "speaker": "Party Pete",
+                "text": "Any spares from previous birthdays are on the tables over there. Once you've checked them out, let me know which ones you want to withdraw!",
+                "speaker_ids": [
+                  5792
+                ]
+              }
+            ]
+          },
+          {
+            "text": "So what's this room for?"
+          },
+          {
+            "text": "What's the big lever over there for?"
+          },
+          {
+            "text": "What's the gold chest for?"
+          },
+          {
+            "text": "I wanna party!"
+          }
+        ]
+      }
+    ],
+    "interacting-with-the-table": [
+      {
+        "type": "condition",
+        "text": "If the player hasn't taken rewards yet and has inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You help yourself to rewards from the table. You can now retrieve these from Diango, or from Party Pete for the duration of this event. The Old School team wishes you a Happy 11th Birthday!",
+            "id": "q7Mg61"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "VBm-9y"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no inventory space:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need 1 free inventory slot to receive your Birthday event rewards.",
+            "styled": "You need <col=ff0000>1</col> free inventory slot to receive your Birthday event rewards.",
+            "id": "huMm1n"
+          }
+        ],
+        "id": "EbZSo1"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has already unlocked the rewards from a previous birthday event:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have already unlocked everything there was to unlock. Talk to Diango or Party Pete to withdraw any of the unlocked items.",
+            "id": "2ie4Zy"
+          }
+        ],
+        "id": "iIq1V5"
+      }
+    ],
+    "interacting-with-the-table-interacting-with-the-table-again": [
+      {
+        "type": "message",
+        "text": "You have already unlocked everything there was to unlock. Talk to Diango or Party Pete to withdraw any of the unlocked items.",
+        "id": "5i7VNU"
+      }
+    ],
+    "attempting-to-take-birthday-cake-without-inventory-space": [
+      {
+        "type": "message",
+        "text": "You do not have enough space for a slice of cake.",
+        "id": "AT2mOC"
+      }
+    ],
+    "talking-to-party-pete-after-receiving-rewards": [
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Hi! I'm Party Pete. Welcome to the Party Room!",
+        "speaker_ids": [
+          5792
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Can I see my holiday items?",
+            "steps": [
+              {
+                "player": "Can I see my holiday items?"
+              },
+              {
+                "type": "action",
+                "text": "(Party Pete's Holiday Item Retrieval interface opens.)",
+                "action": "open_interface",
+                "action_source": "text",
+                "target": "Party Pete's Holiday Item Retrieval",
+                "id": "yuwSVy"
+              }
+            ]
+          },
+          {
+            "text": "So what's this room for?"
+          },
+          {
+            "text": "What's the big lever over there for?"
+          },
+          {
+            "text": "What's the gold chest for?"
+          },
+          {
+            "text": "I wanna party!"
+          }
+        ]
+      }
+    ]
+  },
+  "activation": "explicit"
+}

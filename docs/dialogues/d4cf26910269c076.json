@@ -1,0 +1,2062 @@
+{
+  "default": "starting-off-talking-to-the-barbarian-guard",
+  "variants": {
+    "starting-off-talking-to-the-barbarian-guard": [
+      {
+        "type": "line",
+        "speaker": "Barbarian guard",
+        "text": "Oi, whaddya want?",
+        "speaker_ids": [
+          7285,
+          7724
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I want to come through this gate.",
+            "steps": [
+              {
+                "player": "I want to come through this gate."
+              },
+              {
+                "type": "line",
+                "speaker": "Barbarian guard",
+                "text": "Barbarians only. Are you a barbarian? You don't look like one.",
+                "speaker_ids": [
+                  7285,
+                  7724
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Hmm, yep you've got me there.",
+                    "steps": [
+                      {
+                        "player": "Hmm, yep you've got me there."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Looks can be deceiving, I am in fact a barbarian.",
+                    "steps": [
+                      {
+                        "player": "Looks can be deceiving, I am in fact a barbarian."
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player does not have enough inventory space:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Barbarian guard",
+                            "text": "Are you, now? Free up some space so you can carry something, and we'll see how barbarian you really are.",
+                            "speaker_ids": [
+                              7285,
+                              7724
+                            ]
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "3MHduB"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has sufficient inventory space:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Barbarian guard",
+                            "text": "If you're a barbarian you need to be able to drink like one. We barbarians like a good drink.",
+                            "speaker_ids": [
+                              7285,
+                              7724
+                            ]
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Barbarian guard",
+                            "text": "I have the perfect challenge for you... The Alfred Grimhand Barcrawl! First completed by Alfred Grimhand.",
+                            "speaker_ids": [
+                              7285,
+                              7724
+                            ]
+                          },
+                          {
+                            "type": "message",
+                            "text": "The guard hands you a Barcrawl card.",
+                            "id": "7p1owh"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Barbarian guard",
+                            "text": "Take that card to each of the bars named on it. The bartenders will know what it means. We're kinda well known.",
+                            "speaker_ids": [
+                              7285,
+                              7724
+                            ]
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Barbarian guard",
+                            "text": "They'll give you their strongest drink and sign your card. When you've done all that, we'll be happy to let you in.",
+                            "speaker_ids": [
+                              7285,
+                              7724
+                            ]
+                          }
+                        ],
+                        "id": "Qh1X-u"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I want some money.",
+            "steps": [
+              {
+                "player": "I want some money."
+              },
+              {
+                "type": "line",
+                "speaker": "Barbarian guard",
+                "text": "Do I look like a bank to you?",
+                "speaker_ids": [
+                  7285,
+                  7724
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-the-barbarian-guard-again": [
+      {
+        "type": "line",
+        "speaker": "Barbarian guard",
+        "text": "So, how's the Barcrawl coming along?",
+        "speaker_ids": [
+          7285,
+          7724
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player has their barcrawl card in their inventory:",
+        "steps": [
+          {
+            "player": "I haven't finished it yet."
+          },
+          {
+            "type": "line",
+            "speaker": "Barbarian guard",
+            "text": "Well come back when you have, you lightweight.",
+            "speaker_ids": [
+              7285,
+              7724
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "l73Ruw"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has their barcrawl card in their bank:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Barbarian guard",
+            "text": "So, how's the Barcrawl coming along?",
+            "speaker_ids": [
+              7285,
+              7724
+            ]
+          },
+          {
+            "player": "Not too bad. I've got my barcrawl card stored somewhere for safe-keeping."
+          },
+          {
+            "type": "line",
+            "speaker": "Barbarian guard",
+            "text": "You need to take it with you when you're going on a barcrawl.",
+            "speaker_ids": [
+              7285,
+              7724
+            ]
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "gSnUT4"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has lost their barcrawl card:",
+        "steps": [
+          {
+            "player": "I've lost my barcrawl card..."
+          },
+          {
+            "type": "line",
+            "speaker": "Barbarian guard",
+            "text": "What are you like? You're gonna have to start all over now.",
+            "speaker_ids": [
+              7285,
+              7724
+            ]
+          },
+          {
+            "type": "message",
+            "text": "The guard hands you a Barcrawl card.",
+            "id": "emqVmv"
+          }
+        ],
+        "id": "cNSvcR"
+      }
+    ],
+    "uncle-humphrey-s-gutrot": [
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "What can I do yer for?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "A glass of your finest ale please.",
+            "steps": [
+              {
+                "player": "A glass of your finest ale please."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Blue Moon Inn)",
+                "text": "No problemo. That'll be 2 coins.",
+                "speaker_ids": [
+                  1312
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has at least two coins in their inventory:",
+                "steps": [
+                  {
+                    "type": "action",
+                    "action": "give",
+                    "text": "2 coins",
+                    "id": "HOy0Bw"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You buy a pint of beer.",
+                    "id": "reFUlS"
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "Beer",
+                    "id": "-P7usW"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "qvk3nY"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have at least two coins in their inventory:",
+                "steps": [
+                  {
+                    "player": "Oh dear. I don't seem to have enough money."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "-GWg-j"
+              }
+            ]
+          },
+          {
+            "text": "Can you recommend where an adventurer might make his fortune?"
+          },
+          {
+            "text": "Do you know where I can get some good equipment?",
+            "steps": [
+              {
+                "player": "Do you know where I can get some good equipment?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Blue Moon Inn)",
+                "text": "Well, there's the sword shop across the road, or there's also all sorts of shops up around the market.",
+                "speaker_ids": [
+                  1312
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm doing Alfred Grimhand's Barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "Oh no not another of you guys. These barbarian barcrawls cause too much damage to my bar."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "You're going to have to pay 50 gold for the Uncle Humphrey's Gutrot."
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 50 coins:",
+                "steps": [
+                  {
+                    "player": "I don't have 50 coins."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "4jO6sD"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 50 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You buy some Uncle Humphrey's Gutrot.",
+                    "id": "EYepw2"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You drink the Uncle Humphrey's Gutrot.",
+                    "id": "Y9NsLb"
+                  },
+                  {
+                    "type": "message",
+                    "text": "Your insides feel terrible.",
+                    "id": "DQRYg9"
+                  },
+                  {
+                    "type": "message",
+                    "text": "The bartender signs your card.",
+                    "id": "DhjH8h"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "[player name]",
+                    "text": "Blearrgh!",
+                    "presentation": "overhead"
+                  }
+                ],
+                "id": "kZk26v"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fire-toad-blast": [
+      {
+        "player": "I'm doing Alfred Grimhand's Barcrawl."
+      },
+      {
+        "type": "line",
+        "speaker": "Blurberry",
+        "text": "Ah, you've come to the best stop on your list! I'll give you my famous Fire Toad Blast! It'll cost you 10 coins.",
+        "speaker_ids": [
+          6531
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player does not have 10 coins:",
+        "steps": [
+          {
+            "player": "I don't have 10 coins right now."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "KKtOjp"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has 10 coins:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You buy a Fire Toad Blast.",
+            "id": "bUqwMx"
+          },
+          {
+            "type": "message",
+            "text": "Your mouth and throat burn as you gulp it down.",
+            "id": "Ug1CNA"
+          },
+          {
+            "type": "message",
+            "text": "Blurberry signs your card.",
+            "id": "jrqvpQ"
+          }
+        ],
+        "id": "CJno-q"
+      }
+    ],
+    "fire-toad-blast-talking-to-the-barman-instead-of-blurberry": [
+      {
+        "type": "line",
+        "speaker": "Barman",
+        "text": "Good day to you. What can I get you to drink?",
+        "speaker_ids": [
+          6532
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'm trying to do Alfred Grimhand's barcrawl.",
+            "steps": [
+              {
+                "player": "I'm trying to do Alfred Grimhand's barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Barman",
+                "text": "Oh, another silly human come to have [his/her/their] mind melted? You should take that barcrawl card to Blurberry - he always likes to serve the Fire Toad Blast himself!",
+                "speaker_ids": [
+                  6532
+                ]
+              },
+              {
+                "player": "Um... thanks?!"
+              }
+            ]
+          },
+          {
+            "text": "What do you have?",
+            "steps": [
+              {
+                "player": "What do you have."
+              },
+              {
+                "type": "line",
+                "speaker": "Barman (Blurberry Bar)",
+                "text": "Here, take a look at our menu.",
+                "speaker_ids": [
+                  6532
+                ]
+              },
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Blurberry Bar",
+                "id": "ZdQdGL"
+              }
+            ]
+          },
+          {
+            "text": "Nothing thanks."
+          },
+          {
+            "text": "Can I buy some ingredients?",
+            "steps": [
+              {
+                "player": "I was just wanting to buy a cocktail ingredient actually."
+              },
+              {
+                "type": "line",
+                "speaker": "Barman (Blurberry Bar)",
+                "text": "Sure thing, what did you want?",
+                "speaker_ids": [
+                  6532
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "A lemon",
+                    "steps": [
+                      {
+                        "player": "A lemon."
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has no free inventory spaces:",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "You don't have enough room in your inventory to buy that.",
+                            "id": "FXEkGb"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "u48UVD"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has free inventory space:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Barman (Blurberry Bar)",
+                            "text": "20 coins please.",
+                            "speaker_ids": [
+                              6532
+                            ]
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player does not have enough money:",
+                            "steps": [
+                              {
+                                "type": "message",
+                                "text": "You do not have enough money to buy that.",
+                                "id": "FIGm5G"
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "rp2AQr"
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player has enough money:",
+                            "steps": [
+                              {
+                                "type": "action",
+                                "action": "receive",
+                                "text": "lemon",
+                                "id": "1PXK4k"
+                              }
+                            ],
+                            "id": "fv--AN"
+                          }
+                        ],
+                        "id": "Uz0Sc0"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "An orange.",
+                    "steps": [
+                      {
+                        "player": "An orange."
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has no free inventory spaces:",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "You don't have enough room in your inventory to buy that.",
+                            "id": "PNdzyp"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "xX9GTZ"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has free inventory space:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Barman (Blurberry Bar)",
+                            "text": "20 coins please.",
+                            "speaker_ids": [
+                              6532
+                            ]
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player does not have enough money:",
+                            "steps": [
+                              {
+                                "type": "message",
+                                "text": "You do not have enough money to buy that.",
+                                "id": "MTsMrV"
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "f0xnJ3"
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player has enough money:",
+                            "steps": [
+                              {
+                                "type": "action",
+                                "action": "receive",
+                                "text": "orange",
+                                "id": "IPon6d"
+                              }
+                            ],
+                            "id": "gFtoNQ"
+                          }
+                        ],
+                        "id": "XK_ZV1"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "A cocktail shaker.",
+                    "steps": [
+                      {
+                        "player": "A cocktail shaker."
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has no free inventory spaces:",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "You don't have enough room in your inventory to buy that.",
+                            "id": "AWotwS"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "cvtETf"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has free inventory space:",
+                        "steps": [
+                          {
+                            "type": "line",
+                            "speaker": "Barman (Blurberry Bar)",
+                            "text": "20 coins please.",
+                            "speaker_ids": [
+                              6532
+                            ]
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player does not have enough money:",
+                            "steps": [
+                              {
+                                "type": "message",
+                                "text": "You do not have enough money to buy that.",
+                                "id": "MfNWvM"
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "zXYkP3"
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player has enough money:",
+                            "steps": [
+                              {
+                                "type": "action",
+                                "action": "receive",
+                                "text": "cocktail shaker",
+                                "id": "dv2sus"
+                              }
+                            ],
+                            "id": "-2xb77"
+                          }
+                        ],
+                        "id": "fdGodU"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Nothing thanks.",
+                    "steps": [
+                      {
+                        "player": "Actually nothing thanks."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "supergrog": [
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Yohoho me hearty what would you like to drink?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Nothing, thank you.",
+            "steps": [
+              {
+                "player": "Nothing, thank you."
+              }
+            ]
+          },
+          {
+            "text": "A pint of Grog please.",
+            "steps": [
+              {
+                "player": "A pint of Grog please."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Dead Man's Chest)",
+                "text": "One grog coming right up, that'll be three coins.",
+                "speaker_ids": [
+                  1314
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has enough coins:",
+                "steps": [
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "ruDy4d"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have enough coins:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "QdlIgV"
+                  }
+                ],
+                "id": "CYuhhY"
+              }
+            ]
+          },
+          {
+            "text": "A bottle of rum please.",
+            "steps": [
+              {
+                "player": "A bottle of rum please."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Dead Man's Chest)",
+                "text": "That'll be 27 coins.",
+                "speaker_ids": [
+                  1314
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has enough coins:",
+                "steps": [
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "HEeY2G"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have enough coins:",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "above",
+                    "id": "gyfmLA"
+                  }
+                ],
+                "id": "MPrKD-"
+              }
+            ]
+          },
+          {
+            "text": "I'm doing Alfred Grimhand's Barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "Haha time to be breaking out the old Supergrog. That'll be 15 coins please."
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 15 coins:",
+                "steps": [
+                  {
+                    "player": "Sorry I don't have 15 coins."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "CVfu-V"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 15 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "The bartender serves you a glass of strange thick dark liquid.",
+                    "id": "uNWFsx"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You wince and drink it.",
+                    "id": "GrGCM9"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You stagger backwards.",
+                    "id": "9rF1Nx"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You think you see 2 bartenders signing 2 barcrawl cards.",
+                    "id": "LiECXH"
+                  }
+                ],
+                "id": "kl4Dtm"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fire-brandy": [
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "What can I get you?"
+      },
+      {
+        "player": "What's on the menu?"
+      },
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Dragon Bitter and Greenman's Ale, oh and some cheap beer."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'll give it a miss I think.",
+            "steps": [
+              {
+                "player": "I'll give it a miss I think."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Dragon Inn)",
+                "text": "Come back when you're a little thirstier.",
+                "speaker_ids": [
+                  1320
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'll try the Dragon Bitter.",
+            "steps": [
+              {
+                "player": "I'll try the Dragon Bitter."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Dragon Inn)",
+                "text": "Ok, that'll be two coins.",
+                "speaker_ids": [
+                  1320
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 2 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You buy a pint of Dragon Bitter.",
+                    "id": "NX45Qu"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "sarNIE"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 2 coins:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "QdlIgV"
+                  }
+                ],
+                "id": "JqwfLY"
+              }
+            ]
+          },
+          {
+            "text": "Can I have some Greenman's Ale?",
+            "steps": [
+              {
+                "player": "Can I have some Greenman's Ale?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Dragon Inn)",
+                "text": "Ok, that'll be ten coins.",
+                "speaker_ids": [
+                  1320
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 10 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You buy a pint of Greenman's Ale.",
+                    "id": "x6UKzD"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "n4EObl"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 10 coins:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "QdlIgV"
+                  }
+                ],
+                "id": "cYqEOR"
+              }
+            ]
+          },
+          {
+            "text": "I'm doing Alfred Grimhand's Barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "I suppose you'll be wanting some Fire Brandy. That'll cost you 12 coins."
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 12 coins:",
+                "steps": [
+                  {
+                    "player": "Sorry I don't have 12 coins."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "euSV5w"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 12 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "The bartender hands you a small glass and sets light to the contents.",
+                    "id": "HL_urj"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You blow out the flame and drink it.",
+                    "id": "ppkq3U"
+                  },
+                  {
+                    "type": "message",
+                    "text": "Your vision blurs and you stagger slightly.",
+                    "id": "KAf7je"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You can just about make out the bartender signing your barcrawl card.",
+                    "id": "utwCog"
+                  }
+                ],
+                "id": "Hpyv45"
+              }
+            ]
+          },
+          {
+            "text": "One cheap beer please!",
+            "steps": [
+              {
+                "player": "One cheap beer please!"
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Dragon Inn)",
+                "text": "That'll be 2 gold coins please!",
+                "speaker_ids": [
+                  1320
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 2 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You buy a pint of cheap beer.",
+                    "id": "tAC5-D"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Bartender (Dragon Inn)",
+                    "text": "Have a super day!",
+                    "speaker_ids": [
+                      1320
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "75g9Z8"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 2 coins:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "QdlIgV"
+                  }
+                ],
+                "id": "W8vieA"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "heart-stopper": [
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Would you like to buy a drink?"
+      },
+      {
+        "player": "What do you serve?"
+      },
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Beer!"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'll have a beer then.",
+            "steps": [
+              {
+                "player": "I'll have a beer then."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Flying Horse Inn)",
+                "text": "Ok, that'll be two coins.",
+                "speaker_ids": [
+                  1319
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have two coins in their inventory:",
+                "steps": [
+                  {
+                    "player": "Oh dear. I don't seem to have enough money."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "nqbR6X"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has two coins in their inventory:",
+                "steps": [
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "a Beer",
+                    "id": "1D7JyV"
+                  }
+                ],
+                "id": "vVug4w"
+              }
+            ]
+          },
+          {
+            "text": "I'll not have anything then.",
+            "steps": [
+              {
+                "player": "I'll not have anything then."
+              }
+            ]
+          },
+          {
+            "text": "I'm doing Alfred Grimhand's Barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "Fancy a bit of Heart Stopper then do you? It'll only be 8 coins."
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 8 coins:",
+                "steps": [
+                  {
+                    "player": "Sorry, I don't have 8 coins."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "oVH0Ux"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 8 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "The bartender hands you a shot of Heart Stopper.",
+                    "id": "ewlKIA"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You grimace and drink it.",
+                    "id": "7txq1B"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You clutch your chest.",
+                    "id": "8z6Q7u"
+                  },
+                  {
+                    "type": "message",
+                    "text": "Through your tears you see the bartender...",
+                    "id": "ZWraAK"
+                  },
+                  {
+                    "type": "message",
+                    "text": "signing your barcrawl card",
+                    "id": "Cf2rFq"
+                  }
+                ],
+                "id": "3aTFV3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "liverbane-ale": [
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Good morning, what would you like?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What do you have?",
+            "steps": [
+              {
+                "player": "What do you have?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Forester's Arms)",
+                "text": "Well we have beer, or if you want some food, we have our home made stew and meat pies.",
+                "speaker_ids": [
+                  1318
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Beer please.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "id": "5fiK5N",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-3104438dcd45e93b"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'll try the meat pie.",
+                    "steps": [
+                      {
+                        "player": "I'll try the meat pie."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Bartender (Forester's Arms)",
+                        "text": "Ok, that'll be 16 coins.",
+                        "speaker_ids": [
+                          1318
+                        ]
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has at least 16 coins:",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "action": "give",
+                            "text": "16 coins",
+                            "id": "V1d7Na"
+                          },
+                          {
+                            "type": "message",
+                            "text": "You buy a nice hot meat pie.",
+                            "id": "cHtSo9"
+                          },
+                          {
+                            "type": "action",
+                            "action": "receive",
+                            "text": "a meat pie",
+                            "id": "Y4aArb"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "HUOFEu"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player does not have least 16 coins:",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "QdlIgV"
+                          }
+                        ],
+                        "id": "VmG-kx"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Could I have some stew please?",
+                    "steps": [
+                      {
+                        "player": "Could I have some stew please?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Bartender (Forester's Arms)",
+                        "text": "A bowl of stew, that'll be 20 coins please.",
+                        "speaker_ids": [
+                          1318
+                        ]
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has at least 20 coins:",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "action": "give",
+                            "text": "20 coins",
+                            "id": "vK7RXN"
+                          },
+                          {
+                            "type": "message",
+                            "text": "You buy a bowl of home made stew.",
+                            "id": "uGlt2E"
+                          },
+                          {
+                            "type": "action",
+                            "action": "receive",
+                            "text": "a stew",
+                            "id": "EKnotq"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "qw_xA-"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player does not have at least 20 coins:",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "QdlIgV"
+                          }
+                        ],
+                        "id": "-HcWfn"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I don't really want anything thanks.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "below",
+                        "id": "li0T7z"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Beer please.",
+            "steps": [
+              {
+                "player": "Beer please."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Forester's Arms)",
+                "text": "One beer coming up. Ok, that'll be two coins.",
+                "speaker_ids": [
+                  1318
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player has at least 2 coins:",
+                "steps": [
+                  {
+                    "type": "action",
+                    "action": "give",
+                    "text": "2 coins",
+                    "id": "jEvkgA"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You buy a pint of beer.",
+                    "id": "h2xsuB"
+                  },
+                  {
+                    "type": "action",
+                    "action": "receive",
+                    "text": "a beer",
+                    "id": "4KV5Yt"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "1yO7Fm"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have at least 2 coins:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "QdlIgV"
+                  }
+                ],
+                "id": "90CAxu"
+              }
+            ]
+          },
+          {
+            "text": "I'm doing Alfred Grimhand's Barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "Oh you're a barbarian then. Now which of these barrels contained the Liverbane Ale? That'll be 18 coins please."
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 18 coins:",
+                "steps": [
+                  {
+                    "player": "Sorry, I don't have 18 coins."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "7VFRy1"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 18 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "The bartender gives you a glass of Liverbane Ale.",
+                    "id": "oqjvIV"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You gulp it down.",
+                    "id": "IALAPT"
+                  },
+                  {
+                    "type": "message",
+                    "text": "The room seems to be swaying.",
+                    "id": "iqWuPj"
+                  },
+                  {
+                    "type": "message",
+                    "text": "The bartender scrawls his signature on your card.",
+                    "id": "VyMAlS"
+                  }
+                ],
+                "id": "TU9s4L"
+              }
+            ]
+          },
+          {
+            "text": "I don't really want anything thanks.",
+            "steps": [
+              {
+                "player": "I don't really want anything thanks."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "olde-suspiciouse": [
+      {
+        "type": "line",
+        "speaker": "Bartender",
+        "text": "Can I help you?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'll have a beer please.",
+            "steps": [
+              {
+                "player": "I'll have a pint of beer please."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Jolly Boar Inn)",
+                "text": "Ok, that'll be two coins please.",
+                "speaker_ids": [
+                  1310
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have two coins:",
+                "steps": [
+                  {
+                    "player": "Oh dear, I don't seem to have enough money."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "byW9Fc"
+              },
+              {
+                "type": "action",
+                "action": "receive",
+                "text": "beer",
+                "id": "vJemoi"
+              }
+            ]
+          },
+          {
+            "text": "Any hints where I can go adventuring?",
+            "steps": [
+              {
+                "player": "Any hints on where I can go adventuring?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Jolly Boar Inn)",
+                "text": "Ooh, now. Let me see...",
+                "speaker_ids": [
+                  1310
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Jolly Boar Inn)",
+                "text": "Well there is the Varrock sewers. There are tales of untold horrors coming out at night and stealing babies from houses.",
+                "speaker_ids": [
+                  1310
+                ]
+              },
+              {
+                "player": "Sounds perfect! Where's the entrance?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Jolly Boar Inn)",
+                "text": "It's just to the east of the palace.",
+                "speaker_ids": [
+                  1310
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Heard any good gossip?",
+            "steps": [
+              {
+                "player": "Heard any gossip?"
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Jolly Boar Inn)",
+                "text": "I'm not that well up on the gossip out here. I've heard that the bartender in the Blue Moon Inn has gone a little crazy, he keeps claiming he is part of something called an online game.",
+                "speaker_ids": [
+                  1310
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender (Jolly Boar Inn)",
+                "text": "What that means, I don't know. That's probably old news by now though.",
+                "speaker_ids": [
+                  1310
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm doing Alfred Grimhands Barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "Ah, there seems to be a fair few doing that one these days. My supply of Olde Suspiciouse is starting to run low, it'll cost you 10 coins."
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 10 coins:",
+                "steps": [
+                  {
+                    "player": "I don't have 10 coins right now."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "c_EwQL"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 10 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You buy a pint of Olde Suspiciouse.",
+                    "id": "pRpLfG"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You gulp it down.",
+                    "id": "IdLAkD"
+                  },
+                  {
+                    "type": "message",
+                    "text": "Your head is spinning.",
+                    "id": "8cLAwC"
+                  },
+                  {
+                    "type": "message",
+                    "text": "The bartender signs your card.",
+                    "id": "Yc03pl"
+                  },
+                  {
+                    "player": "Thanksh very mush..."
+                  }
+                ],
+                "id": "UBJvCD"
+              }
+            ]
+          },
+          {
+            "text": "I don't really want anything thanks.",
+            "steps": [
+              {
+                "player": "I don't really want anything thanks."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ape-bite-liqueur": [
+      {
+        "type": "line",
+        "speaker": "Zembo",
+        "text": "Hey, are you wanting to try some of my fine wines and spirits? All brewed locally on Karamja island.",
+        "speaker_ids": [
+          13655
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes please.",
+            "steps": [
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Karamja Wines, Spirits, and Beers.",
+                "id": "ODkcoQ"
+              }
+            ]
+          },
+          {
+            "text": "No, thank you.",
+            "steps": [
+              {
+                "player": "No, thank you."
+              }
+            ]
+          },
+          {
+            "text": "I'm doing Alfred Grimhand's barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Zembo",
+                "text": "Ah, you'll be wanting some Ape Bite Liqueur then. It's got a lovely banana taste, and it'll only cost you 7 coins.",
+                "speaker_ids": [
+                  13655
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 7 coins:",
+                "steps": [
+                  {
+                    "player": "I don't have 7 coins right now."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "EswJJT"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 7 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You buy some Ape Bite Liqueur.",
+                    "id": "lptBG_"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You swirl it around and swallow it.",
+                    "id": "hRmhzN"
+                  },
+                  {
+                    "type": "message",
+                    "text": "Zembo signs your card.",
+                    "id": "sPz1V0"
+                  },
+                  {
+                    "player": "Mmmmm, dat was luverly..."
+                  }
+                ],
+                "id": "7cwmlN"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "hand-of-death-cocktail": [
+      {
+        "type": "unavailable",
+        "id": "0cD3t0"
+      },
+      {
+        "type": "line",
+        "speaker": "Tina",
+        "text": "Heya! What can I get you?",
+        "speaker_ids": [
+          1317,
+          10668
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What ales are you serving?"
+          },
+          {
+            "text": "I'm doing Alfred Grimhand's barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Tina",
+                "text": "Heehee, this'll be fun!",
+                "speaker_ids": [
+                  1317,
+                  10668
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Tina",
+                "text": "You'll be after our Hand of Death cocktail, then. Lots of expensive parts to the cocktail, though, so it will cost you 70 coins.",
+                "speaker_ids": [
+                  1317,
+                  10668
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 70 coins:",
+                "steps": [
+                  {
+                    "player": "I don't have that much money on me."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "cA8h2h"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 70 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You buy a Hand of Death cocktail.",
+                    "id": "oLrpuN"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You drink the cocktail.",
+                    "id": "EwQgww"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You stumble around the room.",
+                    "id": "8vqDm6"
+                  },
+                  {
+                    "type": "action",
+                    "text": "The player's game screen swings slightly left and right.",
+                    "id": "bz8o0R"
+                  },
+                  {
+                    "type": "message",
+                    "text": "Tina giggles and signs your card.",
+                    "id": "ttFo86"
+                  }
+                ],
+                "id": "ulC1Wf"
+              }
+            ]
+          },
+          {
+            "text": "What can you tell me about dwarves and ale?"
+          }
+        ]
+      }
+    ],
+    "black-skull-ale": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Could I buy a beer please?"
+          },
+          {
+            "text": "Have you heard any rumours here?"
+          },
+          {
+            "text": "I'm doing Alfred Grimhand's Barcrawl.",
+            "steps": [
+              {
+                "player": "I'm doing Alfred Grimhand's Barcrawl."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "Are you sure?  You look a bit skinny for that."
+              },
+              {
+                "player": "Just give me whatever I need to drink here."
+              },
+              {
+                "type": "line",
+                "speaker": "Bartender",
+                "text": "Ok one Black Skull Ale coming up, 8 coins please."
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have 8 coins:",
+                "steps": [
+                  {
+                    "player": "I don't have 8 coins with me."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "ddJnqc"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has 8 coins:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You buy a Black Skull Ale.",
+                    "id": "659Y_s"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You drink your Black Skull Ale...",
+                    "id": "apyunu"
+                  },
+                  {
+                    "type": "message",
+                    "text": "Your vision blurs.",
+                    "id": "0f2GWw"
+                  },
+                  {
+                    "type": "message",
+                    "text": "The bartender signs your card.",
+                    "id": "eR8aS0"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "[player name]",
+                    "text": "Hiccup!",
+                    "presentation": "overhead"
+                  }
+                ],
+                "id": "G3Y_I7"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "returning-to-the-outpost-reading-the-barcrawl-card": [
+      {
+        "type": "message",
+        "text": "You are too drunk to be able to read the barcrawl card.",
+        "id": "iQe8wL"
+      }
+    ],
+    "returning-to-the-outpost-talking-to-the-barbarian-guard": [
+      {
+        "type": "line",
+        "speaker": "Barbarian guard",
+        "text": "So, how's the Barcrawl coming along?",
+        "speaker_ids": [
+          7285,
+          7724
+        ]
+      },
+      {
+        "player": "I tink I jusht 'bout done dem all... but I losht count..."
+      },
+      {
+        "type": "message",
+        "text": "You give the card to the barbarian.",
+        "id": "QKr2N9"
+      },
+      {
+        "type": "line",
+        "speaker": "Barbarian guard",
+        "text": "Yep that seems fine, you can come in now. I never learned to read, but you look like you've drunk plenty. Also, one more thing...",
+        "speaker_ids": [
+          7285,
+          7724
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Barbarian guard",
+        "text": "Since you drink like a barbarian, I can show you how to smash your vials when you finish them. Do you want to do that?",
+        "speaker_ids": [
+          7285,
+          7724
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes please, I want to smash my vials.",
+            "steps": [
+              {
+                "player": "Yes please, I want to smash my vials."
+              },
+              {
+                "type": "line",
+                "speaker": "Barbarian guard",
+                "text": "It's all part of drinking like a barbarian! Okay, you will now smash your vials as you drink your potions.",
+                "speaker_ids": [
+                  7285,
+                  7724
+                ]
+              }
+            ]
+          },
+          {
+            "text": "No thank you, I'd rather keep my vials.",
+            "steps": [
+              {
+                "player": "No thank you, I'd rather keep my vials."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "jump-3104438dcd45e93b": [
+      {
+        "type": "line",
+        "speaker": "Bartender (Forester's Arms)",
+        "text": "Ok, that'll be 16 coins.",
+        "speaker_ids": [
+          1318
+        ]
+      },
+      {
+        "type": "condition",
+        "text": "If the player has at least 16 coins:",
+        "steps": [
+          {
+            "type": "action",
+            "action": "give",
+            "text": "16 coins",
+            "id": "V1d7Na"
+          },
+          {
+            "type": "message",
+            "text": "You buy a nice hot meat pie.",
+            "id": "cHtSo9"
+          },
+          {
+            "type": "action",
+            "action": "receive",
+            "text": "a meat pie",
+            "id": "Y4aArb"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "HUOFEu"
+      },
+      {
+        "type": "condition",
+        "text": "If the player does not have least 16 coins:",
+        "steps": [
+          {
+            "player": "Oh dear. I don't seem to have enough money."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "VmG-kx"
+      }
+    ],
+    "QdlIgV": [
+      {
+        "player": "Oh dear. I don't seem to have enough money."
+      }
+    ]
+  }
+}

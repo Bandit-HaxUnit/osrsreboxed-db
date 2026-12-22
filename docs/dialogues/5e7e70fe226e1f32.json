@@ -1,14 +1,39 @@
 {
-  "default": "standard-dialogue",
+  "default": "standard-dialogue-before-while-guthix-sleeps",
   "variants": {
-    "standard-dialogue": [
+    "standard-dialogue-before-while-guthix-sleeps": [
       {
         "npc": "Hello there. I have a message for you."
       },
       {
         "type": "message",
         "text": "You've been given a message.",
-        "id": "wpY27E"
+        "id": "pL0OhE"
+      }
+    ],
+    "standard-dialogue-after-while-guthix-sleeps": [
+      {
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the player doesn't have inventory space:",
+            "steps": [
+              {
+                "npc": "Hello there. I have a message for you, but you'll need to make some room for it."
+              },
+              {
+                "type": "end"
+              }
+            ],
+            "id": "yqpgzJ"
+          }
+        ],
+        "npc": "Hello there. I have a message for you."
+      },
+      {
+        "type": "message",
+        "text": "You've been given a message.",
+        "id": "Fie_n5"
       }
     ],
     "standard-dialogue-if-he-is-following-someone-else": [

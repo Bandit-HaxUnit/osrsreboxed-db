@@ -1,0 +1,884 @@
+{
+  "default": "standard-dialogue",
+  "variants": {
+    "standard-dialogue": [
+      {
+        "npc": "Ahoy there. It be a nice day for fishing."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Could you give me some advice on catching fish?",
+            "steps": [
+              {
+                "player": "Could you give me some advice on catching fish?"
+              },
+              {
+                "npc": "Arrr! It be a fine hobby, and a useful craft to boot. Aye, me parrot concurs."
+              },
+              {
+                "player": "What parrot?"
+              },
+              {
+                "npc": "Me parrot Percy on me shoulder!"
+              },
+              {
+                "player": "Okay... sure... A parrot, on your shoulder."
+              },
+              {
+                "npc": "Arrr! Anyway, if ye' be wantin' to fish, just grab some suitable gear and head to the water. You'll be findin' fishing spots in seas and rivers alike."
+              },
+              {
+                "npc": "Take these spots here. Ye' can be usin' a small net to catch shrimps, or sometimes anchovies. Other spots though might be havin' different fish, and needin' different tools to catch 'em."
+              },
+              {
+                "type": "message",
+                "text": "Fish can be caught at various fishing spots, provided you have the suitable equipment. To find a fishing spot, just look for the relevant icon on your map.",
+                "id": "R2_a_r"
+              },
+              {
+                "npc": "Now, a little warning for ye' to consider: some fish be a bit tricker to catch than others. If ye' ain't skilled enough, then ye' won't be havin' any luck."
+              },
+              {
+                "npc": "Anyway, I could be goin' on, but I'd just end up borin' ye'. Best thing to do is get out there and start fishin'. You'll quickly start learnin' more."
+              },
+              {
+                "type": "message",
+                "text": "To learn more about Fishing, see the guide for it in the Skills panel.",
+                "id": "_A6J1s"
+              },
+              {
+                "player": "Thanks!"
+              },
+              {
+                "npc": "Arrr! Don't mention it."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "IzgPZ7"
+              }
+            ]
+          },
+          {
+            "text": "Do you have any fishing tools I could have?",
+            "steps": [
+              {
+                "player": "Do you have any fishing tools I could have?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have a small fishing net:",
+                "steps": [
+                  {
+                    "npc": "Arrr! The only thing I be havin' is a small net, but you're welcome to it."
+                  },
+                  {
+                    "type": "message",
+                    "text": "Finlay gives you a small net.",
+                    "id": "SATVOB"
+                  },
+                  {
+                    "player": "Thanks!"
+                  },
+                  {
+                    "npc": "Arrr! Happy to have been of help."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "5UGPUL"
+                  }
+                ],
+                "id": "noTkg8"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a small fishing net:",
+                "steps": [
+                  {
+                    "npc": "Arrr! The only thing I be havin' is a small net, but it looks like you already have one."
+                  },
+                  {
+                    "player": "Ah, I do indeed."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "pf3-2u"
+                  }
+                ],
+                "id": "XsUWoS"
+              }
+            ]
+          },
+          {
+            "text": "I'd better get going.",
+            "steps": [
+              {
+                "player": "I'd better get going."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical-dialogue": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Can you teach me the basics of fishing please?",
+            "condition": "If the player has level 1-28 Fishing:",
+            "steps": [
+              {
+                "player": "Can you teach me the basics of fishing please?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has inventory space and no small fishing net:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rd4Zbx"
+                  }
+                ],
+                "id": "kKucQ0"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is holding a small fishing net:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "-uHlob"
+                  }
+                ],
+                "id": "U7o27C"
+              },
+              {
+                "type": "message",
+                "text": "Look for this icon on the minimap to find fishing spots, they will move as the fish swim around so you can't be lazy.",
+                "id": "x3wUpR"
+              },
+              {
+                "type": "line",
+                "speaker": "Fishing tutor",
+                "text": "Ahoy, to fish, you click on the shrimp fishin' spot while ye'r carrying a net."
+              },
+              {
+                "player": "I see... is that it?"
+              },
+              {
+                "type": "line",
+                "speaker": "Fishing tutor",
+                "text": "There's far more as you progress - not just shrimps. You get more equipment, bigger fish and other things too..."
+              },
+              {
+                "type": "line",
+                "speaker": "Fishing tutor",
+                "text": "When you have a full inventory, you can cook it or take it to the bank. You can find a bank on the roof of the castle in Lumbridge and a cookin' range in the castle kitchen."
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world and hasn't started Fishing Contest:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Arrr.. if yer lookin' fer quests you should head over to the Mountain Dwarf who lies north-west of Taverley and have a chat with him, I'm sure he can point you in the right direction."
+                  }
+                ],
+                "id": "GPQQHu"
+              },
+              {
+                "type": "line",
+                "speaker": "Fishing tutor",
+                "text": "I can show ye on that map of yours if ya like?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Yes please.",
+                    "steps": [
+                      {
+                        "type": "action",
+                        "text": "(Map opens.)",
+                        "action": "open_interface",
+                        "action_source": "text",
+                        "target": "Map",
+                        "id": "EEG4Jw"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No thanks.",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "initial",
+                        "id": "afGOy2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "jump",
+                "reference": "initial",
+                "id": "gJJS9f"
+              }
+            ],
+            "id": "AvC_Oe"
+          },
+          {
+            "text": "I already know about the basics of fishing, got any tips?",
+            "condition": "If the player has level 29-38 Fishing:",
+            "steps": [
+              {
+                "player": "I already know about the basics of fishing, got any tips?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has inventory space and no small fishing net:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rd4Zbx"
+                  }
+                ],
+                "id": "0eSG5R"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is holding a small fishing net:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "-uHlob"
+                  }
+                ],
+                "id": "SMnoij"
+              },
+              {
+                "type": "line",
+                "speaker": "Fishing tutor",
+                "text": "Arrr, chose carefully where and what you fish, you can get different fish in different places throughout the land."
+              },
+              {
+                "type": "line",
+                "speaker": "Fishing tutor",
+                "text": "Make sure you hang on to your fish, don't throw them away as you can get valuable cooking experience from them, gar! Look out for other things too..."
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Then of course there is always the trawler..."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "If you venture to Port Khazard north of Yanille and speaks to me cabin boy Murphy, he can let you and a bunch of friends use his trawler to fish with... Just make sure you take a bailing bucket or two."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "I can show ye on that map of yours if ya like?"
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Yes please.",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "text": "(Map opens.)",
+                            "action": "open_interface",
+                            "action_source": "text",
+                            "target": "Map",
+                            "id": "Ep6Z1V"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No thanks.",
+                        "steps": [
+                          {
+                            "type": "jump",
+                            "reference": "initial",
+                            "id": "s3wNm3"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "W245z4"
+              },
+              {
+                "type": "jump",
+                "reference": "initial",
+                "id": "AFiLPj"
+              }
+            ],
+            "id": "gYs_Kz"
+          },
+          {
+            "text": "Any advice for an advanced fisher?",
+            "condition": "If the player has level 39-99 Fishing:",
+            "steps": [
+              {
+                "player": "Any advice for an advanced fisher?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has inventory space and no small fishing net:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "rd4Zbx"
+                  }
+                ],
+                "id": "BpmWh-"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is holding a small fishing net:",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "-uHlob"
+                  }
+                ],
+                "id": "fVWY4j"
+              },
+              {
+                "type": "line",
+                "speaker": "Fishing tutor",
+                "text": "Aye, as you get better and better you'll find that you can fish for things like Tuna and Swordfish. These be very good for combat."
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Of course, after that you will get Shark, and if you venture out onto the Trawler from Port Khazard, you can then get Manta Ray or Sea Turtle, very good eatin' on one of them."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "You can also use a fishing potion if you can get your hands on one and just need that little edge.. ask someone who is familiar with herblore."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Now.. quests..."
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player hasn't started Sea Slug:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Fishing tutor",
+                        "text": "Head over to south of the Legends Guild and East of Ardougne and find Caroline. This will have you investigating some strange happenings on the fishing platform."
+                      }
+                    ],
+                    "id": "yIipBO"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "Else if the player hasn't started Tai Bwo Wannai Trio:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Fishing tutor",
+                        "text": "Head over to Tai Bwo Wannai Village on the Isle of Karamja and speak to Timfraku to solve a strange mystery."
+                      }
+                    ],
+                    "id": "yxNm_F"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player was told about a quest:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Fishing tutor",
+                        "text": "I can show ye on that map of yours if ya like?"
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Yes please.",
+                            "steps": [
+                              {
+                                "type": "action",
+                                "text": "(Map opens.)",
+                                "action": "open_interface",
+                                "action_source": "text",
+                                "target": "Map",
+                                "id": "jYafGl"
+                              }
+                            ]
+                          },
+                          {
+                            "text": "No thanks.",
+                            "steps": [
+                              {
+                                "type": "jump",
+                                "reference": "initial",
+                                "id": "txhlqa"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "id": "bE5gKK"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player had no quests available:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Fishing tutor",
+                        "text": "Can't rightly say's there's any I know of that you could handle at the moment, but come back when you're a bit more experienced and I'm sure I can give you a clue."
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "initial",
+                        "id": "nR9d4Q"
+                      }
+                    ],
+                    "id": "Nm_Ipg"
+                  }
+                ],
+                "id": "wmp4Uk"
+              },
+              {
+                "type": "jump",
+                "reference": "initial",
+                "id": "CwXGnP"
+              }
+            ],
+            "id": "at-czM"
+          },
+          {
+            "text": "Tell me about different fish.",
+            "steps": [
+              {
+                "player": "Tell me about different fish."
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Small Net Fish",
+                    "steps": [
+                      {
+                        "type": "message",
+                        "text": "Ahoy, small net fishin' you can do just south of Draynor Village and in these very spots here. Aye.",
+                        "id": "Jze0pC"
+                      },
+                      {
+                        "type": "message",
+                        "text": "Shrimp and anchovies can be caught with your small fishin' net.",
+                        "id": "6Asb-P"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "G_Y9HW"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Big Net Fish",
+                    "condition": "If the player is on a members world:",
+                    "steps": [
+                      {
+                        "type": "message",
+                        "text": "Aye, you can net yourself some big fish in Catherby, which is a good place to fish for most things, Gar!",
+                        "id": "u1Yhhx"
+                      },
+                      {
+                        "type": "message",
+                        "text": "Mackrel and Cod will form the backbone of your catch when big net fishin'.. except for the added extras...",
+                        "id": "RTw--N"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Fishing tutor",
+                        "text": "Some rich rewards for big net fishin', make sure you be using a big net fishing spot though..."
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "0GfvVr"
+                      }
+                    ],
+                    "id": "AuJZSc"
+                  },
+                  {
+                    "text": "Rod and Fly Fishing",
+                    "steps": [
+                      {
+                        "type": "message",
+                        "text": "Aye, rod fishin' can be practiced here at these spots, as well as south of Draynor Village and in the Lumbridge river, depending upon your experience. You can get bait at any fishin' shop, there be one in Port Sarim.",
+                        "id": "_0yesN"
+                      },
+                      {
+                        "type": "message",
+                        "text": "With a rod you can catch pike, sardines and herring. Good eating on them.",
+                        "id": "33rZep"
+                      },
+                      {
+                        "type": "message",
+                        "text": "The art of fly fishin' can be done in rivers, so the Lumbridge river here would suffice.",
+                        "id": "r7H0rC"
+                      },
+                      {
+                        "type": "message",
+                        "text": "Aye, you can catch yourself a delicious trout or salmon.",
+                        "id": "lFGRSb"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "fqL-El"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Lobster pot",
+                    "condition": "If the player has level 29 fishing:",
+                    "steps": [
+                      {
+                        "type": "message",
+                        "text": "Arrr, Lobster pots can be used from the pier on the island of Karamja.",
+                        "id": "rDmZ4V"
+                      },
+                      {
+                        "type": "message",
+                        "text": "In Lobster pots you can catch lobsters. They're tasty after thems cooked.",
+                        "id": "1sNNdo"
+                      },
+                      {
+                        "player": "Is that all?"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "MXvNan"
+                      }
+                    ],
+                    "id": "AR4hV0"
+                  },
+                  {
+                    "text": "Harpoon Fish",
+                    "condition": "If the player has level 39 fishing:",
+                    "steps": [
+                      {
+                        "type": "message",
+                        "text": "Arrr, you can also use your harpoon from the pier on the island of Karamja.",
+                        "id": "AVU7L5"
+                      },
+                      {
+                        "type": "message",
+                        "text": "With it you can catch Tuna and Swordfish.",
+                        "id": "Gaa7ev"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player is on a members world:",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "... and shark.",
+                            "id": "dmYCxm"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Fishing tutor",
+                            "text": "Ahoy, there's also the fishin' guild if ya skilled enough, you can find it south west of Seers' Village."
+                          }
+                        ],
+                        "id": "QeEDek"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "Lt28f-"
+                      }
+                    ],
+                    "id": "Yt0P63"
+                  },
+                  {
+                    "text": "Tell me about...",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "initial",
+                        "id": "SSS7xe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Where and what should I fish?",
+            "steps": [
+              {
+                "player": "Where and what should I fish?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has level 1-9 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "A young and enthusiastic fisher. Try south of Draynor Village or the pier on the island of Karamja to fish for Shrimp at level 1 or Sardines at level 5. Aye, me parrot concurs."
+                  },
+                  {
+                    "player": "What parrot?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Me parrot Percy on me shoulder thar! Arr!"
+                  },
+                  {
+                    "player": "Oookay...sure, a parrot, on your shoulder."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Arrr!"
+                  }
+                ],
+                "id": "pBbYx9"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a non-members world and has level 10-14 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Herrin' can be fished from south of Draynor Village or the pier on the island of Karamja when you reach level 10."
+                  }
+                ],
+                "id": "2kgMY3"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a non-members world and has level 15-19 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "You can use your small net to catch Anchovies from south of Draynor when you reach level 15."
+                  }
+                ],
+                "id": "CandmA"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a non-members world and has level 20-24 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "You can practice your fly fishin' in the Lumbridge river to catch Trout at level 20."
+                  }
+                ],
+                "id": "4ppFCn"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a non-members world and has level 25-29 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Pike can be fished from Lumbridge river using your fishing rod and some bait with at least level 25 fishing."
+                  }
+                ],
+                "id": "TUmh6c"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a non-members world and has level 30-38 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Use your harpoon and see if you can catch yourself a few Tuna from the pier on the island of Karamja at level 35."
+                  }
+                ],
+                "id": "mowtqj"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a non-members world and has level 39-49 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "You can use that Lobster pot from the pier on the island of Karamja to get yourself a whole bunch of the little critters once you reach level 40."
+                  }
+                ],
+                "id": "DUiJ32"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a non-members world and has level 50-99 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Congratulations, you can now harpoon Swordfish after level 50. Try the pier on the island of Karamja."
+                  }
+                ],
+                "id": "qhp3rr"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world and has level 10-15 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Herrin' can be fished from Catherby and some other places when you reach level 10."
+                  }
+                ],
+                "id": "_3qVXK"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world and has level 16-22 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "You can use a big net to catch Mackerel from Catherby when you reach level 16."
+                  }
+                ],
+                "id": "UZDjhZ"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world and has level 23-27 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Cod can be fished from Catherby and some other places once you reach level 23."
+                  }
+                ],
+                "id": "b14QJF"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world and has level 28-37 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "You can use your fishin' rod and some bait to catch Slimy Eel in the swamps at level 28."
+                  }
+                ],
+                "id": "hIqS2-"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world and has level 38-45 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "You can use your fishin' rod and some bait to catch Cave Eel in the caves below Lumbridge Swamp at level 38."
+                  }
+                ],
+                "id": "GFdD6S"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world and has level 46-49 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Bass can be caught at level 46 in your big net if you wander along to Catherby."
+                  }
+                ],
+                "id": "5kHm8w"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is on a members world and has level 50-99 Fishing:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "Tuna and Swordfish can be harpooned - if you're good enough - from the thrivin' fishing village of Catherby, or if you can get in try the Fishin' Guild. Level 35 for Tuna and 50 for Swordfish."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Fishing tutor",
+                    "text": "You can also go talk to Murphy and see if you can use his trawler to catch Manta Ray and Sea Turtle if you're really good... Gar!"
+                  }
+                ],
+                "id": "mAY7RX"
+              },
+              {
+                "type": "jump",
+                "reference": "initial",
+                "id": "UAVfI_"
+              }
+            ]
+          },
+          {
+            "text": "Goodbye.",
+            "steps": [
+              {
+                "player": "Goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "rd4Zbx": [
+      {
+        "type": "line",
+        "speaker": "Fishing tutor",
+        "text": "Ah, you've lost your net have you? Have another!"
+      }
+    ],
+    "-uHlob": [
+      {
+        "type": "line",
+        "speaker": "Fishing tutor",
+        "text": "I see you already have a net."
+      }
+    ]
+  }
+}

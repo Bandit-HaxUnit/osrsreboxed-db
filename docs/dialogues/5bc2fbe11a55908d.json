@@ -1,0 +1,1057 @@
+{
+  "default": "starting-out",
+  "variants": {
+    "starting-out": [
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "Hello there. You seem to be the adventury type, fancy helping me out?",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "player": "Well, I guess that depends on what is involved."
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "I've been commissioned to paint a very special painting. No matter how hard I try, I just can't seem to get the perspective correct on this sword...",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Continue listening.",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Da Vinci",
+                "text": "I think I'm going to need a prop of the sword to use as a reference, however, I'm not one to go off looking for such a thing.",
+                "speaker_ids": [
+                  1103,
+                  1104
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Da Vinci",
+                "text": "I thought maybe you could bring me the sword I need?",
+                "speaker_ids": [
+                  1103,
+                  1104
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "What sword are you looking for?",
+                    "steps": [
+                      {
+                        "type": "call",
+                        "branch": "CeAxuV"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I'm far too busy right now.",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "xCTaIn"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm afraid I'm not much of an artist.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "07RiTA"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-talking-to-da-vinci-again": [
+      {
+        "type": "call",
+        "branch": "CeAxuV"
+      }
+    ],
+    "starting-out-making-the-prop-sword": [
+      {
+        "type": "choice",
+        "prompt": "Make a prop sword?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You carefully cut the wood into a prop sword.",
+                "id": "ZiES3p"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "SYHB9t"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-bringing-the-sword-to-da-vinci": [
+      {
+        "player": "Here's your sword."
+      },
+      {
+        "type": "action",
+        "text": "The player walks over to the table and places the sword on it",
+        "id": "dvginV"
+      },
+      {
+        "type": "message",
+        "text": "You place the prop sword on the table.",
+        "id": "k_azEL"
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "You've done wonderfully well carving this sword, but it's still a bit wooden. I think it needs painting.",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Well yes, you're doing a painting of it.",
+            "steps": [
+              {
+                "player": "Well yes, you're doing a painting of it."
+              },
+              {
+                "type": "line",
+                "speaker": "Da Vinci",
+                "text": "That's not what I mean! The sword needs to look like a sword.",
+                "speaker_ids": [
+                  1103,
+                  1104
+                ]
+              },
+              {
+                "type": "action",
+                "text": "Continues with \"Ok, what paint do you need?\" below:",
+                "id": "gAevHJ"
+              }
+            ]
+          },
+          {
+            "text": "Ok, what paint do you need?",
+            "steps": [
+              {
+                "player": "Ok, what paint do you need?"
+              },
+              {
+                "type": "line",
+                "speaker": "Da Vinci",
+                "text": "I think some gold and silver paint would do. Have a chat with Aggie in Draynor Village, she's good with colours.",
+                "speaker_ids": [
+                  1103,
+                  1104
+                ]
+              },
+              {
+                "player": "Sounds like a good idea - I'll be back with the dyes as soon as I can!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-talking-to-da-vinci-before-getting-the-paint": [
+      {
+        "type": "missing",
+        "id": "3gNhR7"
+      }
+    ],
+    "starting-out-ores-to-dust": [
+      {
+        "type": "message",
+        "text": "You chip off some dust from the rock.",
+        "id": "07NCH_"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "message",
+        "text": "You chip off some dust from the rock.",
+        "id": "QZidK0"
+      }
+    ],
+    "getting-paint": [
+      {
+        "type": "line",
+        "speaker": "Aggie",
+        "text": "What can I help you with?",
+        "speaker_ids": [
+          120,
+          121
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What could you make for me?"
+          },
+          {
+            "text": "Can you make paint for me and Da Vinci, please?",
+            "steps": [
+              {
+                "player": "Can you make paint for me please?"
+              },
+              {
+                "type": "line",
+                "speaker": "Aggie",
+                "text": "If you have the ingredients, of course!",
+                "speaker_ids": [
+                  120,
+                  121
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Gold paint.",
+                    "steps": [
+                      {
+                        "type": "condition",
+                        "text": "If the player doesn't have any gold dust in their inventory:",
+                        "steps": [
+                          {
+                            "player": "Gold paint please."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Aggie",
+                            "text": "Lovely. For that I'll need gold dust, you can probably get it by chipping little bits off a gold rock with something like a chisel.",
+                            "speaker_ids": [
+                              120,
+                              121
+                            ]
+                          },
+                          {
+                            "player": "Ok, I'll go get some."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "wRCUV7"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has gold dust:",
+                        "steps": [
+                          {
+                            "player": "Gold paint please."
+                          },
+                          {
+                            "player": "Here's the dust."
+                          },
+                          {
+                            "type": "message",
+                            "text": "Aggie takes the dust and mixes up some gold paint and hands it to you.",
+                            "id": "NNj6ah"
+                          }
+                        ],
+                        "id": "-DEUqS"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Silver paint.",
+                    "steps": [
+                      {
+                        "type": "condition",
+                        "text": "If the player doesn't have any silver dust in their inventory:",
+                        "steps": [
+                          {
+                            "player": "Silver paint please."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Aggie",
+                            "text": "Lovely. For that I'll need silver dust, you can probably get it by chipping little bits off a silver rock with something like a chisel.",
+                            "speaker_ids": [
+                              120,
+                              121
+                            ]
+                          },
+                          {
+                            "player": "Ok, I'll go get some."
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "0Hs3Mv"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player has silver dust:",
+                        "steps": [
+                          {
+                            "player": "Silver paint please."
+                          },
+                          {
+                            "player": "Here's the dust."
+                          },
+                          {
+                            "type": "message",
+                            "text": "Aggie takes the dust and mixes up some silver paint and hands it to you.",
+                            "id": "rE45e9"
+                          }
+                        ],
+                        "id": "uiJxYi"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Both gold and silver paint.",
+                    "steps": [
+                      {
+                        "player": "Both gold and silver paint please."
+                      },
+                      {
+                        "player": "Here's the dust."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Aggie",
+                        "text": "Lovely. There you go. Two pots of paint.",
+                        "speaker_ids": [
+                          120,
+                          121
+                        ]
+                      }
+                    ],
+                    "id": "KqW12R",
+                    "condition": "If the player has gold and silver dust in their inventory:",
+                    "condition_id": "GFQk4P"
+                  },
+                  {
+                    "text": "I'll come back later.",
+                    "steps": [
+                      {
+                        "type": "missing",
+                        "id": "xmZawY"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "You mad old witch, you can't help me."
+          },
+          {
+            "text": "Can you make dyes for me please?"
+          }
+        ]
+      }
+    ],
+    "getting-paint-back-to-da-vinci-with-both-paints": [
+      {
+        "player": "Here's your paint."
+      },
+      {
+        "type": "message",
+        "text": "You hand the paint to Da Vinci who makes a quick job of painting the wooden sword to look real.",
+        "id": "VTZKkS"
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "That paint worked just right. Now we just need a nice blue gem for the pommel.",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "player": "I'm sure I can get a sapphire..."
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "That's kind of you, but that's the wrong kind of blue. Have a chat to Herquin in Falador, he's good with gems.",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "player": "I'll get right on it!..."
+      }
+    ],
+    "precious-gem-talking-to-da-vinci-again-before-getting-the-blue-gem": [
+      {
+        "type": "missing",
+        "id": "fuBZxo"
+      }
+    ],
+    "precious-gem-talking-to-herquin": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Do you wish to trade?"
+          },
+          {
+            "text": "Do you know where I can get a blue gem?",
+            "steps": [
+              {
+                "player": "Do you know where I can get a blue gem?"
+              },
+              {
+                "type": "line",
+                "speaker": "Herquin",
+                "text": "Yes, they're called sapphires, you can get them mining.",
+                "speaker_ids": [
+                  6529
+                ]
+              },
+              {
+                "player": "Not that blue. Are there any others?"
+              },
+              {
+                "type": "line",
+                "speaker": "Herquin",
+                "text": "Indeed there are. They're not very rare or precious though.",
+                "speaker_ids": [
+                  6529
+                ]
+              },
+              {
+                "player": "That's ok, where would I get them?"
+              },
+              {
+                "type": "line",
+                "speaker": "Herquin",
+                "text": "Best place I've found is in the moat around the south of the castle. You'll need a small net and likely something to extend it. It's a big drop!",
+                "speaker_ids": [
+                  6529
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Why on earth would they be there?",
+                    "steps": [
+                      {
+                        "player": "Why on earth would they be there?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Herquin",
+                        "text": "Interesting one that, I had a chat with Sir Amik about it. Turns out that hundreds of years ago, when a knight died a sword would be sacrificed to the moat.",
+                        "speaker_ids": [
+                          6529
+                        ]
+                      },
+                      {
+                        "player": "And the gems were on the swords?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Herquin",
+                        "text": "Indeed. In the beginning it was the knight's own swords, but later rather than throw away really precious stuff, they had cheap swords made with semi-precious stones on them, as it was the gesture that counted.",
+                        "speaker_ids": [
+                          6529
+                        ]
+                      },
+                      {
+                        "player": "Ok, thanks for the information!"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Ok, thanks for the information!",
+                    "steps": [
+                      {
+                        "player": "Ok, thanks for the information!"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Sorry I don't want to talk to you actually."
+          }
+        ]
+      }
+    ],
+    "precious-gem-rod-with-net": [
+      {
+        "type": "message",
+        "text": "You attach the net to the rod.",
+        "id": "E96E5L"
+      }
+    ],
+    "precious-gem-fishing": [
+      {
+        "type": "message",
+        "text": "You lower your net on the end of the rod into the murky water...",
+        "id": "qn9m2j"
+      },
+      {
+        "type": "message",
+        "text": "You pull a rough, slightly bluish stone from your net. Maybe Herquin can do something with it.",
+        "id": "oM9Aby"
+      }
+    ],
+    "precious-gem-herquin-s-gem-polishing-service": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Do you wish to trade?"
+          },
+          {
+            "text": "Can you polish a gem for me?",
+            "steps": [
+              {
+                "player": "Can you polish a gem for me?"
+              },
+              {
+                "type": "line",
+                "speaker": "Herquin",
+                "text": "Of course!",
+                "speaker_ids": [
+                  6529
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Herquin polishes the gem for you.",
+                "id": "nUM4pM"
+              },
+              {
+                "type": "line",
+                "speaker": "Herquin",
+                "text": "You got a good one there. Looks like the whole universe inside it now it's polished.",
+                "speaker_ids": [
+                  6529
+                ]
+              },
+              {
+                "player": "Thanks for your help!"
+              }
+            ]
+          },
+          {
+            "text": "Sorry I don't want to talk to you actually."
+          }
+        ]
+      }
+    ],
+    "precious-gem-taking-the-gem-to-da-vinci": [
+      {
+        "player": "Here's the gem."
+      },
+      {
+        "type": "message",
+        "text": "You hand the polished gem to Da Vinci who inlays it into the pommel of the sword.",
+        "id": "XEd4b4"
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "Ahh, you've done a grand job on that sword. It's exactly what I need to help with that part of my painting.",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "player": "I'm suspecting a 'but' next."
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "But... could you do me just one small favour?",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "NO! It's never just one small favour!",
+            "steps": [
+              {
+                "player": "NO! It's never just one small favour!"
+              },
+              {
+                "type": "line",
+                "speaker": "Da Vinci",
+                "text": "You sure? It's only tiny. Without it, this picture won't get done.",
+                "speaker_ids": [
+                  1103,
+                  1104
+                ]
+              },
+              {
+                "type": "action",
+                "text": "Continues at \"I just need a dragon.\"",
+                "id": "ZGVV1O"
+              }
+            ],
+            "id": "y4lCEM",
+            "condition": "If the player has completed One Small Favour:",
+            "condition_id": "xJWyz_"
+          },
+          {
+            "text": "I guess so.",
+            "steps": [
+              {
+                "player": "I guess so. What is it?"
+              },
+              {
+                "type": "line",
+                "speaker": "Da Vinci",
+                "text": "I just need a dragon.",
+                "speaker_ids": [
+                  1103,
+                  1104
+                ]
+              },
+              {
+                "player": "You JUST need a DRAGON? What do you think I am? Some kind of dragon tamer who can summon creatures out of thin air?"
+              },
+              {
+                "type": "line",
+                "speaker": "Da Vinci",
+                "text": "Well, I don't need a real dragon. Just something small, with 4 limbs and wings. Just so I can get the idea of a baby dragon. Hmm, perhaps we could put wings on you.",
+                "speaker_ids": [
+                  1103,
+                  1104
+                ]
+              },
+              {
+                "player": "No, I don't do wings. Besides, I'm too big. I'll find something..."
+              },
+              {
+                "type": "unavailable",
+                "id": "b7AXEe"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Would an imp do?",
+                    "steps": [
+                      {
+                        "player": "Would an imp do?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Da Vinci",
+                        "text": "Maybe, but they're red. It must be a green dragon.",
+                        "speaker_ids": [
+                          1103,
+                          1104
+                        ]
+                      },
+                      {
+                        "player": "Aggie can help there."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Da Vinci",
+                        "text": "Okay, you get that done whilst I paint the sword.",
+                        "speaker_ids": [
+                          1103,
+                          1104
+                        ]
+                      },
+                      {
+                        "player": "I already painted the sword."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Da Vinci",
+                        "text": "In the PAINTING.",
+                        "speaker_ids": [
+                          1103,
+                          1104
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Would gnome child do?",
+                    "steps": [
+                      {
+                        "player": "Would gnome child do?"
+                      },
+                      {
+                        "type": "missing",
+                        "id": "O3ubOc"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Gnome child",
+                        "text": "Green is the colour of nature, yet green is not the natural colour of my lowly flesh. Your proposal is incoherent, unworthy of the glorious winged status you proffer me."
+                      },
+                      {
+                        "type": "missing",
+                        "id": "R9Yju2"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Would the Wise Old Man do?",
+                    "steps": [
+                      {
+                        "player": "Would the Wise Old Man do?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Da Vinci",
+                        "text": "What? No! You're too big and he's even taller than you!",
+                        "speaker_ids": [
+                          1103,
+                          1104
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "time-to-dye-dunce": [
+      {
+        "player": "Hello!"
+      },
+      {
+        "type": "line",
+        "speaker": "Dunce",
+        "text": "Please no kill me.",
+        "speaker_ids": [
+          5503,
+          6749,
+          7775
+        ]
+      },
+      {
+        "player": "No, I'm not going to kill you. I'm going to make you a star!"
+      },
+      {
+        "type": "line",
+        "speaker": "Dunce",
+        "text": "Star... in sky?",
+        "speaker_ids": [
+          5503,
+          6749,
+          7775
+        ]
+      },
+      {
+        "player": "No, a star in a painting that the whole world will see. Would you like that?"
+      },
+      {
+        "type": "line",
+        "speaker": "Dunce",
+        "text": "Be happy star. What do?",
+        "speaker_ids": [
+          5503,
+          6749,
+          7775
+        ]
+      },
+      {
+        "player": "All you need to do is stand still for me... and be green."
+      },
+      {
+        "type": "line",
+        "speaker": "Dunce",
+        "text": "Not green. Red.",
+        "speaker_ids": [
+          5503,
+          6749,
+          7775
+        ]
+      },
+      {
+        "player": "I can change that."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Use the green dye on the imp.",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The green dye is poured on the imp.",
+                "id": "9c6Ogj"
+              },
+              {
+                "type": "line",
+                "speaker": "Dunce",
+                "text": "GREEN!",
+                "speaker_ids": [
+                  5503,
+                  6749,
+                  7775
+                ]
+              },
+              {
+                "type": "jump",
+                "reference": "continues",
+                "id": "ZTf_kE"
+              }
+            ]
+          },
+          {
+            "text": "Don't use the dye."
+          }
+        ]
+      }
+    ],
+    "time-to-dye-talking-to-da-vinci": [
+      {
+        "player": "I've got you a dragon."
+      },
+      {
+        "type": "action",
+        "text": "The camera pans over to the stage with Crunchy and Tim, and the Dunce teleports on stage.",
+        "id": "fNXx4m"
+      },
+      {
+        "type": "line",
+        "speaker": "Dunce",
+        "text": "GREEN!",
+        "presentation": "overhead",
+        "speaker_ids": [
+          5503,
+          6749,
+          7775
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "An imp! Painted green? Well... I suppose it will have to do!",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "Oh yes this is great. I'll be done in no time.",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "player": "Excellent, glad to help."
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "Now that I've done with that part of the painting, I have arranged a present for you. And, if you'd like it, you can take the sword as I don't need it anymore.",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "type": "message",
+        "text": "Da Vinci hands you a heavy parcel and the sword that you made.",
+        "id": "b6uZIw"
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "Thank you for all your help with the painting!",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "Make sure you check out the basement, we've cleared it out and turned it into a historical gallery of the past 5 years!",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      }
+    ],
+    "time-to-dye-talking-to-the-dunce-after-dying-him-green": [
+      {
+        "player": "Hello!"
+      },
+      {
+        "type": "line",
+        "speaker": "Dunce",
+        "text": "Star yet?",
+        "speaker_ids": [
+          5503,
+          6749,
+          7775
+        ]
+      },
+      {
+        "player": "You will be, once Da Vinci has done his work."
+      }
+    ],
+    "talking-to-the-partygoers-wise-old-man": [
+      {
+        "player": "You must have seen a few parties in your time."
+      },
+      {
+        "type": "line",
+        "speaker": "Wise Old Man",
+        "text": "I have indeed. This one is most agreeable.",
+        "speaker_ids": [
+          2108,
+          2110,
+          2111,
+          2112,
+          2113,
+          4306,
+          4307,
+          8052,
+          8154,
+          8162,
+          8170,
+          8407,
+          8409,
+          8410
+        ]
+      }
+    ],
+    "talking-to-the-partygoers-evil-dave": [
+      {
+        "player": "What a party eh?"
+      },
+      {
+        "type": "line",
+        "speaker": "Evil Dave",
+        "text": "The cake isn't black.",
+        "speaker_ids": [
+          901,
+          902,
+          3394,
+          4806,
+          4807
+        ]
+      },
+      {
+        "player": "Well, yes. Black cake would be burnt, which wouldn't be very nice."
+      },
+      {
+        "type": "line",
+        "speaker": "Evil Dave",
+        "text": "Yes, but it would look more evil.",
+        "speaker_ids": [
+          901,
+          902,
+          3394,
+          4806,
+          4807
+        ]
+      }
+    ],
+    "talking-to-the-partygoers-gnome-child": [
+      {
+        "player": "Hello!"
+      },
+      {
+        "type": "line",
+        "speaker": "Gnome child",
+        "text": "Greetings."
+      },
+      {
+        "player": "What do you think of the party?"
+      },
+      {
+        "type": "line",
+        "speaker": "Gnome child",
+        "text": "It is as beauteous as the sheen of scales on a butterfly's wing and as odious as a worm's armpit."
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "CeAxuV": [
+      {
+        "player": "What sword are you looking for?"
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "I'm afraid it's very specific, you won't find it anywhere, you'll have to make it yourself.",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "player": "How am I suppose to do that?"
+      },
+      {
+        "type": "line",
+        "speaker": "Da Vinci",
+        "text": "We won't actually be using a real sword, just a prop, so it doesn't need to be made from metal. Gather some normal logs and carve the sword using a knife.",
+        "speaker_ids": [
+          1103,
+          1104
+        ]
+      },
+      {
+        "player": "I have some fletching experience... I'll be right back!"
+      }
+    ]
+  }
+}

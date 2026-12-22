@@ -1,0 +1,1187 @@
+{
+  "default": null,
+  "variants": {
+    "talking-to-the-wwf-conservationist": [
+      {
+        "type": "line",
+        "speaker": "WWF conservationist",
+        "text": "I'm part of a conservation team and we are on a mission to protect the endangered big cats of Gielinor."
+      },
+      {
+        "type": "line",
+        "speaker": "WWF conservationist",
+        "text": "Our representative Emem Sharma is in the wildlife area where she is looking for help to protect the big cats."
+      },
+      {
+        "type": "choice",
+        "prompt": "Would you like to be teleported to the conservation area?",
+        "options": [
+          {
+            "text": "Yes",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The player is teleported to the World Wildlife Fund conservation area.",
+                "action": "teleport",
+                "action_source": "text",
+                "id": "4R-UH7"
+              },
+              {
+                "type": "message",
+                "text": "You are now in the World Wildlife Fund conservation area. Talk to Emem Sharma for more information.",
+                "id": "QSLyIi"
+              }
+            ]
+          },
+          {
+            "text": "No",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "2N1Gxf"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-the-wwf-conservationist-using-the-right-click-teleport-option-on-a-wwf-conservationist": [
+      {
+        "type": "action",
+        "text": "The player is teleported to the World Wildlife Fund conservation area.",
+        "action": "teleport",
+        "action_source": "text",
+        "id": "KhuPUq"
+      },
+      {
+        "type": "message",
+        "text": "You are now in the World Wildlife Fund conservation area. Talk to Emem Sharma for more information.",
+        "id": "Zeb_zA"
+      }
+    ],
+    "talking-to-the-wwf-conservationist-using-the-right-click-donate-option-wwf-conservationist": [
+      {
+        "type": "condition",
+        "text": "If the player has a bond:",
+        "steps": [
+          {
+            "type": "missing",
+            "id": "XS6jIn"
+          },
+          {
+            "type": "line",
+            "speaker": "WWF conservationist",
+            "text": "Thank you for your donation, adventurer - it will support WWF's work to conserve species around the world."
+          },
+          {
+            "type": "missing",
+            "id": "_niFni"
+          }
+        ],
+        "id": "FlqzF_"
+      }
+    ],
+    "talking-to-emem-sharma": [
+      {
+        "type": "line",
+        "speaker": "Emem Sharma",
+        "text": "I'm Emem Sharma, and I am on a mission to protect the endangered big cats of Gielinor."
+      },
+      {
+        "type": "line",
+        "speaker": "Emem Sharma",
+        "text": "I am looking for your help to protect and rebuild four habitats each for a different species of big cat."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What do I need to do?",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Emem Sharma",
+                "text": "There are habitats for four different types of big cat in the surrounding area."
+              },
+              {
+                "type": "line",
+                "speaker": "Emem Sharma",
+                "text": "Each needs to be rebuilt or protected in some way to help the big cats survive."
+              },
+              {
+                "type": "line",
+                "speaker": "Emem Sharma",
+                "text": "Investigate each of the areas to see how you can help."
+              },
+              {
+                "type": "line",
+                "speaker": "Emem Sharma",
+                "text": "If you get stuck come back and ask me about your progress and I will steer you in the right direction."
+              },
+              {
+                "type": "jump",
+                "reference": "previous",
+                "id": "nvbuO_"
+              }
+            ]
+          },
+          {
+            "text": "Tell me more about the cats",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Emem Sharma",
+                "text": "Which big cats would you like to know about?"
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "Lions",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "Lions live in prides and are the only cats to grow manes. Their habitat is south east of here."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "The World Wildlife Fund has more information on big cats if you want to learn more."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "Would you like to know about any other big cats?"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "00asjv"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Tigers",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "Tigers, unlike many cats, are excellent swimmers. Their habitat is south west of here."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "The World Wildlife Fund has more information on big cats if you want to learn more."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "Would you like to know about any other big cats?"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "gUEDBy"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Amur leopards",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "Amur leopards have different coats in winter to keep themselves warm. This coat can be up to 7cm long. Their habitat is north east of here."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "The World Wildlife Fund has more information on big cats if you want to learn more."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "Would you like to know about any other big cats?"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "4HMP9W"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Snow leopards",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "Snow leopards can leap as far as fifteen meters in one go and can travel for many kilometres a night. Their habitat is north west of here."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "The World Wildlife Fund has more information on big cats if you want to learn more."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Emem Sharma",
+                        "text": "Would you like to know about any other big cats?"
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "TIsIRT"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Change subject",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "initial",
+                        "id": "-GYieP"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "What would the rewards be?",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Emem Sharma",
+                "text": "For each area that you protect I will give a toy. The toy will be a cat of that area."
+              },
+              {
+                "type": "line",
+                "speaker": "Emem Sharma",
+                "text": "There are four habitats to protect and rebuild, one for the lions, one for tigers, one for amur leopards and one for snow leopards."
+              },
+              {
+                "type": "line",
+                "speaker": "Emem Sharma",
+                "text": "Once you have made the habitat safe for the cats in an area come and talk to me and I will give you your toy."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "JWQ8Zp"
+              }
+            ]
+          },
+          {
+            "text": "What is my progress?",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If there are still habitats left to protect:",
+                "steps": [
+                  {
+                    "type": "choice",
+                    "prompt": "Which cat do you want to check progress on?",
+                    "options": [
+                      {
+                        "text": "Tiger.",
+                        "steps": [
+                          {
+                            "type": "condition",
+                            "text": "If no progress has been made in protecting the tiger habitat:",
+                            "steps": [
+                              {
+                                "type": "line",
+                                "speaker": "Emem Sharma",
+                                "text": "You have not yet started to protect the tiger habitat. Try talking to the dwarves south of here."
+                              }
+                            ],
+                            "id": "JfE-wc"
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player has agreed to build the bridge:",
+                            "steps": [
+                              {
+                                "type": "line",
+                                "speaker": "Emem Sharma",
+                                "text": "Thank you for stopping the dwarves cutting down the trees. Now you need to build the bridge to help them easily across the river."
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Emem Sharma",
+                                "text": "Try looking for some stone to the south."
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "yOH98N"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Lion.",
+                        "steps": [
+                          {
+                            "type": "condition",
+                            "text": "If no progress has been made in protecting the lion habitat:",
+                            "steps": [
+                              {
+                                "type": "line",
+                                "speaker": "Emem Sharma",
+                                "text": "You have not yet started to protect the lion habitat. The grasslands in their area needs regrowing. Look at some of the existing grasses to find seeds."
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "Ja8IJL"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Amur Leopard.",
+                        "steps": [
+                          {
+                            "type": "condition",
+                            "text": "If no progress has been made in protecting the amur leopard habitat:",
+                            "steps": [
+                              {
+                                "type": "line",
+                                "speaker": "Emem Sharma",
+                                "text": "You have not yet started to protect the amur leopard habitat. The pine trees in their area need regrowing. Look at some of the existing trees to find seeds."
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "_4_yna"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Snow leopard.",
+                        "steps": [
+                          {
+                            "type": "condition",
+                            "text": "If no progress has been made in protecting the snow leopard habitat:",
+                            "steps": [
+                              {
+                                "type": "line",
+                                "speaker": "Emem Sharma",
+                                "text": "You have not yet started to protect the snow leopard habitat. The fencing that is holding the sheep in their pen nearby needs repairing."
+                              },
+                              {
+                                "type": "end"
+                              }
+                            ],
+                            "id": "_97PFn"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "ITqRV9"
+              },
+              {
+                "type": "condition",
+                "text": "If all habitats have been protected:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Emem Sharma",
+                    "text": "You have protected the habitats of all of the different big cats. Thank you for all of your help for this worthy cause."
+                  }
+                ],
+                "id": "Q_BHAQ"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-emem-sharma-when-using-the-right-click-check-progress-option": [
+      {
+        "type": "condition",
+        "text": "If there are still habitats left to protect:",
+        "steps": [
+          {
+            "type": "choice",
+            "prompt": "Which cat do you want to check progress on?",
+            "options": [
+              {
+                "text": "Tiger.",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "above",
+                    "id": "2FNp_V"
+                  }
+                ]
+              },
+              {
+                "text": "Lion.",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "above",
+                    "id": "PP4P20"
+                  }
+                ]
+              },
+              {
+                "text": "Amur Leopard.",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "above",
+                    "id": "uVzHxx"
+                  }
+                ]
+              },
+              {
+                "text": "Snow leopard.",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "above",
+                    "id": "qFkQcf"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "hH3Dfs"
+      },
+      {
+        "type": "condition",
+        "text": "If all habitats have been protected:",
+        "steps": [
+          {
+            "type": "jump",
+            "reference": "above",
+            "id": "Qj_HXq"
+          }
+        ],
+        "id": "SdjmbA"
+      }
+    ],
+    "talking-to-emem-sharma-when-using-the-right-click-claim-toys-option": [
+      {
+        "type": "condition",
+        "text": "If no habitats have been newly protected:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "You do not have any toys to claim at the moment."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "L4Eb3R"
+      },
+      {
+        "type": "condition",
+        "text": "If the snow leopard habitat has been protected:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "You have fixed all of the fencing sections on the sheep pen and the snow leopard habitat has been protected. Thank you."
+          },
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "To show my thanks please have this snow leopard toy."
+          },
+          {
+            "type": "message",
+            "text": "You've received a holiday item: Snow leopard toy",
+            "styled": "You've received a holiday item: <col=ff0000>Snow leopard toy</col>",
+            "id": "unP9U7"
+          },
+          {
+            "type": "action",
+            "action": "receive",
+            "text": "a snow leopard toy",
+            "id": "tQIHqg"
+          }
+        ],
+        "id": "KZxKxF"
+      },
+      {
+        "type": "condition",
+        "text": "If the lion habitat has been protected:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "You have regrown all of the grassland areas and rebuilt the habitat. The lions are now able to come back. Thank you."
+          },
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "To show my thanks please have this lion toy."
+          },
+          {
+            "type": "message",
+            "text": "You've received a holiday item: Lion toy",
+            "styled": "You've received a holiday item: <col=ff0000>Lion toy</col>",
+            "id": "H3JMAM"
+          },
+          {
+            "type": "action",
+            "action": "receive",
+            "text": "a lion toy",
+            "id": "FXgdjC"
+          }
+        ],
+        "id": "m8sSZ0"
+      },
+      {
+        "type": "condition",
+        "text": "If the amur leopard habitat has been protected:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "You have regrown all of the trees and the amur leopards have returned to the area. Thank you."
+          },
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "To show my thanks please have this amur leopard toy."
+          },
+          {
+            "type": "message",
+            "text": "You've received a holiday item: Amur leopard toy",
+            "styled": "You've received a holiday item: <col=ff0000>Amur leopard toy</col>",
+            "id": "iA_XiC"
+          },
+          {
+            "type": "action",
+            "action": "receive",
+            "text": "an amur leopard toy",
+            "id": "Jru0Ur"
+          }
+        ],
+        "id": "FGMKxB"
+      },
+      {
+        "type": "condition",
+        "text": "If the tiger habitat has been protected:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "You have helped the dwarves, but more importantly you have saved the tiger habitat, thank you."
+          },
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "To show my thanks please have this tiger toy."
+          },
+          {
+            "type": "message",
+            "text": "You've received a holiday item: Tiger toy",
+            "styled": "You've received a holiday item: <col=ff0000>Tiger toy</col>",
+            "id": "u0TDBQ"
+          },
+          {
+            "type": "action",
+            "action": "receive",
+            "text": "a tiger toy",
+            "id": "-A2HRf"
+          }
+        ],
+        "id": "Ygqyyq"
+      }
+    ],
+    "talking-to-emem-sharma-using-the-right-click-donate-option": [
+      {
+        "type": "line",
+        "speaker": "Emem Sharma",
+        "text": "I'm here to help raise money for a wonderful cause. You can help threatened big cats by donating Bonds to the WWF."
+      },
+      {
+        "type": "message",
+        "text": "Old School players have donated [number] Old School bonds so far to the WWF.",
+        "id": "ww-a3_"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no bonds:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Emem Sharma",
+            "text": "You do not have any Bonds with you right now, but please do come back when you do."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "sRqmZ6"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has a bond:",
+        "steps": [
+          {
+            "type": "missing",
+            "id": "sGbDyt"
+          }
+        ],
+        "id": "8YmXeQ"
+      }
+    ],
+    "talking-to-emem-sharma-when-selecting-the-use-option-on-the-portal": [
+      {
+        "type": "choice",
+        "prompt": "Leave the conservation area?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "type": "action",
+                "text": "The player is teleported back to the Grand Exchange.",
+                "action": "teleport",
+                "action_source": "text",
+                "id": "06SICc"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "rjcZ1L"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "talking-to-emem-sharma-searching-the-tool-crate": [
+      {
+        "type": "choice",
+        "prompt": "What would you like to take from the crate?",
+        "options": [
+          {
+            "text": "Secateurs"
+          },
+          {
+            "text": "Spade"
+          },
+          {
+            "text": "Seed Dibber"
+          },
+          {
+            "text": "More",
+            "steps": [
+              {
+                "type": "choice",
+                "prompt": "What would you like to take from the crate?",
+                "options": [
+                  {
+                    "text": "Pickaxe"
+                  },
+                  {
+                    "text": "Hammer"
+                  },
+                  {
+                    "text": "Axe",
+                    "steps": [
+                      {
+                        "type": "condition",
+                        "text": "If the player already has an axe:",
+                        "steps": [
+                          {
+                            "type": "message",
+                            "text": "You already have an axe in your inventory.",
+                            "id": "H3mVGd"
+                          },
+                          {
+                            "type": "end"
+                          }
+                        ],
+                        "id": "fKysRz"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player does not:",
+                        "steps": [
+                          {
+                            "type": "action",
+                            "action": "receive",
+                            "text": "a bronze axe",
+                            "id": "h7ka4Z"
+                          }
+                        ],
+                        "id": "fPwtpy"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Previous",
+                    "steps": [
+                      {
+                        "type": "jump",
+                        "reference": "previous",
+                        "id": "Gk2izj"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tiger-habitat-talking-to-strolgrum": [
+      {
+        "type": "line",
+        "speaker": "Strolgrum",
+        "text": "Hello there. How can I help you?"
+      },
+      {
+        "player": "What are you doing here?"
+      },
+      {
+        "type": "line",
+        "speaker": "Strolgrum",
+        "text": "We're traders, passing through. You can talk to Humroc over there for more information."
+      }
+    ],
+    "tiger-habitat-talking-to-thidrolda": [
+      {
+        "player": "Hello there. Are you here to help the big cats?"
+      },
+      {
+        "type": "line",
+        "speaker": "Thidrolda",
+        "text": "No, I don't tend to mess with nature and it leaves me alone. I'm here as one of Humroc's traders. I'm sure he'd be happy to talk to you."
+      }
+    ],
+    "tiger-habitat-talking-to-humroc-initial-dialogue": [
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "Hello there. Are you a fellow traveller looking to get across the river?"
+      },
+      {
+        "player": "I'm here to protect the habitats of the big cats."
+      },
+      {
+        "player": "Can you not just cross at the ford to the south?"
+      },
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "I don't really know much about any big cats, expect that they are roaming around this area."
+      },
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "We're going to cross at the ford we're just making camp before chopping down the trees to make a clear path to it."
+      },
+      {
+        "player": "But that will destroy part of the tigers' habitat."
+      },
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "We need an easy way across."
+      },
+      {
+        "player": "How about if there was a bridge? One could be built right here and you wouldn't need to chop any trees."
+      },
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "We don't know how to build bridges, we're traders."
+      },
+      {
+        "player": "I can build you a bridge. If I do will you promise not to chop any trees?"
+      },
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "Certainly, we'd have no need to. Let us know when you are done."
+      }
+    ],
+    "tiger-habitat-talking-to-humroc-subsequent-dialogue": [
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "How are you going with the bridge?"
+      },
+      {
+        "player": "I've not started yet."
+      },
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "I heard that there are some stone deposits around here, which should help you on your way."
+      }
+    ],
+    "tiger-habitat-talking-to-humroc-when-the-bridge-has-been-built": [
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "It's excellent work. Thank you very much for doing this for us."
+      },
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "We're so happy that we're going to wait for our leader to get here and have an official bridge opening."
+      },
+      {
+        "type": "line",
+        "speaker": "Humroc",
+        "text": "A bridge like that deserves it."
+      }
+    ],
+    "tiger-habitat-using-the-build-option-on-the-bridge-building-area-building-the-first-stage": [
+      {
+        "type": "condition",
+        "text": "If the player is not in front of the building area:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "Nothing interesting happens.",
+            "id": "85gMqc"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "LvyMTq"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has fewer than 25 stones:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need 25 stone rocks to build this stage of the bridge. Mine some nearby.",
+            "id": "yo-bcB"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "RbKHkx"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has no hammer:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need a hammer to be able to build the bridge.",
+            "id": "SfC87A"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "nk9gMO"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has at least 25 stones and a hammer:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have successfully started construction on the bridge.",
+            "id": "SyUYDS"
+          }
+        ],
+        "id": "VY1sse"
+      }
+    ],
+    "tiger-habitat-using-the-build-option-on-the-bridge-building-area-completing-the-second-stage": [
+      {
+        "type": "condition",
+        "text": "If the player has at least 25 stones and a hammer:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have successfully continued construction of the bridge.",
+            "id": "qjO1R0"
+          }
+        ],
+        "id": "5n8_fU"
+      }
+    ],
+    "tiger-habitat-using-the-build-option-on-the-bridge-building-area-completing-the-bridge": [
+      {
+        "type": "condition",
+        "text": "If the player has at least 25 stones and a hammer:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have successfully completed construction of the bridge. Talk to the dwarves to let them know of their alternative route.",
+            "id": "VajA8N"
+          }
+        ],
+        "id": "TX0oqq"
+      }
+    ],
+    "lion-habitat-using-the-search-option-on-grassland": [
+      {
+        "type": "message",
+        "text": "You start to search the grass.",
+        "id": "oT5mNH"
+      },
+      {
+        "type": "message",
+        "text": "You have found a grass seed. Plant it in a planting area to help regrow the lion habitat.",
+        "id": "OdTenL"
+      },
+      {
+        "type": "action",
+        "action": "receive",
+        "text": "a grass seed",
+        "id": "z3zO9E"
+      }
+    ],
+    "lion-habitat-using-the-plant-option-on-a-planting-area": [
+      {
+        "type": "message",
+        "text": "Use a grass seed on the planting area to plant a tree.",
+        "id": "xLPzVG"
+      }
+    ],
+    "lion-habitat-using-a-grass-seed-on-a-planting-area": [
+      {
+        "type": "message",
+        "text": "You plant a grass seed in the patch.",
+        "id": "67cVDW"
+      }
+    ],
+    "lion-habitat-using-the-get-xp-option-on-grass": [
+      {
+        "type": "condition",
+        "text": "If six or fewer patches of grass have been grown:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You examine the grass for signs of disease and find that it's in perfect health.",
+            "id": "bNG14P"
+          },
+          {
+            "type": "message",
+            "text": "You have helped to restore the lion habitat.",
+            "id": "54608T"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "W5LgCT"
+      },
+      {
+        "type": "condition",
+        "text": "On claiming the experience for growing the seventh patch of grass:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You examine the grass for signs of disease and find that it's in perfect health.",
+            "id": "xdRYpk"
+          },
+          {
+            "type": "message",
+            "text": "You have helped to restore the lion habitat.",
+            "id": "iC7CBL"
+          },
+          {
+            "type": "message",
+            "text": "You have regrown the lion habitat. Talk to the Conservationist to claim your reward.",
+            "id": "sYLsaG"
+          }
+        ],
+        "id": "Ik6oED"
+      }
+    ],
+    "lion-habitat-using-the-clear-option-on-dead-medium-grass": [
+      {
+        "type": "action",
+        "text": "Grass seedlings start growing in the planting area.",
+        "id": "ZIbOqC"
+      }
+    ],
+    "amur-leopard-habitat-using-the-search-option-on-an-evergreen": [
+      {
+        "type": "message",
+        "text": "You start to search the tree.",
+        "id": "fDRJGq"
+      },
+      {
+        "type": "message",
+        "text": "You have found a pine tree seed. Plant it in a planting area to help regrow the amur leopard habitat.",
+        "id": "84OdW0"
+      }
+    ],
+    "amur-leopard-habitat-using-the-clear-option-on-an-evergreen-tree-stump": [
+      {
+        "type": "message",
+        "text": "You start digging up the tree stump.",
+        "id": "vfrKQW"
+      },
+      {
+        "type": "message",
+        "text": "You dig up the tree stump.",
+        "id": "h5EtJj"
+      }
+    ],
+    "amur-leopard-habitat-using-the-plant-option-on-a-planting-area": [
+      {
+        "type": "missing",
+        "id": "5gEg7t"
+      }
+    ],
+    "amur-leopard-habitat-using-a-pine-tree-seed-on-a-planting-area": [
+      {
+        "type": "condition",
+        "text": "If the player has no seed dibber:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need a seed dibber to plant seeds.",
+            "id": "hchlzT"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "dK4hyD"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has a seed dibber:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You plant a pine tree seed in the patch.",
+            "id": "YKsbuB"
+          }
+        ],
+        "id": "VmvRmV"
+      }
+    ],
+    "amur-leopard-habitat-using-the-clear-option-on-a-dead-smallest-evergreen": [
+      {
+        "type": "message",
+        "text": "You chop down the dead tree.",
+        "id": "WEd4Ix"
+      },
+      {
+        "type": "message",
+        "text": "Use a pine tree seed on the planting area to plant a tree.",
+        "id": "gIeBI0"
+      }
+    ],
+    "amur-leopard-habitat-using-the-get-xp-option-on-an-evergreen": [
+      {
+        "type": "condition",
+        "text": "If six or fewer evergreens have been grown:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You examine the tree for signs of disease and find that it's in perfect health.",
+            "id": "gLg4OR"
+          },
+          {
+            "type": "message",
+            "text": "You have helped to restore the amur leopard habitat.",
+            "id": "Q0kUDq"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "zaVd0_"
+      },
+      {
+        "type": "condition",
+        "text": "On claiming the experience for growing the seventh evergreen:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You examine the tree for signs of disease and find that it's in perfect health.",
+            "id": "nlHoGx"
+          },
+          {
+            "type": "message",
+            "text": "You have helped to restore the amur leopard habitat.",
+            "id": "c1ZRry"
+          },
+          {
+            "type": "message",
+            "text": "You have regrown the amur leopard habitat. Talk to the Conservationist to claim your reward.",
+            "id": "ZXb14N"
+          }
+        ],
+        "id": "APehLv"
+      }
+    ],
+    "snow-leopard-habitat-when-using-the-repair-option-on-broken-fencing": [
+      {
+        "type": "condition",
+        "text": "If the player has no oak logs:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You need some sturdy wood to fix this fence. An oak log would work well.",
+            "id": "GvmdZ2"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "UOY2yt"
+      },
+      {
+        "type": "condition",
+        "text": "If the player has oak logs:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You repair the fence and help maintain the snow leopard habitat.",
+            "id": "jN-tdg"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "GJzWhi"
+      },
+      {
+        "type": "condition",
+        "text": "On repairing the seventh broken fencing:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have protected the snow leopard habitat. Talk to the Conservationist to claim your reward.",
+            "id": "oVgcNE"
+          }
+        ],
+        "id": "2_EKG6"
+      }
+    ]
+  },
+  "activation": "explicit"
+}

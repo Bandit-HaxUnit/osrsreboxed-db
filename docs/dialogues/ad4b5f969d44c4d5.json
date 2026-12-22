@@ -4805,16 +4805,199 @@
         "type": "choice",
         "options": [
           {
-            "text": "What do you have for sale?"
+            "text": "What do you have for sale?",
+            "steps": [
+              {
+                "player": "What do you have for sale?"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Not much compared to the bigger shops up in Varrock, but maybe something will still take your fancy. Why don't you take a look?",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Lumbridge Blacksmith",
+                "id": "etgLb5"
+              }
+            ]
           },
           {
-            "text": "Could you give me some smithing advice?"
+            "text": "Could you give me some smithing advice?",
+            "steps": [
+              {
+                "player": "Could you give me some smithing advice?"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Absolutely! Smithing is the art of making weapons and armour from metal. While you can always buy the equipment you need from shops like mine, it's often beneficial to know how to make your own.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Now, to get started, you're going to want to get yourself some ore. You can either buy it or mine it yourself. If you do decide to mine it, the mine south of Lumbridge is a good place to start.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Ores can be mined at mining sites, provided you have a pickaxe. To find a mining site, just look for the relevant icon on your map.",
+                "id": "2ZLLua"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Once you have some ore, you'll want to use a furnace, like this one here, to smelt it into bars.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Ores can be smelted into bars at a furnace. To find a furnace, just look for the relevant icon on your map.",
+                "id": "gx445-"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Once you've got your bars, you can then smith them into weapons and armour. To do so, just take a hammer and the bars to an anvil.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Metal bars can be smithed into weapons and armour at an anvil, provided you have a hammer. To find an anvil, just look for the relevant icon on your map.",
+                "id": "uZMdUf"
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Feel free to use my furnace or anvil any time you like. I should warn you though, my anvil is getting a bit old. I've found it's only good enough for smithing with bronze these days.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "If you want to work with any other kind of metal, you'll need to find a better anvil. That shouldn't be too hard. For example, I know Varrock has plenty.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Anyway, I think that covers everything you need to get started, though I'm sure you'll end up learning plenty more as you progress.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              },
+              {
+                "type": "message",
+                "text": "To learn more about Smithing, see the guide for it in the Skills panel.",
+                "id": "YWNnKd"
+              },
+              {
+                "player": "Great! Thanks for the help."
+              },
+              {
+                "steps": [
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "n3A566"
+                  }
+                ],
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Don't mention it. Now, is there anything else I can do for you?",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              }
+            ]
           },
           {
-            "text": "Could I have a hammer?"
+            "text": "Could I have a hammer?",
+            "steps": [
+              {
+                "player": "Could I have a hammer?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has room in their inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Feoras",
+                    "text": "Yes, I have a spare one here.",
+                    "speaker_ids": [
+                      3224,
+                      16806
+                    ]
+                  },
+                  {
+                    "type": "message",
+                    "text": "Feoras gives you a hammer.",
+                    "id": "eu_btY"
+                  }
+                ],
+                "id": "ZLjr5d"
+              },
+              {
+                "type": "condition",
+                "text": "If the player does not have room in their inventory:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Feoras",
+                    "text": "Well, I do have one spare, but it doesn't look like you have room to carry it.",
+                    "speaker_ids": [
+                      3224,
+                      16806
+                    ]
+                  }
+                ],
+                "id": "Z74oMV"
+              }
+            ]
           },
           {
-            "text": "Nothing, thanks."
+            "text": "Nothing, thanks.",
+            "steps": [
+              {
+                "player": "Nothing, thanks."
+              },
+              {
+                "type": "line",
+                "speaker": "Feoras",
+                "text": "Fair enough.",
+                "speaker_ids": [
+                  3224,
+                  16806
+                ]
+              }
+            ]
           }
         ]
       }
@@ -4917,9 +5100,11 @@
                         "text": "Continues in Transcript:Mudfoot's Big Adventure",
                         "id": "Wg-Mb7",
                         "resolved": false,
-                        "page_available": false
+                        "page_available": true
                       }
-                    ]
+                    ],
+                    "hook": "quest:mudfoot-s-big-adventure:start",
+                    "quest": "Mudfoot's Big Adventure"
                   },
                   {
                     "text": "No.",
@@ -5107,13 +5292,129 @@
         "type": "choice",
         "options": [
           {
-            "text": "Could you give me some mining advice?"
+            "text": "Could you give me some mining advice?",
+            "steps": [
+              {
+                "player": "Could you give me some mining advice?"
+              },
+              {
+                "type": "line",
+                "speaker": "Monlum",
+                "text": "Aye! To get mining, just grab yourself a pickaxe and find some suitable rocks. There are lots of different types. Here for example we've got tin and copper rocks.",
+                "speaker_ids": [
+                  16809
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Rocks can be mined at mining sites, provided you have a pickaxe. To find a mining site, just look for the relevant icon on your map.",
+                "id": "vFekcy"
+              },
+              {
+                "type": "line",
+                "speaker": "Monlum",
+                "text": "Both tin and copper are pretty common, but there are plenty of rarer rocks out there as well. In most cases, the rarer ones will take a bit more skill to mine.",
+                "speaker_ids": [
+                  16809
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Monlum",
+                "text": "Not really much else to it, to be honest. Get some practice in though, and I'm sure you'll pick up and extra thing or two.",
+                "speaker_ids": [
+                  16809
+                ]
+              },
+              {
+                "type": "message",
+                "text": "To learn more about Mining, see the guide for it in the Skills panel.",
+                "id": "NkYzOx"
+              },
+              {
+                "player": "Thanks!"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "2zkKXx"
+              }
+            ]
           },
           {
-            "text": "Do you have a pickaxe I could have?"
+            "text": "Do you have a pickaxe I could have?",
+            "steps": [
+              {
+                "player": "Do you have a pickaxe I could have?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have one:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Monlum",
+                    "text": "Aye, I do have one spare.",
+                    "speaker_ids": [
+                      16809
+                    ]
+                  },
+                  {
+                    "type": "message",
+                    "text": "Monlum gives you a bronze pickaxe.",
+                    "id": "FjoB_1"
+                  },
+                  {
+                    "player": "Thanks!"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Monlum",
+                    "text": "No problem.",
+                    "speaker_ids": [
+                      16809
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "xxBctV"
+                  }
+                ],
+                "id": "WURfW8"
+              },
+              {
+                "type": "condition",
+                "text": "If the player already has one:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Monlum",
+                    "text": "Aye, I do have one spare, but it doesn't look like you need it, given you already have one on you.",
+                    "speaker_ids": [
+                      16809
+                    ]
+                  },
+                  {
+                    "player": "Oh, so I do."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "5cLs_v"
+                  }
+                ],
+                "id": "yan1F1"
+              }
+            ]
           },
           {
-            "text": "I'd better be off."
+            "text": "I'd better be off.",
+            "steps": [
+              {
+                "player": "I'd better be off."
+              }
+            ]
           }
         ]
       }
@@ -5255,13 +5556,167 @@
         "type": "choice",
         "options": [
           {
-            "text": "Could you give me some advice on catching fish?"
+            "text": "Could you give me some advice on catching fish?",
+            "steps": [
+              {
+                "player": "Could you give me some advice on catching fish?"
+              },
+              {
+                "type": "line",
+                "speaker": "Finlay",
+                "text": "Arrr! It be a fine hobby, and a useful craft to boot. Aye, me parrot concurs.",
+                "speaker_ids": [
+                  16810
+                ]
+              },
+              {
+                "player": "What parrot?"
+              },
+              {
+                "type": "line",
+                "speaker": "Finlay",
+                "text": "Me parrot Percy on me shoulder!",
+                "speaker_ids": [
+                  16810
+                ]
+              },
+              {
+                "player": "Okay... sure... A parrot, on your shoulder."
+              },
+              {
+                "type": "line",
+                "speaker": "Finlay",
+                "text": "Arrr! Anyway, if ye' be wantin' to fish, just grab some suitable gear and head to the water. You'll be findin' fishing spots in seas and rivers alike.",
+                "speaker_ids": [
+                  16810
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Finlay",
+                "text": "Take these spots here. Ye' can be usin' a small net to catch shrimps, or sometimes anchovies. Other spots though might be havin' different fish, and needin' different tools to catch 'em.",
+                "speaker_ids": [
+                  16810
+                ]
+              },
+              {
+                "type": "message",
+                "text": "Fish can be caught at various fishing spots, provided you have the suitable equipment. To find a fishing spot, just look for the relevant icon on your map.",
+                "id": "R2_a_r"
+              },
+              {
+                "type": "line",
+                "speaker": "Finlay",
+                "text": "Now, a little warning for ye' to consider: some fish be a bit tricker to catch than others. If ye' ain't skilled enough, then ye' won't be havin' any luck.",
+                "speaker_ids": [
+                  16810
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Finlay",
+                "text": "Anyway, I could be goin' on, but I'd just end up borin' ye'. Best thing to do is get out there and start fishin'. You'll quickly start learnin' more.",
+                "speaker_ids": [
+                  16810
+                ]
+              },
+              {
+                "type": "message",
+                "text": "To learn more about Fishing, see the guide for it in the Skills panel.",
+                "id": "_A6J1s"
+              },
+              {
+                "player": "Thanks!"
+              },
+              {
+                "type": "line",
+                "speaker": "Finlay",
+                "text": "Arrr! Don't mention it.",
+                "speaker_ids": [
+                  16810
+                ]
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "IzgPZ7"
+              }
+            ]
           },
           {
-            "text": "Do you have any fishing tools I could have?"
+            "text": "Do you have any fishing tools I could have?",
+            "steps": [
+              {
+                "player": "Do you have any fishing tools I could have?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have a small fishing net:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Finlay",
+                    "text": "Arrr! The only thing I be havin' is a small net, but you're welcome to it.",
+                    "speaker_ids": [
+                      16810
+                    ]
+                  },
+                  {
+                    "type": "message",
+                    "text": "Finlay gives you a small net.",
+                    "id": "SATVOB"
+                  },
+                  {
+                    "player": "Thanks!"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Finlay",
+                    "text": "Arrr! Happy to have been of help.",
+                    "speaker_ids": [
+                      16810
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "5UGPUL"
+                  }
+                ],
+                "id": "noTkg8"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a small fishing net:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Finlay",
+                    "text": "Arrr! The only thing I be havin' is a small net, but it looks like you already have one.",
+                    "speaker_ids": [
+                      16810
+                    ]
+                  },
+                  {
+                    "player": "Ah, I do indeed."
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "pf3-2u"
+                  }
+                ],
+                "id": "XsUWoS"
+              }
+            ]
           },
           {
-            "text": "I'd better get going."
+            "text": "I'd better get going.",
+            "steps": [
+              {
+                "player": "I'd better get going."
+              }
+            ]
           }
         ]
       }
@@ -14390,13 +14845,341 @@
             "text": "Tell me about magic combat please."
           },
           {
-            "text": "How do I make runes?"
+            "text": "How do I make runes?",
+            "steps": [
+              {
+                "player": "How do I make runes?"
+              },
+              {
+                "type": "line",
+                "speaker": "Mikasi",
+                "text": "There are a couple of things you will need to make runes, rune essence and a talisman to enter the temple ruins.",
+                "speaker_ids": [
+                  16804
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "Before completing Rune Mysteries:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mikasi",
+                    "text": "To get rune essence you will need to gather them somehow. You should talk to the Duke of Lumbridge, he may be able to help you with that. Alternatively, other players may sell you the essence.",
+                    "speaker_ids": [
+                      16804
+                    ]
+                  },
+                  {
+                    "type": "condition",
+                    "text": "Before level 5 Runecraft:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "As you're fairly new to runecrafting you should start with air runes and mind runes.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "You will need a talisman for the rune you would like to create. You can right-click on it and select the Locate option. This will tell you the rough location of the altar.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "When you find the ruined altar, use the talisman on it to be transported to a temple where you can craft your runes.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "Clicking on the temple's altar will imbue your rune essence with the altar's magical property.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "If you want to save yourself an inventory space, you could always try binding the talisman to a tiara.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "To make one, take a tiara and talisman to the ruins and use the tiara on the temple altar. This will bind the talisman to your tiara.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "Is there anything else you would like to know?",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "EDrQv5"
+                      }
+                    ],
+                    "id": "g4oV22"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "After level 5 Runecraft:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "I see you have some experience already in Runecrafting. Perhaps you should try crafting some runes which you can then use in magic.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "Check the skill guide to see which runes you can craft.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "action",
+                        "text": "The skills panel is opened.",
+                        "id": "MusLun"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "You will need a talisman for the rune you would like to create. You can right-click on it and select the Locate option. This will tell you the rough location of the altar.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "When you find the ruined altar, use the talisman on it to be transported to a temple where you can craft your runes.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "Clicking on the temple's altar will imbue your rune essence with the altar's magical property.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "If you want to save yourself an inventory space, you could always try binding the talisman to a tiara.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "To make one, take a tiara and talisman to the ruins and use the tiara on the temple altar. This will bind the talisman to your tiara.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "Is there anything else you would like to know?",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "Z3Nr02"
+                      }
+                    ],
+                    "id": "Oq6ORm"
+                  }
+                ],
+                "id": "RXef65"
+              },
+              {
+                "type": "condition",
+                "text": "After completing Rune Mysteries:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Mikasi",
+                    "text": "To get rune essence you will need to gather them in the essence mine. You can get to the mine by talking to Aubury who owns the runes shop in south east Varrock.",
+                    "speaker_ids": [
+                      16804
+                    ]
+                  },
+                  {
+                    "type": "condition",
+                    "text": "Before level 5 Runecraft:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "As you're fairly new to runecrafting you should start with air runes and mind runes.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "id": "Njw0We",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-cf4d8b363e13d742"
+                          }
+                        ]
+                      }
+                    ],
+                    "id": "JJ0ZDK"
+                  },
+                  {
+                    "type": "condition",
+                    "text": "After level 5 Runecraft:",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "I see you have some experience already in Runecrafting. Perhaps you should try crafting some runes which you can then use in magic.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "id": "LEuCJj",
+                        "steps": [
+                          {
+                            "type": "call",
+                            "branch": "jump-1ae24c39e0438617"
+                          }
+                        ]
+                      }
+                    ],
+                    "id": "kMbaDr"
+                  }
+                ],
+                "id": "qUhlPP"
+              }
+            ]
           },
           {
-            "text": "Let's discuss how my runes act when I pick them up."
+            "text": "Let's discuss how my runes act when I pick them up.",
+            "steps": [
+              {
+                "player": "Let's discuss how my runes act when I pick them up."
+              },
+              {
+                "type": "line",
+                "speaker": "Mikasi",
+                "text": "When you pick up runes from the ground, if you're carrying a rune pouch that contains matching runes, I can make the runes you've picked up go straight into the pouch, provided there's space.",
+                "speaker_ids": [
+                  16804
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Mikasi",
+                "text": "Alternatively, you can let them go into your inventory like normal.",
+                "speaker_ids": [
+                  16804
+                ]
+              },
+              {
+                "type": "choice",
+                "prompt": "How do you want to handle picking up runes?",
+                "options": [
+                  {
+                    "text": "Automatically send to rune pouch.",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "Certainly! Runes will go straight to your rune pouch when you pick them up, if it contains matching runes.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "continues",
+                        "id": "ocQlGJ"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Place them in my inventory.",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Mikasi",
+                        "text": "Certainly! Runes will go to your inventory when you pick them up, rather than going into a rune pouch.",
+                        "speaker_ids": [
+                          16804
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "continues",
+                        "id": "1DMFCY"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "message",
+                "text": "You can also control this option via the Settings menu, rather than having to return to this Tutor in future.",
+                "id": "YadMzb"
+              },
+              {
+                "type": "line",
+                "speaker": "Mikasi",
+                "text": "Is there anything else I can do for you?",
+                "speaker_ids": [
+                  16804
+                ]
+              },
+              {
+                "type": "jump",
+                "reference": "previous",
+                "id": "cZGJBX"
+              }
+            ]
           },
           {
-            "text": "Goodbye."
+            "text": "Goodbye.",
+            "steps": [
+              {
+                "player": "Goodbye."
+              }
+            ]
           }
         ]
       }
@@ -14473,7 +15256,7 @@
               },
               {
                 "type": "condition",
-                "text": "If the player's Ranged level is below X {{tmissing}} :",
+                "text": "If the player's Ranged level is below 29 :",
                 "steps": [
                   {
                     "type": "line",
@@ -14499,7 +15282,7 @@
                     "type": "action",
                     "action": "open_interface",
                     "target": "Skills",
-                    "id": "3SjgBH"
+                    "id": "8TrME-"
                   },
                   {
                     "type": "line",
@@ -14520,7 +15303,7 @@
                     "type": "action",
                     "action": "open_interface",
                     "target": "Combat options",
-                    "id": "LgSzxB"
+                    "id": "c65QUy"
                   },
                   {
                     "type": "line",
@@ -14544,22 +15327,88 @@
                       {
                         "type": "jump",
                         "reference": "continue",
-                        "id": "KTFh4R"
+                        "id": "D_CBcA"
                       }
                     ],
-                    "id": "I3aml_"
+                    "id": "v_-6Ie"
                   },
                   {
                     "type": "jump",
                     "reference": "continue",
-                    "id": "Yju4YW"
+                    "id": "A6-YTG"
                   }
                 ],
-                "id": "M9QDD3"
+                "id": "9ZhnTi"
               },
               {
                 "type": "condition",
-                "text": "If the player's Ranged level is above Y {{tmissing}}:",
+                "text": "If the player's Ranged level is 29 to 43:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Ranged combat tutor",
+                    "text": "Use the best bow and arrows you can get your hands on and practically use, for your level. This will ensure maximum damage."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Ranged combat tutor",
+                    "text": "Choose carefully where you shoot from. If you can, use fences and other things to help protect you whilst you fight."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Ranged combat tutor",
+                    "text": "You may also find that the better the ranged armour you use, the more accurate you will be with your bow."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Ranged combat tutor",
+                    "text": "If you are ever in the market for a new bow or some arrows, you should head on over to Lowe's Archery Emporium in Varrock. I can show you where the shop is if you like."
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Yes please.",
+                        "steps": [
+                          {
+                            "player": "Yes please."
+                          },
+                          {
+                            "type": "action",
+                            "text": "The world map opens and pans to the location of Lowe's Archery Emporium.",
+                            "action": "open_interface",
+                            "action_source": "text",
+                            "target": "The world map",
+                            "id": "uETurT"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "No thanks.",
+                        "steps": [
+                          {
+                            "player": "No thanks"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Ranged combat tutor",
+                            "text": "Is there anything else you want to know?"
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "other",
+                            "id": "V87A_S"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "9pEp09"
+              },
+              {
+                "type": "condition",
+                "text": "If the player's Ranged level is 44 or above:",
                 "steps": [
                   {
                     "type": "unavailable",
@@ -14572,10 +15421,10 @@
                       {
                         "type": "jump",
                         "reference": "continue",
-                        "id": "I2pwqz"
+                        "id": "BC7E4y"
                       }
                     ],
-                    "id": "YOddRp"
+                    "id": "p5qy3i"
                   },
                   {
                     "type": "line",
@@ -14605,10 +15454,10 @@
                   {
                     "type": "jump",
                     "reference": "continue",
-                    "id": "TQIkvu"
+                    "id": "z7Pygm"
                   }
                 ],
-                "id": "cgvHpz"
+                "id": "1FqWI9"
               },
               {
                 "type": "line",
@@ -14757,8 +15606,7 @@
             "text": "Goodbye.",
             "steps": [
               {
-                "type": "missing",
-                "id": "320YXr"
+                "player": "Goodbye."
               }
             ]
           }
@@ -14893,25 +15741,62 @@
                     "speaker_ids": [
                       3223
                     ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continues",
+                    "id": "fl8mNw"
                   }
                 ],
-                "id": "_NMgFv"
+                "id": "ARHR8E"
               },
               {
-                "type": "line",
-                "speaker": "Prayer tutor",
-                "text": "The most common way to train prayer is by either burying bones, or offering them to the gods at some kind of an altar.",
-                "speaker_ids": [
-                  3223
-                ]
+                "type": "condition",
+                "text": "If the player is not a member:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Prayer tutor",
+                    "text": "The most common way to train prayer is by burying bones to offer them to the gods.",
+                    "speaker_ids": [
+                      3223
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continues",
+                    "id": "ZJdCuG"
+                  }
+                ],
+                "id": "m5_2cJ"
               },
               {
-                "type": "line",
-                "speaker": "Prayer tutor",
-                "text": "Lots of adventurers build such altars in their own homes, or there are a few frequent places of worship around the world.",
-                "speaker_ids": [
-                  3223
-                ]
+                "type": "condition",
+                "text": "If the player is a member:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Prayer tutor",
+                    "text": "The most common way to train prayer is by either burying bones, or offering them to the gods at some kind of an altar.",
+                    "speaker_ids": [
+                      3223
+                    ]
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Prayer tutor",
+                    "text": "Lots of adventurers build such altars in their own homes, or there are a few frequent places of worship around the world.",
+                    "speaker_ids": [
+                      3223
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continues",
+                    "id": "0HSToQ"
+                  }
+                ],
+                "id": "wlczCp"
               },
               {
                 "type": "line",
@@ -14931,8 +15816,8 @@
               },
               {
                 "type": "jump",
-                "reference": "previous",
-                "id": "ODZUzZ"
+                "reference": "other",
+                "id": "cHbblr"
               }
             ]
           },
@@ -14967,7 +15852,7 @@
                 "action": "open_interface",
                 "action_source": "text",
                 "target": "The prayer tab",
-                "id": "v2ZIZt"
+                "id": "CGcdBj"
               },
               {
                 "type": "line",
@@ -14981,12 +15866,24 @@
                 "player": "Wow! That sounds great."
               },
               {
-                "type": "line",
-                "speaker": "Prayer tutor",
-                "text": "You need to be careful that your prayers don't run out, though. You can get prayer potions to help you recharge, or you can pray at an altar whenever one's nearby.",
-                "speaker_ids": [
-                  3223
-                ]
+                "type": "condition",
+                "text": "If the player is a member:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Prayer tutor",
+                    "text": "You need to be careful that your prayers don't run out, though. You can get prayer potions to help you recharge, or you can pray at an altar whenever one's nearby.",
+                    "speaker_ids": [
+                      3223
+                    ]
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "continues",
+                    "id": "-cMTxg"
+                  }
+                ],
+                "id": "U9lyxp"
               },
               {
                 "type": "line",
@@ -14998,8 +15895,8 @@
               },
               {
                 "type": "jump",
-                "reference": "previous",
-                "id": "62nrB3"
+                "reference": "other",
+                "id": "2vbhcB"
               }
             ]
           },
@@ -16160,6 +17057,129 @@
       },
       {
         "type": "end"
+      }
+    ],
+    "jump-cf4d8b363e13d742": [
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "You will need a talisman for the rune you would like to create. You can right-click on it and select the Locate option. This will tell you the rough location of the altar.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "When you find the ruined altar, use the talisman on it to be transported to a temple where you can craft your runes.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "Clicking on the temple's altar will imbue your rune essence with the altar's magical property.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "If you want to save yourself an inventory space, you could always try binding the talisman to a tiara.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "To make one, take a tiara and talisman to the ruins and use the tiara on the temple altar. This will bind the talisman to your tiara.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "Is there anything else you would like to know?",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "EDrQv5"
+      }
+    ],
+    "jump-1ae24c39e0438617": [
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "Check the skill guide to see which runes you can craft.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The skills panel is opened.",
+        "id": "MusLun"
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "You will need a talisman for the rune you would like to create. You can right-click on it and select the Locate option. This will tell you the rough location of the altar.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "When you find the ruined altar, use the talisman on it to be transported to a temple where you can craft your runes.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "Clicking on the temple's altar will imbue your rune essence with the altar's magical property.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "If you want to save yourself an inventory space, you could always try binding the talisman to a tiara.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "To make one, take a tiara and talisman to the ruins and use the tiara on the temple altar. This will bind the talisman to your tiara.",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Mikasi",
+        "text": "Is there anything else you would like to know?",
+        "speaker_ids": [
+          16804
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "Z3Nr02"
       }
     ],
     "LUD37_": [

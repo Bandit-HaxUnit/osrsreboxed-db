@@ -1,0 +1,141 @@
+{
+  "default": null,
+  "variants": {
+    "standard-dialogue-after-completing-a-new-leaf": [
+      {
+        "npc": "Brassica bless you, friend."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Could you explain the Blessing of Brassica?",
+            "steps": [
+              {
+                "player": "Could you explain the Blessing of Brassica?"
+              },
+              {
+                "npc": "The Blessing of Brassica will protect allotment crops for you in the Farming Guild. It will also let you find Seeds of Growth in seed packs. These will return you to the Farming Guild."
+              },
+              {
+                "player": "Thanks!"
+              },
+              {
+                "type": "jump",
+                "reference": "initial",
+                "id": "I7EwnH"
+              }
+            ]
+          },
+          {
+            "text": "What can you tell me about the Church of Brassica?",
+            "steps": [
+              {
+                "player": "What can you tell me about the Church of Brassica?"
+              },
+              {
+                "npc": "Whilst I would usually love to spend my hours preaching the delicious word of Brassica, I'm afraid I have far too much to attend to right now."
+              },
+              {
+                "npc": "I suggest you read deeply from our collected works of scripture, The Bib. Start with the first volume."
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have the Bib:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "Dishop Dennis thrusts an ornate looking book into your hands.",
+                    "id": "TQhMbM"
+                  }
+                ],
+                "id": "xgHJzd"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has the Bib in their inventory:",
+                "steps": [
+                  {
+                    "npc": "I can see you already have a copy. Go forth and nurture yourself with it's knowledge!"
+                  }
+                ],
+                "id": "ToBNTF"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has a full inventory:",
+                "steps": [
+                  {
+                    "npc": "I'd offer you a copy, but sadly you have no space for it."
+                  }
+                ],
+                "id": "GHEfA1"
+              },
+              {
+                "type": "jump",
+                "reference": "initial",
+                "id": "J_ppq0"
+              }
+            ]
+          },
+          {
+            "text": "Do you have any rewards for me?",
+            "condition": "If the player destroyed their quest reward lamp:",
+            "steps": [
+              {
+                "player": "Do you have any rewards for me?"
+              },
+              {
+                "npc": "Yes, right here."
+              },
+              {
+                "type": "message",
+                "text": "Dennis hands you a lamp.",
+                "id": "29tvWU"
+              }
+            ],
+            "id": "w5UrE0"
+          },
+          {
+            "text": "Didn't someone called Keith used to live here?",
+            "condition": "If the player had talked to Keith in the past:",
+            "steps": [
+              {
+                "player": "Didn't someone called Keith used to live here?"
+              },
+              {
+                "npc": "No."
+              },
+              {
+                "player": "No?"
+              },
+              {
+                "npc": "No."
+              },
+              {
+                "player": "Okay..."
+              },
+              {
+                "type": "jump",
+                "reference": "initial",
+                "id": "o0cd3Y"
+              }
+            ],
+            "id": "X5mEtb"
+          },
+          {
+            "text": "Goodbye.",
+            "steps": [
+              {
+                "player": "Goodbye."
+              },
+              {
+                "npc": "May all you taste be delicious, friend."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

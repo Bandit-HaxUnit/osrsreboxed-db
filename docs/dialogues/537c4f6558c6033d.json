@@ -1,0 +1,335 @@
+{
+  "default": "standard-dialogue-subsequent-dialogue",
+  "variants": {
+    "standard-dialogue-initial-dialogue": [
+      {
+        "player": "Who are you?"
+      },
+      {
+        "npc": "Kayer... Pete Kayer. It is a pleasure to meet your acquaintance. I've settled in the Ferox Enclave to offer my expertise to passersby."
+      },
+      {
+        "player": "What expertise?"
+      },
+      {
+        "npc": "I'm a master of survival and an esteemed hunter. Specifically, I very much know a thing or two about surviving the Wilderness."
+      },
+      {
+        "player": "Why are you offering knowledge? Do you require gold?"
+      },
+      {
+        "npc": "I've seen my fair share of friendly folk perish. It's time to empower those that dare enter the Wilderness to give them a fighting chance."
+      },
+      {
+        "npc": "I need not be paid, for I have made my fortunes from those who hunt the weak."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Can you teach me?",
+            "steps": [
+              {
+                "player": "Can you teach me?"
+              },
+              {
+                "npc": "Of course, but I believe actions speak louder than words, so we will have to go to my private arena."
+              },
+              {
+                "player": "You like to hunt, are familiar with the Wilderness and want me to follow you... This seems rather suspicious Pete."
+              },
+              {
+                "npc": "Don't worry, I'll lend you some gear to use, and if you mess up, nothing bad will happen to you."
+              },
+              {
+                "player": "Well, in that case, what's not to trust. What challenges do you have available for me?"
+              },
+              {
+                "type": "action",
+                "action": "open_interface",
+                "target": "PvP Challenges",
+                "id": "QU1sY0"
+              }
+            ]
+          },
+          {
+            "text": "Can you prove your skills?",
+            "steps": [
+              {
+                "player": "Can you prove your skills?"
+              },
+              {
+                "type": "action",
+                "text": "Pete kills Bowman67, a player spoof, with an Armadyl godsword auto-attack into a double granite maul special attack.",
+                "id": "as_xMg"
+              },
+              {
+                "player": "What did I just witness?"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "PVInlr"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-subsequent-dialogue": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Do you have any more challenges available?",
+            "steps": [
+              {
+                "player": "Do you have any more challenges available?"
+              },
+              {
+                "type": "action",
+                "action": "open_interface",
+                "target": "PvP Challenges",
+                "id": "yHIU_M"
+              }
+            ]
+          },
+          {
+            "text": "Can you prove your skills?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "xXLDcP",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-cb335de79a646c81"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-subsequent-dialogue-unknown-condition": [
+      {
+        "player": "Can I practice fighting please?"
+      },
+      {
+        "type": "action",
+        "action": "open_interface",
+        "target": "PvP Challenges",
+        "id": "_HFiLG"
+      }
+    ],
+    "standard-dialogue-right-click-information-option": [
+      {
+        "player": "What information do you have for me?"
+      },
+      {
+        "npc": "Well, I can tell you about rewards or customisable load-outs. Which would you like to discuss?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Can I customise my load-outs?",
+            "steps": [
+              {
+                "type": "action",
+                "action": "open_interface",
+                "target": "Loadout customisation",
+                "id": "snECWR"
+              }
+            ]
+          },
+          {
+            "text": "How am I doing for rewards?",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If the player is not eligible for rewards:",
+                "steps": [
+                  {
+                    "npc": "You need to go take on more challenges before you think about rewards!"
+                  },
+                  {
+                    "npc": "If you beat me, I'll give you some vouchers you can take to Justine. I'm ready whenever you are."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "oFZcDd"
+              },
+              {
+                "type": "condition",
+                "text": "If the player is eligible for rewards:",
+                "steps": [
+                  {
+                    "type": "message",
+                    "text": "You receive 20x Blighted super restore (4).",
+                    "id": "FWlbQp"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You receive 100x Blighted ancient ice sack.",
+                    "id": "Vt8xb9"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You receive 100x Blighted entangle sack.",
+                    "id": "75bupH"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You receive 100x Blighted manta ray.",
+                    "id": "ZBhvg5"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You receive 50x Blighted karambwan.",
+                    "id": "2jtgM2"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You receive 100x Blighted vengeance sack.",
+                    "id": "Z29iDI"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You receive 2x Pete's vouchers.",
+                    "id": "VDBGEg"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You receive 5x Pete's vouchers.",
+                    "id": "x6mQ4d"
+                  },
+                  {
+                    "type": "message",
+                    "text": "You receive 1x Ancient fabric.",
+                    "id": "nDVJJa"
+                  }
+                ],
+                "id": "byz-cz"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-right-click-reclaim-items-option": [
+      {
+        "type": "condition",
+        "text": "With items held but not an entirely empty inventory:",
+        "steps": [
+          {
+            "npc": "I'm afraid you'll need to empty your inventory and what you are wearing before I can return your items."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "_nEWyn"
+      },
+      {
+        "type": "condition",
+        "text": "With items held and an empty inventory:",
+        "steps": [
+          {
+            "npc": "Here are all the items that I was holding for you."
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "nqWxAw"
+      },
+      {
+        "type": "condition",
+        "text": "Without items held:",
+        "steps": [
+          {
+            "npc": "I'm not holding any of your items."
+          }
+        ],
+        "id": "-BLv1M"
+      }
+    ],
+    "interacting-with-pete-kayer-in-deadman-mode": [
+      {
+        "npc": "It's a little too dangerous for us to have a chat right now. Come find me another time."
+      },
+      {
+        "type": "message",
+        "text": "You can only talk to Pete Kayer on a non-Deadman world.",
+        "id": "quOvd8"
+      }
+    ],
+    "overhead-dialogue": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "npc": "I bet you can't beat this!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "npc": "Do you have what it takes?",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "npc": "Who can take on my challenges?",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "npc": "I could teach you a thing or two...",
+                "presentation": "overhead"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "jump-cb335de79a646c81": [
+      {
+        "player": "Can you prove your skills?"
+      },
+      {
+        "type": "action",
+        "text": "Pete kills Bowman67, a player spoof, with an Armadyl godsword auto-attack into a double granite maul special attack.",
+        "id": "as_xMg"
+      },
+      {
+        "player": "What did I just witness?"
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "PVInlr"
+      }
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "steps": [
+    {
+      "npc": "Adventurer."
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "How are things going?",
+          "steps": [
+            {
+              "player": "How are things going?"
+            },
+            {
+              "npc": "Well, this is Kourend, so there's never any shortage of work to be doing. We've had three murders in the past couple of days alone."
+            },
+            {
+              "player": "Any interesting ones?"
+            },
+            {
+              "npc": "Like the Betty case? No, just a few robberies gone wrong in Piscarilius."
+            },
+            {
+              "player": "Maybe I could help you out with one of them?"
+            },
+            {
+              "npc": "Thank you for the offer, but I think it would be best if you left the investigating to us this time."
+            },
+            {
+              "player": "Fair enough."
+            },
+            {
+              "type": "jump",
+              "reference": "previous",
+              "id": "6NYAZr"
+            }
+          ]
+        },
+        {
+          "text": "Could I have another amulet?",
+          "steps": [
+            {
+              "player": "Could I have another amulet?"
+            },
+            {
+              "npc": "You can, but it will cost you 1,500 coins."
+            },
+            {
+              "type": "condition",
+              "text": "If the player does not have at least 1,500 coins:",
+              "steps": [
+                {
+                  "player": "Ah, I don't have enough on me. Never mind."
+                },
+                {
+                  "type": "jump",
+                  "reference": "previous",
+                  "id": "GZWFCV"
+                }
+              ],
+              "id": "qfOYA_"
+            },
+            {
+              "type": "condition",
+              "text": "If the player has at least 1,500 coins but not enough inventory space:",
+              "steps": [
+                {
+                  "player": "Ah, I don't have enough space to carry it. Never mind."
+                },
+                {
+                  "type": "jump",
+                  "reference": "previous",
+                  "id": "jpeBev"
+                }
+              ],
+              "id": "JxG-oo"
+            },
+            {
+              "type": "condition",
+              "text": "If the player has at least 1,500 coins and enough inventory space:",
+              "steps": [
+                {
+                  "type": "choice",
+                  "prompt": "Pay 1,500 coins for an amulet of sight?",
+                  "options": [
+                    {
+                      "text": "Yes.",
+                      "steps": [
+                        {
+                          "player": "Sounds good to me."
+                        },
+                        {
+                          "type": "message",
+                          "text": "You give Sergeant Hudson 1,500 coins and he gives you an amulet of sight in return.",
+                          "id": "4LVjGi"
+                        },
+                        {
+                          "player": "Thanks!"
+                        },
+                        {
+                          "type": "jump",
+                          "reference": "initial",
+                          "id": "RCIGLR"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "No.",
+                      "steps": [
+                        {
+                          "player": "I think I'll pass."
+                        },
+                        {
+                          "npc": "Very well."
+                        },
+                        {
+                          "type": "jump",
+                          "reference": "initial",
+                          "id": "ClBnGO"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "id": "d4xdYS"
+            }
+          ]
+        },
+        {
+          "text": "I'd best get going.",
+          "steps": [
+            {
+              "player": "I'd best get going."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

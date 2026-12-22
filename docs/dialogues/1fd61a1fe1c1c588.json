@@ -1,0 +1,680 @@
+{
+  "default": "starting-out",
+  "variants": {
+    "starting-out": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Oh thank goodness you've come, [player name]. I've really made a mess of it this year."
+      },
+      {
+        "player": "What's happened?"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Last year I tried to hypnotise the bunnies to deliver the eggs to the children."
+      },
+      {
+        "player": "Right, right."
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Well, that went horribly wrong. So this year, I thought to myself, Harvey, how are you going to deliver goodies to all the kids?"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "And then I hit on it. I ordered a batch of chocolate rabbits from Diango. But these weren't ordinary chocolate rabbits, these were enchanted so they would deliver themselves."
+      },
+      {
+        "player": "It sounds like a good idea."
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "It was! But Diango got befuddled and sent me a crate of enchanted chocolate KEBBITS. I was so shocked when I opened the crate - they all hopped out and got loose in the warren."
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Oh, [player name], won't you help me? I need someone to gather all the chocolate kebbits up and grind them into chunks. Everything is set up to do it, I just need a kind, helpful person to do the job."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Sure, I'll help!",
+            "steps": [
+              {
+                "player": "Sure, I'll help!"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Oh, thank goodness!"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "I need you to go into the warren and catch ten chocolate kebbits. As you catch them, put them into the chute north of where you came into the warren. The chute leads to a pen, which I'll explain in a bit."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Once you've caught all ten, the door next to the chute will unlock and you can go in. Pick up an egg from the pile and roll it into the pen. As the egg rolls, any kebbits it hits will be broken into chunks. Gather the"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "chunks and bring them back to me."
+              },
+              {
+                "player": "Wait. If you have the eggs already, why not deliver them?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Those are eggs left over from last year - I can't give them out!"
+              },
+              {
+                "player": "How do I get in the warren? I can't turn into a rabbit on my own."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Just use the hole I made to get to the surface - you can fit through that."
+              },
+              {
+                "player": "Okay, I'll get started."
+              }
+            ]
+          },
+          {
+            "text": "Hmm, I think I'll pass.",
+            "steps": [
+              {
+                "player": "Hmm, I think I'll pass."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-trying-to-enter-the-burrow-before-talking-to-the-easter-bunny": [
+      {
+        "type": "message",
+        "text": "You should speak to the Easter Bunny before entering.",
+        "id": "3cfOjw"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-again": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What do I need to do with the chocolate kebbits?",
+            "steps": [
+              {
+                "player": "What do I need to do with the chocolate kebbits?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Go into the warren and catch ten chocolate kebbits. As you catch them, put them into the chute north of where you came into the warren. The chute leads to a pen, which I'll explain in a bit."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Once you've caught all ten, the door next to the chute will unlock and you can go in. Pick up an egg from the pile and roll it into the pen. As the egg rolls, any kebbits it hits will be broken into chunks. Gather the"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "chunks and bring them back to me."
+              },
+              {
+                "player": "Gather ten kebbits. Dump them in chute. Go through the door. Bowl eggs. Right, I'll hop to it then, shall I?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Very funny. Har, har."
+              }
+            ]
+          },
+          {
+            "text": "How many more chocolate kebbits do I need to get?",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "If no kebbits have been put in the chute:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "You haven't put any chocolate kebbits in the chute! Hurry up and get on with it, we've got a holiday to save here!"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "hgm7gg"
+              },
+              {
+                "type": "condition",
+                "text": "If only 1 kebbit has been put in the chute:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "You've only put 1 chocolate kebbit into the chute. Time is of the essence!"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "SCGN9z"
+              },
+              {
+                "type": "condition",
+                "text": "If 2-8 kebbits have been put in the chute:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "You have put [X] chocolate kebbits in the chute; you need to get [X] more."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "vwqK4u"
+              },
+              {
+                "type": "condition",
+                "text": "If 9 kebbits have been put in the chute:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "You only need to put 1 more kebbit into the chute!"
+                  }
+                ],
+                "id": "8hnMnE"
+              }
+            ]
+          },
+          {
+            "text": "Never mind.",
+            "steps": [
+              {
+                "player": "Never mind."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-again-failing-to-catch-a-chocolate-kebbit": [
+      {
+        "type": "message",
+        "text": "The chocolate kebbit slips from your grasp.",
+        "id": "P2t4cE"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-again-trying-to-catch-chocolate-kebbits-while-already-having-10": [
+      {
+        "type": "message",
+        "text": "You have enough chocolate kebbits - you just need to put them in the chute.",
+        "id": "kDPz9Q"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-again-trying-to-enter-the-bowling-room-before-depositing-10-chunks": [
+      {
+        "type": "message",
+        "text": "You have not collected enough enchanted chocolate kebbits yet.",
+        "id": "vPp_Lt"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-again-after-depositing-10-chocolate-kebbits-into-the-chute": [
+      {
+        "type": "message",
+        "text": "You have collected all the chocolate kebbits you need. You can now enter the bowling room.",
+        "id": "EM1XAl"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-depositing-10-kebbits": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "How do I get the chocolate kebbit chunks?",
+            "steps": [
+              {
+                "player": "How do I get the chocolate kebbit chunks?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Go through the door next to the kebbit chute and use the eggs to go bowling for kebbits!"
+              },
+              {
+                "player": "Why can't you just use regular chocolate dust instead of making me do all the work?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "These are enchanted chocolate chunks. If I use it to make chocolate rabbits, then my plan to have them deliver themselves will still work!"
+              },
+              {
+                "player": "You are one lazy bunny."
+              }
+            ]
+          },
+          {
+            "text": "Never mind.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "i8yF2G"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-depositing-10-kebbits-trying-to-throw-an-egg-while-one-is-still-rolling": [
+      {
+        "type": "message",
+        "text": "You already have an egg rolling; you can only bowl one egg at a time.",
+        "id": "cNYLXo"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-depositing-10-kebbits-leaving-the-bowling-room-with-eggs": [
+      {
+        "type": "message",
+        "text": "The eggs roll out of your pack as you leave the room.",
+        "id": "mHi1Cu"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-with-chocolate-kebbit-chunks": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I have some chocolate kebbit chunks to give you.",
+            "steps": [
+              {
+                "player": "I have some enchanted chocolate kebbit chunks to give you."
+              },
+              {
+                "type": "condition",
+                "text": "If the Easter Bunny still needs more chunks:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "You have collected [X] chocolate kebbit chunks, you need [X] more."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "XR8k6r"
+              },
+              {
+                "type": "condition",
+                "text": "If the Easter Bunny only needs one more chunk:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "You only need to bring me 1 more pile of chocolate kebbit chunks! Hop to it!"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "RinugM"
+              },
+              {
+                "type": "condition",
+                "text": "Once the player has delivered all 10 chunks:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "Great, you've collected all the chocolate kebbit chunks I'll need."
+                  },
+                  {
+                    "type": "message",
+                    "text": "The Easter Bunny gives you some chicken legs.",
+                    "id": "o45oGu"
+                  },
+                  {
+                    "type": "message",
+                    "text": "The Easter Bunny gives you some chicken feet.",
+                    "id": "5Ubs1i"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "Here's a reward for all the help you've given me."
+                  },
+                  {
+                    "player": "Chicken feet and legs? That's an...unusual reward."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "Yes, well...it's a long story. I'll tell you if you do me another favour."
+                  },
+                  {
+                    "player": "What it is now?"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "One of those blasted enchanted chocolate kebbits made off with the chocolate bunny mould. He took it down the small tunnel near where you entered the warren."
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Easter Bunny",
+                    "text": "If you could fetch it for me, I would be very grateful."
+                  },
+                  {
+                    "type": "choice",
+                    "options": [
+                      {
+                        "text": "Sure, that doesn't sound too hard.",
+                        "steps": [
+                          {
+                            "player": "Sure, that doesn't sound too hard."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Easter Bunny",
+                            "text": "Here is a magic egg. Take it into the rabbit warren. Near the light shining down from the surface is a small hole in the wall. Eat the egg in front of that and you'll be able to crawl through."
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Easter Bunny",
+                            "text": "Don't eat it until you're in front of the tunnel entrance, or the magic will wear off too quickly."
+                          },
+                          {
+                            "player": "Why do I need to turn into a rabbit?"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Easter Bunny",
+                            "text": "The tunnel is too small for humans, and it will be quicker this way. Besides, it's not every day you get to be a rabbit!"
+                          },
+                          {
+                            "player": "Okay, after that?"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Easter Bunny",
+                            "text": "That warren is certainly a labyrinth, but you can find the mould by using some lateral thinking when moving through the landscape. The kebbit who stole it moved ludicrously."
+                          }
+                        ]
+                      },
+                      {
+                        "text": "I think I've helped you enough, already.",
+                        "steps": [
+                          {
+                            "player": "I think I've helped you enough, already."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "9VDOIz"
+              }
+            ]
+          },
+          {
+            "text": "How do I get the chocolate kebbit chunks?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "ZQSJJI",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-4810f665cf93fa6b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Never mind.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "t3jWns"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-getting-the-magic-egg": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I need another magic egg.",
+            "condition": "If the player doesn't have a magic egg:",
+            "steps": [
+              {
+                "player": "I need another magic egg."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Here you go. Eat it in front of the tunnel near where you enter the warren."
+              }
+            ],
+            "id": "LL_hdL"
+          },
+          {
+            "text": "What do I need to do?",
+            "steps": [
+              {
+                "player": "What do I need to do?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Take the magic egg into the rabbit warren. Near the light shining down from the surface is a small hole in the wall. Eat the egg in front of that and you'll be able to crawl through."
+              },
+              {
+                "player": "Okay, after that?"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "That warren is certainly a labyrinth, but you can find the mould by using some lateral thinking when moving through the landscape. The kebbit who stole it moved ludicrously."
+              }
+            ]
+          },
+          {
+            "text": "Never mind.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "bEu0n-"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-getting-the-magic-egg-eating-the-magic-egg": [
+      {
+        "type": "message",
+        "text": "You can now use the Bunny Hop emote.",
+        "id": "xCIAfa"
+      },
+      {
+        "type": "message",
+        "text": "Mmm...yummy.",
+        "id": "S9M32D"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-getting-the-magic-egg-getting-stunned-by-the-farmer": [
+      {
+        "type": "message",
+        "text": "You've been stunned!",
+        "id": "8ERkL8"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-getting-the-magic-egg-finding-the-rabbit-mould": [
+      {
+        "type": "message",
+        "text": "You pick up the chocolate rabbit mould.",
+        "id": "Br4QqX"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-getting-the-magic-egg-leaving-the-hole-in-the-wall": [
+      {
+        "type": "message",
+        "text": "The magic wears off as you climb out of the tunnel and you return to human form.",
+        "id": "Lla-wH"
+      }
+    ],
+    "starting-out-talking-to-the-easter-bunny-after-getting-the-rabbit-mould": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I have the rabbit mould.",
+            "steps": [
+              {
+                "player": "I have the rabbit mould!"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Wonderful! I'll just take that and set this holiday right!"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "I can't thank you enough for all of your help. I really will get my act together next year, I promise."
+              },
+              {
+                "player": "Right, right."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "No, I really will. I have some great ideas about optimising the whole process."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Here's your reward. I have the usual deal with Diango, so if you lose it, he'll give you another."
+              },
+              {
+                "type": "message",
+                "text": "The Easter Bunny gives you a chicken head.",
+                "id": "r8JtQi"
+              },
+              {
+                "type": "message",
+                "text": "The Easter Bunny gives you some chicken wings. You can now do the improved Flap Emote, if you have unlocked it from the Stronghold of Security.",
+                "id": "nJ4g8z"
+              },
+              {
+                "player": "So, why have you got a chicken suit lying around? Doesn't seem like a very bunny thing to have."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Well, for Halloween last year, I was invited to a costume party."
+              },
+              {
+                "player": "Sounds like fun."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "Not when you're a BUNNY! They didn't have any costumes that would fit my feet and ears in...except the chicken one."
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "It was humiliating. I'll never hear the end of it. They kept asking me to cross the road, it was awful!"
+              },
+              {
+                "type": "line",
+                "speaker": "Easter Bunny",
+                "text": "I never want to see that suit again! So, that's why I'm giving it to you."
+              }
+            ]
+          },
+          {
+            "text": "Never mind.",
+            "steps": [
+              {
+                "type": "jump",
+                "reference": "above",
+                "id": "PSJcEv"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-quest-dialogue": [
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Thanks for all your help. I think I'll stop outsourcing my work and, next year, just deliver everything myself...unless I get a better idea!"
+      }
+    ],
+    "post-quest-dialogue-trying-to-enter-the-rabbit-hole-after-the-event": [
+      {
+        "type": "message",
+        "text": "You can't seem to squeeze through.",
+        "id": "T9xsjf"
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-4810f665cf93fa6b": [
+      {
+        "player": "How do I get the chocolate kebbit chunks?"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "Go through the door next to the kebbit chute and use the eggs to go bowling for kebbits!"
+      },
+      {
+        "player": "Why can't you just use regular chocolate dust instead of making me do all the work?"
+      },
+      {
+        "type": "line",
+        "speaker": "Easter Bunny",
+        "text": "These are enchanted chocolate chunks. If I use it to make chocolate rabbits, then my plan to have them deliver themselves will still work!"
+      },
+      {
+        "player": "You are one lazy bunny."
+      },
+      {
+        "type": "end"
+      }
+    ]
+  }
+}

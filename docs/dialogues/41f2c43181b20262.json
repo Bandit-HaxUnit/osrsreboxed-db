@@ -1,0 +1,2079 @@
+{
+  "default": "starting-off",
+  "variants": {
+    "starting-off": [
+      {
+        "type": "condition",
+        "text": "Interacting with death's portal:",
+        "id": "6DLKHz"
+      },
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "[player name], I require your presence. Step into the darkness, and come to me.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The player is teleported into Death's mansion.",
+        "action": "teleport",
+        "action_source": "text",
+        "id": "BSPjK8"
+      },
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Welcome to my domain.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      }
+    ],
+    "starting-off-leaving-and-re-entering-death-s-mansion": [
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Welcome back to my domain.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      }
+    ],
+    "starting-off-attempting-to-enter-the-doorway-before-talking-to-death": [
+      {
+        "type": "line",
+        "speaker": "Gargoyle",
+        "text": "Master wants to talk to you."
+      }
+    ],
+    "starting-off-don-t-fear-the-reaper": [
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Ah, [player name]. Thank you for coming. I require your assistance.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What can I do for you?",
+            "steps": [
+              {
+                "player": "What can I do for you?"
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "There is a malignant presence in my house.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "What do you mean by a 'malignant presence'?",
+                    "steps": [
+                      {
+                        "player": "What do you mean by a 'malignant presence'?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Grim Reaper",
+                        "text": "I speak of Anti-Santa. I let him come in for a chat, but that was months ago, and he's still here.",
+                        "speaker_ids": [
+                          9855,
+                          16897
+                        ]
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player completed the 2014 Christmas event but not the 2015 Easter event:",
+                        "steps": [
+                          {
+                            "player": "Anti-Santa? I met him last Christmas. He hired me to collect useless coal dust from him to distribute as junk gifts. He really hates the holidays."
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "continues",
+                            "id": "qDp7rr"
+                          }
+                        ],
+                        "id": "2FClYC"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player completed the 2015 Easter event:",
+                        "steps": [
+                          {
+                            "player": "Anti-Santa? A few months ago, I helped the Easter Bunny defeat a chocolate demon that claimed it had been summoned by Anti-Santa to ruin Easter. He really hates the holidays."
+                          },
+                          {
+                            "type": "condition",
+                            "text": "If the player also completed the 2014 Christmas event:",
+                            "steps": [
+                              {
+                                "player": "I met him last Christmas, too. He hired me to collect useless coal dust from him to distribute as junk gifts."
+                              }
+                            ],
+                            "id": "EvuGrq"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Grim Reaper",
+                            "text": "We go back a few centuries, so I was tolerant, but the situation is now unacceptable. He smells like a corpse, forever rambles on about his conspiracy theories, and now he's eaten all the trapped souls in my refrigerator.",
+                            "speaker_ids": [
+                              9855,
+                              16897
+                            ]
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "continues",
+                            "id": "oOqCYA"
+                          }
+                        ],
+                        "id": "CbAK4y"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player didnt complete the 2015 Easter or 2014 Christmas events:",
+                        "steps": [
+                          {
+                            "player": "Anti-Santa?"
+                          },
+                          {
+                            "type": "line",
+                            "speaker": "Grim Reaper",
+                            "text": "An undead lord of the Claws clan, who seeks to undermine the Christmas season. He has little to do in the rest of the year, so he tries to ruin other holidays too.",
+                            "speaker_ids": [
+                              9855,
+                              16897
+                            ]
+                          },
+                          {
+                            "type": "jump",
+                            "reference": "continues",
+                            "id": "PelJdq"
+                          }
+                        ],
+                        "id": "Kz4DJt"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Grim Reaper",
+                        "text": "If that weren't enough, he is sitting on my sofa in his underpants, with his dirty laundry on the floor. He must be stopped!",
+                        "speaker_ids": [
+                          9855,
+                          16897
+                        ]
+                      },
+                      {
+                        "player": "So you want Anti-Santa to go?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Grim Reaper",
+                        "text": "I have guests coming for my Halloween party, and I will be humiliated if they see the house in this state. I cannot evict him alone; there are influential figures who might see it as... obstreperous.",
+                        "speaker_ids": [
+                          9855,
+                          16897
+                        ]
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Grim Reaper",
+                        "text": "Specifically, I need you to lure Anti-Santa out to the garden, board up the windows to keep him out, re-light the boiler to warm up the house, and tidy the mess he's made. Will you help me?",
+                        "speaker_ids": [
+                          9855,
+                          16897
+                        ]
+                      },
+                      {
+                        "type": "choice",
+                        "options": [
+                          {
+                            "text": "Okay, I'll help you.",
+                            "steps": [
+                              {
+                                "player": "Okay, I'll help you."
+                              },
+                              {
+                                "type": "line",
+                                "speaker": "Grim Reaper",
+                                "text": "Your kindness will be rewarded.",
+                                "speaker_ids": [
+                                  9855,
+                                  16897
+                                ]
+                              },
+                              {
+                                "type": "choice",
+                                "options": [
+                                  {
+                                    "text": "What do I need to do now?",
+                                    "steps": [
+                                      {
+                                        "player": "What do I need to do now?"
+                                      },
+                                      {
+                                        "type": "line",
+                                        "speaker": "Grim Reaper",
+                                        "text": "Anti-Santa is very perceptive. If he becomes suspicious about your presence, he may realize I am trying to evict him and take offence, then there's no getting rid of him.",
+                                        "speaker_ids": [
+                                          9855,
+                                          16897
+                                        ]
+                                      },
+                                      {
+                                        "type": "line",
+                                        "speaker": "Grim Reaper",
+                                        "text": "Take this sophisticated disguise. It will conceal your mortal body and make you appear as an undead gravedigger.",
+                                        "speaker_ids": [
+                                          9855,
+                                          16897
+                                        ]
+                                      },
+                                      {
+                                        "type": "line",
+                                        "speaker": "Grim Reaper",
+                                        "text": "Anti-Santa wanted my house to be colder, so he extinguished the boiler. Now there are icicles on the ceiling! Go to the basement and re-light the boiler, so that my guests will be comfortable.",
+                                        "speaker_ids": [
+                                          9855,
+                                          16897
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Why did you let Anti-Santa in?",
+                                    "steps": [
+                                      {
+                                        "player": "Why did you let Anti-Santa in?"
+                                      },
+                                      {
+                                        "type": "line",
+                                        "speaker": "Grim Reaper",
+                                        "text": "We go back a few centuries, after all, he and I are both skeletal figures in black, and our work leaves us with relatively small social circles.",
+                                        "speaker_ids": [
+                                          9855,
+                                          16897
+                                        ]
+                                      },
+                                      {
+                                        "type": "line",
+                                        "speaker": "Grim Reaper",
+                                        "text": "He turned up in the summer, raving about chocolate demons and interfering adventurers, and in a moment of pity I let him into my house.",
+                                        "speaker_ids": [
+                                          9855,
+                                          16897
+                                        ]
+                                      },
+                                      {
+                                        "type": "jump",
+                                        "reference": "other",
+                                        "id": "u5Vjx1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "I'll get back to you.",
+                                    "steps": [
+                                      {
+                                        "type": "missing",
+                                        "id": "25XqTd"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "text": "Nope, you let him in, so he's your problem.",
+                            "steps": [
+                              {
+                                "type": "missing",
+                                "id": "SJlb8J"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "It's you, isn't it?",
+                    "steps": [
+                      {
+                        "player": "It's you, isn't it?"
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Grim Reaper",
+                        "text": "I mean there is ANOTHER malignant presence in my house.",
+                        "speaker_ids": [
+                          9855,
+                          16897
+                        ]
+                      },
+                      {
+                        "player": "Oh, okay, please carry on."
+                      },
+                      {
+                        "type": "action",
+                        "text": "Continues above at \"I speak of Anti-Santa.\"",
+                        "id": "QWNYJt"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Yo, Grimmy, what's up?",
+            "steps": [
+              {
+                "player": "Yo, Grimmy, what's up?"
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "Please do not speak to me like that.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "player": "Alright. So what can I do for you?"
+              },
+              {
+                "type": "action",
+                "text": "Continues above at \"There is a malignant presence in my house.\"",
+                "id": "qdGH_1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-talking-to-the-grim-reaper-again": [
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Thank you for offering to evict Anti-Santa from my house.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What do I need to do now?",
+            "steps": [
+              {
+                "type": "condition",
+                "text": "Before relighting the boiler:",
+                "steps": [
+                  {
+                    "type": "jump",
+                    "id": "zFImv6",
+                    "steps": [
+                      {
+                        "type": "call",
+                        "branch": "jump-56da2132148fea9c"
+                      }
+                    ]
+                  }
+                ],
+                "id": "Jagkoj"
+              },
+              {
+                "type": "condition",
+                "text": "After relighting the boiler:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "Now that the boiler is alive, the fire in the main room has automatically started burning. Anti-Santa will not like the heat, but it is insufficient to drive him out.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "When he arrived, he brought a lot of damp coal dust. He intends to give the dust as spiteful Christmas presents, since it burns very badly, and it would cause much disappointment to the recipients.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "condition",
+                    "text": "If the player also completed the 2014 Christmas event:",
+                    "steps": [
+                      {
+                        "player": "I remember agreeing to help him mine some coal last Christmas."
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "continues",
+                        "id": "CBNs_-"
+                      }
+                    ],
+                    "id": "IpXw0S"
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "The damp coal dust is stored in my shed. If you pour some onto the fire in the main room, it will make the area smokey and humid. Anti-Santa will not like that.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "EgKB6L"
+              },
+              {
+                "type": "condition",
+                "text": "After relighting the boiler and putting coal dust in the fire:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "Anti-Santa will be keen to escape the humid atmosphere you have created, but the lazy slob needs an incentive to go outside.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "He ate all the trapped souls from my refrigerator. If you collect the empty jars from the refrigerator, and go outside to the graveyard...",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "... you can collect some more souls there. Five should suffice. Pour them into the cauldron to stew. The delicious fragrance should be enough to tempt Anti-Santa out to the garden.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "xqhrq7"
+              },
+              {
+                "type": "condition",
+                "text": "After relighting the boiler, putting coal dust in the fire, and souls in the cauldron:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "The delicious fragrance of those trapped souls stewing in the cauldron should tempt Anti-Santa to go outside. Go and invite him to take a walk in the garden.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "Fddyi5"
+              },
+              {
+                "type": "condition",
+                "text": "After Anti-Santa is in the garden:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "Now Anti-Santa is out of the house, you must board up the windows to keep him out. My gargoyles can stop him re-entering through the door.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "The best material for boarding up the windows is deadwood - the sinister glow should discourage him fro interfering with it.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "You can use my coffin-making workshop to make planks from the deadwood trees, and I have some coffin nails somewhere.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "UA6OFE"
+              },
+              {
+                "type": "condition",
+                "text": "After boarding up the windows:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Grim Reaper",
+                    "text": "When Anti-Santa extinguished my boiler earlier, some icicles formed on the ceiling, and they have now melted. Use the mop from my shed to clean the floor.",
+                    "speaker_ids": [
+                      9855,
+                      16897
+                    ]
+                  }
+                ],
+                "id": "zAJ0--"
+              }
+            ]
+          },
+          {
+            "text": "Why did you let Anti-Santa in?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "Fec5bC",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-ceb6bb3c69640f1d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'll get back to you.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "zY82PO",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-b6f15059955f22e8"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "starting-off-attempting-to-enter-the-doorway-while-not-wearing-the-disguise": [
+      {
+        "type": "line",
+        "speaker": "Gargoyle",
+        "text": "Master doesn't want you going in there without his disguise. You've got the kit, so put it all on."
+      }
+    ],
+    "starting-off-trying-to-go-upstairs": [
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "Grim's party hasn't started yet. Besides, he's hardly going to invite a serf like you. He picks his friends carefully.",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      },
+      {
+        "player": "Sure he does."
+      }
+    ],
+    "evicting-anti-santa-talking-to-anti-santa": [
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "What do you want, serf?",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "player": "Who are you?"
+              },
+              {
+                "type": "line",
+                "speaker": "Anti Santa",
+                "text": "Ha ha ha! I am the despair at year's end. I am the voice of reason that dispels false hope.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Anti Santa",
+                "text": "Each year, I see fools gorging themselves with food, wasting money on frivolous gifts, all to seek a brief respite from the reality of their daily condition.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Anti Santa",
+                "text": "They conceal their emotions behind a cheerful facade, eating and drinking to block out the fear and pain of everyday life.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Anti Santa",
+                "text": "They spend a few coins on trinkets for each other, pretending that their money can buy forgiveness for a year of uncaring selfishness or spite.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Anti Santa",
+                "text": "They speak of a Happy New Year, yet the world spins on and on through the void, unchanged and unchanging, with nothing Happy or New to show for another year's striving.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Anti Santa",
+                "text": "I am Anti-Santa. I seek to eradicate the spirit of self-deception that is embodied by that buffoon in the red suit.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Anti Santa",
+                "text": "Let mortals perceive life as it is, not as they dream it to be. Only when their complacency has evaporated can they find the willpower to change the world.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "choice",
+                "options": [
+                  {
+                    "text": "You're seriously deranged.",
+                    "steps": [
+                      {
+                        "type": "line",
+                        "speaker": "Anti Santa",
+                        "text": "It is you that is deluded, serf.",
+                        "speaker_ids": [
+                          17006,
+                          17007
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "qRkJsL"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "I agree.",
+                    "steps": [
+                      {
+                        "player": "I agree."
+                      },
+                      {
+                        "type": "line",
+                        "speaker": "Anti Santa",
+                        "text": "Thank you, serf. For some reason I normally get very little affirmation in my work.",
+                        "speaker_ids": [
+                          17006,
+                          17007
+                        ]
+                      },
+                      {
+                        "type": "jump",
+                        "reference": "other",
+                        "id": "luD51i"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Get out of the Grim Reaper's house and go away!",
+            "steps": [
+              {
+                "player": "Get out of the Grim Reaper's house and go away!"
+              },
+              {
+                "type": "line",
+                "speaker": "Anti Santa",
+                "text": "How dare you? Grim invited me here; he is my friend, and I shall tell him to teach you a lesson...",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "action",
+                "text": "Anti-Santa's suspicion is maxed out and the player is kicked out.",
+                "id": "7FlpD8"
+              }
+            ]
+          },
+          {
+            "text": "Would you like to take a walk in the garden?",
+            "steps": [
+              {
+                "player": "Would you like to take a walk in the garden?"
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "Hmmm...",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "condition",
+                "text": "If the player hasn't done anything:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Anti-Santa",
+                    "text": "No, it is pleasantly cool in here.",
+                    "speaker_ids": [
+                      17006,
+                      17007
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "pWIRX2"
+              },
+              {
+                "type": "condition",
+                "text": "If the boiler has been lit:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Anti-Santa",
+                    "text": "No. It is a trifle warm in here since some fool lit the boiler again, but the air is dry. I shall remain here.",
+                    "speaker_ids": [
+                      17006,
+                      17007
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "3nyVIc"
+              },
+              {
+                "type": "condition",
+                "text": "If player has put coal dust in the fireplace but no souls in the cauldron:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Anti-Santa",
+                    "text": "No. The air here is horrible, but there is nothing in the garden to interest me.",
+                    "speaker_ids": [
+                      17006,
+                      17007
+                    ]
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "y3fgqn"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has put souls in the cauldron and coal dust in the fireplace:",
+                "steps": [
+                  {
+                    "type": "line",
+                    "speaker": "Anti-Santa",
+                    "text": "Perhaps I will. It smells like there are some tasty souls cooking in the garden, and the air in here is horribly humid.",
+                    "speaker_ids": [
+                      17006,
+                      17007
+                    ]
+                  },
+                  {
+                    "type": "action",
+                    "text": "Anti-Santa gets up and leaves the house, walking towards the cauldron.",
+                    "id": "69pQyP"
+                  },
+                  {
+                    "type": "message",
+                    "text": "The gargoyles at the exit will now prevent Anti-Santa from returning through that doorway.",
+                    "id": "yktBFg"
+                  }
+                ],
+                "id": "suPWEA"
+              }
+            ]
+          },
+          {
+            "text": "I'm sorry for bothering you.",
+            "steps": [
+              {
+                "player": "I'm sorry for bothering you."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "evicting-anti-santa-maxing-out-anti-santa-s-suspicious": [
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "Hey, Grim, this serf of yours is behaving awfully strangely! Teach [him/her] a lesson, will you?",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      },
+      {
+        "type": "action",
+        "text": "The player is teleported to the exit portal of the mansion",
+        "action": "teleport",
+        "action_source": "text",
+        "id": "47-4y5"
+      },
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "If Anti-Santa realises that you are helping me evict him, he will think I am rude. Try to be more subtle next time!",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      }
+    ],
+    "evicting-anti-santa-trying-to-take-his-underpants": [
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "What business do you have, serf, touching my unmentionables?",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I was going to scrub them clean.",
+            "steps": [
+              {
+                "player": "I was going to scrub them clean."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "Clean? Cleanliness is next to godliness! Do you imply that I am anything less? Unhand them and get back to work!",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I intend to burn them to heat the house.",
+            "steps": [
+              {
+                "player": "I intend to burn them to heat the house."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "Hahaha - the serf thinks [he/she] is witty!",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "message",
+                "text": "You steel your nerves and pick up Anti-Santa's underwear.",
+                "id": "kXkU3D"
+              }
+            ]
+          },
+          {
+            "text": "I was afraid I'd trample mud on them from outside.",
+            "steps": [
+              {
+                "player": "I was afraid I'd trample mud on them from outside."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "Or you could pay attention to where you're walking! Unhand them and get back to work!",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "evicting-anti-santa-trying-to-wear-his-underpants": [
+      {
+        "type": "message",
+        "text": "No, that'd be disgusting. Why would you want to do that?",
+        "id": "yx7qS1"
+      }
+    ],
+    "evicting-anti-santa-opening-the-fridge": [
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "Hey, serf, what are you doing with the refrigerator?",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'm going to look inside it.",
+            "steps": [
+              {
+                "player": "I'm going to look inside it."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "Oh, if you're restocking it, we've run out of trapped souls - all the jars are empty. Be a good serf and fill 'em up.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              }
+            ]
+          },
+          {
+            "text": "The fridge will cool the room if the door's open.",
+            "steps": [
+              {
+                "player": "The fridge will cool the room if the door's open."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "No, the heat sink on the back will just release the heat straight into the room again. Don't they teach science at Undead Gravedigger School?",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Isn't this a vertical coffin with air conditioning?",
+            "steps": [
+              {
+                "player": "Isn't this a vertical coffin with air conditioning?"
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "No, it's not. What kind of gravedigger are you if you don't know what a coffin looks like?",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "evicting-anti-santa-searching-the-fridge": [
+      {
+        "type": "condition",
+        "text": "If the player doesn't have 5 jars:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "It's full of jars for storing trapped souls, but all the souls have been eaten. You take some jars.",
+            "id": "OD0Mn6"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "mb27Cl"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has 5 jars:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "It's full of jars for storing trapped souls, but all the souls have been eaten. You don't need any more jars.",
+            "id": "BncBqb"
+          }
+        ],
+        "id": "iCH1Aa"
+      }
+    ],
+    "evicting-anti-santa-leaving-the-fridge-open-too-long": [
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "A good serf should know better than to leave the refrigerator open for so long.",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      }
+    ],
+    "evicting-anti-santa-searching-the-garden-shed": [
+      {
+        "type": "message",
+        "text": "You take the mop.",
+        "id": "nAGHpO"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "message",
+        "text": "You take an axe.",
+        "id": "eWu3J9"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "message",
+        "text": "You take a hammer.",
+        "id": "Whntcn"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "message",
+        "text": "You take a tinderbox.",
+        "id": "1SDDhT"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "message",
+        "text": "You take a handful of the coal dust. It feels damp to the touch.",
+        "id": "yIZZsy"
+      }
+    ],
+    "evicting-anti-santa-searching-the-deadwood-coffin": [
+      {
+        "type": "message",
+        "text": "You take a handful of coffin nails.",
+        "id": "8vuIKf"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has coffin nails:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You take a handful of coffin nails.",
+            "id": "L9GhVm"
+          }
+        ],
+        "id": "WUOJJp"
+      }
+    ],
+    "evicting-anti-santa-using-damp-coal-dust-on-the-fireplace": [
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "Hey, serf, what are you doing to the fire?",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'm burning damp coal dust to make a horrible smoke.",
+            "steps": [
+              {
+                "player": "I'm burning damp coal dust to make a horrible smoke."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "Coal dust? That's mine! Grim kindly let me store it in his shed. I'll take that off you!",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "action",
+                "text": "Anti-Santa takes the coal dust from your inventory",
+                "id": "rqpMc1"
+              }
+            ]
+          },
+          {
+            "text": "I'm trying to fix the temperature in here.",
+            "steps": [
+              {
+                "player": "I'm trying to fix the temperature in here."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "About time too. It's been far too hot since some idiot lit the boiler. Grim knows I'm more comfortable in a chilly environment.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "message",
+                "text": "You throw the damp coal dust into the fire, where it starts generating a noxious cloud of smoke.",
+                "id": "hYftUC"
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for my marshmallow.",
+            "steps": [
+              {
+                "player": "I'm looking for my marshmallow."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "Marshmallow? You look like the sort of creature that eats BRAAIIINNS, not candy. Be about your business.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "evicting-anti-santa-using-damp-coal-dust-on-an-unlit-fireplace": [
+      {
+        "type": "message",
+        "text": "The fire cannot be lit from here. It appears to be powered from the boiler downstairs.",
+        "id": "M13sSc"
+      }
+    ],
+    "evicting-anti-santa-going-downstairs-to-the-boiler": [
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "Hey, serf, what business have you in there?",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I'm lighting the boiler to warm up the house.",
+            "steps": [
+              {
+                "player": "I'm lighting the boiler to warm up the house."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "What? I extinguished the boiler myself. Grim knows I'm more comfortable in a chilly environment, and he is a caring host. Be off with you.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I've got graves to dig, and I left my shovel in there.",
+            "steps": [
+              {
+                "player": "I've got graves to dig, and I left my shovel in there"
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "I was down there earlier, extinguishing the boiler to cool the house down, and I didn't see a shovel. You're not making any sense - be off with you.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'm looking for the toilet.",
+            "steps": [
+              {
+                "player": "I'm looking for the toilet."
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "That is a worthy pursuit. Many people spend the holidays wistfully dreaming of a better world, turning to empty fantasies and false cheer to conceal their disappointment at reality.",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Anti-Santa",
+                "text": "But you, by focusing on such a practical pursuit, may truly bring about a better world while the dreamers achieve nothing. I salute you, and wish you success in your quest!",
+                "speaker_ids": [
+                  17006,
+                  17007
+                ]
+              },
+              {
+                "type": "message",
+                "text": "You enter the basement.",
+                "id": "w0cqTl"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "evicting-anti-santa-going-back-upstairs": [
+      {
+        "type": "message",
+        "text": "You leave the basement.",
+        "id": "hr212g"
+      },
+      {
+        "type": "line",
+        "speaker": "Anti-Santa",
+        "text": "There is, in fact, no toilet in there. However I wish you success in your quest.",
+        "speaker_ids": [
+          17006,
+          17007
+        ]
+      }
+    ],
+    "evicting-anti-santa-lighting-the-boiler": [
+      {
+        "type": "condition",
+        "text": "Without Anti-Santa's underwear and a tinderbox:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You'll need a tinderbox and some suitable kindling.",
+            "id": "ji94Ps"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "XXJx8l"
+      },
+      {
+        "type": "condition",
+        "text": "With Anti-Santa's underwear and a tinderbox:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "Using the stained underpants as kindling, you light the boiler. As the house warms up, you hear the dripping of icicles melting in the room above.",
+            "id": "bBkltw"
+          }
+        ],
+        "id": "hfKeqS"
+      }
+    ],
+    "evicting-anti-santa-capturing-souls": [
+      {
+        "type": "message",
+        "text": "You manage to entrap the soul in your jar of ethereal fluid.",
+        "id": "NIV9MZ"
+      }
+    ],
+    "evicting-anti-santa-filling-the-cauldron-with-five-souls": [
+      {
+        "type": "message",
+        "text": "You pour five trapped souls into the cauldron. A shriek of anguish rings in the air. The cauldron is now emitting a fascinating smell.",
+        "id": "ixEYkE"
+      }
+    ],
+    "evicting-anti-santa-boarding-up-the-windows": [
+      {
+        "type": "message",
+        "text": "You board up the window.",
+        "id": "-YkFXp"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "condition",
+        "text": "Boarding up the last window:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You have finished boarding up the vulnerable windows.",
+            "id": "GaEJGd"
+          }
+        ],
+        "id": "oA25Wi"
+      }
+    ],
+    "evicting-anti-santa-trying-to-board-the-windows-from-the-outside": [
+      {
+        "type": "message",
+        "text": "It'd be more secure if you boarded up the window from inside the house.",
+        "id": "Ejjsig"
+      }
+    ],
+    "evicting-anti-santa-re-entering-the-house-after-luring-anti-santa-outside": [
+      {
+        "type": "message",
+        "text": "The smoke from the coal dust appears to have disappeared.",
+        "id": "gSmm68"
+      }
+    ],
+    "evicting-anti-santa-trying-to-talk-to-anti-santa-while-he-s-eating-souls": [
+      {
+        "type": "message",
+        "text": "Anti-Santa seems to be enjoying himself. You should probably not mess with him.",
+        "id": "J4TOem"
+      }
+    ],
+    "finishing-up-talking-to-the-grim-reaper-after-doing-everything": [
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Thank you for offering to evict Anti-Santa from my house.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "What do I need to do now?",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "I do believe you have done everything I require. Thank you very much indeed, [player name].",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "Until the day you die, I shall be your friend. I should clarify that most people meet me ON the day they die, so my offer of friendship should not be seen as unduly generous.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "I will express my gratitude in the usual way, with two sets of masks and two pumpkins. You may also have Anti-Santa's spare underpants; this pair appears to have shrunk, and may fit you.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "You may also appreciate your own copy of my undead gravedigger disguise. I think it improves your appearance.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "I will also grant you the right to have your own house decorated like mine, and the makeover mage will henceforth offer some more... spooky options.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "Once you have your rewards, please come upstairs to join my party.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "message",
+                "text": "The Grim Reaper rewards you with a selection of Halloween-themed goodies.",
+                "id": "ICeqTm"
+              }
+            ]
+          },
+          {
+            "text": "Why did you let Anti-Santa in?",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "khSkDF",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-ceb6bb3c69640f1d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "I'll get back to you.",
+            "steps": [
+              {
+                "type": "jump",
+                "id": "L8BYZ5",
+                "steps": [
+                  {
+                    "type": "call",
+                    "branch": "jump-b6f15059955f22e8"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-grim-reaper": [
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Thank you once again for all your help.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "You're welcome.",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "uI7572"
+              }
+            ]
+          },
+          {
+            "text": "Remind me, what were those rewards?",
+            "steps": [
+              {
+                "player": "Remind me, what were those rewards?"
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "I gave you two pumpkins and two mask sets containing the red, green and blue Halloween masks.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "I also awarded you Anti-Santa's spare underpants, a copy of my undead gravedigger costume, and all the unlockable items from previous Halloween festivities.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "If you need to retrieve an unlockable item of this nature, I suggest you visit Diango in Draynor Village. He looks after such things.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "You can perform the 'Scared' and 'Zombie Hand' emotes, as well as the new 'Hypermobile Drinker' emote.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "type": "line",
+                "speaker": "Grim Reaper",
+                "text": "If you have a house of your own, you may now pay the Estate Agents to redecorate it in the style of my own mansion. Finally, you can access additional skin tones at the Makeover Mage.",
+                "speaker_ids": [
+                  9855,
+                  16897
+                ]
+              },
+              {
+                "player": "Thank you."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-wise-old-man": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Wise Old Man",
+                "text": "Hic senex, ludavit unum...",
+                "speaker_ids": [
+                  2108,
+                  2110,
+                  2111,
+                  2112,
+                  2113,
+                  4306,
+                  4307,
+                  8052,
+                  8154,
+                  8162,
+                  8170,
+                  8407,
+                  8409,
+                  8410
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Wise Old Man",
+                "text": "You did well getting Anti-Santa out of Death's house. You show considerable promise as an adventurer.",
+                "speaker_ids": [
+                  2108,
+                  2110,
+                  2111,
+                  2112,
+                  2113,
+                  4306,
+                  4307,
+                  8052,
+                  8154,
+                  8162,
+                  8170,
+                  8407,
+                  8409,
+                  8410
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Wise Old Man",
+                "text": "Of course, when I was young, people threw parties in my honour all the time after I'd saved their cities from ravaging monsters.",
+                "speaker_ids": [
+                  2108,
+                  2110,
+                  2111,
+                  2112,
+                  2113,
+                  4306,
+                  4307,
+                  8052,
+                  8154,
+                  8162,
+                  8170,
+                  8407,
+                  8409,
+                  8410
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-party-pete": [
+      {
+        "type": "line",
+        "speaker": "Party Pete",
+        "text": "Come see me in the Party Room anytime!",
+        "speaker_ids": [
+          5792
+        ]
+      }
+    ],
+    "post-event-dialogue-hans": [
+      {
+        "type": "line",
+        "speaker": "Hans",
+        "text": "Round and round and round I go, round and round and round I go, always clockwise, wheee... I should have passed the gatehouse by now.",
+        "speaker_ids": [
+          3105
+        ]
+      }
+    ],
+    "post-event-dialogue-my-arm": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "My Arm",
+                "text": "My Arm wouldn't have come if they said there'd be a dwarf at the party. Dwarf not my mate.",
+                "speaker_ids": [
+                  741,
+                  742,
+                  750,
+                  751,
+                  752,
+                  8411
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "My Arm",
+                "text": "It a shame My Arm can't do dat geomancy spell thing to check on crops. My Arm is meant to be protecting someone's herbs. Oh well, no matter.",
+                "speaker_ids": [
+                  741,
+                  742,
+                  750,
+                  751,
+                  752,
+                  8411
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "My Arm",
+                "text": "Dis a nice party, but goutweed would be better.",
+                "speaker_ids": [
+                  741,
+                  742,
+                  750,
+                  751,
+                  752,
+                  8411
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-sandwich-lady": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Sandwich lady",
+                "text": "Don't even think of asking me for free food today, [player name]. I'm taking a break.",
+                "speaker_ids": [
+                  5510
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "gSjnd_"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "unavailable",
+                "id": "r85Zyo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-gnome-child": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "Death is the fading scream borne on the wind. Death is in the bubbles from the deep, as dying lungs gasp their last. Death is in the soil, as the deceased become one with nature. Death is in a chair downstairs.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Gnome child",
+                "text": "You have stared Death in the face, and he gave you a pair of pumpkins.",
+                "speaker_ids": [
+                  6077,
+                  6078,
+                  6079
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-drunken-dwarf": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Drunken Dwarf",
+                "text": "*hic*",
+                "speaker_ids": [
+                  322,
+                  2429,
+                  4305
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Drunken Dwarf",
+                "text": "Death is my matey!",
+                "speaker_ids": [
+                  322,
+                  2429,
+                  4305
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-lobby-cow": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Lobby Cow",
+                "text": "Moo."
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Lobby Cow",
+                "text": "Mooooooo!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Lobby Cow",
+                "text": "Moooo."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "post-event-dialogue-cheerleaders": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Cheerleader",
+                "text": "So much excitement!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Cheerleader",
+                "text": "Woohoo!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Cheerleader",
+                "text": "Happy Halloween!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Cheerleader",
+                "text": "Yay!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 5",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Cheerleader",
+                "text": "Great party!",
+                "presentation": "overhead"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 6",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Cheerleader",
+                "text": "You saved Death's party!",
+                "presentation": "overhead"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "activation": "explicit",
+  "branches": {
+    "jump-56da2132148fea9c": [
+      {
+        "player": "What do I need to do now?"
+      },
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Anti-Santa is very perceptive. If he becomes suspicious about your presence, he may realize I am trying to evict him and take offence, then there's no getting rid of him.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Take this sophisticated disguise. It will conceal your mortal body and make you appear as an undead gravedigger.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "Anti-Santa wanted my house to be colder, so he extinguished the boiler. Now there are icicles on the ceiling! Go to the basement and re-light the boiler, so that my guests will be comfortable.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "end"
+      }
+    ],
+    "jump-ceb6bb3c69640f1d": [
+      {
+        "player": "Why did you let Anti-Santa in?"
+      },
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "We go back a few centuries, after all, he and I are both skeletal figures in black, and our work leaves us with relatively small social circles.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "Grim Reaper",
+        "text": "He turned up in the summer, raving about chocolate demons and interfering adventurers, and in a moment of pity I let him into my house.",
+        "speaker_ids": [
+          9855,
+          16897
+        ]
+      },
+      {
+        "type": "jump",
+        "reference": "other",
+        "id": "u5Vjx1"
+      }
+    ],
+    "jump-b6f15059955f22e8": [
+      {
+        "type": "missing",
+        "id": "25XqTd"
+      }
+    ]
+  }
+}

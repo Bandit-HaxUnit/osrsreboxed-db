@@ -1,0 +1,127 @@
+{
+  "default": "standard-dialogue",
+  "variants": {
+    "initial-dialogue": [
+      {
+        "presentation": "overhead",
+        "npc": "Stop right there [player name]!"
+      },
+      {
+        "presentation": "overhead",
+        "npc": "[player name], I'm talking to you!"
+      },
+      {
+        "presentation": "overhead",
+        "npc": "Are you there [player name]?!"
+      },
+      {
+        "presentation": "overhead",
+        "npc": "Don't ignore me, [player name]!"
+      },
+      {
+        "presentation": "overhead",
+        "npc": "Right, that does it [player name]!"
+      },
+      {
+        "type": "action",
+        "text": "The Security Guard begins attacking the player.",
+        "id": "gVrSOw"
+      }
+    ],
+    "standard-dialogue": [
+      {
+        "type": "condition",
+        "text": "If the player has their recovery questions set:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the player does not have a security book in their inventory:",
+            "steps": [
+              {
+                "npc": "My records show you have your recovery questions set. Here, take this small gift and book and explore the Stronghold of Security. There's some great rewards to be had there!"
+              },
+              {
+                "type": "action",
+                "text": "The player receives a reward and a security book.",
+                "action": "receive",
+                "action_source": "text",
+                "id": "3F6SZ0"
+              }
+            ],
+            "id": "bvKZyu"
+          },
+          {
+            "type": "condition",
+            "text": "If the player already has a security book in their inventory:",
+            "steps": [
+              {
+                "npc": "My records show you have your recovery questions set. Here, take this small gift and explore the Stronghold of Security. There's some great rewards to be had there!"
+              },
+              {
+                "type": "action",
+                "text": "The player receives a reward.",
+                "action": "receive",
+                "action_source": "text",
+                "id": "vaIZTU"
+              }
+            ],
+            "id": "Hvpy58"
+          }
+        ],
+        "id": "VN8zUm"
+      },
+      {
+        "type": "condition",
+        "text": "If the player does not have their recovery questions set:",
+        "steps": [
+          {
+            "type": "condition",
+            "text": "If the player does not have a security book in their inventory:",
+            "steps": [
+              {
+                "npc": "My records show you don't have your recovery questions set! Here, take this book and explore the Stronghold of Security. Maybe you'll learn a few things and possibly get rewarded if you learn!"
+              }
+            ],
+            "id": "jIudSm"
+          },
+          {
+            "type": "action",
+            "text": "The player receives a security book.",
+            "action": "receive",
+            "action_source": "text",
+            "id": "dxvnyN"
+          },
+          {
+            "type": "condition",
+            "text": "If the player already has a security book in their inventory:",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "jdnaod"
+              }
+            ],
+            "id": "tReFvV"
+          }
+        ],
+        "id": "ejQAge"
+      }
+    ],
+    "talking-to-another-player-s-security-guard": [
+      {
+        "npc": "I'm not talking to you!"
+      }
+    ],
+    "player-has-left-the-area": [
+      {
+        "presentation": "overhead",
+        "npc": "[He/She] got away!"
+      }
+    ],
+    "player-has-logged-out": [
+      {
+        "presentation": "overhead",
+        "npc": "Drat!"
+      }
+    ]
+  }
+}

@@ -1,7 +1,139 @@
 {
-  "default": "standard-dialogue-before-completing-sins-of-the-father",
+  "default": "standard-dialogue-before-starting-sins-of-the-father",
   "variants": {
-    "standard-dialogue-before-completing-sins-of-the-father": [
+    "standard-dialogue-before-starting-sins-of-the-father": [
+      {
+        "player": "Play us a song!"
+      },
+      {
+        "npc": "Not now, perhaps another time."
+      },
+      {
+        "player": "Oh, alright."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "You don't look like a local.",
+            "steps": [
+              {
+                "player": "You don't look like a local."
+              },
+              {
+                "npc": "Me? Not at all. That thief over there and the tattooed guy upstairs are my travelling companions. We come from afar."
+              },
+              {
+                "player": "How far?"
+              },
+              {
+                "npc": "We travelled eastwards over many oceans."
+              },
+              {
+                "player": "Why travel all this way to sit in a dirty cave?"
+              },
+              {
+                "npc": "I ask myself the same question, but we're on a quest, of sorts. You see, I found a poem in the College of Bards that told of this place. It seemed worthy of exploring."
+              },
+              {
+                "player": "College of Bards? Can't say I've heard of it."
+              },
+              {
+                "npc": "Oh, it's beautiful! Have you not visited the grand Kingdom of Varlamore? The college is but one of many attractions."
+              },
+              {
+                "player": "Oh really? Perhaps I should go there sometime."
+              },
+              {
+                "npc": "You won't regret it!"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "CvJp9v"
+              }
+            ]
+          },
+          {
+            "text": "What're you doing down here?",
+            "steps": [
+              {
+                "player": "What're you doing down here?"
+              },
+              {
+                "npc": "We were told to follow the rats and they led us to this tomb."
+              },
+              {
+                "player": "Doesn't look much like a tomb."
+              },
+              {
+                "npc": "Well, it may not have been a tomb to begin with, but we're to believe it has become one."
+              },
+              {
+                "player": "Where are all the bodies?"
+              },
+              {
+                "npc": "Deeper in the sanctuary, this is just the entrance."
+              },
+              {
+                "player": "So why haven't you gone any further?"
+              },
+              {
+                "npc": "Well... We were going to. But then we heard of the Nightmare that dwells within the sanctuary. We've decided to stay here until she's gone."
+              },
+              {
+                "player": "I see. How do you know all this?"
+              },
+              {
+                "type": "condition",
+                "text": "If the player doesn't have the parchment:",
+                "steps": [
+                  {
+                    "npc": "Oh, I found this when searching around in the church above."
+                  },
+                  {
+                    "type": "message",
+                    "text": "The jester hands you an old piece of parchment.",
+                    "id": "1BHTx8"
+                  },
+                  {
+                    "player": "Interesting, I'll give it a read!"
+                  },
+                  {
+                    "type": "jump",
+                    "reference": "other",
+                    "id": "8PWlzB"
+                  }
+                ],
+                "id": "LqJ06a"
+              },
+              {
+                "type": "condition",
+                "text": "If the player has the parchment:",
+                "steps": [
+                  {
+                    "npc": "It's all in that parchment that I gave you earlier. You should give it a read."
+                  }
+                ],
+                "id": "mIXC5M"
+              }
+            ]
+          },
+          {
+            "text": "Bye!",
+            "steps": [
+              {
+                "player": "Bye!"
+              },
+              {
+                "npc": "Timoiva, traveller."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-after-starting-sins-of-the-father": [
       {
         "player": "Well you don't look happy."
       },
@@ -23,7 +155,7 @@
               {
                 "type": "jump",
                 "reference": "other",
-                "id": "uL8Ily"
+                "id": "Ze21JY"
               }
             ]
           },
@@ -75,7 +207,7 @@
                       {
                         "type": "message",
                         "text": "The jester hands you an old piece of parchment.",
-                        "id": "hCFgiU"
+                        "id": "MWkNHo"
                       },
                       {
                         "player": "Interesting, I'll give it a read!"
@@ -102,11 +234,11 @@
             "steps": [
               {
                 "type": "jump",
-                "id": "IQKV6-",
+                "id": "Mgw2sq",
                 "steps": [
                   {
                     "type": "call",
-                    "branch": "jump-dfd94177ee5d944f"
+                    "branch": "jump-1a7f51e799e9a466"
                   }
                 ]
               }
@@ -195,7 +327,7 @@
     ]
   },
   "branches": {
-    "jump-dfd94177ee5d944f": [
+    "jump-1a7f51e799e9a466": [
       {
         "player": "Bye!"
       },

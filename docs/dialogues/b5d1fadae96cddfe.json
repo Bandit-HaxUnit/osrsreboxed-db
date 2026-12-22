@@ -1,0 +1,183 @@
+{
+  "default": null,
+  "variants": {
+    "standard-dialogue-romettini": [
+      {
+        "type": "line",
+        "speaker": "Romettini",
+        "text": "Fancy something comfy to wear on the beach?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Show me what you're selling.",
+            "steps": [
+              {
+                "player": "Show me what you're selling."
+              },
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Beach Kit",
+                "id": "-1lvD3"
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "player": "Who are you?"
+              },
+              {
+                "type": "line",
+                "speaker": "Romettini",
+                "text": "My dad sells clothes in the Gnome Stronghold. The kit I'm selling isn't from Dad's stock, though. I got it from some dwarves. It's far more suitable for the beach."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "xqMHZu"
+              }
+            ]
+          },
+          {
+            "text": "No thanks, I'm fine like this.",
+            "steps": [
+              {
+                "player": "No thanks, I'm fine like this."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-cocktail-seller": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Yes, what have you got?",
+            "steps": [
+              {
+                "player": "Yes, what have you got?"
+              },
+              {
+                "type": "action",
+                "action": "open_shop",
+                "target": "Beach Cocktails",
+                "id": "v0Pm32"
+              }
+            ]
+          },
+          {
+            "text": "Why are you here?",
+            "steps": [
+              {
+                "player": "Why are you here?"
+              },
+              {
+                "type": "line",
+                "speaker": "Cocktail seller",
+                "text": "You couldn't have a beach party without a selection of Blurberry's finest cocktails! So can I offer you something?"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "2d8q0I"
+              }
+            ]
+          },
+          {
+            "text": "I'm not interested, sorry.",
+            "steps": [
+              {
+                "player": "I'm not interested, sorry."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-party-gnome": [
+      {
+        "type": "random",
+        "options": [
+          {
+            "text": "Dialogue 1",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party gnome",
+                "text": "Come on, human, celebrate!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 2",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party gnome",
+                "text": "Beach party!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 3",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party gnome",
+                "text": "I love the sand!"
+              }
+            ]
+          },
+          {
+            "text": "Dialogue 4",
+            "steps": [
+              {
+                "type": "line",
+                "speaker": "Party gnome",
+                "text": "Woohoo!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "standard-dialogue-scoring-a-goal-at-the-gnomeball-net": [
+      {
+        "type": "condition",
+        "text": "Each different party gnome will say the same line every time:",
+        "id": "5-NfY0"
+      },
+      {
+        "type": "line",
+        "speaker": "Party gnome",
+        "text": "[player name] scored!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "line",
+        "speaker": "Party gnome",
+        "text": "[player name] hit the goal!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "line",
+        "speaker": "Party gnome",
+        "text": "[player name] rules!",
+        "presentation": "overhead"
+      },
+      {
+        "type": "line",
+        "speaker": "Party gnome",
+        "text": "[player name] rocks!",
+        "presentation": "overhead"
+      }
+    ]
+  },
+  "activation": "explicit"
+}

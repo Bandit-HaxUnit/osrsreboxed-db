@@ -271,6 +271,25 @@
         ]
       }
     ],
+    "an-unbreakable-rock-or-stone-using-an-item-on-dondakan-before-starting-the-quest": [
+      {
+        "type": "line",
+        "speaker": "Dondakan the Dwarf",
+        "text": "I don't want anything from you right now.",
+        "speaker_ids": [
+          4890,
+          4891,
+          4892
+        ]
+      }
+    ],
+    "an-unbreakable-rock-or-stone-firing-dondakan-s-cannon-before-starting-the-quest": [
+      {
+        "type": "message",
+        "text": "This definitely isn't your cannon.",
+        "id": "Rt8X3F"
+      }
+    ],
     "an-unbreakable-rock-or-stone-talking-to-dondakan-after-accepting-the-quest": [
       {
         "type": "choice",
@@ -771,6 +790,39 @@
         "type": "message",
         "text": "You've found all three of Rolad's missing pages. Return them to him so he can put them back in his book.",
         "id": "lhtZ2w"
+      }
+    ],
+    "an-unbreakable-rock-or-stone-searching-the-mine-carts": [
+      {
+        "type": "condition",
+        "text": "If the cart holds no page:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You search the cart but find nothing.",
+            "id": "agWzzv"
+          }
+        ],
+        "id": "VMEk06"
+      },
+      {
+        "type": "condition",
+        "text": "If the player already has the cart's page:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You've had enough of searching carts, there's nothing more inside them.",
+            "id": "wF4eie"
+          }
+        ],
+        "id": "w2-9OC"
+      }
+    ],
+    "an-unbreakable-rock-or-stone-picking-up-a-page-the-player-already-has": [
+      {
+        "type": "message",
+        "text": "You already have a copy of this page.",
+        "id": "f5NQry"
       }
     ],
     "an-unbreakable-rock-or-stone-talking-to-rolad-again": [
@@ -1509,13 +1561,13 @@
             "steps": [
               {
                 "type": "message",
-                "text": "You heat the gold bar",
-                "id": "i-Dp7-"
+                "text": "You heat the gold bar...",
+                "id": "0LSVny"
               },
               {
                 "type": "message",
-                "text": "...You heat the gold bar to a liquid state...",
-                "id": "FuWG5m"
+                "text": "...You heat the gold bar into a liquid state...",
+                "id": "lSY_bZ"
               },
               {
                 "type": "message",
@@ -2547,6 +2599,47 @@
         "id": "MKvCDX"
       }
     ],
+    "finding-the-schematics-assembling-the-schematics-without-all-of-them": [
+      {
+        "type": "message",
+        "text": "You don't have all the schematics in your inventory yet.",
+        "id": "HS2D2S"
+      }
+    ],
+    "finding-the-schematics-picking-up-a-schematic-the-player-already-has": [
+      {
+        "type": "message",
+        "text": "You already have a copy of this schematic.",
+        "id": "rX1u83"
+      }
+    ],
+    "finding-the-schematics-smithing-the-golden-helmet-on-the-anvil-in-keldagrim": [
+      {
+        "type": "choice",
+        "prompt": "Would you like to make a golden helmet?",
+        "options": [
+          {
+            "text": "Yes.",
+            "steps": [
+              {
+                "type": "message",
+                "text": "You forge a beautiful and very heavy golden helmet out of solid gold.",
+                "id": "cEEcV_"
+              },
+              {
+                "type": "message",
+                "text": "Who knows, this might become a new fashion rage?",
+                "id": "k8neeg"
+              }
+            ]
+          },
+          {
+            "text": "No.",
+            "steps": []
+          }
+        ]
+      }
+    ],
     "finding-the-schematics-talking-to-the-dwarven-engineer-again-with-the-schematic": [
       {
         "player": "Do you have any schematics related to the dwarven multicannon?"
@@ -3157,8 +3250,8 @@
       },
       {
         "type": "message",
-        "text": "The helmet seems to become even heavier",
-        "id": "FPT6A3"
+        "text": "The helmet seems to become even heavier...",
+        "id": "2AULJp"
       },
       {
         "type": "action",
@@ -3187,8 +3280,8 @@
       },
       {
         "type": "message",
-        "text": "You stumble and nearly fall. You can only keep this  helmet on for a few more minutes!",
-        "id": "2steJC"
+        "text": "You stumble and nearly fall. You can only keep this helmet on for a few more minutes!",
+        "id": "9ACuH3"
       },
       {
         "type": "action",
@@ -3239,6 +3332,44 @@
         "type": "message",
         "text": "Just as you feel your neck is about to snap, you take off your helmet.",
         "id": "QLzHGF"
+      }
+    ],
+    "between-a-rock-walls-of-flame": [
+      {
+        "type": "condition",
+        "text": "Jumping through an outer wall of flame:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You close your eyes and leap through the flames! Ouch!",
+            "id": "9Mawh0"
+          }
+        ],
+        "id": "PB8Q2k"
+      },
+      {
+        "type": "condition",
+        "text": "Trying to jump through the wall of flame in the centre:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "The flames are too hot in the centre!",
+            "id": "hcS7oY"
+          }
+        ],
+        "id": "y4VMgd"
+      },
+      {
+        "type": "condition",
+        "text": "Trying to jump back out through an outer wall of flame:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "You can't go back, the fire has become too hot!",
+            "id": "HZ1xik"
+          }
+        ],
+        "id": "JFVr2I"
       }
     ],
     "between-a-rock-randomly-while-mining-gold": [
@@ -3555,6 +3686,18 @@
         "type": "action",
         "text": "Congratulations! Quest complete!",
         "id": "5yAnic"
+      },
+      {
+        "type": "condition",
+        "text": "If your inventory is not full:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "Dondakan gives you a rune pickaxe.",
+            "id": "XPG1aG"
+          }
+        ],
+        "id": "8KnvdE"
       }
     ],
     "post-quest-dondakan": [
@@ -4044,6 +4187,27 @@
             ]
           }
         ]
+      }
+    ],
+    "post-quest-firing-dondakan-s-cannon": [
+      {
+        "type": "condition",
+        "text": "If wearing the gold helmet:",
+        "steps": [
+          {
+            "type": "message",
+            "text": "Dondakan obligingly shoots you back into the rock.",
+            "id": "G1Wnab"
+          },
+          {
+            "type": "action",
+            "text": "(The player is transported to Dondakan's mine.)",
+            "action": "teleport",
+            "action_source": "text",
+            "id": "Z_oYjB"
+          }
+        ],
+        "id": "ohbyNr"
       }
     ],
     "post-quest-hugi-the-librarian": [

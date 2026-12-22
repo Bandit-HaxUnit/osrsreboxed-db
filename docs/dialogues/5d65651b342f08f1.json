@@ -288,7 +288,24 @@
                     "text": "Can I change how I die?",
                     "steps": [
                       {
-                        "npc": "Er... I suppose so."
+                        "type": "condition",
+                        "text": "If the player is a Hardcore Ironman:",
+                        "steps": [
+                          {
+                            "npc": "Planning your untimely demise already I see."
+                          }
+                        ],
+                        "id": "XC9NHt"
+                      },
+                      {
+                        "type": "condition",
+                        "text": "If the player is not a Hardcore Ironman:",
+                        "steps": [
+                          {
+                            "npc": "Er... I suppose so."
+                          }
+                        ],
+                        "id": "BhFfqD"
                       },
                       {
                         "npc": "How would you like to... die?"
@@ -811,6 +828,207 @@
             ]
           }
         ]
+      }
+    ],
+    "hardcore-world-dialogue-starting-off": [
+      {
+        "npc": "Greetings, mortal. I've been expecting you."
+      },
+      {
+        "player": "You have?"
+      },
+      {
+        "npc": "Indeed... A new soul to partake in my challenge."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "I would like to play Hardcore Mode. How do I continue?",
+            "steps": [
+              {
+                "player": "I would like to play Hardcore Mode. How do I continue?"
+              },
+              {
+                "type": "condition",
+                "text": "Before Hardcore worlds opened:",
+                "steps": [
+                  {
+                    "npc": "I'm afraid you can't leave just yet. Hardcore worlds open on November 4th."
+                  },
+                  {
+                    "type": "end"
+                  }
+                ],
+                "id": "UnwYll"
+              },
+              {
+                "type": "condition",
+                "text": "After Hardcore worlds opened:",
+                "steps": [
+                  {
+                    "type": "missing",
+                    "id": "QPkfq1"
+                  }
+                ],
+                "id": "3MmWJA"
+              }
+            ]
+          },
+          {
+            "text": "I no longer want to play Hardcore Mode. How do I leave?",
+            "steps": [
+              {
+                "type": "missing",
+                "id": "sT31pi"
+              }
+            ]
+          },
+          {
+            "text": "Who are you?",
+            "steps": [
+              {
+                "player": "Who are you?"
+              },
+              {
+                "npc": "I am Death."
+              },
+              {
+                "player": "Hmm... I'm not sure what other answer I expected to be honest. And why are you here?"
+              },
+              {
+                "npc": "Well... I like talking to those attempting my challenge. I also run a very lucrative gravestone business."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "xcXkgD"
+              }
+            ]
+          },
+          {
+            "text": "Where am I?",
+            "steps": [
+              {
+                "player": "Where am I?"
+              },
+              {
+                "npc": "You've arrived at my office. This is where I watch people attempt my challenge. I also run a very lucrative gravestone business here."
+              },
+              {
+                "npc": "As for you though, this is where you come when you die."
+              },
+              {
+                "player": "So I'm dead?"
+              },
+              {
+                "npc": "No, no... not yet. I wanted to greet you myself before you start my challenge. Though I suspect you may visit me here again soon."
+              },
+              {
+                "player": "What makes you so sure about that?"
+              },
+              {
+                "npc": "All roads lead to me. Eventually."
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "wrnp_u"
+              }
+            ]
+          },
+          {
+            "text": "Could you tell me more about Hardcore Mode?",
+            "steps": [
+              {
+                "player": "Could you tell me more about Hardcore Mode?"
+              },
+              {
+                "npc": "It is a challenge of my creation. I have created special worlds for Hardcore players where death is a greater threat."
+              },
+              {
+                "npc": "These worlds have their own economy, separate from other worlds. Hardcore players may freely trade others."
+              },
+              {
+                "npc": "Most important to me is that Hardcore players only have one life. Once you lose it, you have a choice to make."
+              },
+              {
+                "npc": "If you are undaunted by large setbacks, you can try again. A completely fresh start, as if you had only just arrived here for the first time."
+              },
+              {
+                "npc": "Or you could choose to continue where you left off, but do so on Non-Hardcore worlds. You will lose all the items on your person, except any protected items, but otherwise your items and progress are retained."
+              },
+              {
+                "player": "Speaking of progress, is there an easy way for me to keep track of that?"
+              },
+              {
+                "npc": "If you wish to see how you're doing, you simply need to look upon yourself. I have a mirror here that you can use to do just that."
+              },
+              {
+                "npc": "Now, did you have any other questions?"
+              },
+              {
+                "type": "jump",
+                "reference": "other",
+                "id": "2PQrN7"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "hardcore-world-dialogue-standard-dialogue": [
+      {
+        "npc": "Greetings, mortal. I see things are going well."
+      },
+      {
+        "player": "They are, but how do you know that?"
+      },
+      {
+        "npc": "I am always watching Hardcore players. I created Hardcore worlds precisely so that I would have people to watch."
+      },
+      {
+        "player": "How do you keep track of it all?"
+      },
+      {
+        "npc": "I have my ways. If you'd like to see what I do, you can always check my mirror."
+      }
+    ],
+    "hardcore-world-dialogue-right-click-claim": [
+      {
+        "npc": "You cannot reclaim anything from me."
+      }
+    ],
+    "hardcore-world-dialogue-attempting-to-leave-death-s-office": [
+      {
+        "type": "message",
+        "text": "As a Hardcore player, you can't leave Death's office on this world. Please switch to a Hardcore world to exit.",
+        "id": "MoGStm"
+      },
+      {
+        "type": "choice",
+        "prompt": "Would you like to switch to a Hardcore world?",
+        "options": [
+          {
+            "text": "Yes. Take me to Hardcore worlds.",
+            "steps": [
+              {
+                "type": "message",
+                "text": "Hardcore worlds open on November 4th.",
+                "id": "Hc9L_7"
+              }
+            ]
+          },
+          {
+            "text": "No. I'd rather not.",
+            "steps": []
+          }
+        ]
+      }
+    ],
+    "hardcore-world-dialogue-attempting-to-enter-the-wilderness-after-dying-too-much-in-it": [
+      {
+        "npc": "You seem to be dying in the Wilderness a lot. I hope you're not throwing away the lives I give you. Return in a few days, or when you have a total level of 200."
       }
     ],
     "historical-dialogue-choosing-how-you-would-like-to-die": [

@@ -1,0 +1,64 @@
+{
+  "default": "standard-dialogue",
+  "variants": {
+    "standard-dialogue": [
+      {
+        "type": "line",
+        "speaker": "Spirit Tree",
+        "text": "Hello, tree whisperer. Would you like to travel somewhere?"
+      },
+      {
+        "type": "action",
+        "action": "open_interface",
+        "target": "Spirit tree",
+        "id": "kXIT3j"
+      },
+      {
+        "type": "jump",
+        "reference": "above",
+        "id": "7OV0sA"
+      }
+    ],
+    "standard-dialogue-last-destination-option": [
+      {
+        "type": "condition",
+        "text": "If the player has not set a previous destination:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Spirit Tree",
+            "text": "This once, you will have to tell me where you wish to go, for I do not yet know where to take you back."
+          },
+          {
+            "type": "action",
+            "action": "open_interface",
+            "target": "Spirit tree",
+            "id": "K2MMSR"
+          },
+          {
+            "type": "end"
+          }
+        ],
+        "id": "8fqq6S"
+      },
+      {
+        "type": "condition",
+        "text": "If the player is at their previous destination:",
+        "steps": [
+          {
+            "type": "line",
+            "speaker": "Spirit Tree",
+            "text": "You're already here."
+          },
+          {
+            "type": "action",
+            "action": "open_interface",
+            "target": "Spirit tree",
+            "id": "wqhtgR"
+          }
+        ],
+        "id": "3A8TDz"
+      }
+    ]
+  }
+}
