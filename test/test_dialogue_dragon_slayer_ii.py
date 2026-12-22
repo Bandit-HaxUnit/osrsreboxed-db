@@ -1,6 +1,6 @@
-"""Alec Kincade answers "Tell me about the guild." in each of his Dragon Slayer II menus.
+"""Alec Kincade answers "Tell me about the guild." and "Goodbye." in each of his Dragon Slayer II menus.
 
-The quest transcript marks the option `quest=No` and leaves its lines to Transcript:Alec Kincade.
+The quest transcript marks the options `quest=No` and leaves their lines to Transcript:Alec Kincade.
 """
 
 import json
@@ -24,7 +24,7 @@ def page(name):
     return data[name]
 
 
-def guild(variant):
+def option_steps(variant, text):
     """The option's steps, with calls to shared branches played in place."""
     record = page("Dragon Slayer II")
 
@@ -36,9 +36,23 @@ def guild(variant):
                 yield {**step, "steps": list(play(step.get("steps", [])))}
 
     menu = next(s for s in record["variants"][variant] if s.get("type") == "choice")
-    option = menu["options"][0]
-    assert option["text"].casefold() == "tell me about the guild."
+    option = next(o for o in menu["options"] if o["text"].casefold() == text)
     return list(play(option["steps"]))
+
+
+def guild(variant):
+    return option_steps(variant, "tell me about the guild.")
+
+
+def test_goodbye_has_the_current_farewell_in_every_menu():
+    for variant in (ALEC, ALEC + "-talking-to-alec-again", "finishing-up"):
+        player, alec, *rest = option_steps(variant, "goodbye.")
+        assert player["player"] == "Goodbye."
+        assert (alec["speaker"], alec["text"]) == (
+            "Alec Kincade",
+            "Farewell, adventurer.",
+        )
+        assert all(step["type"] == "end" for step in rest)
 
 
 def test_the_start_menu_has_the_current_lines_and_the_quest_offer():
