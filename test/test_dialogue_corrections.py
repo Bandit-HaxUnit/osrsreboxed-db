@@ -606,7 +606,13 @@ def test_crab_quest_capture_lines_insert_and_reword_before_parsing():
     # The inserted line lands ahead of its anchor, which is kept unchanged.
     tune = lines.index("* '''Crab:''' We can make a great tune with this!")
     assert lines[tune + 1].startswith("* '''Crab:''' Oh no... I can't easily play 13 different shells")
-    assert len(lines) == len(page["wikitext"].splitlines()) + 1
+    # The player says the second quiz answer too, between the option and the crab's reply.
+    answer = lines.index("** {{topt|Every other year.}}")
+    assert lines[answer + 1] == "*** '''Player:''' Every other year."
+    assert lines[answer + 2].startswith("*** '''Crab:'''")
+    inserted = sum(len(line.get("insert_before", [])) for line in source["lines"])
+    assert inserted == 2
+    assert len(lines) == len(page["wikitext"].splitlines()) + inserted
     assert "how the practice is going." in raw and "how the practise is going." not in raw
     assert "But anyway, we are done here." in raw and "anyways" not in raw
     assert raw == apply_capture_lines("Crab Quest", page["wikitext"], source, page["revision"])
