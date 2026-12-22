@@ -99,9 +99,13 @@ def resolve_shared(npcs, quests, identities, bindings=None):
             continue
         seen = set()
         participants = record.get("participants", [])
-        for steps in record["variants"].values():
+        for variant_name, steps in record["variants"].items():
             for node, _, _, speaker, menu, _ in list(locations(steps)):
-                anchor = anchors.get(node.get("text"))
+                # An option written in several variants can be bound in one of them.
+                key = f"{variant_name}#{node.get('text')}"
+                if key not in anchors:
+                    key = node.get("text")
+                anchor = anchors.get(key)
                 shared = node.pop("_shared", False)
                 if not shared and not anchor:
                     continue
@@ -144,7 +148,7 @@ def resolve_shared(npcs, quests, identities, bindings=None):
                         raise ValueError(
                             f"Stale shared dialogue binding: {quest_name}.{node['text']}"
                         )
-                    seen.add(node["text"])
+                    seen.add(key)
                 distinct = {}
                 shop_targets = {
                     child["target"]

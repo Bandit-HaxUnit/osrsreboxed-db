@@ -202,7 +202,8 @@ Shared nonquest replies are imported only from the explicitly named participant
 and only when the speaking NPC and response are unambiguous. A reviewed
 `shared_options` binding on a menu that opens its section, before any line, takes
 the speaking NPC from the one NPC who answers that menu's other options (The
-Fremennik Trials' Poison Salesman menu).
+Fremennik Trials' Poison Salesman menu). A `shared_options` key is the option's text,
+or `<variant>#<text>` to bind it in one variant (Dragon Slayer II's Alec Kincade menus).
 
 Defaults recognise `Pre-quest`, starting sections and conditional openings.
 Post-quest-only records remain `default: null`. Default selection is a heading

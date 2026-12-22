@@ -349,6 +349,38 @@ def test_shared_reply_can_bind_an_ambiguous_option_to_its_original_source_varian
         enrich_records({"Alice": npc}, {"A quest": quest}, {}, update.clean, binding)
 
 
+def test_shared_reply_binding_can_name_the_variant_its_option_is_in():
+    npc = record(
+        "Alice",
+        "==New==\n* {{topt|Trade.}}\n** '''Alice:''' New.\n==Old==\n* {{topt|Trade.}}\n** '''Alice:''' Old.",
+    )
+    text = (
+        "{{Transcript list|Alice}}\n==Before==\n* '''Alice:''' Hello.\n* {{topt|quest=no|Trade.}}\n"
+        "==During==\n* '''Alice:''' Hello.\n* {{topt|quest=no|Trade.}}"
+    )
+
+    def enrich(**shared):
+        quest = record("A quest", text)
+        binding = {
+            "A quest": {
+                "shared_options": {
+                    key: {"page": "Alice", "variant": variant}
+                    for key, variant in shared.items()
+                }
+            }
+        }
+        enrich_records({"Alice": npc}, {"A quest": quest}, {}, update.clean, binding)
+        return [
+            quest["variants"][name][1]["options"][0].get("steps", [{}])[0].get("text")
+            for name in ("before", "during")
+        ]
+
+    assert enrich(**{"during#Trade.": "old"}) == [None, "Old."]
+    assert enrich(**{"Trade.": "new", "during#Trade.": "old"}) == ["New.", "Old."]
+    with pytest.raises(ValueError, match="Stale shared dialogue binding"):
+        enrich(**{"after#Trade.": "old"})
+
+
 def test_shared_reply_binding_on_a_menu_that_opens_its_section_uses_its_answerer():
     # The Fremennik Trials' Poison Salesman menu has no line before it: the NPC who
     # answers its other option is the one asked, so a reviewed binding can resolve it.
