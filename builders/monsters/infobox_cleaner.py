@@ -316,12 +316,10 @@ def aggressive(value: str) -> bool:
     """
     value = clean_wikitext(value)
 
-    if value.lower() in ["true", "yes"]:
-        return True
-    elif value.split(" ")[0].lower in ["true", "yes"]:
-        return True
-    else:
-        return False
+    # "Yes, except one troll ..." is true of the monster; build_monster names the exceptions by ID.
+    # Any other condition ("Yes, unless wearing ...", "Yes, when talked to") stays False: the export
+    # has one flag, and a consumer reading True would make those monsters attack everybody.
+    return re.fullmatch(r"(true|yes)(, except\b.*)?", value.strip(), re.IGNORECASE) is not None
 
 
 def poisonous(value: str) -> bool:
