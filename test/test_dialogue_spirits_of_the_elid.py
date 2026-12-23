@@ -157,3 +157,19 @@ def test_the_spirits_menus_lead_where_their_options_say():
                 found[label] += 1
                 assert first(option["steps"][0])["player"].startswith(starts[label])
     assert all(found.values()), found
+
+
+def test_the_genie_is_asked_about_the_dark_out_loud():
+    """The wish menu's option says its line too (local 1003240, tick 2959)."""
+    page = record("Spirits of the Elid")
+    genie = page["variants"]["the-crevice-talking-to-the-genie"]
+    asked = [
+        option["steps"][0]
+        for node in nodes([genie, page["branches"]])
+        for option in node.get("options", [])
+        if option["text"] == "Why are you sitting here in the dark."
+    ]
+    assert asked
+    for jump in asked:
+        branch = page["branches"][jump["steps"][0]["branch"]]
+        assert branch[0] == {"player": "Why are you sitting here in the dark?"}
