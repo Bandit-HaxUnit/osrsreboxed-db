@@ -226,7 +226,7 @@ def test_three_rows_sharing_the_note_stay_separate_slots():
 @pytest.mark.parametrize(
     "body",
     [
-        "Players will receive sharks together with a prayer potion.",
+        "There is a chance players will receive sharks together with a prayer potion.",
         "6 sharks are dropped alongside 4 prayer potions.",
     ],
 )
@@ -372,7 +372,7 @@ def used_slots(exported):
         # Supplies subsection says in prose that its two rows drop together, so
         # they are one 41/159 slot and the pool sums to exactly 159.
         ("Maggot King", "maggot_king", [(33628, 33627)], 159, 159),
-        ("Ancient Zygomite", "ancient_zygomite", [(21545, 21543)], 118, 89),
+        ("Ancient Zygomite", "ancient_zygomite", [(21545, 21543)], 118, 90),
         ("Scavenger beast", "scavenger_beast", [], 18, 18),
     ],
 )
@@ -412,3 +412,158 @@ def test_cached_scavenger_beast_keeps_three_secondary_slots(pages, real_items):
     ]
     assert len([entry for entry in beast["entries"] if entry.get("weight") == 2]) >= 3
     assert all("bonus_drops" not in entry for entry in secondary)
+
+
+# --- one row that comes with each of several others ------------------------------
+
+
+def slots(exported):
+    return [
+        (
+            entry.get("item_id"),
+            entry["weight"],
+            entry["out_of"],
+            [bonus["item_id"] for bonus in entry.get("bonus_drops", [])],
+        )
+        for entry in exported["entries"]
+    ]
+
+
+RECEIVED = "Players will receive [[Shark]] together with a [[Prayer potion(4)]]"
+
+
+def test_received_together_is_one_slot():
+    ref = f'<ref group="d" name="s">{RECEIVED}</ref>'
+    exported = export(
+        [line("Shark", "1", "8/101", ref), line("Prayer potion(4)", "1", "8/101", ref)]
+    )
+    assert slots(exported) == [(1, 8, 101, [2])]
+
+
+def test_a_row_whose_rate_is_the_sum_of_the_next_ones_comes_with_each():
+    ref = f'<ref group="d" name="s">{RECEIVED}</ref>'
+    exported = export(
+        [
+            line("Shark", "1", "10/128", ref),
+            line("Prayer potion(4)", "1", "7/128", ref),
+            line("Prayer potion(4)", "3", "3/128", ref),
+        ]
+    )
+    assert slots(exported) == [(2, 7, 128, [1]), (2, 3, 128, [1])]
+
+
+@pytest.mark.parametrize("last_rate", ["2/128", "4/128", "3/127"])
+def test_rates_that_do_not_add_up_stay_separate(last_rate):
+    ref = f'<ref group="d" name="s">{RECEIVED}</ref>'
+    exported = export(
+        [
+            line("Shark", "1", "10/128", ref),
+            line("Prayer potion(4)", "1", "7/128", ref),
+            line("Coins", "3", last_rate, ref),
+        ]
+    )
+    assert all("bonus_drops" not in entry for entry in exported["entries"])
+
+
+def test_rows_received_together_are_found_past_another_row():
+    ref = f'<ref group="d" name="s">{RECEIVED}</ref>'
+    exported = export(
+        [
+            line("Shark", "1", "3/101", ref),
+            line("Coins", "1", "2/101", ""),
+            line("Prayer potion(4)", "1", "2/101", ref),
+            line("Prayer potion(4)", "2", "1/101", ref),
+        ]
+    )
+    assert slots(exported) == [(2, 2, 101, [1]), (2, 1, 101, [1]), (3, 2, 101, [])]
+
+
+def test_always_dropped_with_joins_the_named_rows_after_it():
+    exported = export(
+        [
+            line("Shark", "1", "5/129", "<ref group=d>Always dropped with coins</ref>"),
+            line("Coins", "1", "3/129", ""),
+            line("Coins", "3", "2/129", ""),
+            line("Prayer potion(4)", "1", "2/129", ""),
+        ]
+    )
+    assert slots(exported) == [(3, 3, 129, [1]), (3, 2, 129, [1]), (2, 2, 129, [])]
+
+
+def test_always_dropped_with_an_absent_row_stays_its_own_slot():
+    exported = export(
+        [
+            line(
+                "Shark",
+                "1",
+                "5/129",
+                "<ref group=d>Always dropped with big bones</ref>",
+            ),
+            line("Coins", "1", "5/129", ""),
+        ]
+    )
+    assert slots(exported) == [(1, 5, 129, []), (3, 5, 129, [])]
+
+
+BONES, BIG_BONES = 526, 532
+
+
+@pytest.mark.parametrize(
+    "title, table_id, max_roll, expected",
+    [
+        ("Jungle horror", "jungle_horror", 129, [(1, 3, BONES), (3, 2, BONES)]),
+        ("Bloodveld", "bloodveld", 128, [(1, 7, BONES), (3, 3, BONES)]),
+        (
+            "Insatiable Bloodveld",
+            "insatiable_bloodveld",
+            128,
+            [(1, 7, BONES), (3, 3, BONES)],
+        ),
+        (
+            "Bloodthirsty Bloodveld",
+            "bloodthirsty_bloodveld",
+            128,
+            [(1, 7, BONES), (3, 3, BONES)],
+        ),
+    ],
+)
+def test_cached_big_bones_come_with_bones(
+    pages, real_items, title, table_id, max_roll, expected
+):
+    exported = corpus_table(pages, real_items, title, table_id)
+    rows = [row for row in exported["entries"] if row.get("item_id") == BIG_BONES]
+    assert [
+        (row["quantity"][0], row["weight"], row["bonus_drops"][0]["item_id"])
+        for row in rows
+    ] == expected
+    assert exported["main_max_roll"] == max_roll
+
+
+def test_cached_jogre_pairs_its_bones_both_ways(pages, real_items):
+    exported = corpus_table(pages, real_items, "Jogre", "jogre")
+    assert pairs(exported) == [(BONES, BIG_BONES), (BIG_BONES, BONES)]
+    assert exported["main_max_roll"] == 129
+
+
+def test_cached_alchemical_hydra_is_one_exact_roll_of_101(pages, real_items):
+    exported = corpus_table(pages, real_items, "Alchemical Hydra", "alchemical_hydra")
+    # Doubled, for its half slots; the 10/101 herbs keep their own rolls.
+    assert exported["main_max_roll"] == 202
+    assert used_slots(exported) == 2 * (101 - 10)
+    assert pairs(exported) == [
+        (169, 3026),  # ranging potion, super restore
+        (1079, 1127),  # platelegs, platebody
+        (1093, 1127),  # plateskirt, platebody
+        (1401, 1403),  # mystic fire staff, mystic water staff
+        (4111, 4113),  # mystic robe top, bottom
+    ]
+    weights = {
+        row["name"]: row["weight"]
+        for row in exported["entries"]
+        if "weight" in row and row.get("out_of") == 202 and "name" in row
+    }
+    assert (weights["Rune platelegs"], weights["Rune plateskirt"]) == (3, 3)
+    seeds = next(
+        row for row in exported["entries"] if row.get("shared_table") == "treeHerbSeed"
+    )
+    assert (seeds["weight"], seeds["out_of"]) == (4, 202)

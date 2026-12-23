@@ -309,6 +309,33 @@
             "type": "string"
           }
         },
+        "quantity_multiplier": {
+          "description": "On a shared table row: the table's own quantity is given this many times (min, max).",
+          "type": "list",
+          "required": false,
+          "nullable": false,
+          "minlength": 2,
+          "maxlength": 2,
+          "schema": {
+            "type": "integer",
+            "min": 1
+          }
+        },
+        "quantity_overrides": {
+          "description": "On a shared table row: the (min, max) quantity of the items named here, in place of the multiplied one.",
+          "type": "dict",
+          "required": false,
+          "nullable": false,
+          "valuesrules": {
+            "type": "list",
+            "minlength": 2,
+            "maxlength": 2,
+            "schema": {
+              "type": "integer",
+              "min": 1
+            }
+          }
+        },
         "roll_count_weights": {
           "type": "list",
           "schema": {

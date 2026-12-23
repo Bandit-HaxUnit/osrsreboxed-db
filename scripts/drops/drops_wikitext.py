@@ -34,6 +34,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import ast
 import json
+import logging
 import math
 import re
 from dataclasses import dataclass, field, replace
@@ -45,6 +46,8 @@ from typing import Dict, List, Optional, Set, Tuple
 from scripts.drops.reward_chain import parse_reward_policy, parse_unique_chain_policy
 
 import mwparserfromhell
+
+logger = logging.getLogger(__name__)
 
 # Drop sections, in the sense the wiki uses them (not the JSON export shape).
 SECTION_GUARANTEED = "Guaranteed"
@@ -64,6 +67,10 @@ SUBTABLE_LABELS = {
     "seed": "general seed drop table",
     "rareSeed": "rare seed drop table",
     "uncommonSeed": "uncommon seed drop table",
+    "allotmentSeed": "allotment seed drop table",
+    "treeHerbSeed": "tree-herb seed drop table",
+    "talisman": "talisman drop table",
+    "birdNest": "bird nest drop table",
     "rareDrop": "rare drop table",
     "megaRare": "mega-rare drop table",
     "gwdRareDrop": "God Wars Dungeon-variant rare drop table",
@@ -121,6 +128,10 @@ class ParsedSubtableAccess:
     rolls: int = 1
     roll_count_weights: List[Dict[str, int]] = field(default_factory=list)
     unresolved_roll_count: bool = False
+    # What this page multiplies the shared table's quantities by, as a (minimum,
+    # maximum) pair, and the quantities it states itself, by item name.
+    quantity_multiplier: Optional[Tuple[int, int]] = None
+    quantity_overrides: Dict[str, Tuple[int, int]] = field(default_factory=dict)
 
 
 @dataclass
@@ -851,6 +862,15 @@ def _resolve_named_ref_links(
 
 # Footnotes that make two adjacent rows one slot: "X and Y are dropped together".
 DROPPED_TOGETHER = re.compile(r"\bdrop(?:ped|s)?\s+together\b", re.I)
+# The same statement for one row with one or more others: "Players will receive
+# X together with Y". "There is a chance players will receive ..." is not it.
+RECEIVED_TOGETHER = re.compile(
+    r"\s*players will receive\b.*\btogether with\b", re.I | re.S
+)
+# One row that never comes without another: the jungle horror's extra bones.
+ALWAYS_DROPPED_WITH = re.compile(
+    r"\s*always dropped with (?:the |an? )?(.+?)\.?\s*", re.I
+)
 REF_TAG = re.compile(r"<ref\s+([^>]*?)\s*/?>", re.I)
 
 
@@ -963,6 +983,56 @@ def bundle_ref_for(params: Dict[str, str], bundle_refs: Dict[str, str]) -> str:
         if name in bundle_refs:
             return name
     return ""
+
+
+def _states_bundle(text: str) -> bool:
+    return bool(DROPPED_TOGETHER.search(text) or RECEIVED_TOGETHER.match(text))
+
+
+def _gather_received_together(
+    section_drops: List[ParsedDrop], bundle_refs: Dict[str, str]
+) -> None:
+    """Put the rows of one "Players will receive X together with Y" side by side.
+
+    The Alchemical Hydra lists a dragon battleaxe between the rune platebody and
+    the platelegs and plateskirt it comes with; read as they stand, the legs
+    alone would look like the pair.
+    """
+    for name, text in bundle_refs.items():
+        rows = [drop for drop in section_drops if drop.bundle_ref == name]
+        if len(rows) < 2 or not RECEIVED_TOGETHER.match(text):
+            continue
+        at = next(i for i, drop in enumerate(section_drops) if drop is rows[0])
+        rest = [drop for drop in section_drops if drop.bundle_ref != name]
+        section_drops[:] = [*rest[:at], *rows, *rest[at:]]
+
+
+def _link_always_dropped_with(section_drops: List[ParsedDrop]) -> None:
+    """Join a row noted "Always dropped with X" to the rows of X right after it.
+
+    The note stands on the one row only, so the X rows get its bundle name here.
+    It leaves the first row's own conditions, which must match the others'.
+    """
+    for index, drop in enumerate(section_drops):
+        if drop.bundle_ref:
+            continue
+        for note in drop.bundle_eligibility:
+            match = ALWAYS_DROPPED_WITH.fullmatch(note)
+            if not match:
+                continue
+            partners = []
+            for other in section_drops[index + 1 :]:
+                if other.bundle_ref or other.name.lower() != match.group(1).lower():
+                    break
+                partners.append(other)
+            if partners:
+                ref = f"with:{match.group(1).lower()}:{index}"
+                for row in (drop, *partners):
+                    row.bundle_ref = ref
+                drop.bundle_eligibility = [
+                    other for other in drop.bundle_eligibility if other != note
+                ]
+            break
 
 
 def _should_skip_f2p_drop(params: Dict[str, str], attached_notes: List[str]) -> bool:
@@ -1715,7 +1785,9 @@ def _apply_conditional_group(
         weights[name] = (int(match.group(1)), int(match.group(2)))
     if len(weights) < 2:
         return
-    by_name = {re.sub(r"\s+", " ", drop.name).strip(" .").lower(): drop for drop in drops}
+    by_name = {
+        re.sub(r"\s+", " ", drop.name).strip(" .").lower(): drop for drop in drops
+    }
     if not all(name in by_name for name in weights):
         return
     for name, (numerator, denominator) in weights.items():
@@ -1737,9 +1809,7 @@ def _parse_drops_from_body(
         named_refs = collect_named_footnotes(section_body)
         source_refs = collect_named_drop_footnotes(section_body)
         bundle_refs = {
-            name: text
-            for name, text in source_refs.items()
-            if DROPPED_TOGETHER.search(text)
+            name: text for name, text in source_refs.items() if _states_bundle(text)
         }
 
         section_bundle_ref = _section_bundle_ref(heading, section_body)
@@ -1830,6 +1900,8 @@ def _parse_drops_from_body(
                 )
             )
 
+        _gather_received_together(section_drops, bundle_refs)
+        _link_always_dropped_with(section_drops)
         _apply_conditional_group(section_body, heading, section_drops)
         drops.extend(section_drops)
 
@@ -1858,7 +1930,72 @@ SUBTABLE_TEMPLATES = [
     ),
     ("rareSeed", ["RareSeedDropTableInfo", "RareSeedDropLines"], "Seeds"),
     ("uncommonSeed", ["UncommonSeedDropTableInfo", "UncommonSeedDropLines"], "Seeds"),
+    # Only the template that lists the items: a page with the *DropTableInfo sentence
+    # alone (the Fossil Island wyverns, Shellbane gryphon) writes the same rows out itself.
+    ("allotmentSeed", ["AllotmentSeedDropLines"], "Seeds"),
+    ("treeHerbSeed", ["TreeHerbSeedDropLines"], "Seeds"),
+    ("talisman", ["TalismanDropLines"], "Talismans"),
+    ("birdNest", ["BirdNestDropTable"], "Bird nests"),
 ]
+
+# Drop templates the dump leaves out on purpose. Their rows depend on the player's
+# Slayer task or on where the monster stands, belong to a temporary game mode, or come
+# from a skill used after the kill (chopping an Ent's trunk). DropsLineReward rows are
+# only read when rewards are asked for, which the dump does not (Yama, Koschei).
+UNEXPORTED_DROP_TEMPLATES = {
+    "catacombsdroptable",
+    "deadmanannihilationbreachdroptable",
+    "dropslineecumenical",
+    "dropslinereward",
+    "dropslineskill",
+    "superiordroptable",
+    "superiordroptabletbl2",
+    "wildernessslayerdroptable",
+}
+
+# Drop templates read somewhere in this package, or that carry no drop of their own.
+READ_DROP_TEMPLATES = {
+    "dropsline",
+    "dropslineclue",
+    "dropstablebottom",
+    "dropstablehead",
+    "fossildroplines",
+    "gwdrdt",
+    "herbdroplines",
+    "herbdroptableinfo",
+    "human drop table",
+    "human drop table members",
+    "raredroptable",
+    # Marks where a page's written-out rows come from.
+    "set drop table sources",
+    "wildernessslayercavedroptable",
+    # A sentence beside the rows, which are read from *DropLines or from the page.
+    "allotmentseeddroptableinfo",
+    "talismandroptableinfo",
+    "treeherbseeddroptableinfo",
+} | {name.lower() for _, names, _ in SUBTABLE_TEMPLATES for name in names}
+
+DROP_TEMPLATE_NAME = re.compile(
+    r"drops? ?(?:lines?|table)|drops?line|(?:rdt|gdt)$|/drops$", re.I
+)
+
+
+def unknown_drop_templates(body: str) -> List[str]:
+    """Drop templates in a drop section that nothing here reads, so their rows are lost.
+
+    :param body: Wikitext of a drop section, after included templates are expanded.
+    :return: Template names, each once, in page order.
+    """
+    names = []
+    for template in mwparserfromhell.parse(body).filter_templates():
+        name = str(template.name).strip()
+        key = name.replace("_", " ").lower()
+        if key in READ_DROP_TEMPLATES or key in UNEXPORTED_DROP_TEMPLATES:
+            continue
+        if DROP_TEMPLATE_NAME.search(key) and name not in names:
+            names.append(name)
+    return names
+
 
 PROSE_ACCESS_PATTERNS = [
     ("herb", r"chance of rolling the herb drop table"),
@@ -1926,6 +2063,112 @@ def _sibling_roll_count(body: str, params: Dict[str, str], names: List[str]) -> 
             if "rolls" in sibling:
                 return _roll_count(sibling)
     return 1
+
+
+def _whole_range(raw: str) -> Optional[Tuple[int, int]]:
+    match = re.fullmatch(r"(\d+)(?:\s*[-–]\s*(\d+))?", raw.strip())
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(2) or match.group(1))
+
+
+def _shared_table_quantities(
+    params: Dict[str, str],
+) -> Tuple[Optional[Tuple[int, int]], Dict[str, Tuple[int, int]]]:
+    """A page's change to a shared table's quantities: its multiplier and its own amounts.
+
+    ``multiplier=2-3`` gives two or three times each quantity, and
+    ``OverrideWatermelonQuantity=30-45`` states that row's amount outright.
+    """
+    multiplier = _whole_range(params.get("multiplier", ""))
+    watermelon = _whole_range(params.get("overridewatermelonquantity", ""))
+    return (
+        None if multiplier == (1, 1) else multiplier,
+        {"Watermelon seed": watermelon} if watermelon else {},
+    )
+
+
+# {{TreeHerbSeedDropLines}} states one rate for a seed the main table also drops
+# (Vorkath): "1/{{#expr:1/(1/150+(3/150*22/250)) round 1}}" is 1/150 on the main
+# table plus the shared table's share. The parameter's seed, and that first rate.
+COMBINED_SEED_RATES = {
+    "ranarrseedrarity": "Ranarr seed",
+    "snapdragonseedrarity": "Snapdragon seed",
+    "torstolseedrarity": "Torstol seed",
+}
+COMBINED_SEED_RATE = re.compile(r"#expr:\s*1/\(\s*(\d+/\d+)\s*\+\s*\(")
+
+
+def _main_table_seed_rows(body: str) -> List[ParsedDrop]:
+    """Main-table seeds a page folds into its tree-herb seed table's rates.
+
+    :param body: Wikitext of a drop section.
+    :return: One row for each such seed, at its own main-table rate.
+    :raises ValueError: A combined rate is written in a way that cannot be split.
+    """
+    rows = []
+    for _, params in extract_templates(body, "TreeHerbSeedDropLines"):
+        for key, name in COMBINED_SEED_RATES.items():
+            if not params.get(key):
+                continue
+            rate = COMBINED_SEED_RATE.search(params[key])
+            if not rate:
+                raise ValueError(f"Unreadable combined seed rate: {params[key]}")
+            rows.append(
+                ParsedDrop(
+                    name=name,
+                    quantity="1",
+                    rarity=rate.group(1),
+                    section=SECTION_MAIN,
+                    subsection="Seeds",
+                    rolls=_roll_count(params),
+                )
+            )
+    return rows
+
+
+# Template:FossilDropLines: numulites at 9 x fossil / 175, and the four fossils at
+# fossil / these. Its documentation calls ``fossil`` "the chance to roll the table",
+# so a kill makes one roll and drops at most one of the five.
+FOSSIL_ROLL_GROUP = "FossilDropLines"
+FOSSIL_DENOMINATORS = [("small", 350), ("medium", 700), ("large", 875), ("rare", 3500)]
+# Ancient Zygomite: one NPC id stands on Fossil Island and in Varlamore, and only a
+# sentence above the rows limits them. Its other such rows carry this as a footnote.
+FOSSIL_LOCATION = re.compile(
+    r"The numulite and fossils are (only dropped by [^.\[]+ on )\[\[([^\]|]+)\]\]\."
+)
+
+
+def _fossil_rows(body: str) -> List[ParsedDrop]:
+    """The numulite and fossil roll of ``{{FossilDropLines|fossil=F|numulite=N}}``."""
+    rows = []
+    location = FOSSIL_LOCATION.search(body)
+    notes = (
+        [f"{location.group(1).capitalize()}{location.group(2)}."] if location else []
+    )
+    for _, params in extract_templates(body, "FossilDropLines"):
+        fossil = int(params.get("fossil") or 1)
+        numulite = int(params.get("numulite") or 10)
+        amount = "5" if numulite <= 1 else f"5-{numulite + 4}"
+        table = [("Numulite", amount, f"{9 * fossil}/175")]
+        for size, denominator in FOSSIL_DENOMINATORS:
+            table.append(
+                (f"Unidentified {size} fossil", "1", f"{fossil}/{denominator}")
+            )
+        for name, quantity, rarity in table:
+            rows.append(
+                ParsedDrop(
+                    name=name,
+                    quantity=quantity,
+                    rarity=rarity,
+                    section=SECTION_TERTIARY,
+                    subsection="Tertiary",
+                    notes=list(notes),
+                    roll_group=FOSSIL_ROLL_GROUP,
+                    drop_version=params.get("dropversion", "").strip(),
+                )
+            )
+    return rows
 
 
 def _parse_subtable_accesses(body: str) -> List[ParsedSubtableAccess]:
@@ -2014,6 +2257,7 @@ def _parse_subtable_accesses(body: str) -> List[ParsedSubtableAccess]:
                     else _first_fraction(chance) or _first_fraction(raw)
                 )
                 if fraction:
+                    multiplier, overrides = _shared_table_quantities(params)
                     accesses.append(
                         ParsedSubtableAccess(
                             key,
@@ -2021,6 +2265,8 @@ def _parse_subtable_accesses(body: str) -> List[ParsedSubtableAccess]:
                             fraction[1],
                             subsection,
                             rolls=_sibling_roll_count(body, params, template_names),
+                            quantity_multiplier=multiplier,
+                            quantity_overrides=overrides,
                         )
                     )
                     break
@@ -2332,6 +2578,14 @@ def parse_all_drop_tables(
                     variant_body, include_rewards=include_rewards
                 )
             ]
+            drops += _main_table_seed_rows(variant_body)
+            drops += _fossil_rows(variant_body)
+            for name in unknown_drop_templates(variant_body):
+                logger.warning(
+                    "%s: {{%s}} is not a drop template this dumper reads; its drops are missing",
+                    page_title or table_name,
+                    name,
+                )
             if perfect_kill_page:
                 # After rarity resolution, which can move rows between sections.
                 drops = [apply_perfect_kill_condition(drop) for drop in drops]

@@ -36,6 +36,7 @@ import json
 import logging
 import os
 import re
+from collections import Counter
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
 from decimal import Decimal
@@ -74,7 +75,11 @@ SHARED_TABLE_SECTIONS = [
     ("seed", "General seed drop table", "general seed drop table"),
     ("rareSeed", "Rare seed drop table", "rare seed drop table"),
     ("uncommonSeed", "Uncommon seed drop table", "uncommon seed drop table"),
-    # Referenced from the gem table; monsters never roll it directly.
+    ("allotmentSeed", "Allotment seed drop table", "allotment seed drop table"),
+    ("treeHerbSeed", "Tree-herb seed drop table", "tree-herb seed drop table"),
+    ("birdNest", "Bird nest drop table", "bird nest drop table"),
+    # Dagannoths and other Waterbirth Island Dungeon monsters roll it. The gem
+    # table's own "Talisman" row is a different one, chosen by location.
     ("talisman", "Talisman drop table", "talisman drop table"),
     (
         "gwdRareDrop",
@@ -116,6 +121,13 @@ NESTED_TABLE_REFS = {
     "talisman drop table": "talisman",
     "god wars dungeon-variant gem drop table": "gwdGem",
     "god wars dungeon-variant mega-rare drop table": "gwdMegaRare",
+}
+
+# Wiki redirects in the shared tables whose own title the item database does not carry.
+SHARED_TABLE_ITEM_PAGES = {
+    "Bird nest (red egg)": "Bird nest (egg)#Red egg",
+    "Bird nest (blue egg)": "Bird nest (egg)#Blue egg",
+    "Bird nest (green egg)": "Bird nest (egg)#Green egg",
 }
 
 PRE_ROLL_SUBSECTION = "Pre-roll"
@@ -454,14 +466,39 @@ def _resolve_entry(drop: ParsedDrop, items: ItemIdLookup) -> Optional[ResolvedEn
     return entry
 
 
+def _comes_with_each(first: ResolvedEntry, partners: List[ResolvedEntry]) -> bool:
+    """Whether the first row's rate is exactly the sum of its partners' rates."""
+    rows = [first, *partners]
+    stated = [SOURCE_RATE.fullmatch(row.rarity_raw or "") for row in rows]
+    if not all(stated) or any(
+        row.is_nothing
+        or row.rolls != first.rolls
+        or row.roll_denominator != first.roll_denominator
+        or row.bundle_eligibility != first.bundle_eligibility
+        or row.quantity_condition
+        for row in rows
+    ):
+        return False
+    if (
+        wikitext.parse_quantity_alternatives(first.quantity) is not None
+        or _parse_quantity(first.quantity) is None
+    ):
+        return False
+    rates = [Fraction(match[1]) / int(match[2]) for match in stated]
+    return rates[0] == sum(rates[1:])
+
+
 def _bundle_dropped_together(main: List[ResolvedEntry]) -> List[ResolvedEntry]:
     """Merge adjacent main-table rows the wiki footnotes as dropped together.
 
-    Exactly two adjacent rows in one subsection, sharing the footnote and the
-    same rate, become one slot: the second row moves into the first row's
-    ``bonus_drops``. Any other shape (a lone row whose partner did not resolve,
-    rows at different rates, three or more rows) is left as separate slots,
-    because the source then does not establish one slot.
+    Two adjacent rows in one subsection, sharing the footnote and the same rate,
+    become one slot: the second row moves into the first row's ``bonus_drops``.
+    When the first row's rate is instead the sum of the rows after it ("Rune
+    platebody 3/101" with platelegs or plateskirt at 1.5/101 each), it comes with
+    every one of them: each of those rows is a slot and the first row is its
+    bonus drop. Any other shape (a lone row whose partner did not resolve, rates
+    that do not add up) is left as separate slots, because the source then does
+    not establish one slot.
     """
     bundled: List[ResolvedEntry] = []
     index = 0
@@ -491,6 +528,10 @@ def _bundle_dropped_together(main: List[ResolvedEntry]) -> List[ResolvedEntry]:
         ):
             first.bonus_drops.append(partners[0])
             bundled.append(first)
+        elif len(partners) > 1 and _comes_with_each(first, partners):
+            for partner in partners:
+                partner.bonus_drops.append(first)
+                bundled.append(partner)
         else:
             if len(partners) > 1:
                 logger.warning(
@@ -801,14 +842,57 @@ def _exclusive_source_pool(
 # The spiritual ranger lists the same five rows, and its other rows leave exactly
 # that 1/128 slot. The spiritual warrior's published rows already come to 130/128
 # without the robes, so no exact pool can be read from it; it is not listed.
+# The frigatebird's seeds and frags are stated over 500 and everything else over 50:
+# together they are exactly one roll, its bird nests on 40 of the 500 slots.
 # Other tables with the same shape (Blood Reaver, Cerberus, the God Wars
 # minions...) are not reviewed here and keep the usual handling.
 REVIEWED_SOURCE_POOLS = {
+    ("Frigatebird", ""),
     ("Spiritual_mage", "Zaros"),
     ("Spiritual_ranger", "Zaros"),
 }
 
+# Tables whose half-slot rows are kept exact by doubling the pool. The Alchemical
+# Hydra's 1.5/101 platelegs and plateskirt and its 0.5/101 and 9.5/101 coins would
+# otherwise round up and take three slots more than its page gives them.
+EXACT_DECIMAL_POOLS = {("Alchemical_Hydra", "")}
+
 SOURCE_RATE = re.compile(r"\s*(\d+(?:\.\d+)?)\s*/\s*([1-9]\d*)\s*")
+
+
+def _exact_decimal_pool(
+    entries: List[ResolvedEntry],
+    pool_size: int,
+    subtable_accesses: List[wikitext.ParsedSubtableAccess],
+) -> Tuple[List[ResolvedEntry], int, List[wikitext.ParsedSubtableAccess]]:
+    """State a main pool's published decimal rates in whole slots of a larger pool."""
+    rates = []
+    for entry in entries:
+        match = SOURCE_RATE.fullmatch(entry.rarity_raw or "")
+        if not match or int(match[2]) != pool_size:
+            raise ValueError(f"{entry.name}: no rate over {pool_size} to keep exact")
+        rates.append(Fraction(match[1]))
+    if any(access.denominator != pool_size for access in subtable_accesses):
+        raise ValueError(f"shared table access is not over {pool_size}")
+    scale = 1
+    for rate in rates:
+        scale = scale * rate.denominator // gcd(scale, rate.denominator)
+    size = pool_size * scale
+    scaled = [
+        replace(
+            entry,
+            weight=int(rate * scale),
+            out_of=size,
+            roll_denominator=size,
+            published_rarity=entry.rarity_raw,
+        )
+        for entry, rate in zip(entries, rates)
+    ]
+    accesses = [
+        replace(access, numerator=access.numerator * scale, denominator=size)
+        for access in subtable_accesses
+    ]
+    return scaled, size, accesses
 
 
 def _source_exact_pool(
@@ -873,15 +957,19 @@ def _exact_pool_from_rates(
         ),
     )[0]
     off_pool: Dict[str, Fraction] = {}
+    # A denominator that divides the pool's own already lands on whole slots.
+    coarser = False
     for entry, rate, denominator in zip(main, rates, stated):
-        if denominator != primary:
+        if denominator != primary and primary % denominator == 0:
+            coarser = True
+        elif denominator != primary:
             if denominator % primary:
                 return None
             key = entry.subsection or "Other"
             off_pool[key] = off_pool.get(key, Fraction(0)) + rate
-    # Only a finer-denominator group that fills whole pool slots marks a source
+    # Only rows on another denominator that fill whole pool slots mark a source
     # pool; decimal rates alone are left to the usual handling.
-    if not off_pool or any(
+    if not (off_pool or coarser) or any(
         (total * primary).denominator != 1 for total in off_pool.values()
     ):
         return None
@@ -1029,13 +1117,15 @@ def build_table_spec(
     # Keep adjacency and run size from source rows, before unresolved items or
     # skipped seed entries disappear. Distinct runs of one footnote stay distinct.
     source_pairs = {}
+    run_sizes = {}
     for (ref, subsection), run in groupby(
         enumerate(table.drops), key=lambda row: (row[1].bundle_ref, row[1].subsection)
     ):
         rows = list(run)
-        if ref and len(rows) == 2:
+        if ref and len(rows) >= 2:
             for _, source_drop in rows:
                 source_pairs[id(source_drop)] = f"{ref}:{rows[0][0]}"
+            run_sizes[f"{ref}:{rows[0][0]}"] = len(rows)
 
     for drop in table.drops:
         if has_seed_access and drop.subsection.lower() == "seeds":
@@ -1055,6 +1145,11 @@ def build_table_spec(
         else:
             main.append(entry)
 
+    # A longer run that lost a row no longer states which rows come together.
+    resolved_sizes = Counter(entry.bundle_ref for entry in main)
+    for entry in main:
+        if run_sizes.get(entry.bundle_ref, 0) > resolved_sizes[entry.bundle_ref]:
+            entry.bundle_ref = ""
     main = _bundle_dropped_together(main)
 
     reward_chain = None
@@ -1135,6 +1230,10 @@ def build_table_spec(
         main_entries, main_max_roll, separate_rolls = _finalize_main_rolls(
             standard_main, accesses
         )
+        if (wiki_page, table.drop_variant) in EXACT_DECIMAL_POOLS:
+            main_entries, main_max_roll, accesses = _exact_decimal_pool(
+                main_entries, main_max_roll, accesses
+            )
         for roll in stacked_assumed_rolls(separate_rolls):
             logger.warning(
                 "%s (%s): %d rows with no published rate roll independently at 1/%d each: %s",
@@ -1405,6 +1504,16 @@ def build_table_json(spec: DropTableSpec) -> Dict:
                     "unresolved_roll_count": (
                         True if access.unresolved_roll_count else None
                     ),
+                    "quantity_multiplier": (
+                        list(access.quantity_multiplier)
+                        if access.quantity_multiplier
+                        else None
+                    ),
+                    "quantity_overrides": {
+                        name: list(quantity)
+                        for name, quantity in access.quantity_overrides.items()
+                    }
+                    or None,
                 },
                 keep=("rarity",),
             )
@@ -1617,7 +1726,11 @@ def export_shared_subtables(
         source_page = SHARED_TABLE_SOURCE_PAGES.get(key, SHARED_TABLE_PAGE)
         page_wikitext = pages.get(source_page)
         body = _section_body(page_wikitext, heading) if page_wikitext else None
-        for _, params in wikitext.extract_templates(body or "", "DropsLine"):
+        rows = wikitext.extract_templates(body or "", "DropsLine")
+        if key == "birdNest":
+            # The seed nest, the table's first row, is written as a skilling reward.
+            rows = wikitext.extract_templates(body or "", "DropsLineSkill") + rows
+        for _, params in rows:
             name = params.get("name")
             if not name:
                 continue
@@ -1644,7 +1757,9 @@ def export_shared_subtables(
             else:
                 entries.append(
                     {
-                        "item_id": items.resolve(name),
+                        "item_id": items.resolve(
+                            SHARED_TABLE_ITEM_PAGES.get(name, name)
+                        ),
                         "name": name,
                         "quantity_raw": quantity,
                         "rarity_raw": rarity,
