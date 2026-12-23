@@ -118,3 +118,42 @@ def test_the_capture_sources_still_apply_to_the_cached_revisions():
             name, page["wikitext"], sources[name], page["revision"]
         )
         assert raw != page["wikitext"]
+
+
+def test_the_spirits_menus_lead_where_their_options_say():
+    """An option that repeats another's words gives that option's answer.
+
+    Recorded at local 1003240 ticks 2532-2535: the emissary answer under "Give Nardah its
+    water back!" is the main menu's. "(below)" had led to the next option's reply.
+    """
+    page = record("Spirits of the Elid")
+    branches = page["branches"]
+    starts = {
+        "I come as an emissary from the people of Nardah": "I come as an emissary",
+        "Is there anything they can do to get their fountain working again?": (
+            "Is there anything they can do"
+        ),
+        "I haven't time for this nonsense.": "I haven't time for this nonsense.",
+        "Give Nardah its water back!": "Give Nardah its water back!",
+    }
+    found = dict.fromkeys(starts, 0)
+
+    def first(step):
+        while step.get("type") in ("jump", "call"):
+            step = (
+                branches[step["branch"]][0]
+                if step["type"] == "call"
+                else step["steps"][0]
+            )
+        return step
+
+    variant = page["variants"]["the-waterfall-talking-to-the-spirits-of-the-elid"]
+    for node in nodes([variant, branches]):
+        for option in node.get("options", []):
+            label = next(
+                (s for s in starts if option["text"].rstrip(".") == s.rstrip(".")), None
+            )
+            if label:
+                found[label] += 1
+                assert first(option["steps"][0])["player"].startswith(starts[label])
+    assert all(found.values()), found
