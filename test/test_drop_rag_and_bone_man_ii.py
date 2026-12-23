@@ -37,6 +37,7 @@ def tables():
         ("bat", 7833),  # Bat wing
         ("a_corpse", 7863),  # Zombie bone, on the main table
         ("zombie_drop_table24", 7863),  # Zombie bone
+        ("zombie_pirate_harmony_island", 7863),  # Zombie bone, no footnote on the page
         ("fire_giant", 7872),  # Fire giant bone
         ("desert_wolf", 7830),  # Wolf bone, under the page's Tertiary heading now
     ],
@@ -48,6 +49,18 @@ def test_bone_is_a_guaranteed_drop(tables, table_id, item_id):
     assert row.get("always") is True or (
         row.get("weight") == row.get("out_of") == 1 and row.get("rarity") == 1.0
     ), row
+
+
+def test_every_zombie_bone_row_needs_the_quest(tables):
+    ungated = [
+        table_id
+        for table_id, table in tables.items()
+        for part in ("entries", "tertiary")
+        for entry in table.get(part, [])
+        if entry.get("item_id") == 7863
+        and entry not in _rag_and_bone_man_ii_rows(table)
+    ]
+    assert ungated == []
 
 
 def test_no_bone_keeps_the_old_quarter_chance(tables):

@@ -659,6 +659,15 @@ QUEST_KEY_OVERRIDES = {
 }
 
 
+# Reviewed quest-only drops with a page whose drop line lacks the footnote the other pages
+# carry. The Wiki's Zombie bone page says it cannot be obtained as a drop after Rag and Bone
+# Man II, but Zombie pirate (Harmony Island) lists it with no condition. In recording
+# 231/03032 (quest complete) 36 kills there left no Zombie bone.
+QUEST_ONLY_DROP_NOTES = {
+    "Zombie bone": "Only dropped during Rag and Bone Man II.",
+}
+
+
 def parse_quest_requirement(note: str) -> Optional[str]:
     """Read a quest gate out of a footnote.
 
@@ -1644,6 +1653,10 @@ def _parse_drop_line(
     # Quantity notes select an amount; they are not row footnotes.
     relevant_notes = row_notes
     notes = classify_notes(list(dict.fromkeys(relevant_notes)), name)
+    if not notes.quest_requirements and name in QUEST_ONLY_DROP_NOTES:
+        notes = classify_notes(
+            list(dict.fromkeys([*relevant_notes, QUEST_ONLY_DROP_NOTES[name]])), name
+        )
 
     if rarity.strip().lower() == "always" and section != SECTION_TERTIARY:
         section = SECTION_GUARANTEED
