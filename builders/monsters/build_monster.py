@@ -43,6 +43,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# The variant a page's "Yes, except one ..." leaves out, where the page doesn't give its ID. For the ice troll
+# females' "one troll north of Neitiznot" 1876 is inferred: it is the variant with a single pin (2408,3859, which
+# is north of Jatizso) and the one that drops only bones, and the editor's note on revision 10430189 says of the
+# one that doesn't attack that it "might only drop bones".
+PASSIVE_VARIANT_IDS = frozenset({1876})
+
 
 class BuildMonster:
     # Default until preprocessing selects the actual template family. Also keeps
@@ -370,6 +376,8 @@ class BuildMonster:
                     value = stats[3]
 
             self.monster_dict[proj_name] = infobox_cleaner.caller(value, proj_name)
+            if proj_name == "aggressive" and getattr(self, "monster_id_int", None) in PASSIVE_VARIANT_IDS:
+                self.monster_dict[proj_name] = False
             if proj_name == "max_hit":
                 # Every listed max hit with its label, kept off monster_dict so the combat-stat
                 # exports stay byte-identical; scripts/monsters/max_hits.py publishes it.
