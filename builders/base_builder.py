@@ -37,6 +37,10 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+class FatalBuildError(ValueError):
+    """An input conflict that must stop the build instead of skipping one entity."""
+
+
 class BaseBuilder(ABC):
     """Abstract base class for entity builders with common logic."""
 
@@ -153,6 +157,8 @@ class BaseBuilder(ABC):
                     builder = self._build_entity(entity_id)
                     self._process_built_entity(builder, entity_id)
 
+                except FatalBuildError:
+                    raise
                 except Exception:
                     logger.exception("Ran into issue parsing entity %s", entity_id)
 
@@ -203,6 +209,8 @@ class BaseBuilder(ABC):
                     builder = self._build_entity(entity_id)
                     self._process_built_entity_test(builder, entity_id)
 
+                except FatalBuildError:
+                    raise
                 except Exception:
                     logger.exception("Ran into issue parsing entity %s", entity_id)
 

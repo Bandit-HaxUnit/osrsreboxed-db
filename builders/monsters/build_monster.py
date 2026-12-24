@@ -32,6 +32,7 @@ from deepdiff import DeepDiff
 
 import config
 import validator
+from builders.base_builder import FatalBuildError
 from builders.monsters import infobox_cleaner
 from builders.monsters import variant_resolver
 from scripts.wiki.wikitext_parser import WikitextTemplateParser
@@ -79,6 +80,8 @@ class BuildMonster:
         self.variant_reason = None
         # Reviewed supplemental cache-monster pages (page title -> captured metadata)
         self.supplemental_pages = kwargs.get("supplemental_pages", {})
+        # Reviewed max hits for ids whose infobox gives none (NPC id -> max_hit, source)
+        self.max_hit_corrections = kwargs.get("max_hit_corrections", {})
         # Default until preprocessing selects the actual template family.
         self.infobox_template_type = "infobox monster"
 
@@ -382,6 +385,7 @@ class BuildMonster:
                 # Every listed max hit with its label, kept off monster_dict so the combat-stat
                 # exports stay byte-identical; scripts/monsters/max_hits.py publishes it.
                 self.max_hits = infobox_cleaner.max_hits(value)
+                self.apply_max_hit_correction()
 
             if value is None:
                 self.monster_dict["incomplete"] = True
@@ -513,6 +517,23 @@ class BuildMonster:
         # We finished processing, set incomplete to false if not true
         if not self.monster_dict.get("incomplete"):
             self.monster_dict["incomplete"] = False
+
+    def apply_max_hit_correction(self):
+        """Fill a max hit the infobox leaves out from the reviewed input.
+
+        A correction never replaces a number the Wiki gives: once the page has one, the
+        correction is out of date and has to be removed.
+        """
+        npc_id = str(getattr(self, "monster_id", ""))
+        correction = getattr(self, "max_hit_corrections", {}).get(npc_id)
+        if correction is None:
+            return
+        listed = self.monster_dict["max_hit"]
+        if listed is not None:
+            raise FatalBuildError(
+                f"NPC {npc_id} has max hit {listed} on the Wiki; remove its correction"
+            )
+        self.monster_dict["max_hit"] = correction["max_hit"]
 
     def extract_infobox_value(
         self, template: mwparserfromhell.nodes.template.Template, key: str
