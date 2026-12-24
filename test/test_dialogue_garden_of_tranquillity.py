@@ -271,3 +271,42 @@ def test_king_roald_menu_and_lines_as_recorded():
         "Yes, see you later.",
         "end",
     ]
+
+
+GARDENER_OPTIONS = [
+    "Would you look after my crops for me?",
+    "Can you give me any farming advice?",
+    "Can you sell me something?",
+    "That's all, thanks.",
+]
+
+
+def test_a_gardener_talked_to_again_opens_one_menu():
+    """Ticks 1451, 1770, 3765, 4744 and 5740: the quest's question by the crop, then the gardener's own four."""
+    for name, waiting, ready in (
+        (
+            "elstan",
+            "What did I agree to do for delphinium seeds?",
+            "I have those marigolds for you.",
+        ),
+        (
+            "lyra",
+            "What did you ask me to do?",
+            "Okay, I've grown those onions like you asked.",
+        ),
+        (
+            "kragen",
+            "What did you ask me to do?",
+            "Okay, I've grown those cabbages like you asked.",
+        ),
+    ):
+        steps = record()["variants"][f"talking-to-{name}-talking-to-{name}-again"]
+        assert [step["type"] for step in steps[:1]] == ["choice"]
+        assert all(step["type"] == "condition" for step in steps[1:])
+        options = steps[0]["options"]
+        asked = [option for option in options if option.get("condition")]
+        assert {option["text"] for option in asked} == {waiting, ready}
+        assert [option["text"] for option in options if option not in asked] == (
+            GARDENER_OPTIONS
+        )
+        assert options[:2] == asked
