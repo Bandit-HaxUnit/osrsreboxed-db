@@ -7,6 +7,7 @@ from builders.monsters import infobox_cleaner
 from builders.monsters import variant_resolver as vr
 from builders.monsters.build_monster import BuildMonster
 from builders.monsters.builder import Builder
+from scripts.monsters import supplemental_pages
 
 
 @pytest.mark.parametrize(
@@ -72,9 +73,26 @@ def test_a_max_hit_correction_only_fills_a_gap():
 
 
 def test_stale_correction_fails_export_and_validation(monkeypatch, tmp_path, caplog):
+    # Use the tracked Padulah inputs without requiring a generated Wiki index.
+    def record(filename, key):
+        path = config.DATA_MONSTERS_PATH / filename
+        return json.loads(path.read_text(encoding="utf-8"))[key]
+
+    page = record("monsters-wiki-page-text.json", "Padulah")
+    inputs = {
+        "monsters-cache-data.json": {"5263": record("monsters-cache-data.json", "5263")},
+        "monsters-wiki-page-text.json": {"Padulah": page},
+        "monsters-wiki-page-text-processed.json": {"5263": ["Padulah", "", 1, page]},
+        "monsters-unlisted-ids.json": {"npcs": {}},
+        "monsters-max-hit-corrections.json": {
+            "npcs": {"5263": {"max_hit": 19, "source": "stale"}}
+        },
+    }
+    for filename, data in inputs.items():
+        (tmp_path / filename).write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(supplemental_pages, "load_pages", lambda: {})
+    monkeypatch.setattr(config, "DATA_MONSTERS_PATH", tmp_path)
     builder = Builder(export=True)
-    builder.max_hit_corrections["5263"] = {"max_hit": 19, "source": "stale"}
-    monkeypatch.setattr(builder, "_get_entity_id_list", lambda: ["5263"])
     monkeypatch.setattr(config, "DOCS_PATH", tmp_path)
 
     for build in (builder.run, builder.test):
