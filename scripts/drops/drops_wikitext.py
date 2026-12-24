@@ -1803,6 +1803,10 @@ COIN_REPLACEMENT_NOTE = re.compile(
 )
 
 
+# "1/5,012.5" (the curved bone of the Sepulchre's zombies) is not 1/5.
+THOUSANDS_COMMA = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+
+
 def _parse_drop_line(
     params: Dict[str, str],
     section: str,
@@ -1834,6 +1838,7 @@ def _parse_drop_line(
         if match
     ):
         rarity = alternate
+    rarity = THOUSANDS_COMMA.sub("", rarity)
 
     if name.lower() == "nothing":
         if not rarity.strip():

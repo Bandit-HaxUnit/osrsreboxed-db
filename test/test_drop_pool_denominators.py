@@ -286,6 +286,13 @@ def test_a_chance_of_a_pair_joins_nothing_while_the_page_has_room(exported):
     assert roomy["main_max_roll"] == full["main_max_roll"] == 128
 
 
+def test_a_rate_over_thousands_is_read_past_its_comma(exported):
+    """The curved bone is 1/5,012.5, not 1/5."""
+    (table,) = exported("Zombie (Sepulchre of Death)")
+    (bone,) = [r for r in table["tertiary"] if r["name"] == "Curved bone"]
+    assert (bone["weight"], bone["out_of"]) == (1, 5013)
+
+
 def test_the_sepulchres_bones_come_as_the_page_groups_them(exported):
     (table,) = exported("Zombie (Sepulchre of Death)")
     assert table["main_max_roll"] == 256
