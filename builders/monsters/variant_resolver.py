@@ -243,6 +243,35 @@ def build_index(all_wikitext_raw: Dict[str, str]) -> Dict[int, List[Variant]]:
     return index
 
 
+def apply_unlisted_ids(
+    index: Dict[int, List[Variant]],
+    corrections: Dict[str, dict],
+    all_wikitext_raw: Dict[str, str],
+) -> Dict[int, str]:
+    """Give NPC ids that no infobox lists the page a reviewed correction names for them.
+
+    Only the page is corrected: every variant of it becomes a candidate, so ``resolve``
+    still picks the one whose stats match the cache. An id that an infobox lists is left
+    alone and reported as an error, because the correction is then out of date.
+
+    :return: The page of each corrected id.
+    """
+    pages = {}
+    for key, correction in corrections.items():
+        npc_id, page_name = int(key), correction["page"]
+        if npc_id in index:
+            raise ValueError(
+                f"NPC {npc_id} is listed by the Wiki page {index[npc_id][0].page_name!r}; "
+                "remove its correction"
+            )
+        wikitext = all_wikitext_raw.get(page_name)
+        if not wikitext:
+            raise ValueError(f"NPC {npc_id}: no captured Wiki page {page_name!r}")
+        index[npc_id] = page_variants(page_name, wikitext)
+        pages[npc_id] = page_name
+    return pages
+
+
 def stats_match(wiki_stats, game_stats) -> bool:
     """True when the wiki variant has combat level and hitpoints, and every level it gives agrees."""
     if wiki_stats[0] is None or wiki_stats[1] is None:

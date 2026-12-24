@@ -18,8 +18,9 @@ def test_all_nine_encounters_and_roles(data):
     kings = data["bosses"]["dagannoth-kings"]["profiles"]
     assert set(kings) == {"rex", "prime", "supreme"}
     assert {row["hitpoints"] for row in kings.values()} == {1800}
-    assert kings["rex"]["max_hit"] is None
-    assert kings["prime"]["max_hit"] is None
+    # The Wiki gives both as lower bounds: "48+" and "49+".
+    assert kings["rex"]["max_hit"] == 48
+    assert kings["prime"]["max_hit"] == 49
     assert kings["supreme"]["max_hit"] == 26
     assert data["bosses"]["amoxliatl"]["profiles"]["boss"]["source_id"] == "override13685"
 

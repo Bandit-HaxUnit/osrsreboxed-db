@@ -67,6 +67,25 @@ class Builder(BaseBuilder):
         # Every infobox variant that lists each NPC id, for the variant resolver
         self.variant_index = variant_resolver.build_index(self.all_wikitext_raw)
 
+        # NPC ids the Wiki's infoboxes leave out, with the page each belongs to
+        with open(Path(config.DATA_MONSTERS_PATH / "monsters-unlisted-ids.json")) as f:
+            unlisted = json.load(f)["npcs"]
+        for npc_id, page_name in variant_resolver.apply_unlisted_ids(
+            self.variant_index, unlisted, self.all_wikitext_raw
+        ).items():
+            self.all_wikitext_processed[str(npc_id)] = [
+                page_name,
+                "",
+                1,
+                self.all_wikitext_raw[page_name],
+            ]
+
+        # Max hits for ids whose infobox gives no usable number
+        with open(
+            Path(config.DATA_MONSTERS_PATH / "monsters-max-hit-corrections.json")
+        ) as f:
+            self.max_hit_corrections = json.load(f)["npcs"]
+
         # Load schema data
         with open(Path(config.DATA_SCHEMAS_PATH / "schema-monsters.json")) as f:
             self.schema_data = json.load(f)
@@ -101,6 +120,7 @@ class Builder(BaseBuilder):
             verbose=self.verbose,
             variant_index=self.variant_index,
             supplemental_pages=self.supplemental_pages,
+            max_hit_corrections=self.max_hit_corrections,
         )
 
     def _process_built_entity(self, builder, monster_id):

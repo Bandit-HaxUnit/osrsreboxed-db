@@ -160,7 +160,15 @@ def max_hit(value: str) -> int:
     try:
         return int(token)
     except ValueError:
-        return None
+        pass
+
+    # The Wiki also marks a number as uncertain ("10?"), as a lower bound ("20+"), as
+    # one of several hitsplats ("17x2", "12+12") or as normal/raised ("50/60"), and may
+    # follow it with a footnote. The leading number is what one hit is known to reach;
+    # left unset, consumers fall back to their own default (tsps hits 1). A percentage,
+    # "Varies" and "?" name no number and stay unset.
+    marked = re.match(r"(\d+)(?:\?|\+\d*|[x\u00d7]\d+|/\d+)?(?:&\w+;|\{\{|<|$)", token)
+    return int(marked.group(1)) if marked else None
 
 
 def _plain_label(text: str) -> str:
