@@ -215,3 +215,130 @@ def test_only_a_pages_own_surplus_makes_a_pool_larger(exported):
     """A page whose rows cannot be told apart keeps them all; none is cut off."""
     (table,) = exported("Chaos dwarf")
     assert table["main_max_roll"] == slots(table) == 133
+
+
+@pytest.mark.parametrize(
+    "title, name, rate, size",
+    [
+        ("H.A.M. Guard", "Ham shirt", "1.33/110", 11000),
+        ("Cave kraken", "Rune med helm", "6.5/200", 400),
+        ("Kraken", "Rusty sword", "1.75/128", 512),
+        ("Drake", "Raw shark", "1.5/93", 186),
+        ("Guardian Drake", "Shark lure", "1.5/93", 186),
+        ("Sulphur Lizard", "Iron ore", "21.5/128", 256),
+        ("Phantom Muspah", "Manta ray", "2.5/235", 940),
+    ],
+)
+def test_a_decimal_rate_keeps_its_value_in_a_pool_with_room(
+    exported, title, name, rate, size
+):
+    numerator, denominator = rate.split("/")
+    (table,) = exported(title)
+    assert rates(table, name) == [Fraction(numerator) / int(denominator)]
+    assert table["main_max_roll"] == size
+
+
+@pytest.mark.parametrize(
+    "title, size, used, first, partners",
+    [
+        ("Chaos Fanatic", 128, 128, "Uncut emerald", ["Uncut sapphire"]),
+        ("Crazy archaeologist", 128, 127, "Uncut emerald", ["Uncut sapphire"]),
+        # "There is a chance": only the page's total says that it is always.
+        ("Mithril dragon", 128, 128, "Rune battleaxe", ["Shark"]),
+    ],
+)
+def test_rows_that_come_together_are_one_slot(
+    exported, title, size, used, first, partners
+):
+    (table,) = exported(title)
+    assert (table["main_max_roll"], most_slots(table)) == (size, used)
+    # The mithril dragon has a second rune battleaxe row, at 8/128, that comes alone.
+    joined = [
+        [bonus["name"] for bonus in row["bonus_drops"]]
+        for row in pool(table)
+        if row.get("name") == first and row.get("bonus_drops")
+    ]
+    assert joined == [partners]
+
+
+def most_slots(table):
+    """The slots in use for the player who has more of them, by Monkey Madness II."""
+    gated = {"RequiresCompleted": 0, "RequiresNotCompleted": 0}
+    for row in pool(table):
+        for mode in gated:
+            if any(f"mode={mode})" in note for note in row.get("notes") or []):
+                gated[mode] += row["weight"]
+    return slots(table) - min(gated.values())
+
+
+def test_a_chance_of_a_pair_joins_nothing_while_the_page_has_room(exported):
+    note = "There is a chance players will receive a shark together with a rune mace"
+    page = (
+        "{{{{Infobox Monster|id1 = 1}}}}\n==Drops==\n===Other===\n"
+        "{{{{DropsLine|name=Shark|quantity=1|rarity=4/128|raritynotes=<ref group=d>{0}</ref>}}}}\n"
+        "{{{{DropsLine|name=Rune mace|quantity=1|rarity=4/128|raritynotes=<ref group=d>{0}</ref>}}}}\n"
+        "{{{{DropsLine|name=Bones|quantity=1|rarity={1}/128}}}}\n"
+    )
+    (roomy,) = exported("Test monster", page.format(note, 120))
+    (full,) = exported("Test monster", page.format(note, 124))
+    assert [row["name"] for row in pool(roomy)] == ["Shark", "Rune mace", "Bones"]
+    assert [row["name"] for row in pool(full)] == ["Shark", "Bones"]
+    assert roomy["main_max_roll"] == full["main_max_roll"] == 128
+
+
+def test_the_sepulchres_bones_come_as_the_page_groups_them(exported):
+    (table,) = exported("Zombie (Sepulchre of Death)")
+    assert table["main_max_roll"] == 256
+    got = {
+        tuple(
+            (item["name"], item["quantity"][0])
+            for item in (row, *row.get("bonus_drops", []))
+        ): row["weight"]
+        for row in pool(table)
+        if (row.get("name") or "").lower().endswith("bones")
+    }
+    # 7/256 for the members' drops, and "a 5/256 chance to receive 3x bones together with
+    # 6x big bones, and a separate 10/256 chance to receive 6x big bones by themselves".
+    assert got[(("Bones", 10), ("Big bones", 10), ("Dragon bones", 2))] == 1
+    assert got[(("Big bones", 1), ("Dragon bones", 1))] == 5
+    assert got[(("Dragon bones", 3),)] == 1
+    assert got[(("Bones", 3), ("Big bones", 6))] == 5
+    assert got[(("Big bones", 6),)] == 10
+
+
+@pytest.mark.parametrize(
+    "title", ["Sea Snake Hatchling", "Sea Snake Young", "Giant Sea Snake"]
+)
+def test_a_table_rolled_only_in_rare_circumstances_takes_no_slots(exported, title):
+    (table,) = exported(title)
+    assert table["main_max_roll"] == 128
+    assert not rates(table, "herb") and not rates(table, "uncommonSeed")
+
+
+@pytest.mark.parametrize(
+    "title, club, spear",
+    [
+        ("Cave goblin guard", 5335, 5334),
+        ("Guard (Cave goblin)", 2316, 2317),
+    ],
+)
+def test_each_cave_goblin_guard_drops_its_own_weapon(title, club, spear):
+    parsed = drops_wikitext.parse_all_drop_tables(update.load_monster_wikitext()[title])
+    weapons = {
+        npc_id: {drop.name for drop in table.drops} & {"Bone club", "Bone spear"}
+        for table in parsed
+        for npc_id in table.npc_ids
+    }
+    assert weapons == {club: {"Bone club"}, spear: {"Bone spear"}}
+
+
+def test_the_defenders_take_no_slots_of_the_other_drops(exported):
+    top = next(t for t in exported("Cyclops") if rates(t, "Rune defender"))
+    assert top["main_max_roll"] == 100
+    defenders = [row for row in top["entries"] if row.get("section") == "Defenders"]
+    assert len(defenders) == 7
+    assert {row["roll_group"] for row in defenders} == {"defenders"}
+    assert all(row["separate_roll"] for row in defenders)
+    assert {Fraction(row["weight"], row["out_of"]) for row in defenders} == {
+        Fraction(2, 100)
+    }

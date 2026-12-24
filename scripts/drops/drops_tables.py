@@ -528,6 +528,15 @@ def _bundle_dropped_together(main: List[ResolvedEntry]) -> List[ResolvedEntry]:
         ):
             first.bonus_drops.append(partners[0])
             bundled.append(first)
+        elif (
+            len(partners) > 1
+            and entry.bundle_ref.startswith("section:")
+            and len({(row.weight, row.roll_denominator) for row in run}) == 1
+        ):
+            # The sentence above a table counts its rows ("All three items drop
+            # together."); a footnote's third row may be an alternative.
+            first.bonus_drops.extend(partners)
+            bundled.append(first)
         elif len(partners) > 1 and _comes_with_each(first, partners):
             for partner in partners:
                 partner.bonus_drops.append(first)
@@ -856,39 +865,29 @@ REVIEWED_SOURCE_POOLS = {
     ("Vampyre_kraken", ""),
 }
 
-# A table whose half-slot rows are kept exact although its rows do not overfill the
-# pool: the Alchemical Hydra's herbs roll beside its table, so the three slots that
-# its 1.5/101 platelegs and plateskirt and its 0.5/101 and 9.5/101 coins would round
-# up to stay hidden in the room the herbs leave.
-EXACT_DECIMAL_POOLS = {("Alchemical_Hydra", "")}
-
 SOURCE_RATE = re.compile(r"\s*(\d+(?:\.\d+)?)\s*/\s*([1-9]\d*)\s*")
 
 
 def _exact_decimal_pool(
-    entries: List[ResolvedEntry],
-    pool_size: int,
-    subtable_accesses: List[wikitext.ParsedSubtableAccess],
-) -> Optional[Tuple[List[ResolvedEntry], int, List[wikitext.ParsedSubtableAccess]]]:
+    entries: List[ResolvedEntry], pool_size: int
+) -> Tuple[List[ResolvedEntry], int]:
     """State a main pool's published decimal rates in whole slots of a larger pool.
 
-    For a pool that its rounded rows overfill: the nechryael's and Zulrah's two half
-    slots would take one slot more than their pages have. None when no row is a
-    decimal, or when a rate is not over the pool.
+    Rounded, a drake's 1.5/93 raw shark would be 2/93, and the nechryael's and
+    Zulrah's two half slots would take one slot more than their pages have. The pool
+    is left alone when no row is a decimal, or when a rate is not over the pool.
     """
     rates = []
     for entry in entries:
         match = SOURCE_RATE.fullmatch(entry.rarity_raw or "")
         if not match or int(match[2]) != pool_size:
-            return None
+            return entries, pool_size
         rate = Fraction(match[1])
         if abs(rate - (entry.weight or 0)) >= 1:
-            return None
+            return entries, pool_size
         rates.append(rate)
-    if any(access.denominator != pool_size for access in subtable_accesses):
-        return None
     if all(rate.denominator == 1 for rate in rates):
-        return None
+        return entries, pool_size
     scale = 1
     for rate in rates:
         scale = scale * rate.denominator // gcd(scale, rate.denominator)
@@ -903,11 +902,7 @@ def _exact_decimal_pool(
         )
         for entry, rate in zip(entries, rates)
     ]
-    accesses = [
-        replace(access, numerator=access.numerator * scale, denominator=size)
-        for access in subtable_accesses
-    ]
-    return scaled, size, accesses
+    return scaled, size
 
 
 def _source_exact_pool(
@@ -1192,6 +1187,45 @@ def _slots_in_use(
     )
 
 
+CHANCE_PAIR = re.compile(
+    r"There is a chance players will receive an? (.+?) together with an? (.+?)\.?", re.I
+)
+
+
+def _join_pair_over_one_roll(
+    entries: List[ResolvedEntry],
+    pool_size: int,
+    subtable_accesses: List[wikitext.ParsedSubtableAccess],
+) -> List[ResolvedEntry]:
+    """Make a pair of rows one outcome when the page's rates leave no other reading.
+
+    "There is a chance players will receive a rune battleaxe together with a shark"
+    does not say how often. The mithril dragon has each at 4/128 and all rows come to
+    132/128, so at least four slots hold both, and neither row has more than four.
+    """
+    over = _slots_in_use(entries, subtable_accesses) - pool_size
+    for note in dict.fromkeys(note for entry in entries for note in entry.notes):
+        match = CHANCE_PAIR.fullmatch(note)
+        if not match:
+            continue
+        pair = [entry for entry in entries if note in entry.notes]
+        names = sorted(entry.name.lower() for entry in pair)
+        if names == sorted(name.lower() for name in match.groups()) and (
+            pair[0].weight == pair[1].weight == over
+        ):
+            first, second = pair
+            return [
+                (
+                    replace(entry, bonus_drops=[*entry.bonus_drops, second])
+                    if entry is first
+                    else entry
+                )
+                for entry in entries
+                if entry is not second
+            ]
+    return entries
+
+
 def _apply_currency_replacements(
     entries: List[ResolvedEntry],
 ) -> List[ResolvedEntry]:
@@ -1411,29 +1445,24 @@ def build_table_spec(
         main_entries, main_max_roll, separate_rolls = _finalize_main_rolls(
             standard_main, accesses
         )
-        if any(
+        # When an access is over another number than the rows and every published rate
+        # together is exactly one roll, all of it is that roll (the rays' seeds and
+        # frags over 2980 beside 149); otherwise only the accesses are known to belong
+        # to the rows' pool.
+        exact = any(
             access.denominator not in (main_max_roll, access.numerator)
             for access in accesses
-        ):
-            # An access over another number than the rows. When every published rate
-            # together is exactly one roll, all of it is that roll (the rays' seeds
-            # and frags over 2980 beside 149); otherwise only the accesses are known
-            # to belong to the rows' pool.
-            exact = _exact_pool_from_rates(standard_main, accesses)
-            if exact:
-                main_entries, main_max_roll, accesses = exact
-                separate_rolls = []
-            else:
-                main_entries, main_max_roll, accesses = _align_accesses(
-                    main_entries, main_max_roll, accesses
-                )
-        if main_max_roll is not None and (
-            (wiki_page, table.drop_variant) in EXACT_DECIMAL_POOLS
-            or main_max_roll < _slots_in_use(main_entries, accesses)
-        ):
-            exact = _exact_decimal_pool(main_entries, main_max_roll, accesses)
-            if exact:
-                main_entries, main_max_roll, accesses = exact
+        ) and _exact_pool_from_rates(standard_main, accesses)
+        if exact:
+            main_entries, main_max_roll, accesses = exact
+            separate_rolls = []
+        elif main_max_roll is not None:
+            main_entries, main_max_roll, accesses = _align_accesses(
+                *_exact_decimal_pool(main_entries, main_max_roll), accesses
+            )
+            main_entries = _join_pair_over_one_roll(
+                main_entries, main_max_roll, accesses
+            )
         for roll in stacked_assumed_rolls(separate_rolls):
             logger.warning(
                 "%s (%s): %d rows with no published rate roll independently at 1/%d each: %s",
