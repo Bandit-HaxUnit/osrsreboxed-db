@@ -265,7 +265,7 @@
           "min": 1
         },
         "weight_basis": {
-          "description": "'conditional_pool' conditions relative resource weights on guaranteed fallback; 'remainder' when the weight is the slots the pool's other rows and shared table accesses leave, because the published rate also counts those tables' coins.",
+          "description": "'conditional_pool' conditions relative resource weights on guaranteed fallback; 'remainder' when the weight is the slots the pool's other rows and shared table accesses leave: fewer than published where the published rate also counts those tables' coins (the God Wars generals), more where the page leaves slots empty (the Giant Sea Snake, see south_west_tile).",
           "type": "string",
           "allowed": [
             "remainder",
@@ -657,7 +657,7 @@
                     "min": 1
                   },
                   "weight_basis": {
-                    "description": "'conditional_pool' conditions relative resource weights on guaranteed fallback; 'remainder' when the weight is the slots the pool's other rows and shared table accesses leave, because the published rate also counts those tables' coins.",
+                    "description": "'conditional_pool' conditions relative resource weights on guaranteed fallback; 'remainder' when the weight is the slots the pool's other rows and shared table accesses leave: fewer than published where the published rate also counts those tables' coins (the God Wars generals), more where the page leaves slots empty (the Giant Sea Snake, see south_west_tile).",
                     "type": "string",
                     "allowed": [
                       "remainder",
@@ -1104,7 +1104,7 @@
                 "min": 1
               },
               "weight_basis": {
-                "description": "'conditional_pool' conditions relative resource weights on guaranteed fallback; 'remainder' when the weight is the slots the pool's other rows and shared table accesses leave, because the published rate also counts those tables' coins.",
+                "description": "'conditional_pool' conditions relative resource weights on guaranteed fallback; 'remainder' when the weight is the slots the pool's other rows and shared table accesses leave: fewer than published where the published rate also counts those tables' coins (the God Wars generals), more where the page leaves slots empty (the Giant Sea Snake, see south_west_tile).",
                 "type": "string",
                 "allowed": [
                   "remainder",
@@ -1169,6 +1169,94 @@
               "unresolved_roll_count": {
                 "type": "boolean"
               }
+            }
+          }
+        }
+      }
+    }
+  },
+  "south_west_tile": {
+    "description": "Shared tables a kill can roll only if the killer stands on the monster's south-west tile as the loot is rolled (the pages: 'at the moment the drop is rolled', 'at the moment the drop appears'). They take their slots of the main roll from the row that in_place_of names, and are not part of entries.",
+    "type": "dict",
+    "required": false,
+    "nullable": false,
+    "schema": {
+      "in_place_of": {
+        "description": "The main table row that every other kill has in these slots.",
+        "type": "dict",
+        "required": true,
+        "nullable": false,
+        "schema": {
+          "item_id": {
+            "description": "Unique OSRS item ID of the drop.",
+            "type": "integer",
+            "required": true,
+            "nullable": true,
+            "min": 0
+          },
+          "name": {
+            "description": "The name of the drop, as written on the wiki.",
+            "type": "string",
+            "required": true,
+            "nullable": false
+          },
+          "quantity": {
+            "description": "The quantity dropped, as a [minimum, maximum] pair.",
+            "type": "list",
+            "required": true,
+            "nullable": false,
+            "minlength": 2,
+            "maxlength": 2,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "entries": {
+        "description": "The shared table rows, over the table's main_max_roll.",
+        "type": "list",
+        "required": true,
+        "nullable": false,
+        "minlength": 1,
+        "schema": {
+          "type": "dict",
+          "schema": {
+            "shared_table": {
+              "description": "Name of the shared table rolled by this entry, as keyed in subtables.json.",
+              "type": "string",
+              "required": false,
+              "nullable": false
+            },
+            "weight": {
+              "description": "How many of the out_of slots this entry occupies.",
+              "type": "integer",
+              "required": false,
+              "nullable": false,
+              "min": 0
+            },
+            "out_of": {
+              "description": "The denominator this entry is rolled against.",
+              "type": "integer",
+              "required": false,
+              "nullable": false,
+              "min": 1
+            },
+            "rarity": {
+              "description": "Chance of a single roll landing on this entry (as a float out of 1.0).",
+              "type": [
+                "float",
+                "integer"
+              ],
+              "required": false,
+              "nullable": true,
+              "min": 0
+            },
+            "section": {
+              "description": "The wiki subsection the drop was listed under.",
+              "type": "string",
+              "required": false,
+              "nullable": false
             }
           }
         }

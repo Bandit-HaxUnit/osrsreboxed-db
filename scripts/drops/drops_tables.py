@@ -140,6 +140,13 @@ COIN_REMAINDER_NOTE = re.compile(
 )
 
 
+# What the slots of the sea snakes' herbs and seeds give a killer who is not on the south-west
+# tile. "The quest boss (Giant Sea Snake) and the post-quest Slayer creatures use the same drop
+# table" (File:Wiki Fun Facts 2022 day 21.png), and the pages of the latter have 44 coins at
+# 60/128 where the boss's has 41/128: the difference is its 5/128 herbs and 14/128 seeds.
+SOUTH_WEST_TILE_STAND_IN = ("Coins", "44")
+
+
 @dataclass
 class ResolvedEntry:
     """A drop line with its item ID and rate resolved."""
@@ -217,6 +224,9 @@ class DropTableSpec:
     main_max_roll: Optional[int] = None
     separate_rolls: List[SeparateRoll] = field(default_factory=list)
     subtable_accesses: List[wikitext.ParsedSubtableAccess] = field(default_factory=list)
+    # Rolled in place of part of `south_west_tile_stand_in`, for a killer on that tile.
+    south_west_tile: List[wikitext.ParsedSubtableAccess] = field(default_factory=list)
+    south_west_tile_stand_in: Optional[ResolvedEntry] = None
     tertiary: List[ResolvedEntry] = field(default_factory=list)
     unresolved_items: List[str] = field(default_factory=list)
     rolls: int = 1
@@ -1187,6 +1197,37 @@ def _slots_in_use(
     )
 
 
+def _fill_south_west_tile_slots(
+    entries: List[ResolvedEntry],
+    main_max_roll: Optional[int],
+    accesses: List[wikitext.ParsedSubtableAccess],
+    south_west_tile: List[wikitext.ParsedSubtableAccess],
+    where: str,
+) -> Tuple[List[ResolvedEntry], ResolvedEntry]:
+    """Give an ordinary kill's empty slots to the row that stands in for the tile's tables.
+
+    :return: The main rows, and the row the tile's tables take their slots from.
+    """
+    stand_in = next(
+        (e for e in entries if (e.name, e.quantity) == SOUTH_WEST_TILE_STAND_IN), None
+    )
+    if stand_in is None or any(a.denominator != main_max_roll for a in south_west_tile):
+        raise ValueError(f"{where}: nothing stands in for the south-west tile's tables")
+    empty = main_max_roll - _slots_in_use(entries, accesses)
+    if empty:
+        filled = replace(
+            stand_in,
+            weight=stand_in.weight + empty,
+            published_rarity=stand_in.rarity_raw,
+            weight_basis="remainder",
+        )
+        entries = [filled if entry is stand_in else entry for entry in entries]
+        stand_in = filled
+    if stand_in.weight < sum(access.numerator for access in south_west_tile):
+        raise ValueError(f"{where}: the south-west tile's tables do not fit their row")
+    return entries, stand_in
+
+
 CHANCE_PAIR = re.compile(
     r"There is a chance players will receive an? (.+?) together with an? (.+?)\.?", re.I
 )
@@ -1404,8 +1445,9 @@ def build_table_spec(
     standard_main = standard_main_filtered
 
     pre_roll, _, pre_roll_separate = _finalize_main_rolls(pre_roll_drops, [])
+    south_west_tile = [a for a in table.subtable_accesses if a.south_west_tile]
     standard_main, accesses = _move_shared_table_partners(
-        standard_main, table.subtable_accesses
+        standard_main, [a for a in table.subtable_accesses if not a.south_west_tile]
     )
     if table.exact_main_pool:
         if unresolved_pool:
@@ -1476,6 +1518,11 @@ def build_table_spec(
     if main_max_roll is not None:
         main_entries = _apply_currency_replacements(main_entries)
         main_max_roll = max(main_max_roll, _slots_in_use(main_entries, accesses))
+    south_west_tile_stand_in = None
+    if south_west_tile:
+        main_entries, south_west_tile_stand_in = _fill_south_west_tile_slots(
+            main_entries, main_max_roll, accesses, south_west_tile, wiki_page
+        )
 
     if reward_chain:
         # The source guarantees resources after failed accesses. Published rates
@@ -1511,6 +1558,8 @@ def build_table_spec(
         rolls=table.rolls,
         separate_rolls=separate_rolls,
         subtable_accesses=accesses,
+        south_west_tile=south_west_tile,
+        south_west_tile_stand_in=south_west_tile_stand_in,
         tertiary=tertiary,
         unresolved_items=list(dict.fromkeys(unresolved)),
         reward_chain=reward_chain,
@@ -1692,6 +1741,49 @@ def _conditional_entry_json(
     return row
 
 
+def _access_json(
+    access: wikitext.ParsedSubtableAccess, main_max_roll: Optional[int]
+) -> Dict:
+    # The access is an outcome of the main roll, so it is stated over that roll,
+    # like the rows above, also when the page's own slots add up to more.
+    always = access.numerator == access.denominator
+    out_of = access.denominator if always else main_max_roll
+    return _without_nulls(
+        {
+            "shared_table": access.table_key,
+            "always": True if always else None,
+            "weight": access.numerator,
+            "out_of": out_of,
+            "rarity": _rarity(access.numerator, out_of),
+            "section": access.subsection or None,
+            "roll_count_weights": access.roll_count_weights or None,
+            "unresolved_roll_count": (True if access.unresolved_roll_count else None),
+            "quantity_multiplier": (
+                list(access.quantity_multiplier) if access.quantity_multiplier else None
+            ),
+            "quantity_overrides": {
+                name: list(quantity)
+                for name, quantity in access.quantity_overrides.items()
+            }
+            or None,
+            "bonus_drops": [_bonus_drop_json(bonus) for bonus in access.bonus_drops]
+            or None,
+        },
+        keep=("rarity",),
+    )
+
+
+def _south_west_tile_json(spec: DropTableSpec) -> Optional[Dict]:
+    """The rows for a killer on the monster's south-west tile, and the row whose slots they take."""
+    if not spec.south_west_tile:
+        return None
+    row = _entry_json(spec.south_west_tile_stand_in, out_of=spec.main_max_roll)
+    return {
+        "in_place_of": {key: row[key] for key in ("item_id", "name", "quantity")},
+        "entries": [_access_json(a, spec.main_max_roll) for a in spec.south_west_tile],
+    }
+
+
 def build_table_json(spec: DropTableSpec) -> Dict:
     """Shape a resolved drop table into its exported JSON form."""
     entries = []
@@ -1715,41 +1807,7 @@ def build_table_json(spec: DropTableSpec) -> Dict:
         if row:
             entries.append(row)
     for access in spec.subtable_accesses:
-        # The access is an outcome of the main roll, so it is stated over that roll,
-        # like the rows above, also when the page's own slots add up to more.
-        always = access.numerator == access.denominator
-        out_of = access.denominator if always else spec.main_max_roll
-        entries.append(
-            _without_nulls(
-                {
-                    "shared_table": access.table_key,
-                    "always": True if always else None,
-                    "weight": access.numerator,
-                    "out_of": out_of,
-                    "rarity": _rarity(access.numerator, out_of),
-                    "section": access.subsection or None,
-                    "roll_count_weights": access.roll_count_weights or None,
-                    "unresolved_roll_count": (
-                        True if access.unresolved_roll_count else None
-                    ),
-                    "quantity_multiplier": (
-                        list(access.quantity_multiplier)
-                        if access.quantity_multiplier
-                        else None
-                    ),
-                    "quantity_overrides": {
-                        name: list(quantity)
-                        for name, quantity in access.quantity_overrides.items()
-                    }
-                    or None,
-                    "bonus_drops": [
-                        _bonus_drop_json(bonus) for bonus in access.bonus_drops
-                    ]
-                    or None,
-                },
-                keep=("rarity",),
-            )
-        )
+        entries.append(_access_json(access, spec.main_max_roll))
     for rolls, is_pre_roll in (
         (spec.separate_rolls, False),
         (spec.pre_roll_separate, True),
@@ -1792,6 +1850,7 @@ def build_table_json(spec: DropTableSpec) -> Dict:
             "tertiary": tertiary,
             "reward_chain": spec.reward_chain,
             "tertiary_groups": spec.tertiary_groups or None,
+            "south_west_tile": _south_west_tile_json(spec),
             "brimstone_key_roll": (
                 True
                 if any(entry.brimstone_combat_roll for entry in spec.tertiary)

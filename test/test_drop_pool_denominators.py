@@ -22,7 +22,9 @@ def exported():
             drops_tables.build_table_json(
                 drops_tables.build_table_spec(title.replace(" ", "_"), table, items)
             )
-            for table in drops_wikitext.parse_all_drop_tables(wikitext or pages[title])
+            for table in drops_wikitext.parse_all_drop_tables(
+                wikitext or pages[title], page_title=title
+            )
         ]
 
     return build
@@ -314,12 +316,93 @@ def test_the_sepulchres_bones_come_as_the_page_groups_them(exported):
 
 
 @pytest.mark.parametrize(
-    "title", ["Sea Snake Hatchling", "Sea Snake Young", "Giant Sea Snake"]
+    "title, coins",
+    [
+        ("Sea Snake Hatchling", 60),
+        ("Sea Snake Young", 60),
+        # Its page has 41/128 and leaves 18 slots empty (its casket is one slot more).
+        ("Giant Sea Snake", 59),
+    ],
 )
-def test_a_table_rolled_only_in_rare_circumstances_takes_no_slots(exported, title):
+def test_a_sea_snake_gives_herbs_and_seeds_only_on_its_south_west_tile(
+    exported, title, coins
+):
     (table,) = exported(title)
-    assert table["main_max_roll"] == 128
     assert not rates(table, "herb") and not rates(table, "uncommonSeed")
+    (row,) = [
+        r for r in pool(table) if r.get("name") == "Coins" and r["quantity"] == [44, 44]
+    ]
+    assert row["weight"] == coins
+    assert table["main_max_roll"] == slots(table) == 128
+    tile = table["south_west_tile"]
+    assert tile["in_place_of"] == {
+        "item_id": 995,
+        "name": "Coins",
+        "quantity": [44, 44],
+    }
+    assert [(r["shared_table"], r["weight"], r["out_of"]) for r in tile["entries"]] == [
+        ("herb", 5, 128),
+        ("uncommonSeed", 14, 128),
+    ]
+
+
+def test_only_the_sea_snakes_have_rows_for_their_south_west_tile():
+    tables = json.loads(
+        (ROOT / "docs/drops-json/npc-drops.json").read_text(encoding="utf8")
+    )["tables"]
+    assert {key for key, table in tables.items() if table.get("south_west_tile")} == {
+        "giant_sea_snake",
+        "sea_snake_hatchling",
+        "sea_snake_young",
+    }
+
+
+SOUTH_WEST_TILE = "when the player stands on the south-west tile of the monster"
+
+
+def south_west_page(rows, circumstances=SOUTH_WEST_TILE):
+    return (
+        "{{Infobox Monster|id1 = 1}}\n==Drops==\n===Other===\n"
+        + "\n".join(
+            "{{DropsLine|name=%s|quantity=%s|rarity=%s}}" % row for row in rows
+        )
+        + "\n===Herbs===\nThe herb drop table is only rolled in rare circumstances "
+        + circumstances
+        + " at the moment the drop is rolled.\n\n{{HerbDropTableInfo|5/128}}\n"
+    )
+
+
+@pytest.mark.parametrize(
+    "rows, reason",
+    [
+        ([("Coins", "43", "60/128")], "nothing stands in"),
+        ([("Coins", "44", "60/100")], "nothing stands in"),
+        ([("Coins", "44", "4/128"), ("Seaweed", "1", "124/128")], "do not fit"),
+    ],
+)
+def test_a_south_west_tile_table_without_a_row_to_replace_is_refused(
+    exported, rows, reason
+):
+    with pytest.raises(ValueError, match="Test_monster: .*" + reason):
+        exported("Test monster", south_west_page(rows))
+
+
+@pytest.mark.parametrize(
+    "circumstances",
+    ["when the player stands on the southwest tile", "when the player has a shield"],
+)
+def test_other_rare_circumstances_stop_the_dump(exported, circumstances):
+    """Unread, they would put the table on every kill's roll."""
+    page = south_west_page([("Coins", "44", "60/128")], circumstances)
+    with pytest.raises(ValueError, match="Test monster: unknown circumstances"):
+        exported("Test monster", page)
+
+
+def test_a_comma_in_the_south_west_tile_sentence_changes_nothing(exported):
+    rows = [("Coins", "44", "60/128")]
+    (table,) = exported("Test monster", south_west_page(rows, ", " + SOUTH_WEST_TILE))
+    assert not rates(table, "herb")
+    assert [r["shared_table"] for r in table["south_west_tile"]["entries"]] == ["herb"]
 
 
 @pytest.mark.parametrize(
