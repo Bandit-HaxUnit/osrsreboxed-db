@@ -147,7 +147,8 @@ def test_quantity_export_preserves_npc_mappings_and_unrelated_reward_paths():
     # form and four of the Scar's lesser demons, with no row of their own, no table.
     # Bork, the Smorks and Xarth have a table each for the MVP's bones or ashes.
     # The Zombie page lists unused level 24 zombie 53 under its own version now.
-    assert len(dump["tables"]) == 1153
+    # The Catacombs' magic axes have the table under their page's own heading.
+    assert len(dump["tables"]) == 1154
     assert len(dump["npcs"]) == 3244
     for table_id, npc_ids in (
         ("black_dragon_drop_table_wilderness", ("7861", "7862", "7863")),
@@ -155,6 +156,8 @@ def test_quantity_export_preserves_npc_mappings_and_unrelated_reward_paths():
         ("spiritual_warrior_drop_table_zaros", ("11290",)),
         ("spiritual_ranger_drop_table_zaros", ("11291",)),
         ("spiritual_mage_drop_table_zaros", ("11292",)),
+        ("magic_axe", ("2844",)),
+        ("magic_axe_drop_table_catacombs", ("7269",)),
     ):
         for npc_id in npc_ids:
             assert dump["npcs"][npc_id]["tables"] == [table_id]

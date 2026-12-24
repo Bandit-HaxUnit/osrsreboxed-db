@@ -82,6 +82,45 @@ def test_a_version_that_drops_already_names_gets_no_second_table():
     assert table.npc_ids == [10, 11, 20]
 
 
+def test_a_page_without_drop_versions_is_read_by_its_infobox_versions():
+    # Magic axe: "Normal" keeps ==Drops==, "Catacombs of Kourend" has ==Catacombs drops==.
+    page = """{{Infobox Monster
+|version1 = Normal
+|version2 = Catacombs of Kourend
+|combat = 42
+|id1 = 2844
+|id2 = 7269
+}}
+==Drops==
+===100%===
+{{DropsTableHead}}
+{{DropsLine|name=Bones|quantity=1|rarity=Always}}
+{{DropsTableBottom}}
+==HEADING==
+===Battleaxes===
+{{DropsTableHead}}
+{{DropsLine|name=Rune axe|quantity=1|rarity=1/500}}
+{{DropsTableBottom}}
+==Changes==
+"""
+
+    def tables(heading):
+        return [
+            (t.drop_variant, t.npc_ids, [d.name for d in t.drops])
+            for t in drops_wikitext.parse_all_drop_tables(
+                page.replace("HEADING", heading)
+            )
+        ]
+
+    assert tables("Catacombs drops") == [
+        ("", [2844], ["Bones"]),
+        ("Catacombs of Kourend", [7269], ["Rune axe"]),
+    ]
+    # A heading that names no infobox version, or both, says nothing about who drops it.
+    for heading in ("Quest drops", "Level 42 drops"):
+        assert tables(heading) == [("", [2844, 7269], ["Bones"])], heading
+
+
 def corpus():
     monsters = DATA / "monsters/monsters-wiki-page-text.json"
     includes = DATA / "drops/included-templates-wiki-page-text.json"
@@ -158,3 +197,21 @@ def test_the_pool_is_exported_as_one_exclusive_tertiary_group():
     # Template weights out of 1110: anglerfish 150, trouver parchment 1.
     assert rates["Blighted anglerfish"] == Fraction(91, 100) * Fraction(150, 1110)
     assert rates["Trouver parchment"] == Fraction(91, 100) * Fraction(1, 1110)
+
+
+def test_the_catacombs_magic_axe_rolls_its_own_battleaxes():
+    pages, templates = corpus()
+    normal, catacombs = drops_wikitext.parse_all_drop_tables(
+        pages["Magic axe"], included_templates=templates, page_title="Magic axe"
+    )
+
+    assert (normal.npc_ids, catacombs.npc_ids) == ([2844], [7269])
+    assert [(d.name, d.rarity) for d in normal.drops][0] == ("Iron battleaxe", "Always")
+    axes = [(d.name, Fraction(d.rarity)) for d in catacombs.drops if "battleaxe" in d.name]
+    assert axes == [
+        ("Iron battleaxe", Fraction(475, 500)),
+        ("Steel battleaxe", Fraction(10, 500)),
+        ("Mithril battleaxe", Fraction(10, 500)),
+        ("Adamant battleaxe", Fraction(4, 500)),
+        ("Rune battleaxe", Fraction(1, 500)),
+    ]
