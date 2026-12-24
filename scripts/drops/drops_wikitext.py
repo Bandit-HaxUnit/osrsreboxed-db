@@ -135,6 +135,8 @@ class ParsedSubtableAccess:
     quantity_overrides: Dict[str, Tuple[int, int]] = field(default_factory=dict)
     # Resolved rows that drop whenever this shared table is rolled.
     bonus_drops: List = field(default_factory=list)
+    # Only for a killer who stands on the monster's south-west tile (the sea snakes).
+    south_west_tile: bool = False
 
 
 @dataclass
@@ -2400,16 +2402,30 @@ def _fossil_rows(body: str) -> List[ParsedDrop]:
 
 # The sea snakes' herbs and seeds: "The herb drop table is only rolled in rare circumstances
 # when the player stands on the south-west tile of the Giant Sea Snake at the moment the
-# drop is rolled. In practice this happens about 0.2% of the time."
-RARE_CIRCUMSTANCES = re.compile(r"\bis only rolled in rare circumstances\b", re.I)
+# drop is rolled", "... when the player moves to the south-west corner of the snake's
+# location at the moment the drop appears".
+RARE_CIRCUMSTANCES = re.compile(
+    r"\bis only rolled in rare circumstances\b([^.]*)", re.I
+)
+SOUTH_WEST_TILE = re.compile(r"\bsouth-west (?:tile|corner)\b", re.I)
 
 
-def _parse_subtable_accesses(body: str) -> List[ParsedSubtableAccess]:
+def _parse_subtable_accesses(body: str, page: str = "") -> List[ParsedSubtableAccess]:
     accesses: List[ParsedSubtableAccess] = []
+    south_west_tile: List[ParsedSubtableAccess] = []
     for _, section_body in _split_drop_subsections(body):
-        if RARE_CIRCUMSTANCES.search(section_body):
+        rare = RARE_CIRCUMSTANCES.search(section_body)
+        if rare:
+            if not SOUTH_WEST_TILE.search(rare.group(1)):
+                raise ValueError(f"{page}: unknown circumstances: {rare.group(0)}")
             # No part of an ordinary kill's roll, which the other rows fill without it.
             body = body.replace(section_body, "")
+            south_west_tile += [
+                replace(access, south_west_tile=True)
+                for access in _parse_subtable_accesses(
+                    RARE_CIRCUMSTANCES.sub("", section_body)
+                )
+            ]
 
     def has_key(key: str) -> bool:
         return any(access.table_key == key for access in accesses)
@@ -2565,7 +2581,7 @@ def _parse_subtable_accesses(body: str) -> List[ParsedSubtableAccess]:
             access.unresolved_roll_count = not weights and _is_variable_herb_quantity(
                 herb_quantity
             )
-    return accesses
+    return accesses + south_west_tile
 
 
 # ---------------------------------------------------------------------------
@@ -2858,7 +2874,9 @@ def parse_all_drop_tables(
                     drop.section = SECTION_TERTIARY
                     drop.roll_group = pool_name
                     drops.append(_resolve_drop_rarity(drop, page_vars))
-            accesses = _parse_subtable_accesses(variant_body)
+            accesses = _parse_subtable_accesses(
+                variant_body, page_title or table_name
+            )
             for drop in drops:
                 if drop.section == SECTION_MAIN and (
                     drop.subsection.lower() in GROUP_SECTIONS
