@@ -39,6 +39,7 @@ import math
 import re
 from dataclasses import dataclass, field, replace
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
@@ -132,6 +133,8 @@ class ParsedSubtableAccess:
     # maximum) pair, and the quantities it states itself, by item name.
     quantity_multiplier: Optional[Tuple[int, int]] = None
     quantity_overrides: Dict[str, Tuple[int, int]] = field(default_factory=dict)
+    # Resolved rows that drop whenever this shared table is rolled.
+    bonus_drops: List = field(default_factory=list)
 
 
 @dataclass
@@ -195,10 +198,17 @@ def extract_templates(
 
 
 def _first_fraction(raw: str) -> Optional[Tuple[int, int]]:
-    """Read the first ``n/m`` fraction out of a string."""
-    match = re.search(r"(\d+)\s*/\s*(\d+)", raw.strip())
+    """Read the first ``n/m`` fraction out of a string.
+
+    A decimal numerator keeps its value in whole numbers: the brutal blue dragon's
+    ``1.5/128`` rare drop table access is 3/256, not the 5/128 after its point.
+    """
+    match = re.search(r"(\d+(?:\.\d+)?)\s*/\s*(\d+)", raw.strip())
     if not match:
         return None
+    if "." in match.group(1):
+        rate = Fraction(match.group(1)) / int(match.group(2))
+        return rate.numerator, rate.denominator
     return int(match.group(1)), int(match.group(2))
 
 
@@ -504,6 +514,8 @@ F2P_NOTE = re.compile(r"free[\s-]*to[\s-]*play", re.I)
 F2P_ONLY_DROP = re.compile(
     r"only dropped in(?:\s*\[\[)?\s*free[\s-]*to[\s-]*play", re.I
 )
+# "Fishing bait is replaced by dark fishing bait on members worlds."
+F2P_REPLACED_DROP = re.compile(r"\bis replaced by .+ on members? worlds?\b", re.I)
 F2P_NAME_NOTE = re.compile(r"\(f\)", re.I)
 F2P_REF_NAME = re.compile(r"name\s*=\s*['\"]f2p['\"]", re.I)
 TRANSFORM_ITEM_NOTE = re.compile(
@@ -544,7 +556,7 @@ class DropNotes:
         if self.brimstone_konar_task:
             notes.append("Konar task bonus")
         notes.extend(
-            f"Quest requirement: {requirement}"
+            f"{QUEST_REQUIREMENT_LINE}{requirement}"
             for requirement in self.quest_requirements
         )
         return list(dict.fromkeys(note.strip() for note in notes if note.strip()))
@@ -1048,7 +1060,10 @@ def _should_skip_f2p_drop(params: Dict[str, str], attached_notes: List[str]) -> 
         return True
     if F2P_REF_NAME.search(f"{name_notes} {rarity_notes}"):
         return True
-    return any(F2P_ONLY_DROP.search(note) for note in attached_notes)
+    return any(
+        F2P_ONLY_DROP.search(note) or F2P_REPLACED_DROP.search(note)
+        for note in attached_notes
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1681,6 +1696,28 @@ def superior_rolls_stated(wikitext: str) -> Optional[int]:
     return count if count and count > 1 else None
 
 
+# The Bloodthirsty relic's monsters roll their own "Bloodthirsty" section once and
+# their normal counterpart's table, the rest of the page, nine times ("9 rolls on the
+# aberrant spectre drop table and a roll on the bloodthirsty unique drop table").
+BLOODTHIRSTY_SECTION = "bloodthirsty"
+
+
+def _split_bloodthirsty_locations(body: str) -> List[Tuple[str, str]]:
+    """One part for each location of a page that lists its whole loot per location.
+
+    The bloodthirsty nechryarch has a Bloodthirsty section and a counterpart table
+    under each of two headings; read together a kill would roll both.
+    """
+    if len(re.findall(r"^=+\s*Bloodthirsty\s*=+\s*$", body, re.M | re.I)) < 2:
+        return [("", body)]
+    headings = list(DROP_VARIANT_HEADING.finditer(body))
+    ends = [match.start() for match in headings[1:]] + [len(body)]
+    return [
+        (match.group(1).strip(), body[match.end() : end])
+        for match, end in zip(headings, ends)
+    ]
+
+
 def _roll_count(params: Dict[str, str]) -> int:
     value = params.get("rolls", "1").strip()
     return int(value) if re.fullmatch(r"[1-9]\d*", value) else 1
@@ -1793,6 +1830,88 @@ CONDITIONAL_WEIGHT_ITEM = re.compile(
 )
 
 
+QUEST_REQUIREMENT_LINE = "Quest requirement: "
+# "If Monkey Madness II has not been completed, the drop rate of adamant javelin tips
+# are 15/110." The row's own rate is the one after the quest.
+RATE_BEFORE_QUEST = re.compile(
+    r"If .+ has not been completed, the drop rate of .+ (?:is|are) (\d+)/(\d+)\.?", re.I
+)
+# "Rune javelin tips drop rate decreases to 10/127 after completion of Monkey Madness
+# II." The row's own rate is the one before the quest.
+RATE_AFTER_QUEST = re.compile(
+    r".+ drop rate decreases to (\d+)/(\d+) after completion of .+", re.I
+)
+
+
+def _split_quest_rate(drop: ParsedDrop) -> List[ParsedDrop]:
+    """A row a quest makes rarer, as its lasting rate plus what the quest takes away.
+
+    The slots the quest takes from the row go to another one ("only dropped after
+    completion of ..."), so the difference has to be a row of its own, limited to
+    players who have not completed the quest. The rest drops for everybody and
+    loses the quest gate that its footnote reads like.
+    """
+    own = re.fullmatch(r"\s*(\d+)/(\d+)\s*", drop.rarity)
+    if drop.section != SECTION_MAIN or not own:
+        return [drop]
+    for note in drop.notes:
+        before = RATE_BEFORE_QUEST.fullmatch(note)
+        after = None if before else RATE_AFTER_QUEST.fullmatch(note)
+        stated = before or after
+        requirement = parse_quest_requirement(note)
+        if not stated or not requirement or stated[2] != own[2]:
+            continue
+        rates = (int(own[1]), int(stated[1]))
+        lasting, unfinished = rates if before else rates[::-1]
+        if not 0 < lasting < unfinished:
+            continue
+        gate = re.sub(r"mode=\w+", "mode=RequiresNotCompleted", requirement)
+        notes = [
+            line for line in drop.notes if line != QUEST_REQUIREMENT_LINE + requirement
+        ]
+        return [
+            replace(drop, rarity=f"{lasting}/{own[2]}", notes=notes),
+            replace(
+                drop,
+                rarity=f"{unfinished - lasting}/{own[2]}",
+                notes=[*notes, QUEST_REQUIREMENT_LINE + gate],
+            ),
+        ]
+    return [drop]
+
+
+# "Law runes drop at a rate of 3/100 in the Forgotten Cemetery, 4/100 in the Stronghold
+# of Security, and 7/100 elsewhere."
+RATE_BY_PLACE = re.compile(
+    r".+ drops? at a rate of (?P<places>\d+/\d+ in .+), and (?P<elsewhere>\d+/\d+) elsewhere\.?"
+)
+PLACE_RATE = re.compile(r"(\d+/\d+) in the ([A-Z][\w' ]+)")
+
+
+def _split_place_rate(drop: ParsedDrop) -> List[ParsedDrop]:
+    """A row whose footnote gives each place its own rate, as one row per place."""
+    for note in drop.notes if drop.section == SECTION_MAIN else ():
+        match = RATE_BY_PLACE.fullmatch(note)
+        if not match or match["elsewhere"] != drop.rarity.strip():
+            continue
+        places = [PLACE_RATE.fullmatch(p) for p in match["places"].split(", ")]
+        if not all(places):
+            continue
+        barred = [f"Not dropped in the {place[2]}." for place in places]
+        return [
+            replace(drop, notes=[*drop.notes, *barred]),
+            *(
+                replace(
+                    drop,
+                    rarity=place[1],
+                    notes=[*drop.notes, f"Only dropped in the {place[2]}."],
+                )
+                for place in places
+            ),
+        ]
+    return [drop]
+
+
 def _apply_conditional_group(
     section_body: str, heading: str, drops: List[ParsedDrop]
 ) -> None:
@@ -1874,7 +1993,11 @@ def _parse_drops_from_body(
                     for note in dict.fromkeys(source_notes)
                     if COIN_REPLACEMENT_NOTE.fullmatch(note) and note not in drop.notes
                 )
-                section_drops.append(drop)
+                section_drops.extend(
+                    row
+                    for part in _split_quest_rate(drop)
+                    for row in _split_place_rate(part)
+                )
 
         if include_rewards:
             for _, params in extract_templates(section_body, "DropsLineReward"):
@@ -2541,6 +2664,8 @@ def parse_all_drop_tables(
             variants = (
                 included_tables.split_versions(body) if has_includes else None
             ) or parse_drop_variants(body, wikitext)
+            if len(variants) == 1:
+                variants = _split_bloodthirsty_locations(variants[0][1])
         else:
             variants = [("", body)]
         planned.append((table_name, variants))
@@ -2629,6 +2754,11 @@ def parse_all_drop_tables(
                     drop.roll_group = pool_name
                     drops.append(_resolve_drop_rarity(drop, page_vars))
             accesses = _parse_subtable_accesses(variant_body)
+            for drop in drops:
+                if drop.section == SECTION_MAIN and (
+                    drop.subsection.lower() == BLOODTHIRSTY_SECTION
+                ):
+                    drop.roll_group = BLOODTHIRSTY_SECTION
             # Only uniform main rolls can be represented by a table-wide count.
             # A pre-roll or independent group row without its own rolls is rolled once per
             # kill, so it does not make the count mixed. A plain row without rolls does.
@@ -2646,7 +2776,10 @@ def parse_all_drop_tables(
             # (King kurask's Limpwurt seed) does not make the table mixed. The row keeps its own `rolls` of 1:
             # a pool row is repeated with the table, and an independent row that carries no `rolls` beside
             # repeated ones is rolled once (build_table_json flags it once_per_kill).
+            # The same goes for the counterpart's table on a Bloodthirsty page.
             stated = superior_rolls_stated(wikitext)
+            if any(drop.roll_group == BLOODTHIRSTY_SECTION for drop in drops):
+                stated = max(roll_counts, default=None)
             if stated and roll_counts == {1, stated}:
                 roll_counts = {stated}
             tables.append(

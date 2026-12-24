@@ -148,7 +148,8 @@ def test_quantity_export_preserves_npc_mappings_and_unrelated_reward_paths():
     # Bork, the Smorks and Xarth have a table each for the MVP's bones or ashes.
     # The Zombie page lists unused level 24 zombie 53 under its own version now.
     # The Catacombs' magic axes have the table under their page's own heading.
-    assert len(dump["tables"]) == 1154
+    # The bloodthirsty nechryarch has a table for each of its page's two locations.
+    assert len(dump["tables"]) == 1155
     assert len(dump["npcs"]) == 3244
     for table_id, npc_ids in (
         ("black_dragon_drop_table_wilderness", ("7861", "7862", "7863")),

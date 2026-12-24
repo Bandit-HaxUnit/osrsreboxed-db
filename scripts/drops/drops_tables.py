@@ -41,10 +41,10 @@ from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
 from decimal import Decimal
 from fractions import Fraction
-from itertools import groupby
+from itertools import groupby, product
 from math import gcd
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from scripts.drops import drops_wikitext as wikitext
 from scripts.drops.drops_wikitext import (
@@ -844,17 +844,22 @@ def _exclusive_source_pool(
 # without the robes, so no exact pool can be read from it; it is not listed.
 # The frigatebird's seeds and frags are stated over 500 and everything else over 50:
 # together they are exactly one roll, its bird nests on 40 of the 500 slots.
+# The spined and vampyre krakens' three hardwood seeds, 20/2180 and 20/2400 together,
+# are the one slot of 109 and of 120 that their other rows leave free.
 # Other tables with the same shape (Blood Reaver, Cerberus, the God Wars
 # minions...) are not reviewed here and keep the usual handling.
 REVIEWED_SOURCE_POOLS = {
     ("Frigatebird", ""),
+    ("Spined_kraken", ""),
     ("Spiritual_mage", "Zaros"),
     ("Spiritual_ranger", "Zaros"),
+    ("Vampyre_kraken", ""),
 }
 
-# Tables whose half-slot rows are kept exact by doubling the pool. The Alchemical
-# Hydra's 1.5/101 platelegs and plateskirt and its 0.5/101 and 9.5/101 coins would
-# otherwise round up and take three slots more than its page gives them.
+# A table whose half-slot rows are kept exact although its rows do not overfill the
+# pool: the Alchemical Hydra's herbs roll beside its table, so the three slots that
+# its 1.5/101 platelegs and plateskirt and its 0.5/101 and 9.5/101 coins would round
+# up to stay hidden in the room the herbs leave.
 EXACT_DECIMAL_POOLS = {("Alchemical_Hydra", "")}
 
 SOURCE_RATE = re.compile(r"\s*(\d+(?:\.\d+)?)\s*/\s*([1-9]\d*)\s*")
@@ -864,16 +869,26 @@ def _exact_decimal_pool(
     entries: List[ResolvedEntry],
     pool_size: int,
     subtable_accesses: List[wikitext.ParsedSubtableAccess],
-) -> Tuple[List[ResolvedEntry], int, List[wikitext.ParsedSubtableAccess]]:
-    """State a main pool's published decimal rates in whole slots of a larger pool."""
+) -> Optional[Tuple[List[ResolvedEntry], int, List[wikitext.ParsedSubtableAccess]]]:
+    """State a main pool's published decimal rates in whole slots of a larger pool.
+
+    For a pool that its rounded rows overfill: the nechryael's and Zulrah's two half
+    slots would take one slot more than their pages have. None when no row is a
+    decimal, or when a rate is not over the pool.
+    """
     rates = []
     for entry in entries:
         match = SOURCE_RATE.fullmatch(entry.rarity_raw or "")
         if not match or int(match[2]) != pool_size:
-            raise ValueError(f"{entry.name}: no rate over {pool_size} to keep exact")
-        rates.append(Fraction(match[1]))
+            return None
+        rate = Fraction(match[1])
+        if abs(rate - (entry.weight or 0)) >= 1:
+            return None
+        rates.append(rate)
     if any(access.denominator != pool_size for access in subtable_accesses):
-        raise ValueError(f"shared table access is not over {pool_size}")
+        return None
+    if all(rate.denominator == 1 for rate in rates):
+        return None
     scale = 1
     for rate in rates:
         scale = scale * rate.denominator // gcd(scale, rate.denominator)
@@ -1000,9 +1015,186 @@ def _exact_pool_from_rates(
     return entries, pool_size, accesses
 
 
+def _align_accesses(
+    entries: List[ResolvedEntry],
+    pool_size: int,
+    subtable_accesses: List[wikitext.ParsedSubtableAccess],
+) -> Tuple[List[ResolvedEntry], int, List[wikitext.ParsedSubtableAccess]]:
+    """State shared-table accesses in the slots of the pool they are rolled on.
+
+    A page may write an access over another number than its rows: the bloodveld's
+    gem table is 1/32 beside rows over 128. A shared-table row is always one
+    outcome of the main roll, so its numerator only means something in the pool's
+    own slots (4 of 128, not 1). The pool grows when a rate is no whole slot of it.
+    An access of 1/1 is a guaranteed roll outside the pool.
+    """
+    rates = [
+        Fraction(access.numerator, access.denominator) * pool_size
+        for access in subtable_accesses
+    ]
+    scale = 1
+    for rate in rates:
+        scale = scale * rate.denominator // gcd(scale, rate.denominator)
+    accesses = [
+        (
+            access
+            if access.numerator == access.denominator
+            else replace(
+                access, numerator=int(rate * scale), denominator=pool_size * scale
+            )
+        )
+        for access, rate in zip(subtable_accesses, rates)
+    ]
+    if scale > 1:
+        entries = [
+            replace(
+                entry,
+                weight=(entry.weight or 0) * scale,
+                roll_denominator=pool_size * scale,
+                published_rarity=entry.rarity_raw,
+            )
+            for entry in entries
+        ]
+    return entries, pool_size * scale, accesses
+
+
+# "There is a 4/128 chance to drop by themselves, plus a 10/128 chance to drop together
+# with a herb." and "There is a 10/128 chance of steel arrows dropping alone, and a
+# 10/128 chance of steel arrows dropping with the seed drop table."
+DROPS_WITH_SHARED_TABLE = re.compile(
+    r"There is a (\d+)/(\d+) chance (?:to drop by themselves, plus|of .+ dropping alone, and)"
+    r" a (\d+)/(\d+) chance (?:to drop together with a|of .+ dropping with the)"
+    r" (herb|seed)(?: drop table)?\.",
+    re.I,
+)
+
+
+def _move_shared_table_partners(
+    main: List[ResolvedEntry],
+    subtable_accesses: List[wikitext.ParsedSubtableAccess],
+) -> Tuple[List[ResolvedEntry], List[wikitext.ParsedSubtableAccess]]:
+    """Put a row that also comes with a shared table's roll on that roll.
+
+    The row's published rate counts both ways of getting it, so as one slot it
+    takes the shared table's slots a second time. It keeps the slots it has alone
+    and becomes a bonus drop of the shared-table row.
+    """
+    accesses = list(subtable_accesses)
+    entries = []
+    for entry in main:
+        match = next(
+            filter(None, map(DROPS_WITH_SHARED_TABLE.fullmatch, entry.notes)), None
+        )
+        if match:
+            alone, pool, together, other_pool = map(int, match.groups()[:4])
+            index = next(
+                (
+                    i
+                    for i, access in enumerate(accesses)
+                    if access.table_key == match[5].lower()
+                    and (access.numerator, access.denominator) == (together, pool)
+                ),
+                None,
+            )
+            if (
+                index is not None
+                and pool == other_pool == entry.roll_denominator
+                and alone + together == entry.weight
+            ):
+                accesses[index] = replace(
+                    accesses[index], bonus_drops=[*accesses[index].bonus_drops, entry]
+                )
+                entry = replace(entry, weight=alone, published_rarity=entry.rarity_raw)
+            else:
+                logger.warning(
+                    "%s: %r fits no shared-table roll; left as its own slots",
+                    entry.name,
+                    match[0],
+                )
+        entries.append(entry)
+    return entries, accesses
+
+
+QUEST_GATE = re.compile(
+    r"Quest requirement: WikiQuestDropRequirement\(questKey=([^,]+),"
+    r" mode=Requires(NotCompleted|Completed)\)"
+)
+PLACE = r"((?:[A-Z][\w']*)(?: (?:of |the )?[A-Z][\w']*)*)"
+ONLY_IN_PLACE = re.compile(
+    r"\bonly dropped (?:in|by [^.,]*?\b(not )?(?:found )?(?:on|in|within)) (?:the )?"
+    + PLACE.replace("[A-Z]", "(?-i:[A-Z])"),
+    re.I,
+)
+NOT_IN_PLACE = re.compile(
+    r"\b(?:(?:is|are|do|does) )?not drop(?:ped)? in (?:the )?"
+    + PLACE.replace("[A-Z]", "(?-i:[A-Z])"),
+    re.I,
+)
+SPEAR_OR_HASTA = re.compile(
+    r"Players who have not completed Barbarian training will receive the spear"
+    r" instead of the hasta\.",
+    re.I,
+)
+
+
+def _slot_conditions(
+    entry: ResolvedEntry,
+) -> Tuple[Dict[str, bool], Set[str], Set[str]]:
+    """What must hold for a row to drop: player states, its places and barred places."""
+    states: Dict[str, bool] = {}
+    only: Set[str] = set()
+    never: Set[str] = set()
+    for note in entry.notes:
+        gate = QUEST_GATE.fullmatch(note)
+        if gate:
+            states[gate[1]] = gate[2] == "Completed"
+        elif SPEAR_OR_HASTA.fullmatch(note):
+            if re.search(r"\b(?:hasta|spear)$", entry.name, re.I):
+                states["barbarian training"] = entry.name.lower().endswith("hasta")
+        elif match := NOT_IN_PLACE.search(note):
+            never.add(match[1])
+        elif match := ONLY_IN_PLACE.search(note):
+            (never if match[1] else only).add(match[2])
+    return states, only, never
+
+
+def _slots_in_use(
+    entries: List[ResolvedEntry],
+    subtable_accesses: List[wikitext.ParsedSubtableAccess],
+) -> int:
+    """The most pool slots one kill can have in use.
+
+    Rows that no single kill can have side by side share their slots: 2,200 coins
+    before Monkey Madness II and dragon javelin tips after it, the spear before
+    Barbarian Training and the hasta after it, the Forgotten Cemetery's fishing bait
+    and the coins of every other ankou. The consumer leaves out the rows whose
+    condition does not hold; adding them all up would make every other row rarer.
+    """
+    rows = [(entry.weight or 0, *_slot_conditions(entry)) for entry in entries]
+    names = sorted({name for _, states, _, _ in rows for name in states})
+    places = [None, *sorted({p for _, _, only, never in rows for p in only | never})]
+    shared = sum(
+        access.numerator
+        for access in subtable_accesses
+        if access.numerator != access.denominator
+    )
+    return shared + max(
+        sum(
+            weight
+            for weight, states, only, never in rows
+            if all(held[name] == wanted for name, wanted in states.items())
+            and (not only or place in only)
+            and place not in never
+        )
+        for values in product((False, True), repeat=len(names))
+        for held in [dict(zip(names, values))]
+        for place in places
+    )
+
+
 def _apply_currency_replacements(
     entries: List[ResolvedEntry],
-) -> Tuple[List[ResolvedEntry], int]:
+) -> List[ResolvedEntry]:
     """Use the same pool slots for coins and source-stated location replacements."""
     replacements = []
     for index, entry in enumerate(entries):
@@ -1012,11 +1204,10 @@ def _apply_currency_replacements(
                 replacements.append((index, match[1]))
                 break
     if not replacements:
-        return entries, 0
+        return entries
 
     entries = list(entries)
     replaced = set()
-    replacement_weight = 0
     for index, place in replacements:
         entry = entries[index]
         matches = [
@@ -1044,8 +1235,7 @@ def _apply_currency_replacements(
             weight=coin.weight,
             published_rarity=entry.rarity_raw if entry.weight != coin.weight else "",
         )
-        replacement_weight += coin.weight or 0
-    return entries, replacement_weight
+    return entries
 
 
 # The Forthos Dungeon's tattered pages: each of the three rows carries "The drop rate
@@ -1105,17 +1295,8 @@ def build_table_spec(
     unresolved: List[str] = []
     unresolved_pool: List[str] = []
 
-    # Seed drops are listed individually and as a shared table access on some
-    # pages; the access wins so the seeds are not counted twice. Not for the
-    # uncommon seed table: {{UncommonSeedDropLines}} is that pool's own listing,
-    # so a page's DropsLine seeds beside it are other pools (the manta ray's
-    # rare and tree-herb seed rolls) and are kept.
-    has_seed_access = any(
-        access.table_key in ("seed", "rareSeed") for access in table.subtable_accesses
-    )
-
-    # Keep adjacency and run size from source rows, before unresolved items or
-    # skipped seed entries disappear. Distinct runs of one footnote stay distinct.
+    # Keep adjacency and run size from source rows, before unresolved items
+    # disappear. Distinct runs of one footnote stay distinct.
     source_pairs = {}
     run_sizes = {}
     for (ref, subsection), run in groupby(
@@ -1128,8 +1309,6 @@ def build_table_spec(
             run_sizes[f"{ref}:{rows[0][0]}"] = len(rows)
 
     for drop in table.drops:
-        if has_seed_access and drop.subsection.lower() == "seeds":
-            continue
         entry = _resolve_entry(drop, items)
         if entry is None:
             if drop.section == SECTION_MAIN:
@@ -1191,7 +1370,9 @@ def build_table_spec(
     standard_main = standard_main_filtered
 
     pre_roll, _, pre_roll_separate = _finalize_main_rolls(pre_roll_drops, [])
-    accesses = table.subtable_accesses
+    standard_main, accesses = _move_shared_table_partners(
+        standard_main, table.subtable_accesses
+    )
     if table.exact_main_pool:
         if unresolved_pool:
             raise ValueError(
@@ -1230,10 +1411,29 @@ def build_table_spec(
         main_entries, main_max_roll, separate_rolls = _finalize_main_rolls(
             standard_main, accesses
         )
-        if (wiki_page, table.drop_variant) in EXACT_DECIMAL_POOLS:
-            main_entries, main_max_roll, accesses = _exact_decimal_pool(
-                main_entries, main_max_roll, accesses
-            )
+        if any(
+            access.denominator not in (main_max_roll, access.numerator)
+            for access in accesses
+        ):
+            # An access over another number than the rows. When every published rate
+            # together is exactly one roll, all of it is that roll (the rays' seeds
+            # and frags over 2980 beside 149); otherwise only the accesses are known
+            # to belong to the rows' pool.
+            exact = _exact_pool_from_rates(standard_main, accesses)
+            if exact:
+                main_entries, main_max_roll, accesses = exact
+                separate_rolls = []
+            else:
+                main_entries, main_max_roll, accesses = _align_accesses(
+                    main_entries, main_max_roll, accesses
+                )
+        if main_max_roll is not None and (
+            (wiki_page, table.drop_variant) in EXACT_DECIMAL_POOLS
+            or main_max_roll < _slots_in_use(main_entries, accesses)
+        ):
+            exact = _exact_decimal_pool(main_entries, main_max_roll, accesses)
+            if exact:
+                main_entries, main_max_roll, accesses = exact
         for roll in stacked_assumed_rolls(separate_rolls):
             logger.warning(
                 "%s (%s): %d rows with no published rate roll independently at 1/%d each: %s",
@@ -1245,13 +1445,8 @@ def build_table_spec(
             )
     separate_rolls = independent_rolls + separate_rolls
     if main_max_roll is not None:
-        main_entries, replacement_weight = _apply_currency_replacements(main_entries)
-        used = (
-            sum(entry.weight or 0 for entry in main_entries)
-            + sum(access.numerator for access in accesses)
-            - replacement_weight
-        )
-        main_max_roll = max(main_max_roll, used)
+        main_entries = _apply_currency_replacements(main_entries)
+        main_max_roll = max(main_max_roll, _slots_in_use(main_entries, accesses))
 
     if reward_chain:
         # The source guarantees resources after failed accesses. Published rates
@@ -1491,14 +1686,18 @@ def build_table_json(spec: DropTableSpec) -> Dict:
         if row:
             entries.append(row)
     for access in spec.subtable_accesses:
+        # The access is an outcome of the main roll, so it is stated over that roll,
+        # like the rows above, also when the page's own slots add up to more.
+        always = access.numerator == access.denominator
+        out_of = access.denominator if always else spec.main_max_roll
         entries.append(
             _without_nulls(
                 {
                     "shared_table": access.table_key,
-                    "always": True if access.numerator == access.denominator else None,
+                    "always": True if always else None,
                     "weight": access.numerator,
-                    "out_of": access.denominator,
-                    "rarity": _rarity(access.numerator, access.denominator),
+                    "out_of": out_of,
+                    "rarity": _rarity(access.numerator, out_of),
                     "section": access.subsection or None,
                     "roll_count_weights": access.roll_count_weights or None,
                     "unresolved_roll_count": (
@@ -1513,6 +1712,10 @@ def build_table_json(spec: DropTableSpec) -> Dict:
                         name: list(quantity)
                         for name, quantity in access.quantity_overrides.items()
                     }
+                    or None,
+                    "bonus_drops": [
+                        _bonus_drop_json(bonus) for bonus in access.bonus_drops
+                    ]
                     or None,
                 },
                 keep=("rarity",),

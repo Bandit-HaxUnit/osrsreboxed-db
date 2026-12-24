@@ -21,6 +21,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 ###############################################################################
 """
 
+from fractions import Fraction
+
 import pytest
 
 from scripts.drops import drops_tables, drops_wikitext, update
@@ -671,8 +673,9 @@ def test_expression_evaluation_rejects_non_arithmetic():
     assert drops_wikitext.evaluate_expression("__import__('os')") is None
 
 
-def test_shared_table_accesses_are_not_double_counted():
-    """A table that rolls the seed table drops its individually listed seeds."""
+def test_a_row_beside_a_seed_table_is_kept():
+    """A row under Seeds beside the shared seed table is a drop of its own: "limpwurt
+    seeds are dropped separately" (nechryael)."""
     wikitext = """{{Infobox Monster\n|id1 = 1\n}}\n==Drops==\n"""
     wikitext += "===Seeds===\n{{GeneralSeedDropTableInfo|18/128}}\n"
     wikitext += "{{DropsLine|name=Coins|quantity=1|rarity=1/128}}\n"
@@ -680,7 +683,10 @@ def test_shared_table_accesses_are_not_double_counted():
     exported = drops_tables.build_table_json(
         drops_tables.build_table_spec("Test_monster", table, ITEMS)
     )
-    assert [e.get("shared_table") for e in exported["entries"]] == ["seed"]
+    assert [
+        (e.get("shared_table") or e["name"], e["weight"], e["out_of"])
+        for e in exported["entries"]
+    ] == [("Coins", 1, 128), ("seed", 18, 128)]
 
 
 def test_cached_variant_pages_keep_npc_ids_separate():
@@ -1031,10 +1037,10 @@ def test_cached_manta_ray_keeps_its_other_seed_pools():
     names = {row.get("name") for row in manta["entries"]}
     assert {"Yew seed", "Magic seed", "Redwood tree seed"} <= names
     assert [
-        (row["weight"], row["out_of"])
+        Fraction(row["weight"], row["out_of"])
         for row in manta["entries"]
         if row.get("shared_table") == "uncommonSeed"
-    ] == [(30, 99)]
+    ] == [Fraction(30, 99)]
     seeds = [row for row in manta["entries"] if row.get("section") == "Seeds" and row.get("item_id")]
     assert len(seeds) == 28
 
@@ -1173,7 +1179,7 @@ def test_adjacent_unique_templates_keep_their_uniques():
         )
         row = next(row for row in exported["entries"] if row.get("item_id") == item_id)
         assert row["name"] == name
-        assert row["out_of"] == out_of
+        assert Fraction(row["weight"], row["out_of"]) == Fraction(1, out_of)
 
 
 def test_reviewed_drop_version_anchor_is_the_source_version1():
@@ -1300,8 +1306,8 @@ def test_mixed_main_row_counts_still_export_no_table_roll_count():
         # The page states 9 rolls ("had it been possible to kill ... would have provided 9 rolls"); the NPC has
         # no spawn, so it never fires. Exported as the page says, not excluded by name.
         ("Bloodthirst rockslug", 9),
-        # Mixed main rows (rolls 1 and 9): no table-wide count.
-        ("Bloodthirsty Repugnant spectre", None),
+        # Its "Bloodthirsty" rows roll once, beside nine rolls of the spectre's table.
+        ("Bloodthirsty Repugnant spectre", 9),
     ],
 )
 def test_cached_pages_export_the_roll_count_their_wiki_rows_share(page, expected):
