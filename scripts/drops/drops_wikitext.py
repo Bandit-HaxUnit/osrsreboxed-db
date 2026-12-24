@@ -874,6 +874,8 @@ def _resolve_named_ref_links(
 
 # Footnotes that make two adjacent rows one slot: "X and Y are dropped together".
 DROPPED_TOGETHER = re.compile(r"\bdrop(?:ped|s)?\s+together\b", re.I)
+# "6 uncut emeralds are dropped alongside 4 uncut sapphires", "... along with ...".
+DROPPED_ALONGSIDE = re.compile(r"\bare dropped along(?:side| with)\b", re.I)
 # The same statement for one row with one or more others: "Players will receive
 # X together with Y". "There is a chance players will receive ..." is not it.
 RECEIVED_TOGETHER = re.compile(
@@ -968,23 +970,34 @@ def named_drop_refs(*fields: str) -> List[str]:
     return names
 
 
-def _section_bundle_ref(heading: str, section_body: str) -> str:
-    """A bundle name for a subsection whose own prose says its rows drop together.
+# How many rows the sentence above a table joins; two when it gives no number.
+TOGETHER_COUNT = re.compile(r"\ball (three|four|five)\b[^.]*\bdrop", re.I)
 
-    Maggot King's ``===Supplies===`` says "These supplies are dropped together."
-    above a two-row table instead of footnoting the rows. The sentence is read
-    only in the prose ahead of the first table and only when the subsection has
-    exactly two rows, the one shape ``_bundle_dropped_together`` can merge.
+
+def _section_bundle_refs(heading: str, section_body: str) -> List[str]:
+    """For each drop line, a bundle name when the prose above its table joins the rows.
+
+    Maggot King's ``===Supplies===`` says "These supplies are dropped together." above
+    a two-row table instead of footnoting the rows, and the zombies of the Sepulchre of
+    Death have a table under "All three items drop together." and one under "Both items
+    drop together.". The sentence is read only in the prose ahead of its own table, and
+    only when that table has as many rows as it speaks of.
     """
-    table_start = section_body.find("{{DropsTableHead")
-    prose = section_body if table_start < 0 else section_body[:table_start]
-    prose = re.sub(r"\{\{.*?\}\}|<ref\b.*?(?:</ref>|/>)", " ", prose, flags=re.S)
-    match = DROPPED_TOGETHER.search(prose)
-    if not match or re.search(r"\bnot\b", prose[max(0, match.start() - 24) : match.start()], re.I):
-        return ""
-    if len(extract_templates(section_body, "DropsLine")) != 2:
-        return ""
-    return f"section:{heading}"
+    refs: List[str] = []
+    for index, block in enumerate(section_body.split("{{DropsTableBottom")):
+        rows = len(extract_templates(block, "DropsLine"))
+        prose = block.split("{{DropsTableHead")[0]
+        prose = re.sub(r"\{\{.*?\}\}|<ref\b.*?(?:</ref>|/>)", " ", prose, flags=re.S)
+        match = DROPPED_TOGETHER.search(prose)
+        negated = match and re.search(
+            r"\bnot\b", prose[max(0, match.start() - 24) : match.start()], re.I
+        )
+        count = TOGETHER_COUNT.search(prose)
+        joined = _NUMBER_WORDS[count.group(1).lower()] if count else 2
+        states = match and not negated and rows == joined
+        ref = f"section:{heading}" + (f":{index}" if index else "")
+        refs += [ref if states else ""] * rows
+    return refs
 
 
 def bundle_ref_for(params: Dict[str, str], bundle_refs: Dict[str, str]) -> str:
@@ -998,7 +1011,11 @@ def bundle_ref_for(params: Dict[str, str], bundle_refs: Dict[str, str]) -> str:
 
 
 def _states_bundle(text: str) -> bool:
-    return bool(DROPPED_TOGETHER.search(text) or RECEIVED_TOGETHER.match(text))
+    return bool(
+        DROPPED_TOGETHER.search(text)
+        or DROPPED_ALONGSIDE.search(text)
+        or RECEIVED_TOGETHER.match(text)
+    )
 
 
 def _gather_received_together(
@@ -1017,6 +1034,50 @@ def _gather_received_together(
         at = next(i for i, drop in enumerate(section_drops) if drop is rows[0])
         rest = [drop for drop in section_drops if drop.bundle_ref != name]
         section_drops[:] = [*rest[:at], *rows, *rest[at:]]
+
+
+# "There is a 5/256 chance to receive 3x bones together with 6x big bones, and a separate
+# 10/256 chance to receive 6x big bones by themselves."
+TOGETHER_OR_ALONE = re.compile(
+    r"There is an? (\d+/\d+) chance to receive (\d+)x (.+?) together with (\d+)x (.+?), "
+    r"and a separate (\d+/\d+) chance to receive \4x \5 by themselves\.?",
+    re.I,
+)
+
+
+def _split_together_or_alone(section_drops: List[ParsedDrop]) -> None:
+    """Split a row that drops alone or with another one into a row for each.
+
+    The page adds both chances up in one row (6 big bones, 15/256), so beside its
+    partner's own row (3 bones, 5/256) the shared slots would count twice.
+    """
+    for note in dict.fromkeys(note for drop in section_drops for note in drop.notes):
+        match = TOGETHER_OR_ALONE.fullmatch(note)
+        if not match:
+            continue
+        joint, count, name, other_count, other_name, alone = match.groups()
+        rows = [
+            [
+                drop
+                for drop in section_drops
+                if note in drop.notes
+                and (drop.name.lower(), drop.quantity) == (wanted.lower(), quantity)
+            ]
+            for wanted, quantity in ((name, count), (other_name, other_count))
+        ]
+        if [len(found) for found in rows] != [1, 1]:
+            continue
+        (first,), (second,) = rows
+        if (Fraction(first.rarity), Fraction(second.rarity)) != (
+            Fraction(joint),
+            Fraction(joint) + Fraction(alone),
+        ):
+            continue
+        partner = replace(second, rarity=joint)
+        second.rarity = alone
+        first.bundle_ref = partner.bundle_ref = f"together:{name.lower()}"
+        at = next(i for i, drop in enumerate(section_drops) if drop is first)
+        section_drops.insert(at + 1, partner)
 
 
 def _link_always_dropped_with(section_drops: List[ParsedDrop]) -> None:
@@ -1700,6 +1761,9 @@ def superior_rolls_stated(wikitext: str) -> Optional[int]:
 # their normal counterpart's table, the rest of the page, nine times ("9 rolls on the
 # aberrant spectre drop table and a roll on the bloodthirsty unique drop table").
 BLOODTHIRSTY_SECTION = "bloodthirsty"
+# The top-floor cyclopes list seven defenders at 2/100 each that "must be obtained in
+# order": a kill can only give the player's next one, so they never take 14 slots.
+GROUP_SECTIONS = {BLOODTHIRSTY_SECTION, "defenders"}
 
 
 def _split_bloodthirsty_locations(body: str) -> List[Tuple[str, str]]:
@@ -1739,6 +1803,10 @@ COIN_REPLACEMENT_NOTE = re.compile(
 )
 
 
+# "1/5,012.5" (the curved bone of the Sepulchre's zombies) is not 1/5.
+THOUSANDS_COMMA = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+
+
 def _parse_drop_line(
     params: Dict[str, str],
     section: str,
@@ -1770,6 +1838,7 @@ def _parse_drop_line(
         if match
     ):
         rarity = alternate
+    rarity = THOUSANDS_COMMA.sub("", rarity)
 
     if name.lower() == "nothing":
         if not rarity.strip():
@@ -1963,8 +2032,10 @@ def _parse_drops_from_body(
             name: text for name, text in source_refs.items() if _states_bundle(text)
         }
 
-        section_bundle_ref = _section_bundle_ref(heading, section_body)
-        for _, params in extract_templates(section_body, "DropsLine"):
+        section_bundle_refs = _section_bundle_refs(heading, section_body)
+        for section_bundle_ref, (_, params) in zip(
+            section_bundle_refs, extract_templates(section_body, "DropsLine")
+        ):
             drop = _parse_drop_line(params, section, heading, named_refs)
             if drop:
                 drop.bundle_ref = (
@@ -2056,6 +2127,7 @@ def _parse_drops_from_body(
             )
 
         _gather_received_together(section_drops, bundle_refs)
+        _split_together_or_alone(section_drops)
         _link_always_dropped_with(section_drops)
         _apply_conditional_group(section_body, heading, section_drops)
         drops.extend(section_drops)
@@ -2326,8 +2398,18 @@ def _fossil_rows(body: str) -> List[ParsedDrop]:
     return rows
 
 
+# The sea snakes' herbs and seeds: "The herb drop table is only rolled in rare circumstances
+# when the player stands on the south-west tile of the Giant Sea Snake at the moment the
+# drop is rolled. In practice this happens about 0.2% of the time."
+RARE_CIRCUMSTANCES = re.compile(r"\bis only rolled in rare circumstances\b", re.I)
+
+
 def _parse_subtable_accesses(body: str) -> List[ParsedSubtableAccess]:
     accesses: List[ParsedSubtableAccess] = []
+    for _, section_body in _split_drop_subsections(body):
+        if RARE_CIRCUMSTANCES.search(section_body):
+            # No part of an ordinary kill's roll, which the other rows fill without it.
+            body = body.replace(section_body, "")
 
     def has_key(key: str) -> bool:
         return any(access.table_key == key for access in accesses)
@@ -2549,6 +2631,29 @@ def _version_ids(wikitext: str) -> Dict[str, Set[int]]:
     return named
 
 
+ONLY_FROM_VERSION = re.compile(r"\bonly drops? from the (.+)", re.I)
+
+
+def _name_row_versions(
+    drops: List[ParsedDrop], version_ids: Dict[str, Set[int]]
+) -> None:
+    """Read a footnote that names an infobox version as the row's ``dropversion``.
+
+    "Bone clubs only drop from the level 24 bone spear-wielding guards" (Cave goblin
+    guard, versions "Level 24" and "Level 26").
+    """
+    for drop in drops:
+        for note in drop.notes if not drop.drop_version else ():
+            limit = ONLY_FROM_VERSION.search(note)
+            named = [
+                version
+                for version in version_ids
+                if limit and re.match(rf"{re.escape(version)}\b", limit[1], re.I)
+            ]
+            if len(named) == 1:
+                drop.drop_version = named[0].capitalize()
+
+
 def split_row_drop_versions(
     table: ParsedDropTable, version_ids: Dict[str, Set[int]]
 ) -> List[ParsedDropTable]:
@@ -2756,9 +2861,9 @@ def parse_all_drop_tables(
             accesses = _parse_subtable_accesses(variant_body)
             for drop in drops:
                 if drop.section == SECTION_MAIN and (
-                    drop.subsection.lower() == BLOODTHIRSTY_SECTION
+                    drop.subsection.lower() in GROUP_SECTIONS
                 ):
-                    drop.roll_group = BLOODTHIRSTY_SECTION
+                    drop.roll_group = drop.subsection.lower()
             # Only uniform main rolls can be represented by a table-wide count.
             # A pre-roll or independent group row without its own rolls is rolled once per
             # kill, so it does not make the count mixed. A plain row without rolls does.
@@ -2828,6 +2933,8 @@ def parse_all_drop_tables(
                 ]
 
     version_ids = _version_ids(wikitext)
+    for table in tables:
+        _name_row_versions(table.drops, version_ids)
     return [
         part for table in tables for part in split_row_drop_versions(table, version_ids)
     ]

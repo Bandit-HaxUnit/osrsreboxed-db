@@ -227,7 +227,7 @@ def test_three_rows_sharing_the_note_stay_separate_slots():
     "body",
     [
         "There is a chance players will receive sharks together with a prayer potion.",
-        "6 sharks are dropped alongside 4 prayer potions.",
+        "Sharks may drop alongside a prayer potion.",
     ],
 )
 def test_other_phrasings_do_not_bundle(body):
@@ -238,6 +238,19 @@ def test_other_phrasings_do_not_bundle(body):
         ]
     )
     assert unbundled(exported) == [1, 2]
+
+
+@pytest.mark.parametrize("words", ["alongside", "along with"])
+def test_rows_dropped_alongside_each_other_bundle(words):
+    body = f"10 sharks are dropped {words} 3 prayer potions."
+    exported = export(
+        [
+            line("Shark", "10", "6/127", f'<ref group="d" name="s">{body}</ref>'),
+            line("Prayer potion(4)", "3", "6/127", '<ref group="d" name="s"/>'),
+        ]
+    )
+    (shark,) = [row for row in exported["entries"] if not row.get("always")]
+    assert [bonus["item_id"] for bonus in shark["bonus_drops"]] == [2]
 
 
 def test_other_reference_groups_do_not_bundle():
@@ -366,7 +379,7 @@ def used_slots(exported):
         ("Kree'arra", "kreearra", [(169, 163)], 1524, 1524),
         ("General Graardor", "general_graardor", [], 1524, 1524),
         ("Ammonite Crab", "ammonite_crab", [(21543, 21545)], 128, 128),
-        ("Chaos Fanatic", "chaos_fanatic", [(1035, 1033)], 133, 133),
+        ("Chaos Fanatic", "chaos_fanatic", [(1035, 1033), (1621, 1623)], 128, 128),
         # The footnoted pair is in the take-eggs variant, a different table
         # (its rows are checked in test_drop_lead_in_rows). Open-stomach's
         # Supplies subsection says in prose that its two rows drop together, so

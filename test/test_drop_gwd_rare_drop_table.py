@@ -234,7 +234,8 @@ def test_coin_footnote_without_the_variant_table_pair_keeps_its_rate(access):
         drops_tables.build_table_spec("Test", table, items)
     )
     coins = next(e for e in exported["entries"] if e.get("item_id") == 995)
-    assert coins["weight"] == 31 and "weight_basis" not in coins
+    assert Fraction(coins["weight"], coins["out_of"]) == Fraction("31.2") / 127
+    assert "weight_basis" not in coins
 
 
 def test_cached_variant_page_states_the_template_access_rates(shared_pages):

@@ -149,7 +149,8 @@ def test_quantity_export_preserves_npc_mappings_and_unrelated_reward_paths():
     # The Zombie page lists unused level 24 zombie 53 under its own version now.
     # The Catacombs' magic axes have the table under their page's own heading.
     # The bloodthirsty nechryarch has a table for each of its page's two locations.
-    assert len(dump["tables"]) == 1155
+    # Each of the two cave goblin guards has one for each version, by the weapon it drops.
+    assert len(dump["tables"]) == 1157
     assert len(dump["npcs"]) == 3244
     for table_id, npc_ids in (
         ("black_dragon_drop_table_wilderness", ("7861", "7862", "7863")),
