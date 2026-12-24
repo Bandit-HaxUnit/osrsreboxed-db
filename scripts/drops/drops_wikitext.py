@@ -1323,6 +1323,9 @@ def _version_drop_sections(
     only when ``==Drops==`` names that version nowhere: a quest-only or
     location note under its own heading declares neither.
 
+    A page without any drop version (Magic axe) is read by its headings: one
+    ``==<name> drops==`` whose name matches one infobox version is its table.
+
     :param wikitext: Raw wikitext of the whole page.
     :param strict_sections: The page's plain ``==Drops==`` sections.
     :return: (heading, drop version, body) for each such section.
@@ -1344,6 +1347,35 @@ def _version_drop_sections(
         (version,) = versions
         if version in ids_by_version and version not in taken:
             found.append((match.group(1).strip(), version, body))
+    if found or not strict_sections or parse_drop_version_names(wikitext):
+        return found
+    return _infobox_version_drop_sections(wikitext)
+
+
+INFOBOX_VERSION_DROPS_HEADING = re.compile(
+    r"^==(?!=)[ \t]*([^=(\n]+?)[ \t]+drops[ \t]*==(?!=)[ \t]*$", re.I | re.M
+)
+
+
+def _infobox_version_drop_sections(wikitext: str) -> List[Tuple[str, str, str]]:
+    """``==<name> drops==`` sections whose name matches exactly one infobox version."""
+    ids_by_version = parse_npc_ids_by_drop_table(wikitext, include_versions=True)
+    page_ids = set(parse_npc_ids(wikitext))
+    found = []
+    for match in INFOBOX_VERSION_DROPS_HEADING.finditer(wikitext):
+        versions = [
+            version
+            for version, ids in ids_by_version.items()
+            # A name every ID shares ("Level 42") leaves nobody for ==Drops==.
+            if set(ids) < page_ids
+            and _heading_matches_drop_version(match.group(1), version)
+        ]
+        if len(versions) != 1 or not ids_by_version[versions[0]]:
+            continue
+        next_heading = LEVEL_2_HEADING.search(wikitext, match.end())
+        end = next_heading.start() if next_heading else len(wikitext)
+        body = _without_game_mode_subsections(wikitext[match.end() : end])
+        found.append((match.group(1).strip() + " drops", versions[0], body))
     return found
 
 
@@ -2632,10 +2664,14 @@ def parse_all_drop_tables(
             )
     if version_sections:
         # A version with a section of its own does not also roll ``==Drops==``.
+        ids_by_version = {
+            **parse_npc_ids_by_drop_table(wikitext, include_versions=True),
+            **npc_ids_by_table,
+        }
         own_ids = {
             npc_id
             for _, version, _ in version_sections
-            for npc_id in npc_ids_by_table[version]
+            for npc_id in ids_by_version[version]
         }
         for table in tables[: -len(version_sections)]:
             table.npc_ids = [i for i in table.npc_ids if i not in own_ids]
