@@ -6,6 +6,7 @@ import config
 from builders.monsters import infobox_cleaner
 from builders.monsters import variant_resolver as vr
 from builders.monsters.build_monster import BuildMonster
+from builders.monsters.builder import Builder
 
 
 @pytest.mark.parametrize(
@@ -68,6 +69,20 @@ def test_a_max_hit_correction_only_fills_a_gap():
     assert fixture_monster(None, {}) is None
     with pytest.raises(ValueError, match="remove its correction"):
         fixture_monster(9, corrections)
+
+
+def test_stale_correction_fails_export_and_validation(monkeypatch, tmp_path, caplog):
+    builder = Builder(export=True)
+    builder.max_hit_corrections["5263"] = {"max_hit": 19, "source": "stale"}
+    monkeypatch.setattr(builder, "_get_entity_id_list", lambda: ["5263"])
+    monkeypatch.setattr(config, "DOCS_PATH", tmp_path)
+
+    for build in (builder.run, builder.test):
+        caplog.clear()
+        with pytest.raises(SystemExit) as result:
+            build()
+        assert "NPC 5263 has max hit" in caplog.text
+        assert result.value.code == 1
 
 
 def test_the_export_carries_the_max_hit_corrections():

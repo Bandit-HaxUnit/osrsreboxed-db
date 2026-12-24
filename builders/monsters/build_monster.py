@@ -32,6 +32,7 @@ from deepdiff import DeepDiff
 
 import config
 import validator
+from builders.base_builder import FatalBuildError
 from builders.monsters import infobox_cleaner
 from builders.monsters import variant_resolver
 from scripts.wiki.wikitext_parser import WikitextTemplateParser
@@ -529,7 +530,7 @@ class BuildMonster:
             return
         listed = self.monster_dict["max_hit"]
         if listed is not None:
-            raise ValueError(
+            raise FatalBuildError(
                 f"NPC {npc_id} has max hit {listed} on the Wiki; remove its correction"
             )
         self.monster_dict["max_hit"] = correction["max_hit"]
